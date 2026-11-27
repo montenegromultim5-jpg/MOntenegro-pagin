@@ -784,13 +784,9 @@
         .pb-book::after { content: ''; position: absolute; left: 4%; right: 4%; bottom: -8%; height: 10%; background: radial-gradient(ellipse at center, rgba(0,0,0,.6), transparent 70%); transform: translateZ(-3px); pointer-events: none; transition: left .9s cubic-bezier(.645,.045,.355,1); }
         .pb-book.is-open-spread::after { left: -96%; }
         .pb-paper { transition: transform 1.05s cubic-bezier(.645,.045,.355,1); will-change: transform; }
-        .pb-front, .pb-back { box-shadow: 0 24px 48px -12px rgba(0,0,0,.75), 0 6px 14px rgba(0,0,0,.35); }
+        .pb-front, .pb-back { box-shadow: none; }
         .pb-paper:last-child .pb-front { box-shadow: 2px 2px 0 #2a272c, 4px 4px 0 #1d1b1f, 6px 6px 0 #141316, 0 24px 48px -12px rgba(0,0,0,.75); }
         .pb-paper:first-child .pb-back { box-shadow: -2px 2px 0 #2a272c, -4px 4px 0 #1d1b1f, -6px 6px 0 #141316, 0 24px 48px -12px rgba(0,0,0,.75); }
-        /* Sombra del pliegue central */
-        .pb-paper:not(:first-child) .pb-front::before, .pb-paper:not(:last-child) .pb-back::before { content: ''; position: absolute; top: 0; bottom: 0; width: 10%; z-index: 12; pointer-events: none; }
-        .pb-paper:not(:first-child) .pb-front::before { left: 0; background: linear-gradient(90deg, rgba(0,0,0,.42), rgba(0,0,0,.12) 45%, rgba(0,0,0,0)); }
-        .pb-paper:not(:last-child) .pb-back::before { right: 0; background: linear-gradient(270deg, rgba(0,0,0,.42), rgba(0,0,0,.12) 45%, rgba(0,0,0,0)); }
         /* Luz y sombra mientras la hoja gira */
         .pb-front::after, .pb-back::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 14; pointer-events: none; opacity: 0; }
         .pb-front::after { background: linear-gradient(90deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.2) 38%, rgba(255,255,255,.08) 78%, rgba(0,0,0,.12) 100%); }
@@ -826,6 +822,22 @@
         .pkg-pick-t small { color: var(--text-muted); font-size: .78rem; }
         .pkg-share-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
         .pkg-share-actions button[disabled] { opacity: .45; cursor: not-allowed; }
+
+        /* ---------- Descarga de galería y video ---------- */
+        .zip-sets { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
+        .zip-set-btn { background: var(--c-surface2); color: var(--c-text); border: 1px solid var(--c-border); border-radius: 50px; padding: .5rem .95rem; font-family: var(--fb); font-size: .84rem; cursor: pointer; min-height: 40px; transition: border-color .2s; }
+        .zip-set-btn span { color: var(--c-accent); margin-left: .3rem; font-weight: 600; }
+        .zip-set-btn:hover { border-color: var(--c-accent); }
+        .zip-dl-btn[disabled] { opacity: .5; cursor: progress; }
+        .zip-progress { margin-top: 1.1rem; text-align: center; }
+        .zip-progress-track { height: 6px; background: var(--c-surface2); border-radius: 6px; overflow: hidden; }
+        .zip-progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--c-accent), #e2c48f); transition: width .3s; }
+        .zip-progress-text { font-size: .84rem; color: var(--c-text); margin-top: .5rem; }
+        .zip-stop { margin-top: .5rem; background: none; border: 1px solid var(--c-border); color: var(--c-muted); border-radius: 50px; padding: .35rem .9rem; font-size: .78rem; cursor: pointer; }
+        .zip-note { font-size: .76rem; color: var(--c-muted); margin-top: 1rem; line-height: 1.5; }
+        .zip-drive-link { display: inline-block; margin-top: .6rem; font-size: .78rem; color: var(--c-muted); }
+        .vid-dl-bar { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-top: 1.2rem; text-align: center; }
+        .vid-dl-hint { font-size: .74rem; color: var(--c-muted); max-width: 420px; }
     </style>
 </head>
 <body>
@@ -7782,7 +7794,8 @@
                 eventType: (document.getElementById('ce_eventType') || {}).value || (existingClient && existingClient.eventType) || '',
                 eventDate: (document.getElementById('ce_eventDate') || {}).value || '',
                 isProvisional: !!((document.getElementById('ce_provisional') || {}).checked),
-                createdAt: (existingClient && (existingClient.createdAt || existingClient._updatedAt)) || Date.now()
+                createdAt: (existingClient && (existingClient.createdAt || existingClient._updatedAt)) || Date.now(),
+                videoDownloadUrl: ((document.getElementById('ce_vidDownload') || {}).value || '').trim()
             };
 
             window._lastExtractedDriveFolderId = '';
@@ -8399,6 +8412,238 @@
             }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
             els.forEach(function(el) { el.classList.add('reveal'); io.observe(el); });
         })();
+
+        // =========================================================================
+        // VERSIÓN 4.1:
+        // 1. Descargar TODA la galería (o por set) en ZIP directo, sin entrar a Google Drive
+        // 2. Botón "Descargar video" en la vista de video
+        // =========================================================================
+
+        // ---------- 1. DESCARGA DE GALERÍA EN ZIP ----------
+        var zipDl = { running: false, cancel: false };
+
+        function getClientDownloadablePhotos() {
+            var c = (curClient && D && D.clients) ? D.clients[curClient] : null;
+            if (!c) return [];
+            var list = (Array.isArray(portalPhotos) && portalPhotos.length) ? portalPhotos : (c.photos || []);
+            var hidden = (c.hiddenSets && typeof c.hiddenSets === 'object') ? c.hiddenSets : {};
+            return list.filter(function(p) { return p && (p.src || p.driveId) && !hidden[p.set || 'General']; });
+        }
+
+        function safeFilePart(t) {
+            return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9 _-]+/g, '').trim().replace(/\s+/g, '_').slice(0, 40) || 'Galeria';
+        }
+
+        async function fetchPhotoBlobForZip(photo) {
+            var dId = extractDriveId(photo);
+            var urls = [];
+            var key = (D && D.settings && D.settings.driveApiKey) ? D.settings.driveApiKey.trim() : '';
+            if (dId) {
+                if (key) urls.push('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(dId) + '?alt=media&key=' + encodeURIComponent(key));
+                urls.push('https://lh3.googleusercontent.com/d/' + dId + '=s0');
+                urls.push('https://lh3.googleusercontent.com/d/' + dId + '=d');
+            } else if (photo.src) {
+                urls.push(photo.src.replace('w=800', 'w=2400'));
+            }
+            for (var i = 0; i < urls.length; i++) {
+                var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+                var timer = ctrl ? setTimeout(function() { try { ctrl.abort(); } catch (e) {} }, 90000) : null;
+                try {
+                    var res = await fetch(urls[i], { mode: 'cors', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined });
+                    if (res && res.ok) {
+                        var b = await res.blob();
+                        if (timer) clearTimeout(timer);
+                        if (b && b.size > 1500 && (!b.type || b.type.indexOf('text/html') === -1)) return b;
+                    }
+                } catch (err) {}
+                if (timer) clearTimeout(timer);
+            }
+            if (dId && typeof fetchImageViaCanvasBlob === 'function') {
+                try { var cb = await fetchImageViaCanvasBlob('https://lh3.googleusercontent.com/d/' + dId + '=s0'); if (cb) return cb; } catch (e2) {}
+            }
+            return null;
+        }
+
+        function setZipProgress(text, pct) {
+            var t = document.getElementById('zipDlText');
+            var bar = document.getElementById('zipDlBar');
+            var wrap = document.getElementById('zipDlProgress');
+            if (wrap) wrap.style.display = 'block';
+            if (t) t.textContent = text;
+            if (bar && typeof pct === 'number') bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+        }
+
+        async function downloadGalleryZip(setName) {
+            if (zipDl.running) { zipDl.cancel = true; setZipProgress('Deteniendo...', null); return; }
+            if (typeof JSZip === 'undefined') { toast('No se pudo preparar la descarga. Recarga la página e inténtalo de nuevo.', 4500); return; }
+            var c = D.clients[curClient];
+            var all = getClientDownloadablePhotos();
+            var photos = setName ? all.filter(function(p) { return (p.set || 'General') === setName; }) : all;
+            if (!photos.length) { toast('No hay fotos para descargar.'); return; }
+
+            var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1100);
+            var PART_LIMIT = (isMobile ? 250 : 800) * 1024 * 1024;
+            var multiSet = !setName && (new Set(all.map(function(p) { return p.set || 'General'; }))).size > 1;
+            var baseName = safeFilePart(c.name) + (setName ? '_' + safeFilePart(setName) : '');
+
+            zipDl.running = true; zipDl.cancel = false;
+            document.querySelectorAll('.zip-dl-btn').forEach(function(b) { b.disabled = true; });
+            var stopBtn = document.getElementById('zipDlStop');
+            if (stopBtn) stopBtn.style.display = 'inline-flex';
+
+            var zip = new JSZip(), partBytes = 0, partCount = 0, part = 1, done = 0, failed = 0, usedNames = {};
+            var total = photos.length;
+            var partsSaved = 0;
+
+            async function flushPart(isLast) {
+                if (!partCount) return;
+                setZipProgress('Preparando archivo ZIP' + (part > 1 || !isLast ? ' (parte ' + part + ')' : '') + '...', (done / total) * 100);
+                var blob = await zip.generateAsync({ type: 'blob', compression: 'STORE', streamFiles: true });
+                var name = baseName + ((part > 1 || !isLast) ? '_parte' + part : '') + '.zip';
+                saveBlobDirectlyToDevice(blob, name);
+                partsSaved++;
+                zip = new JSZip(); partBytes = 0; partCount = 0; usedNames = {}; part++;
+            }
+
+            try {
+                var idx = 0;
+                var CONC = 3;
+                while (idx < total && !zipDl.cancel) {
+                    var batch = photos.slice(idx, idx + CONC);
+                    var blobs = await Promise.all(batch.map(function(p) { return fetchPhotoBlobForZip(p); }));
+                    for (var j = 0; j < batch.length; j++) {
+                        var p = batch[j], b = blobs[j];
+                        done++;
+                        if (!b) { failed++; continue; }
+                        var fname = normalizePhotoFileName(p.name || ('Foto_' + (idx + j + 1) + '.jpg'));
+                        var folder = multiSet ? safeFilePart(p.set || 'General') + '/' : '';
+                        var full = folder + fname;
+                        if (usedNames[full]) { full = folder + (idx + j + 1) + '_' + fname; }
+                        usedNames[full] = true;
+                        zip.file(full, b, { binary: true });
+                        partBytes += b.size; partCount++;
+                        if (partBytes >= PART_LIMIT) await flushPart(false);
+                    }
+                    idx += CONC;
+                    setZipProgress('Descargando fotos: ' + done + ' de ' + total, (done / total) * 100);
+                }
+                if (!zipDl.cancel) {
+                    await flushPart(partsSaved === 0);
+                    if (failed === total) {
+                        setZipProgress('No se pudieron descargar las fotos desde aquí.', 0);
+                        toast('⚠️ No se pudieron descargar. Usa el botón de Google Drive de abajo.', 6000);
+                    } else {
+                        setZipProgress('✅ ¡Listo! ' + (total - failed) + ' fotos descargadas' + (partsSaved > 1 ? ' en ' + partsSaved + ' archivos ZIP' : '') + (failed ? ' (' + failed + ' no se pudieron)' : '') + '.', 100);
+                        toast('✅ Descarga lista', 3000);
+                    }
+                } else {
+                    setZipProgress('Descarga detenida.', null);
+                }
+            } catch (err) {
+                console.error('Descarga ZIP:', err);
+                setZipProgress('Ocurrió un error. Intenta descargar por set o usa Google Drive.', null);
+            } finally {
+                zipDl.running = false; zipDl.cancel = false;
+                document.querySelectorAll('.zip-dl-btn').forEach(function(b) { b.disabled = false; });
+                if (stopBtn) stopBtn.style.display = 'none';
+            }
+        }
+
+        openDownloadModal = function() {
+            var c = D.clients[curClient];
+            if (!c) return;
+            var photos = getClientDownloadablePhotos();
+            if (!photos.length) { toast('Esta galería todavía no tiene fotos para descargar.'); return; }
+            var sets = {};
+            photos.forEach(function(p) { var s = p.set || 'General'; sets[s] = (sets[s] || 0) + 1; });
+            var setNames = Object.keys(sets);
+            var approxMB = photos.length * 8;
+            var weightText = approxMB > 1000 ? (approxMB / 1024).toFixed(1) + ' GB' : approxMB + ' MB';
+            var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+            var h = '<button class="modal-x-c" onclick="closeDownloadModal()">×</button>' +
+                '<h3>Descarga de Galería</h3>' +
+                '<p style="color:var(--c-muted); font-size:.9rem; margin-bottom:1rem;">Descarga tus fotos en <b>calidad original</b> directamente a tu dispositivo.</p>' +
+                '<button type="button" class="btn btn-accent zip-dl-btn" style="width:100%; border:none;" onclick="downloadGalleryZip()">⬇ Descargar todas (' + photos.length + ' fotos · ~' + weightText + ')</button>';
+            if (setNames.length > 1) {
+                h += '<p style="font-size:.78rem; color:var(--c-muted); margin:1rem 0 .5rem; text-transform:uppercase; letter-spacing:.12em;">O descarga por set</p><div class="zip-sets">';
+                setNames.forEach(function(s) {
+                    h += '<button type="button" class="zip-set-btn zip-dl-btn" onclick="downloadGalleryZip(this.getAttribute(\'data-set\'))" data-set="' + esc(s) + '">' + esc(s) + ' <span>' + sets[s] + '</span></button>';
+                });
+                h += '</div>';
+            }
+            h += '<div id="zipDlProgress" class="zip-progress" style="display:none"><div class="zip-progress-track"><div id="zipDlBar" class="zip-progress-bar"></div></div><div id="zipDlText" class="zip-progress-text"></div>' +
+                '<button type="button" id="zipDlStop" class="zip-stop" style="display:none" onclick="downloadGalleryZip()">Detener</button></div>' +
+                '<p class="zip-note">' + (isIOS ? '📱 En iPhone el archivo ZIP se guarda en la app <b>Archivos</b>; ábrelo ahí para ver tus fotos. ' : '') +
+                'Las galerías grandes se descargan en varias partes. No cierres esta ventana mientras se descarga.</p>';
+            if (c.driveFolderUrl) {
+                h += '<a class="zip-drive-link" href="' + esc(c.driveFolderUrl) + '" target="_blank" rel="noopener noreferrer">¿Problemas? Abrir la carpeta en Google Drive</a>';
+            }
+            var box = document.querySelector('#downloadModal .modal-c');
+            if (box) box.innerHTML = h;
+            document.getElementById('downloadModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        var _origCloseDownloadModalV41 = closeDownloadModal;
+        closeDownloadModal = function() {
+            if (zipDl.running && !confirm('La descarga sigue en proceso. ¿Quieres detenerla?')) return;
+            if (zipDl.running) zipDl.cancel = true;
+            _origCloseDownloadModalV41();
+        };
+
+        // ---------- 2. DESCARGAR VIDEO ----------
+        function toDirectVideoDownloadUrl(raw) {
+            var s = String(raw || '').trim();
+            if (!s) return '';
+            var m = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || (s.indexOf('drive.google.com') !== -1 ? s.match(/[?&]id=([a-zA-Z0-9_-]+)/) : null);
+            if (m) return 'https://drive.google.com/uc?export=download&id=' + m[1];
+            if (/^https?:\/\//i.test(s) && !/youtu\.?be/i.test(s)) return s;
+            return '';
+        }
+
+        function renderVideoDownloadBar() {
+            var wrap = document.getElementById('vidWrap');
+            if (!wrap) return;
+            var bar = document.getElementById('vidDlBar');
+            if (!bar) {
+                bar = document.createElement('div');
+                bar.id = 'vidDlBar';
+                bar.className = 'vid-dl-bar';
+                wrap.parentNode.insertBefore(bar, wrap.nextSibling);
+            }
+            var c = (curClient && D && D.clients) ? D.clients[curClient] : null;
+            var items = c ? getClientVideoItems(c) : [];
+            var cur = items[currentActiveVideoIdx] || null;
+            var url = '';
+            var label = (cur && cur.isTrailer) ? 'tráiler' : 'este video';
+            if (cur && cur.html) url = toDirectVideoDownloadUrl(cur.html);
+            if (!url && c && c.videoDownloadUrl && (!cur || !cur.isTrailer || items.length === 1)) { url = toDirectVideoDownloadUrl(c.videoDownloadUrl); label = 'video del evento'; }
+            if (!url) { bar.innerHTML = ''; bar.style.display = 'none'; return; }
+            bar.style.display = 'flex';
+            bar.innerHTML = '<a class="btn btn-accent" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="border:none; text-decoration:none;">⬇ Descargar ' + label + '</a>' +
+                '<span class="vid-dl-hint">Si aparece un aviso de Google sobre archivos grandes, pulsa <b>"Descargar de todos modos"</b>.</span>';
+        }
+
+        var _origSelectClientVideoV41 = selectClientVideo;
+        selectClientVideo = function(idx, doScroll) {
+            _origSelectClientVideoV41(idx, doScroll);
+            renderVideoDownloadBar();
+        };
+
+        var _origRenderClientFormV41 = renderClientForm;
+        renderClientForm = function(body) {
+            _origRenderClientFormV41(body);
+            var vidSec = document.getElementById('ce_videoSec');
+            if (!vidSec) return;
+            var c = (admState.editId && D.clients[admState.editId]) ? D.clients[admState.editId] : {};
+            var box = document.createElement('div');
+            box.style.cssText = 'background:#f6fbf7; border:1px solid #cfe8d6; border-radius:var(--radius); padding:0.95rem; margin-top:1rem;';
+            box.innerHTML = '<label class="af-l" style="font-size:0.84rem; color:var(--text); margin-bottom:0.3rem;">⬇ Enlace para descargar el video (opcional)</label>' +
+                '<p class="adm-hint" style="margin-bottom:0.6rem;">Si tus videos están en <b>Google Drive</b>, el botón de descarga aparece solo. Si están en <b>YouTube</b>, sube también el archivo a Google Drive (compartido con "Cualquier persona con el enlace") y pega aquí ese enlace.</p>' +
+                '<input class="af-i" id="ce_vidDownload" value="' + esc(c.videoDownloadUrl || '') + '" placeholder="https://drive.google.com/file/d/..." style="margin-bottom:0;">';
+            vidSec.appendChild(box);
+        };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
     </script>
