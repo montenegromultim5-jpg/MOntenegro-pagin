@@ -40,7 +40,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #fafaf8; --surface: #ffffff; --text: #141414; --text-muted: #575757; --text-light: #8a8a8a;
@@ -838,6 +838,182 @@
         .zip-drive-link { display: inline-block; margin-top: .6rem; font-size: .78rem; color: var(--c-muted); }
         .vid-dl-bar { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-top: 1.2rem; text-align: center; }
         .vid-dl-hint { font-size: .74rem; color: var(--c-muted); max-width: 420px; }
+
+        /* =====================================================================
+           VERSIÓN 5.0 · Estilo cinematográfico oscuro (solo la página pública)
+           ===================================================================== */
+        .nav, #mainSite {
+            --bg: #0b0a09; --surface: #12100e; --text: #ece6dc; --text-muted: rgba(236,230,220,.66); --text-light: rgba(236,230,220,.5);
+            --accent: #d8b77e; --accent-hover: #e9cc98; --accent-subtle: rgba(216,183,126,.1);
+            --border: rgba(236,230,220,.16); --border-light: rgba(236,230,220,.08);
+            --fh: 'Cormorant Garamond', Georgia, serif; --fb: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            --shadow-sm: none; --shadow-md: 0 18px 50px rgba(0,0,0,.45);
+        }
+        #mainSite { background: var(--bg); color: var(--text); font-family: var(--fb); letter-spacing: 0; }
+        #mainSite h1, #mainSite h2, #mainSite h3 { font-family: var(--fh); font-weight: 300; letter-spacing: -.005em; }
+        #mainSite h2 { font-size: clamp(2.5rem, 5.2vw, 4.2rem); line-height: 1.02; }
+        #mainSite .section { padding-top: 7.5rem; padding-bottom: 7.5rem; }
+        #mainSite .section-label { font-size: .7rem; letter-spacing: .32em; font-weight: 500; color: var(--accent); margin-bottom: 1.1rem; }
+        #mainSite .section-desc { color: var(--text-muted); font-size: 1rem; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* Botones */
+        #mainSite .btn { border-radius: 2px; text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 600; padding: 1rem 1.8rem; box-shadow: none; }
+        #mainSite .btn-primary, #mainSite .btn-accent { background: var(--accent); color: #0b0a09; }
+        #mainSite .btn-primary:hover, #mainSite .btn-accent:hover { background: var(--accent-hover); color: #0b0a09; transform: none; box-shadow: none; }
+        #mainSite .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        #mainSite .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+        #mainSite .btn-light { background: #ece6dc; color: #0b0a09; }
+        #mainSite .btn-light:hover { background: #fff; }
+        .link-line { display: inline-block; color: var(--text); text-decoration: none; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid var(--accent); padding-bottom: 5px; transition: color .25s; }
+        .link-line:hover { color: var(--accent); }
+
+        /* Menú */
+        .nav { background: linear-gradient(180deg, rgba(11,10,9,.72), rgba(11,10,9,0)); border-bottom: 1px solid transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .nav.scrolled { background: rgba(11,10,9,.94); border-bottom-color: var(--border-light); box-shadow: none; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .nav-logo { color: var(--text); display: flex; flex-direction: column; align-items: flex-start; line-height: 1; gap: 5px; }
+        .nav-logo .wm-main { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 400; letter-spacing: .3em; color: var(--text); margin: 0; }
+        .nav-logo .wm-sub { font-family: 'Manrope', sans-serif; font-size: .56rem; letter-spacing: .48em; color: var(--accent); margin: 0; font-weight: 500; }
+        .nav-links a { color: rgba(236,230,220,.78); font-family: 'Manrope', sans-serif; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta { background: var(--accent) !important; color: #0b0a09 !important; border-radius: 2px !important; padding: .7rem 1.3rem !important; font-size: .68rem !important; letter-spacing: .22em !important; font-weight: 600 !important; }
+        .nav-cta:hover { background: var(--accent-hover) !important; transform: none; box-shadow: none; }
+
+        /* Inicio a pantalla completa */
+        #mainSite .hero.hero-cine { position: relative; min-height: 100vh; min-height: 100svh; padding: 0; display: flex; align-items: flex-end; background: #0b0a09; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); opacity: 0; animation: heroBgIn 1.8s .1s cubic-bezier(.2,.7,.2,1) forwards; }
+        @keyframes heroBgIn { to { opacity: 1; transform: scale(1); } }
+        .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,10,9,.55) 0%, rgba(11,10,9,0) 26%, rgba(11,10,9,0) 42%, rgba(11,10,9,.9) 100%); }
+        .hero-cine-inner { position: relative; z-index: 2; width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 1.4rem 5.5rem; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2.4rem; }
+        .hero-cine-text { max-width: 780px; animation: fadeUp .9s .35s ease both; }
+        .hero-kicker { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem; font-weight: 500; }
+        #mainSite .hero-cine h1 { font-size: clamp(3rem, 7.6vw, 6.4rem); line-height: .98; color: #f3ede3; font-weight: 300; }
+        #mainSite .hero-cine h1 em { font-style: italic; font-weight: 300; }
+        #mainSite .hero-cine .hero-desc { color: rgba(236,230,220,.78); max-width: 520px; margin: 1.6rem 0 0; font-size: 1rem; line-height: 1.75; animation: none; opacity: 1; text-align: left; }
+        .hero-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; animation: fadeUp .9s .55s ease both; }
+
+        /* El estudio */
+        .studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem; align-items: center; text-align: left; }
+        #mainSite .studio .section-label { justify-content: flex-start; }
+        #mainSite .studio .section-label::before { display: none; }
+        .studio-lead { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.22; color: var(--text); margin-bottom: 2rem; }
+        .studio-lead em { font-style: italic; color: #f3ede3; }
+        .studio-desc { color: var(--text-muted); font-size: 1rem; line-height: 1.85; max-width: 520px; margin-bottom: 2rem; }
+        .studio-visual { position: relative; display: flex; justify-content: flex-end; }
+        .studio-visual img { width: 86%; aspect-ratio: 4 / 5; object-fit: cover; background: #1a1612; }
+        .studio-sign { position: absolute; left: 0; bottom: -1.8rem; background: var(--bg); border: 1px solid rgba(216,183,126,.35); padding: 1.3rem 1.6rem; display: flex; flex-direction: column; gap: .35rem; }
+        .studio-sign span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.7rem; color: var(--accent); line-height: 1; }
+        .studio-sign small { font-size: .74rem; color: var(--text-muted); letter-spacing: .08em; }
+
+        /* Portafolio en mosaico */
+        #mainSite .port-filters { margin-top: 1.4rem; gap: 1.6rem; }
+        #mainSite .port-filter-btn { background: none; border: none; border-bottom: 1px solid transparent; border-radius: 0; color: var(--text-muted); padding: .4rem 0; min-height: 40px; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; }
+        #mainSite .port-filter-btn:hover { color: var(--text); }
+        #mainSite .port-filter-btn.active { background: none; color: var(--text); border-bottom-color: var(--accent); }
+        #mainSite .portfolio-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 104px; grid-auto-flow: dense; gap: 12px; align-items: stretch; }
+        #mainSite .portfolio-item { border-radius: 0; box-shadow: none; background: #17130f; grid-column: span 4; grid-row: span 3; }
+        #mainSite .portfolio-item:nth-child(6n+1) { grid-column: span 7; grid-row: span 5; }
+        #mainSite .portfolio-item:nth-child(6n+2) { grid-column: span 5; grid-row: span 3; }
+        #mainSite .portfolio-item:nth-child(6n+3) { grid-column: span 5; grid-row: span 2; }
+        #mainSite .portfolio-item img { height: 100%; aspect-ratio: auto; object-fit: cover; }
+        #mainSite .portfolio-item::after { height: 50%; background: linear-gradient(to top, rgba(11,10,9,.75), transparent); }
+        #mainSite .portfolio-item .il { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; font-weight: 400; left: 1.2rem; bottom: 1rem; }
+
+        /* Videos */
+        #mainSite #videos { background: #12100e !important; }
+        #mainSite .video-item { border-radius: 0; border-color: var(--border-light); }
+
+        /* Paquetes en columnas */
+        #mainSite .services-grid { gap: 0; border-top: 1px solid rgba(216,183,126,.22); border-bottom: 1px solid rgba(216,183,126,.22); margin-top: 3rem; counter-reset: pkg; }
+        #mainSite .services-grid.is-shared { grid-template-columns: repeat(auto-fit, minmax(260px, 380px)); }
+        #mainSite #servGridAll { border-top: 1px solid rgba(216,183,126,.22) !important; padding-top: 0 !important; }
+        #mainSite .service-card, #mainSite .service-card.featured:not(.badge-top) { counter-increment: pkg; background: transparent; border: none; border-left: 1px solid rgba(216,183,126,.22); border-radius: 0; box-shadow: none; text-align: left; padding: 3.2rem 2.6rem 2.8rem; transform: none; position: relative; }
+        #mainSite .service-card:first-child { border-left: none; }
+        #mainSite .service-card:hover { transform: none; box-shadow: none; background: rgba(236,230,220,.02); }
+        #mainSite .service-card.badge-top { background: #14110e; border: none; border-left: 1px solid rgba(216,183,126,.22); box-shadow: none; }
+        #mainSite .service-card.badge-top:first-child { border-left: none; }
+        #mainSite .service-card.badge-top::before { content: 'El más elegido'; top: 1.4rem; left: auto; right: 1.6rem; transform: none; background: none; color: var(--accent); border: 1px solid rgba(216,183,126,.45); padding: .3rem .7rem; border-radius: 0; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; box-shadow: none; }
+        #mainSite .service-card > div:first-child::before { content: counter(pkg, decimal-leading-zero); display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--accent); margin-bottom: 1rem; }
+        #mainSite .service-icon { display: none; }
+        #mainSite .service-card h3 { font-size: 2.1rem; font-weight: 400; margin-bottom: .7rem; }
+        #mainSite .service-card p { color: var(--text-muted); font-size: .9rem; line-height: 1.75; }
+        #mainSite .service-features li { color: rgba(236,230,220,.84); font-size: .88rem; }
+        #mainSite .service-features li::before { content: ''; width: 12px; height: 1px; background: var(--accent); margin-top: .75em; }
+        #mainSite .service-price { border-top: none; padding-top: 0; margin-top: 1.6rem; font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 400; color: var(--text); }
+        #mainSite .service-cta { width: auto; min-height: 0; margin-top: 1.1rem; padding: 0 0 5px; background: none; border: none; border-bottom: 1px solid var(--accent); border-radius: 0; color: var(--text); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; }
+        #mainSite .service-cta:hover { color: var(--accent); background: none; }
+        #mainSite .service-card.badge-top .service-cta { background: var(--accent); color: #0b0a09; padding: .9rem 1.4rem; border: none; }
+        #mainSite #servMoreBtn .btn { margin-top: .6rem; }
+        #mainSite .pkg-share-banner { background: rgba(216,183,126,.08); border-color: rgba(216,183,126,.3); border-radius: 0; }
+
+        /* Cómo trabajamos */
+        .process { background: #12100e; padding: 7rem 1.4rem; }
+        .process-inner { max-width: calc(var(--max-w) - 2.8rem); margin: 0 auto; }
+        .process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem; margin-top: 3.2rem; text-align: left; }
+        .process-num { display: block; font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 300; color: var(--accent); line-height: 1; margin-bottom: 1rem; }
+        #mainSite .process-step h3 { font-family: 'Manrope', sans-serif; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; margin-bottom: .7rem; }
+        .process-step p { color: var(--text-muted); font-size: .9rem; line-height: 1.75; }
+
+        /* Testimonios */
+        #mainSite .testimonials-grid { gap: 0; margin-top: 3rem; }
+        #mainSite .testimonial-card { background: transparent; border: none; border-left: 1px solid var(--border-light); border-radius: 0; box-shadow: none; padding: 1.2rem 2.4rem 1.6rem; }
+        #mainSite .testimonial-card:first-child { border-left: none; }
+        #mainSite .testimonial-card::before { display: none; }
+        #mainSite .stars { display: none; }
+        #mainSite .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.45; color: var(--text); font-style: italic; font-weight: 300; }
+        #mainSite .testimonial-author { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+
+        /* Franja de clientes */
+        .client-band { border-top: 1px solid rgba(216,183,126,.18); border-bottom: 1px solid rgba(216,183,126,.18); padding: 4.2rem 1.4rem; }
+        .client-band-inner { max-width: calc(var(--max-w) - 2.8rem); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
+        #mainSite .client-band h2 { font-size: clamp(2rem, 3.5vw, 2.6rem); margin-bottom: .4rem; }
+        .client-band p { color: var(--text-muted); font-size: .95rem; }
+        .client-band-form { display: flex; flex-wrap: wrap; gap: .7rem; }
+        .client-band-form input { background: transparent; border: 1px solid var(--border); color: var(--text); padding: .95rem 1.2rem; font-family: var(--fb); font-size: 16px; min-width: 250px; min-height: 48px; border-radius: 2px; }
+        .client-band-form input:focus { outline: none; border-color: var(--accent); }
+
+        /* Contacto */
+        #mainSite .contact-form input, #mainSite .contact-form textarea, #mainSite .contact-form select { background: transparent; border: none; border-bottom: 1px solid var(--border); border-radius: 0; padding: .9rem 0; color: var(--text); }
+        #mainSite .contact-form input:focus, #mainSite .contact-form textarea:focus, #mainSite .contact-form select:focus { border-bottom-color: var(--accent); box-shadow: none; }
+        #mainSite .contact-form select option { background: #12100e; color: var(--text); }
+        #mainSite .contact-form ::placeholder { color: rgba(236,230,220,.45); }
+        #mainSite .contact-form .btn { width: auto !important; margin-top: .6rem; }
+        #mainSite #contactInfo .icon { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid rgba(216,183,126,.35); border-radius: 50%; color: var(--accent); background: none; }
+        #mainSite #contactInfo .icon svg { width: 16px; height: 16px; }
+        #mainSite .contact-detail { display: flex; flex-wrap: nowrap; align-items: center; gap: .9rem; }
+        #mainSite .contact-detail .icon { flex-shrink: 0; }
+        #mainSite #contactInfo a { color: var(--text) !important; }
+        #mainSite .map-container { border-radius: 0; border-color: var(--border-light); }
+        #mainSite .contact-wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #mainSite #contactInfo .btn { white-space: normal; letter-spacing: .14em; line-height: 1.5; text-align: center; }
+        #mainSite .map-container iframe { filter: invert(.9) hue-rotate(180deg) grayscale(.35) contrast(.92); }
+
+        /* Pie */
+        .ft-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; letter-spacing: .32em; font-weight: 400; }
+        .ft-sub { font-size: .6rem; letter-spacing: .46em; color: #d8b77e; margin-top: -.4rem; text-transform: uppercase; }
+        .footer { background: #0b0a09; border-top: 1px solid rgba(236,230,220,.08); }
+
+        @media (max-width: 900px) {
+            .studio-grid { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+            .studio-visual { justify-content: center; }
+            .studio-visual img { width: 100%; }
+            .studio-sign { left: 1rem; }
+            .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem; }
+            #mainSite .services-grid, #mainSite .services-grid.is-shared, #mainSite .testimonials-grid { grid-template-columns: minmax(0, 1fr); }
+            #mainSite .service-card, #mainSite .service-card.featured:not(.badge-top), #mainSite .service-card.badge-top { border-left: none; border-top: 1px solid rgba(216,183,126,.22); padding: 2.6rem 1.4rem; }
+            #mainSite .service-card:first-child { border-top: none; }
+            #mainSite .testimonial-card { border-left: none; border-top: 1px solid var(--border-light); padding: 2rem .4rem; }
+            #mainSite .testimonial-card:first-child { border-top: none; }
+            #mainSite .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 8px; }
+            #mainSite .portfolio-item, #mainSite .portfolio-item:nth-child(6n+2), #mainSite .portfolio-item:nth-child(6n+3) { grid-column: span 1; grid-row: span 2; }
+            #mainSite .portfolio-item:nth-child(6n+1) { grid-column: span 2; grid-row: span 2; }
+            .hero-cine-inner { padding-bottom: 4rem; }
+            #mainSite .section { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+            .client-band-form, .client-band-form input { width: 100%; min-width: 0; }
+            #mainSite .contact-wrapper { grid-template-columns: minmax(0, 1fr); }
+            .nav-links { background: #12100e !important; }
+        }
+        @media (prefers-reduced-motion: reduce) { .hero-bg { animation: none; opacity: 1; transform: none; } }
     </style>
 </head>
 <body>
@@ -855,37 +1031,43 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#portafolio" onclick="navTo('portafolio', event)">Portafolio</a></li>
                 <li><a href="#videos" onclick="navTo('videos', event)">Videos</a></li>
-                <li><a href="#servicios" onclick="navTo('servicios', event)">Servicios</a></li>
+                <li><a href="#servicios" onclick="navTo('servicios', event)">Paquetes</a></li>
                 <li><a href="#testimonios" onclick="navTo('testimonios', event)">Testimonios</a></li>
                 <li><a href="#contacto" onclick="navTo('contacto', event)">Contacto</a></li>
-                <li><a href="#" class="nav-cta" onclick="openLogin(event);closeMenu()">Acceso a clientes</a></li>
+                <li><a href="#" class="nav-cta" onclick="openLogin(event);closeMenu()">Mi galería</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menú" onclick="toggleMenu()"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
     <div id="mainSite">
-        <section class="hero">
-            <div class="hero-inner">
-                <div class="hero-content">
-                    <p class="section-label">Fotografía & Video Profesional</p>
-                    <h1>Momentos que merecen ser recordados</h1>
+        <section class="hero hero-cine" id="inicio">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=2400&fit=crop&auto=format" alt="Fotografía de boda de Foto y Video Montenegro" class="hero-bg" id="heroImgMain" loading="eager" fetchpriority="high">
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="hero-cine-inner">
+                <div class="hero-cine-text">
+                    <p class="hero-kicker">Fotografía y cine · Bodas · XV años · Capulhuac, Edo. Méx.</p>
+                    <h1 id="heroTitle">Historias reales,<br><em>contadas con luz.</em></h1>
                     <p class="hero-desc" id="heroDesc"></p>
-                    <div class="hero-buttons">
-                        <a href="#contacto" onclick="navTo('contacto', event)" class="btn btn-primary">Solicitar presupuesto</a>
-                        <a href="#portafolio" onclick="navTo('portafolio', event)" class="btn btn-outline">Ver portafolio</a>
-                    </div>
-                    <ul class="hero-trust" aria-label="Especialidades">
-                        <li>Bodas</li><li>XV Años</li><li>Sesiones</li><li>Video</li><li>Fotolibros</li>
-                    </ul>
                 </div>
-                <div class="hero-visual">
-                    <div class="hero-frame" aria-hidden="true"></div>
-                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&h=800&fit=crop&auto=format" alt="Fotógrafo profesional" class="hero-img-main" id="heroImgMain" loading="eager" width="600" height="800">
-                    <div class="hero-badge">
-                        <span class="hero-badge-ic" aria-hidden="true">✦</span>
-                        <div><strong>Galería privada</strong><small>Tus fotos en línea y en fotolibro</small></div>
-                    </div>
+                <div class="hero-ctas">
+                    <a href="#contacto" onclick="navTo('contacto', event)" class="btn btn-light">Consulta tu fecha</a>
+                    <a href="#portafolio" onclick="navTo('portafolio', event)" class="link-line">Ver portafolio</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section studio" id="estudio">
+            <div class="studio-grid">
+                <div class="studio-text">
+                    <p class="section-label">El estudio</p>
+                    <p class="studio-lead">No hacemos poses de catálogo. Acompañamos tu día con calma y guardamos lo que de verdad pasó: <em>las miradas, los nervios, las risas de tu familia.</em></p>
+                    <p class="studio-desc">Desde Capulhuac de Mirafuentes cubrimos bodas, XV años, sesiones y eventos con foto, video y fotolibros impresos en papel brillante.</p>
+                    <a href="#portafolio" onclick="navTo('portafolio', event)" class="link-line">Ver portafolio</a>
+                </div>
+                <div class="studio-visual">
+                    <img id="studioImg" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Foto y Video Montenegro" loading="lazy">
+                    <div class="studio-sign"><span>Montenegro</span><small>Foto &amp; Video · Capulhuac</small></div>
                 </div>
             </div>
         </section>
@@ -909,8 +1091,8 @@
 
         <section class="section" id="servicios">
             <p class="section-label">Servicios</p>
-            <h2>Paquetes y precios</h2>
-            <p class="section-desc">Elige el paquete ideal para tu evento y cotízalo directamente por WhatsApp.</p>
+            <h2>Elige cómo contar tu historia</h2>
+            <p class="section-desc">Cotiza tu paquete directamente por WhatsApp, sin compromiso.</p>
             <div class="pkg-share-banner" id="pkgShareBanner" style="display:none"></div>
             <div class="services-grid" id="servGridDestacados"></div>
             <div id="servMoreBtn" style="text-align: center; margin-top: 1.8rem; display: none;">
@@ -919,6 +1101,18 @@
             <div class="services-grid" id="servGridAll" style="display: none; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-light);"></div>
         </section>
         
+        <section class="process" id="proceso">
+            <div class="process-inner">
+                <p class="section-label">Cómo trabajamos</p>
+                <div class="process-grid">
+                    <div class="process-step"><span class="process-num">I</span><h3>Aparta tu fecha</h3><p>Platicamos por WhatsApp o en el estudio y armamos tu paquete.</p></div>
+                    <div class="process-step"><span class="process-num">II</span><h3>Nos conocemos</h3><p>Planeamos juntos tu día y, si quieres, hacemos una sesión previa.</p></div>
+                    <div class="process-step"><span class="process-num">III</span><h3>El gran día</h3><p>Foto y video sin interrumpir, atentos a cada momento.</p></div>
+                    <div class="process-step"><span class="process-num">IV</span><h3>Tu galería y fotolibro</h3><p>Eliges tus favoritas en línea, descargas todo y recibes tu fotolibro impreso.</p></div>
+                </div>
+            </div>
+        </section>
+
         <section class="section" id="testimonios">
             <p class="section-label">Testimonios</p>
             <h2>Clientes satisfechos</h2>
@@ -926,9 +1120,23 @@
             <div class="testimonials-grid" id="testGrid"></div>
         </section>
 
+        <section class="client-band" id="acceso">
+            <div class="client-band-inner">
+                <div>
+                    <h2>¿Ya eres cliente?</h2>
+                    <p>Entra a tu galería privada: fotos, video y fotolibro.</p>
+                </div>
+                <form class="client-band-form" onsubmit="bandLogin(event)">
+                    <label for="bandCodeIn" class="sr-only">Código de acceso</label>
+                    <input id="bandCodeIn" type="text" placeholder="Tu código de acceso" autocomplete="off" autocapitalize="none" spellcheck="false">
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+            </div>
+        </section>
+
         <section class="section" id="contacto">
             <p class="section-label">Contacto</p>
-            <h2>Visítanos o escríbenos</h2>
+            <h2>Hablemos de tu fecha</h2>
             <div class="contact-wrapper">
                 <div id="contactInfo"></div>
                 <form class="contact-form" onsubmit="handleContact(event)">
@@ -943,7 +1151,7 @@
 
         <footer class="footer">
             <div class="ft-inner">
-                <div class="ft-brand">Foto<span>&amp;</span>Video Montenegro</div>
+                <div class="ft-brand">MONTENEGRO</div><div class="ft-sub">Foto &amp; Video</div>
                 <p class="ft-tag">Fotografía y video profesional para los momentos que importan.</p>
                 <nav class="ft-links" aria-label="Pie de página">
                     <a href="#portafolio" onclick="navTo('portafolio', event)">Portafolio</a>
@@ -8643,6 +8851,92 @@
                 '<p class="adm-hint" style="margin-bottom:0.6rem;">Si tus videos están en <b>Google Drive</b>, el botón de descarga aparece solo. Si están en <b>YouTube</b>, sube también el archivo a Google Drive (compartido con "Cualquier persona con el enlace") y pega aquí ese enlace.</p>' +
                 '<input class="af-i" id="ce_vidDownload" value="' + esc(c.videoDownloadUrl || '') + '" placeholder="https://drive.google.com/file/d/..." style="margin-bottom:0;">';
             vidSec.appendChild(box);
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.0: Estilo cinematográfico oscuro
+        // - Logotipo en letras, frase principal editable, foto del estudio
+        // - Iconos finos en contacto y franja de acceso para clientes
+        // =========================================================================
+        var DEFAULT_HERO_TITLE = 'Historias reales, | contadas con luz.';
+        var DEFAULT_HERO_IMG = 'https://images.unsplash.com/photo-1519741497674-611481863552?w=2400&fit=crop&auto=format';
+
+        var CONTACT_ICONS = [
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>'
+        ];
+
+        function renderHeroTitle(raw) {
+            var el = document.getElementById('heroTitle');
+            if (!el) return;
+            var t = String(raw || DEFAULT_HERO_TITLE);
+            var parts = t.split('|');
+            el.innerHTML = esc(parts[0].trim()) + (parts.length > 1 ? '<br><em>' + esc(parts.slice(1).join(' ').trim()) + '</em>' : '');
+        }
+
+        var _origRenderPublicV5 = renderPublic;
+        renderPublic = function() {
+            _origRenderPublicV5();
+            var s = (D && D.settings) || {};
+
+            var logoBtn = document.getElementById('logoBtn');
+            if (logoBtn && !s.logoImage) logoBtn.innerHTML = '<span class="wm-main">MONTENEGRO</span><span class="wm-sub">FOTO &amp; VIDEO</span>';
+
+            var heroImg = document.getElementById('heroImgMain');
+            if (heroImg) heroImg.src = s.heroImage || DEFAULT_HERO_IMG;
+            renderHeroTitle(s.heroTitle);
+
+            var studio = document.getElementById('studioImg');
+            if (studio) {
+                var firstPhoto = (D.portfolio || []).filter(function(p) { return p && p.type !== 'video' && p.src; })[0];
+                studio.src = s.studioImage || (firstPhoto ? firstPhoto.src : '') || s.heroImage || DEFAULT_HERO_IMG;
+            }
+
+            document.querySelectorAll('#contactInfo .icon').forEach(function(ic, i) {
+                if (CONTACT_ICONS[i]) ic.innerHTML = CONTACT_ICONS[i];
+            });
+        };
+
+        function bandLogin(e) {
+            if (e) e.preventDefault();
+            var v = (document.getElementById('bandCodeIn') || {}).value || '';
+            if (!v.trim()) { document.getElementById('bandCodeIn').focus(); return; }
+            openLogin();
+            document.getElementById('codeIn').value = v.trim();
+            doLogin();
+        }
+
+        // Ajustes del panel: frase principal y foto del estudio
+        var _origRenderAdmSettingsV5 = renderAdmSettings;
+        renderAdmSettings = function(body) {
+            _origRenderAdmSettingsV5(body);
+            var heroIn = document.getElementById('se_heroImg');
+            if (!heroIn) return;
+            var s = D.settings || {};
+            var box = document.createElement('div');
+            box.className = 'gen-box';
+            box.innerHTML = '<div class="gen-title">🎬 Estilo de la página principal</div>' +
+                '<label class="af-l">Frase principal (usa | para pasar a la segunda línea en cursiva)</label>' +
+                '<input class="af-i" id="se_heroTitle" value="' + esc(s.heroTitle || DEFAULT_HERO_TITLE) + '">' +
+                '<label class="af-l">Foto del estudio (tu retrato con la cámara o una foto que te represente)</label>' +
+                '<div style="display:flex;gap:10px;margin-bottom:.4rem;"><input class="af-i" id="se_studioImg" value="' + esc(s.studioImage || '') + '" placeholder="Enlace de la imagen" style="margin-bottom:0;flex:1;">' +
+                '<input type="file" accept="image/*" onchange="uploadGeneralImg(this, \'se_studioImg\')" style="width:105px;font-size:0.7rem;padding-top:10px;"></div>' +
+                '<p class="adm-hint" style="margin:0">Consejo: para la imagen principal usa una foto <b>horizontal</b> de buena calidad; se mostrará a pantalla completa.</p>';
+            var row = heroIn.parentNode;
+            row.parentNode.insertBefore(box, row.nextSibling);
+        };
+
+        var _origSaveSettingsV5 = saveSettings;
+        saveSettings = function() {
+            var t = document.getElementById('se_heroTitle');
+            var st = document.getElementById('se_studioImg');
+            if (D && D.settings) {
+                if (t) D.settings.heroTitle = t.value.trim();
+                if (st) D.settings.studioImage = st.value.trim();
+            }
+            return _origSaveSettingsV5.apply(this, arguments);
         };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
