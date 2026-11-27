@@ -7,9 +7,40 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#fafaf8">
     <title>Foto y Video Montenegro — Fotografía & Video Profesional</title>
+    <meta name="description" content="Estudio de fotografía y video profesional en Capulhuac de Mirafuentes, Estado de México. Bodas, XV años, eventos sociales, retratos, video corporativo e impresión digital.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Foto y Video Montenegro">
+    <meta property="og:title" content="Foto y Video Montenegro — Fotografía & Video Profesional">
+    <meta property="og:description" content="Fotografía y video profesional en Capulhuac de Mirafuentes. Bodas, XV años, eventos, retratos e impresión digital.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Foto y Video Montenegro",
+        "description": "Fotografía y video profesional: bodas, XV años, eventos sociales, retratos, producción corporativa e impresión digital.",
+        "telephone": "+52 729 699 0786",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Porfirio Díaz 280, San Miguelito",
+            "addressLocality": "Capulhuac de Mirafuentes",
+            "addressRegion": "Estado de México",
+            "postalCode": "52700",
+            "addressCountry": "MX"
+        },
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "10:00",
+            "closes": "19:00"
+        }]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #fafaf8; --surface: #ffffff; --text: #141414; --text-muted: #575757; --text-light: #8a8a8a;
@@ -951,10 +982,11 @@
         <div class="modal">
             <button class="modal-x" onclick="closeAdmLogin()">×</button>
             <h3 id="admLoginTitle">Administración</h3>
-            <p id="admLoginDesc">Ingresa tu contraseña de administrador.</p>
-            <input type="password" id="admPassIn" placeholder="Contraseña" autocomplete="off">
-            <p class="modal-err" id="admLoginErr">Contraseña incorrecta.</p>
-            <button class="btn btn-primary" onclick="doAdmLogin()">Entrar</button>
+            <p id="admLoginDesc">Inicia sesión con tu cuenta de administrador.</p>
+            <input type="email" id="admEmailIn" placeholder="Correo electrónico" autocomplete="username">
+            <input type="password" id="admPassIn" placeholder="Contraseña" autocomplete="current-password">
+            <p class="modal-err" id="admLoginErr">Correo o contraseña incorrectos.</p>
+            <button class="btn btn-primary" id="admLoginBtn" onclick="doAdmLogin()">Entrar</button>
         </div>
     </div>
 
@@ -992,7 +1024,10 @@
         <div class="adm-box">
             <div class="adm-hdr">
                 <h2>Panel de Administración <span style="font-size:0.75rem; color:var(--text-light); font-family:var(--fb); background: var(--border-light); padding: 0.2rem 0.55rem; border-radius: 50px; margin-left: 0.5rem; vertical-align: middle;">v3.0</span></h2>
-                <button class="adm-x" onclick="closeAdm()">×</button>
+                <div style="display:flex; align-items:center; gap:.3rem;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="adminLogout()" title="Cerrar sesión de administrador">Salir</button>
+                    <button class="adm-x" onclick="closeAdm()" aria-label="Cerrar panel">×</button>
+                </div>
             </div>
             <div class="adm-tabs" id="admTabs">
                 <button class="active" data-t="services">Paquetes</button>
@@ -1035,6 +1070,7 @@
 
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
     <script>
@@ -1143,7 +1179,6 @@
 
         function getDefaults() {
             return {
-                adminPass: 'admin123',
                 settings: {
                     phone: '729 699 0786', phoneRaw: '7296990786',
                     address: 'Porfirio Díaz 280, San Miguelito, 52700 Capulhuac de Mirafuentes, Méx.', hours: 'Lunes a Domingo · 10 a.m. – 7 p.m.',
@@ -1200,12 +1235,21 @@
         };
 
         var db = null;
+        var fbAuth = null;
+        // Borrar copias locales antiguas que guardaban la contraseña y los datos de todos los clientes
+        try {
+            var _oldCache = localStorage.getItem('fvm_data');
+            if (_oldCache && (_oldCache.indexOf('"adminPass"') !== -1 || _oldCache.indexOf('"clientDocs"') !== -1)) {
+                localStorage.removeItem('fvm_data');
+            }
+        } catch (e) {}
         try {
             if (typeof firebase !== 'undefined') {
                 if (!firebase.apps.length) {
                     firebase.initializeApp(firebaseConfig);
                 }
                 db = firebase.firestore();
+                if (firebase.auth) fbAuth = firebase.auth();
             }
         } catch (fbErr) {
             console.error("Firebase init error:", fbErr);
@@ -1805,21 +1849,68 @@
             e.preventDefault(); logoClicks++; clearTimeout(logoTimer); logoTimer = setTimeout(function() { logoClicks = 0; }, 800);
             if (logoClicks >= 3) { logoClicks = 0; openAdmLogin(); }
         });
+        function isAdminSignedIn() {
+            return !!(fbAuth && fbAuth.currentUser);
+        }
+
+        function showAdmLoginErr(msg) {
+            var el = document.getElementById('admLoginErr');
+            el.textContent = msg;
+            el.classList.add('show');
+        }
+
         function openAdmLogin() {
-            var isFirst = !D.adminPass || D.adminPass === 'admin123';
-            document.getElementById('admLoginTitle').textContent = isFirst ? 'Crear contraseña' : 'Administración';
-            document.getElementById('admLoginDesc').textContent = isFirst ? 'Primera vez. Crea una contraseña segura.' : 'Ingresa tu contraseña de administrador.';
-            document.getElementById('admPassIn').value = ''; document.getElementById('admLoginErr').classList.remove('show');
-            document.getElementById('admLoginModal').classList.add('active'); document.body.style.overflow = 'hidden'; setTimeout(function() { document.getElementById('admPassIn').focus(); }, 100);
+            if (isAdminSignedIn()) { openAdm(); return; }
+            document.getElementById('admPassIn').value = '';
+            document.getElementById('admLoginErr').classList.remove('show');
+            document.getElementById('admLoginModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(function() {
+                var em = document.getElementById('admEmailIn');
+                (em.value ? document.getElementById('admPassIn') : em).focus();
+            }, 50);
         }
+
         function closeAdmLogin() { document.getElementById('admLoginModal').classList.remove('active'); document.body.style.overflow = ''; }
+
         function doAdmLogin() {
-            var pw = document.getElementById('admPassIn').value; var isFirst = !D.adminPass || D.adminPass === 'admin123';
-            if (isFirst) { if (!pw || pw.length < 4) { document.getElementById('admLoginErr').textContent = 'Mínimo 4 caracteres.'; document.getElementById('admLoginErr').classList.add('show'); return; }
-                D.adminPass = pw; saveData(); closeAdmLogin(); openAdm(); toast('Contraseña creada'); } 
-            else { if (pw !== D.adminPass) { document.getElementById('admLoginErr').textContent = 'Contraseña incorrecta.'; document.getElementById('admLoginErr').classList.add('show'); return; }
-                closeAdmLogin(); openAdm(); }
+            var email = document.getElementById('admEmailIn').value.trim();
+            var pw = document.getElementById('admPassIn').value;
+            if (!email || !pw) { showAdmLoginErr('Escribe tu correo y tu contraseña.'); return; }
+            if (!fbAuth) { showAdmLoginErr('No se pudo conectar con Firebase. Revisa tu conexión.'); return; }
+            var btn = document.getElementById('admLoginBtn');
+            btn.disabled = true; btn.textContent = 'Entrando...';
+            fbAuth.signInWithEmailAndPassword(email, pw).then(function() {
+                document.getElementById('admPassIn').value = '';
+                closeAdmLogin();
+                openAdm();
+            }).catch(function(err) {
+                console.warn('Inicio de sesión admin:', err);
+                var code = (err && err.code) || '';
+                var msg = 'Correo o contraseña incorrectos.';
+                if (code === 'auth/invalid-email') msg = 'El correo no es válido.';
+                else if (code === 'auth/too-many-requests') msg = 'Demasiados intentos. Espera unos minutos.';
+                else if (code === 'auth/network-request-failed') msg = 'Sin conexión. Revisa tu internet.';
+                else if (code === 'auth/operation-not-allowed') msg = 'Activa "Correo/contraseña" en Firebase → Authentication.';
+                showAdmLoginErr(msg);
+            }).finally(function() {
+                btn.disabled = false; btn.textContent = 'Entrar';
+            });
         }
+
+        function adminLogout() {
+            if (!fbAuth) return;
+            fbAuth.signOut().then(function() {
+                closeAdm();
+                // Quitar de la memoria los datos privados de los clientes
+                D.clients = {};
+                D.clientDocs = {};
+                curClient = null;
+                toast('Sesión de administrador cerrada');
+            });
+        }
+
+        document.getElementById('admEmailIn').addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('admPassIn').focus(); });
         document.getElementById('admPassIn').addEventListener('keydown', function(e) { if (e.key === 'Enter') doAdmLogin(); });
 
         function openLogin(e) { 
@@ -4015,7 +4106,7 @@
                     '</div>' +
                 '</div>' +
                 '<label class="af-l" style="margin-top:0.5rem; color:var(--accent)">Clave API de Google Drive</label><input class="af-i" id="se_driveApi" value="' + esc(s.driveApiKey || '') + '">' +
-                '<label class="af-l" style="margin-top:1rem">Cambiar contraseña admin</label><input class="af-i" type="password" id="se_pass" placeholder="Dejar vacío para no cambiar">' +
+                '<p style="margin-top:1rem; font-size:.8rem; color:var(--text-light)">🔐 Tu contraseña de administrador se cambia en Firebase Console → Authentication.</p>' +
                 '<div class="af-btns"><button class="af-btn af-btn-p" onclick="saveSettings()">Guardar cambios</button></div>' +
                 '<hr style="border:none; border-top:1px solid var(--border-light); margin: 2rem 0;">' +
                 '<h3 style="margin-bottom:1rem; color:var(--accent);">Sincronización de la Página</h3>' +
@@ -4039,8 +4130,6 @@
             s.driveApiKey = document.getElementById('se_driveApi').value.trim();
             s.heroImage = document.getElementById('se_heroImg').value.trim();
             s.logoImage = document.getElementById('se_logoImg').value.trim();
-            var p = document.getElementById('se_pass').value;
-            if (p.length > 3) D.adminPass = p;
             saveData();
             renderPublic();
         }
@@ -5778,17 +5867,7 @@
         // Asegurar que doLogin, checkUrlForClient y los guardados silenciosos también desempaqueten y compriman
         doLogin = async function() {
             var inputVal = document.getElementById('codeIn').value.trim();
-            if (db) {
-                try {
-                    var cloudData = await fetchFullCloudData({ source: 'server' });
-                    if (cloudData) {
-                        D = cloudData;
-                        ensureDataStructure();
-                        try { localStorage.setItem('fvm_data', JSON.stringify(D)); } catch(e) {}
-                    }
-                } catch(e) {}
-            }
-            var matchedKey = findClientKey(inputVal);
+            var matchedKey = await resolveClientCode(inputVal);
             if (!matchedKey) {
                 document.getElementById('loginErr').classList.add('show');
                 return;
@@ -5810,31 +5889,21 @@
             if (!rawParam) return;
             var cleanRaw = rawParam.trim();
 
+            var matchedKey = null;
             var suffixes = ['-galeria', '-video', '-fotolibro'];
             for (var i = 0; i < suffixes.length; i++) {
                 var sfx = suffixes[i];
                 if (cleanRaw.toLowerCase().endsWith(sfx)) {
                     var baseCandidate = cleanRaw.slice(0, -sfx.length);
-                    if (findClientKey(baseCandidate) || !findClientKey(cleanRaw)) {
+                    matchedKey = await resolveClientCode(baseCandidate);
+                    if (matchedKey) {
                         viewParam = viewParam || sfx.substring(1);
                         cleanRaw = baseCandidate;
                     }
                     break;
                 }
             }
-
-            var matchedKey = findClientKey(cleanRaw);
-            if (!matchedKey && db) {
-                try {
-                    var cloudData = await fetchFullCloudData({ source: 'server' });
-                    if (cloudData) {
-                        D = cloudData;
-                        ensureDataStructure();
-                        try { localStorage.setItem('fvm_data', JSON.stringify(D)); } catch(e) {}
-                        matchedKey = findClientKey(cleanRaw);
-                    }
-                } catch(e) {}
-            }
+            if (!matchedKey) matchedKey = await resolveClientCode(cleanRaw);
 
             if (matchedKey && D.clients[matchedKey]) {
                 curClient = matchedKey;
@@ -6816,8 +6885,32 @@
 
             if (!docSnap || !docSnap.exists) return null;
             var mainData = docSnap.data() || {};
+            delete mainData.adminPass;
+            var adminMode = isAdminSignedIn();
+            if (!adminMode) {
+                // Visitantes: solo el contenido público. Cada galería se carga por separado con su código.
+                mainData.clients = {};
+                mainData.extDocs = [];
+                mainData.clientDocs = {};
+            }
             var extNames = Array.isArray(mainData.extDocs) ? mainData.extDocs : [];
             var clientDocsMap = (mainData.clientDocs && typeof mainData.clientDocs === 'object') ? mainData.clientDocs : {};
+            if (adminMode) {
+                // El índice de clientes vive en un documento que solo el administrador puede leer
+                try {
+                    var idxSnap = await db.collection("web_data").doc("fvm_admin_index").get(opts).catch(function() {
+                        return db.collection("web_data").doc("fvm_admin_index").get();
+                    });
+                    if (idxSnap && idxSnap.exists) {
+                        var idxData = idxSnap.data() || {};
+                        if (idxData.clientDocs && typeof idxData.clientDocs === 'object') {
+                            clientDocsMap = Object.assign({}, clientDocsMap, idxData.clientDocs);
+                        }
+                    }
+                } catch (idxErr) {
+                    _lastCloudLoadPartial = true;
+                }
+            }
 
             // 1. Leer documentos heredados (fvm_data_ext_*, fvm_pb_*)
             var extResults = [];
@@ -6934,6 +7027,50 @@
             return dataset;
         };
 
+        // Carga UNA galería directamente por su código (fvm_client_<codigo>), sin descargar las de otros clientes
+        async function fetchClientByCode(rawCode) {
+            if (!db || !rawCode) return null;
+            var code = String(rawCode).trim().toLowerCase().replace(/\s+/g, '');
+            if (!code) return null;
+            var col = db.collection("web_data");
+            function getDoc(id) {
+                return col.doc(id).get({ source: 'server' }).catch(function() {
+                    return col.doc(id).get().catch(function() { return null; });
+                });
+            }
+            var snap = await getDoc('fvm_client_' + safeDocKey(code));
+            if (!snap || !snap.exists) return null;
+            var raw = snap.data() || {};
+            var realCode = (typeof raw._code === 'string' && raw._code) ? raw._code : code;
+            var pbData = null;
+            if (raw.hasExternalPB) {
+                var pbSnap = await getDoc(raw.hasExternalPB);
+                if (pbSnap && pbSnap.exists) pbData = pbSnap.data();
+            }
+            var c = unpackSingleClientDoc(raw, pbData);
+            if (!c) return null;
+            var liveSnap = await getDoc('fvm_live_' + safeDocKey(realCode));
+            if (liveSnap && liveSnap.exists) {
+                var ld = liveSnap.data() || {};
+                if (Array.isArray(ld.favorites)) { c.favorites = ld.favorites; c.favCloudSynced = true; }
+                if (ld.visitStats && ld.visitStats.devices) {
+                    var cur = (c.visitStats && c.visitStats.devices) ? c.visitStats.devices : {};
+                    c.visitStats = { devices: Object.assign({}, cur, ld.visitStats.devices) };
+                }
+            }
+            if (!D.clients || typeof D.clients !== 'object') D.clients = {};
+            D.clients[realCode] = c;
+            return realCode;
+        }
+
+        // Busca el código primero en la nube (datos frescos) y si falla, en lo que ya está cargado
+        async function resolveClientCode(rawCode) {
+            if (!rawCode) return null;
+            var key = null;
+            try { key = await fetchClientByCode(rawCode); } catch (e) { console.warn('No se pudo cargar la galería:', e); }
+            return key || findClientKey(rawCode);
+        }
+
         // Guarda un solo cliente en su documento dedicado fvm_client_<codigo> y actualiza el índice en fvm_data sin tocar otros clientes
         async function saveSingleClientToCloud(code, showFeedback, callback) {
             if (!code || !D || !D.clients || !D.clients[code]) {
@@ -6994,7 +7131,7 @@
 
                 var indexPatch = { clientDocs: {} };
                 indexPatch.clientDocs[code] = docId;
-                await db.collection("web_data").doc("fvm_data").set(indexPatch, { merge: true });
+                await db.collection("web_data").doc("fvm_admin_index").set(indexPatch, { merge: true });
 
                 // 4. Verificación real contra servidor para confirmar que las fotos y el link quedaron grabados
                 var verifiedPhotos = Array.isArray(c.photos) ? c.photos.length : 0;
@@ -7056,11 +7193,32 @@
                 // Leer primero el índice de clientes más reciente del servidor para NO perder clientes agregados desde otro dispositivo
                 var remoteClientDocs = {};
                 try {
+                    // Índice antiguo (dentro de fvm_data) + índice nuevo privado (fvm_admin_index)
                     var curMainSnap = await db.collection("web_data").doc("fvm_data").get({ source: 'server' });
                     if (curMainSnap && curMainSnap.exists) {
                         var curMain = curMainSnap.data() || {};
                         if (curMain.clientDocs && typeof curMain.clientDocs === 'object') {
-                            remoteClientDocs = curMain.clientDocs;
+                            remoteClientDocs = Object.assign({}, curMain.clientDocs);
+                        }
+                        // Si todavía hay clientes en el formato antiguo (dentro de fvm_data) que no están cargados,
+                        // traerlos antes de guardar para que no se pierdan al limpiar fvm_data
+                        if (!D.clients || typeof D.clients !== 'object') D.clients = {};
+                        var legacyKeys = (curMain.clients && typeof curMain.clients === 'object') ? Object.keys(curMain.clients) : [];
+                        var hasLegacyExt = Array.isArray(curMain.extDocs) && curMain.extDocs.length > 0;
+                        if (hasLegacyExt || legacyKeys.some(function(k) { return !D.clients[k]; })) {
+                            var fullLegacy = await fetchFullCloudData({ source: 'server' });
+                            if (fullLegacy && fullLegacy.clients) {
+                                Object.keys(fullLegacy.clients).forEach(function(k) {
+                                    if (!D.clients[k]) D.clients[k] = fullLegacy.clients[k];
+                                });
+                            }
+                        }
+                    }
+                    var curIdxSnap = await db.collection("web_data").doc("fvm_admin_index").get({ source: 'server' });
+                    if (curIdxSnap && curIdxSnap.exists) {
+                        var curIdx = curIdxSnap.data() || {};
+                        if (curIdx.clientDocs && typeof curIdx.clientDocs === 'object') {
+                            Object.assign(remoteClientDocs, curIdx.clientDocs);
                         }
                     }
                 } catch (e) {}
@@ -7085,17 +7243,18 @@
 
                 D.clientDocs = mergedClientDocs;
 
-                // Construir documento principal fvm_data ultra ligero (sin duplicar las fotos de los clientes adentro)
+                // Guardar el índice de clientes en el documento privado ANTES de limpiar fvm_data
+                await db.collection("web_data").doc("fvm_admin_index").set({ clientDocs: mergedClientDocs, updatedAt: Date.now() });
+
+                // Documento público fvm_data: solo lo que se muestra en la página (sin contraseña ni lista de clientes)
                 var mainDocLight = {
-                    adminPass: D.adminPass || 'admin123',
                     settings: D.settings || getDefaults().settings,
                     printPrices: D.printPrices || getDefaults().printPrices,
                     services: D.services || [],
                     portfolio: D.portfolio || [],
                     testimonials: D.testimonials || [],
                     clients: {},
-                    extDocs: [],
-                    clientDocs: mergedClientDocs
+                    extDocs: []
                 };
 
                 await db.collection("web_data").doc("fvm_data").set(mainDocLight);
@@ -7289,12 +7448,10 @@
                     await db.collection("web_data").doc('fvm_live_' + sKey).delete().catch(function(){});
                     // Actualizar índice fvm_data eliminando el campo clientDocs.<code > y clients.<code >
                     var delField = firebase.firestore.FieldValue.delete();
-                    var patch = {};
-                    patch['clientDocs.' + code] = delField;
-                    patch['clients.' + code] = delField;
-                    await db.collection("web_data").doc("fvm_data").update(patch).catch(function() {
-                        return saveToFirestoreCompact(true);
-                    });
+                    var FP = firebase.firestore.FieldPath;
+                    await db.collection("web_data").doc("fvm_admin_index").update(new FP('clientDocs', code), delField).catch(function() {});
+                    // Limpiar también copias antiguas que pudieran seguir dentro de fvm_data
+                    await db.collection("web_data").doc("fvm_data").update(new FP('clientDocs', code), delField, new FP('clients', code), delField).catch(function() {});
                 }
                 renderAdmBody();
                 toast('🗑️ Evento eliminado de la nube');
@@ -7327,6 +7484,7 @@
 
         // 8. ABRIR PANEL ADMIN SIN PISAR EL FORMULARIO SI YA ESTÁS EDITANDO
         openAdm = function() {
+            if (!isAdminSignedIn()) { openAdmLogin(); return; }
             admState = { tab: 'services', view: 'list', editId: null };
             document.getElementById('admPanel').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -7580,13 +7738,11 @@
         renderAdmSettings = function(body) {
             _origRenderAdmSettingsV23(body);
             var mainLight = {
-                adminPass: D.adminPass || 'admin123',
                 settings: D.settings || {},
                 printPrices: D.printPrices || [],
                 services: D.services || [],
                 portfolio: D.portfolio || [],
-                testimonials: D.testimonials || [],
-                clientDocs: D.clientDocs || {}
+                testimonials: D.testimonials || []
             };
             var baseKB = Math.round(estimateJsonBytes(mainLight) / 1024);
             var pct = Math.min(100, Math.round((baseKB / 1024) * 100));
