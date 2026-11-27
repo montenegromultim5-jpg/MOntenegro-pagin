@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Reglas de seguridad para Foto y Video Montenegro.
+// Cópialas en Firebase Console → Firestore Database → Reglas → Publicar.
+// IMPORTANTE: reemplaza TU_UID_DE_ADMIN por el UID de tu usuario
+// (Firebase Console → Authentication → Usuarios → columna "UID de usuario").
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'TU_UID_DE_ADMIN';
+    }
+
+    match /web_data/{docId} {
+
+      // Lectura pública SOLO documento por documento (nunca listar la colección):
+      //  - fvm_data: contenido público de la página (paquetes, portafolio, ajustes)
+      //  - fvm_client_<codigo>, fvm_pb_<codigo>, fvm_live_<codigo>: la galería de un cliente,
+      //    que solo se puede abrir si se conoce su código
+      //  - fvm_owner_devices: dispositivos del dueño (para no contar sus visitas)
+      allow get: if docId == 'fvm_data'
+                 || docId == 'fvm_owner_devices'
+                 || docId.matches('fvm_client_.+')
+                 || docId.matches('fvm_pb_.+')
+                 || docId.matches('fvm_live_.+')
+                 || isAdmin();
+
+      // Solo el administrador puede ver la lista de documentos (y el índice fvm_admin_index)
+      allow list: if isAdmin();
+
+      // Los clientes solo pueden guardar sus favoritas y visitas, y solo en galerías que existen
+      allow create, update: if docId.matches('fvm_live_.+')
+        && exists(/databases/$(database)/documents/web_data/$(docId.replace('^fvm_live_', 'fvm_client_')))
+        && request.resource.data.keys().hasOnly(['favorites', 'favUpdatedAt', 'visitStats']);
+
+      // Todo lo demás (crear, editar, borrar) solo el administrador
+      allow write: if isAdmin();
+    }
+
+    // Cualquier otra colección queda cerrada
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
