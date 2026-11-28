@@ -1118,6 +1118,49 @@
             .xmas-bar { font-size: .62rem; letter-spacing: .06em; gap: .6rem; }
             .xmas-bar .xb-star { display: none; }
         }
+
+        /* =====================================================================
+           VERSIÓN 5.4 · Más navideño + sección de promociones
+           ===================================================================== */
+        .xmas-bar { height: 46px; padding-bottom: 8px; }
+        html.xmas-bar-on .nav { top: 46px; }
+        .xmas-lights { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; pointer-events: none;
+            background-image: radial-gradient(circle at 12px 5px, #ffd98a 0 2.5px, transparent 3.5px), radial-gradient(circle at 36px 5px, #ff5a5f 0 2.5px, transparent 3.5px), radial-gradient(circle at 60px 5px, #7fe0a6 0 2.5px, transparent 3.5px);
+            background-size: 72px 10px; animation: xmasTwinkle 1.6s steps(2, jump-none) infinite; }
+        .xmas-lights::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: rgba(227,200,143,.35); }
+        @keyframes xmasTwinkle { 0% { filter: brightness(1) drop-shadow(0 0 3px rgba(255,217,138,.8)); opacity: 1; } 100% { filter: brightness(.65); opacity: .7; } }
+        .xmas-bar a { cursor: pointer; }
+        .xmas-orns { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--nav-h) + var(--safe-top)); pointer-events: none; z-index: 1; }
+        html.xmas-bar-on .xmas-orns { top: calc(var(--nav-h) + var(--safe-top) + 46px); }
+        .xmas-orn { position: absolute; top: 0; transform-origin: top center; animation: xmasSwing 4.5s ease-in-out infinite alternate; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+        @keyframes xmasSwing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+        .xmas-greet { font-size: .78rem; padding: .55rem 1.1rem; background: rgba(116,32,44,.55); }
+
+        .promos { position: relative; overflow: hidden; padding: 7.5rem 1.4rem; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(116,32,44,.42), transparent 70%), var(--bg2); border-top: 1px solid rgba(var(--acc-rgb),.18); border-bottom: 1px solid rgba(var(--acc-rgb),.18); }
+        .promos-inner { position: relative; z-index: 2; max-width: calc(var(--max-w) - 2.8rem); margin: 0 auto; text-align: center; }
+        .promos-sprig { display: block; margin: 0 auto 1.2rem; width: 120px; height: 34px; color: var(--accent); }
+        .promos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 360px)); justify-content: center; gap: 1.6rem; margin-top: 3rem; text-align: left; }
+        .promo-card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid rgba(var(--acc-rgb),.3); transition: transform .3s, box-shadow .3s, border-color .3s; }
+        .promo-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+        .promo-img { aspect-ratio: 4 / 3; background: var(--bg) center / cover no-repeat; }
+        .promo-tag { position: absolute; top: 1rem; left: 0; background: #74202c; color: #f3e6cf; font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; padding: .45rem .9rem .45rem 1rem; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+        .promo-tag::after { content: ''; position: absolute; right: -10px; top: 0; border-style: solid; border-width: 13px 0 13px 10px; border-color: transparent transparent transparent #74202c; }
+        .promo-card.no-img { padding-top: 2.6rem; }
+        .promo-body { padding: 1.6rem 1.6rem 1.8rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
+        #mainSite .promo-body h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.8rem; line-height: 1.15; margin: 0; }
+        .promo-desc { color: var(--text-muted); font-size: .9rem; line-height: 1.7; white-space: pre-line; }
+        .promo-price { display: flex; align-items: baseline; gap: .8rem; margin-top: auto; padding-top: .4rem; }
+        .promo-price s { color: var(--text-light); font-size: 1rem; }
+        .promo-price strong { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 2rem; color: var(--accent); }
+        .promo-btn { align-self: flex-start; background: var(--accent); color: var(--bg); text-decoration: none; padding: .9rem 1.4rem; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+        .promo-btn:hover { background: var(--accent-hover); }
+        @media (max-width: 700px) {
+            .xmas-orn-1, .xmas-orn-3 { display: none; }
+            .xmas-orn svg { width: auto; height: auto; transform: scale(.75); transform-origin: top center; }
+            .promos { padding: 5.5rem 1rem; }
+            .promo-btn { align-self: stretch; text-align: center; }
+        }
+        @media (prefers-reduced-motion: reduce) { .xmas-orn, .xmas-lights { animation: none; } }
     </style>
 </head>
 <body>
@@ -1135,6 +1178,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#portafolio" onclick="navTo('portafolio', event)">Portafolio</a></li>
                 <li><a href="#videos" onclick="navTo('videos', event)">Videos</a></li>
+                <li id="navPromosLi" style="display:none"><a href="#promociones" onclick="navTo('promociones', event)">Promociones</a></li>
                 <li><a href="#servicios" onclick="navTo('servicios', event)">Paquetes</a></li>
                 <li><a href="#testimonios" onclick="navTo('testimonios', event)">Testimonios</a></li>
                 <li><a href="#contacto" onclick="navTo('contacto', event)">Contacto</a></li>
@@ -1191,6 +1235,16 @@
             <h2>Videos de muestra</h2>
             <p class="section-desc" style="color:#aaa;">Explora algunas de nuestras producciones cinematográficas.</p>
             <div class="video-grid" id="vidGridPublic"></div>
+        </section>
+
+        <section class="promos" id="promociones" style="display:none">
+            <div class="promos-inner">
+                <svg class="promos-sprig" viewBox="0 0 120 34" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M8 26c18-2 34-8 52-20 18 12 34 18 52 20"></path><path d="M24 22l-6-8M24 22l7-7M40 15l-5-9M40 15l8-6M80 15l-8-6M80 15l5-9M96 22l-7-7M96 22l6-8"></path><circle cx="60" cy="10" r="3.5" fill="#b8323f" stroke="none"></circle><circle cx="54" cy="13" r="2.6" fill="#b8323f" stroke="none"></circle><circle cx="66" cy="13" r="2.6" fill="#b8323f" stroke="none"></circle></svg>
+                <p class="section-label" id="promosLabel">Temporada navideña</p>
+                <h2 id="promosTitle">Promociones navideñas</h2>
+                <p class="section-desc" id="promosDesc"></p>
+                <div class="promos-grid" id="promosGrid"></div>
+            </div>
         </section>
 
         <section class="section" id="servicios">
@@ -1497,6 +1551,7 @@
                 <button data-t="clients">Clientes</button>
                 <button data-t="portfolio">Portafolio</button>
                 <button data-t="testimonials">Testimonios</button>
+                <button data-t="promos">Promociones</button>
                 <button data-t="settings">General</button>
             </div>
             <div class="adm-body" id="admBody"></div>
@@ -9359,6 +9414,282 @@
             try { sessionStorage.removeItem('fvm_xmas_bar_closed'); } catch (e) {}
             applyXmas();
             return r;
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.4:
+        // 1. Botón de la franja navideña personalizable (mostrar/ocultar, texto y destino)
+        // 2. Sección y pestaña de PROMOCIONES administrables desde el panel
+        // 3. Más ambiente navideño: esferas colgantes, luces y nieve en promociones
+        // =========================================================================
+
+        // ---------- 1. Botón de la franja ----------
+        function xmasBtnConfig(s) {
+            s = s || {};
+            return {
+                on: s.xmasBtnOn !== false,
+                text: (s.xmasBtnText || 'Ver promociones').trim(),
+                action: s.xmasBtnAction || 'promos',
+                url: (s.xmasBtnUrl || '').trim()
+            };
+        }
+
+        function xmasBarButtonClick(e) {
+            var s = (D && D.settings) || {};
+            var cfg = xmasBtnConfig(s);
+            if (cfg.action === 'promos') {
+                if (e) e.preventDefault();
+                var sec = document.getElementById('promociones');
+                scrollToSection(sec && sec.style.display !== 'none' ? 'promociones' : 'servicios');
+            }
+        }
+
+        function updateXmasBarButton() {
+            var bar = document.getElementById('xmasBar');
+            if (!bar) return;
+            var s = (D && D.settings) || {};
+            var cfg = xmasBtnConfig(s);
+            var a = bar.querySelector('a');
+            if (!a) return;
+            if (!cfg.on || !cfg.text) { a.style.display = 'none'; return; }
+            a.style.display = '';
+            a.textContent = cfg.text;
+            a.onclick = xmasBarButtonClick;
+            if (cfg.action === 'whatsapp') { a.href = xmasWaLink(s); a.target = '_blank'; }
+            else if (cfg.action === 'link' && /^https?:\/\//i.test(cfg.url)) { a.href = cfg.url; a.target = '_blank'; }
+            else { a.href = '#promociones'; a.removeAttribute('target'); }
+        }
+
+        // ---------- 3. Más ambiente navideño ----------
+        function addXmasOrnaments(host) {
+            if (!host || host.querySelector('.xmas-orns')) return;
+            var wrap = document.createElement('div');
+            wrap.className = 'xmas-orns';
+            wrap.setAttribute('aria-hidden', 'true');
+            var orns = [
+                { r: 6, len: 150, size: 30, c1: '#e7c98e', c2: '#9a7432', d: 4.2 },
+                { r: 13, len: 230, size: 40, c1: '#b8323f', c2: '#5e121c', d: 5.1 },
+                { r: 21, len: 120, size: 24, c1: '#2f7a5a', c2: '#123d2c', d: 3.8 },
+                { r: 29, len: 190, size: 34, c1: '#e7c98e', c2: '#9a7432', d: 4.7 },
+                { r: 38, len: 140, size: 26, c1: '#b8323f', c2: '#5e121c', d: 4.0 }
+            ];
+            orns.forEach(function(o, i) {
+                var el = document.createElement('div');
+                el.className = 'xmas-orn xmas-orn-' + i;
+                el.style.right = o.r + '%';
+                el.style.animationDuration = o.d + 's';
+                el.style.animationDelay = (-i * 0.7) + 's';
+                var h = o.len + o.size + 8, w = o.size + 4, cx = w / 2;
+                el.innerHTML = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+                    '<defs><radialGradient id="og' + i + '" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85"></stop><stop offset=".18" stop-color="' + o.c1 + '"></stop><stop offset="1" stop-color="' + o.c2 + '"></stop></radialGradient></defs>' +
+                    '<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + o.len + '" stroke="rgba(231,201,142,.75)" stroke-width="1"></line>' +
+                    '<rect x="' + (cx - 4) + '" y="' + o.len + '" width="8" height="6" rx="1" fill="#c9a96a"></rect>' +
+                    '<circle cx="' + cx + '" cy="' + (o.len + 6 + o.size / 2) + '" r="' + (o.size / 2) + '" fill="url(#og' + i + ')"></circle></svg>';
+                wrap.appendChild(el);
+            });
+            var ref = host.querySelector('.hero-shade');
+            if (ref && ref.nextSibling) host.insertBefore(wrap, ref.nextSibling); else host.appendChild(wrap);
+        }
+
+        var _origApplyXmasV54 = applyXmas;
+        applyXmas = function() {
+            _origApplyXmasV54();
+            var s = (D && D.settings) || {};
+            if (!isXmasActive(s)) return;
+            var bar = document.getElementById('xmasBar');
+            if (bar && !bar.querySelector('.xmas-lights')) {
+                var l = document.createElement('div');
+                l.className = 'xmas-lights';
+                l.setAttribute('aria-hidden', 'true');
+                bar.appendChild(l);
+            }
+            updateXmasBarButton();
+            addXmasOrnaments(document.getElementById('inicio'));
+            var promos = document.getElementById('promociones');
+            if (promos && promos.style.display !== 'none') attachSnow(promos);
+        };
+
+        var _origRemoveXmasV54 = removeXmas;
+        removeXmas = function() {
+            _origRemoveXmasV54();
+            document.querySelectorAll('.xmas-orns').forEach(function(e) { e.remove(); });
+        };
+
+        // ---------- 2. Promociones (sección pública) ----------
+        function getPromos() {
+            var s = (D && D.settings) || {};
+            return Array.isArray(s.promos) ? s.promos : [];
+        }
+
+        function promoWaLink(p) {
+            var s = (D && D.settings) || {};
+            var num = String(s.waNumber || '527296990786').replace(/[^0-9]/g, '');
+            var msg = 'Hola, me interesa la promoción *' + (p.title || '') + '*' + (p.price ? ' (' + p.price + ')' : '') + '. ¿Me pueden dar más información?';
+            return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+        }
+
+        function renderPromos() {
+            var sec = document.getElementById('promociones');
+            if (!sec) return;
+            var s = (D && D.settings) || {};
+            var list = getPromos().filter(function(p) { return p && p.active !== false && p.title; });
+            var show = s.promoOn !== false && list.length > 0;
+            sec.style.display = show ? '' : 'none';
+            var navLi = document.getElementById('navPromosLi');
+            if (navLi) navLi.style.display = show ? '' : 'none';
+            if (!show) return;
+            var xm = isXmasActive(s);
+            document.getElementById('promosLabel').textContent = xm ? 'Temporada navideña' : 'Promociones';
+            document.getElementById('promosTitle').textContent = s.promoTitle || (xm ? 'Promociones navideñas' : 'Promociones');
+            var desc = document.getElementById('promosDesc');
+            desc.textContent = s.promoDesc || 'Aprovecha estas promociones por tiempo limitado.';
+            var grid = document.getElementById('promosGrid');
+            grid.innerHTML = '';
+            list.forEach(function(p) {
+                var card = document.createElement('article');
+                card.className = 'promo-card';
+                var h = '';
+                if (p.img) h += '<div class="promo-img"></div>';
+                h += '<span class="promo-tag">' + esc(p.tag || (xm ? 'Navidad' : 'Promoción')) + '</span>' +
+                    '<div class="promo-body"><h3></h3>' + (p.desc ? '<p class="promo-desc"></p>' : '') +
+                    '<div class="promo-price">' + (p.oldPrice ? '<s></s>' : '') + (p.price ? '<strong></strong>' : '') + '</div>' +
+                    '<a class="promo-btn" target="_blank" rel="noopener noreferrer"></a></div>';
+                card.innerHTML = h;
+                if (p.img) setBgImage(card.querySelector('.promo-img'), p.img);
+                card.querySelector('h3').textContent = p.title;
+                if (p.desc) card.querySelector('.promo-desc').textContent = p.desc;
+                if (p.oldPrice) card.querySelector('s').textContent = p.oldPrice;
+                if (p.price) card.querySelector('strong').textContent = p.price;
+                var a = card.querySelector('.promo-btn');
+                a.textContent = p.btnText || 'Lo quiero';
+                a.href = promoWaLink(p);
+                if (!p.img) card.classList.add('no-img');
+                grid.appendChild(card);
+            });
+        }
+
+        var _origRenderPublicV54 = renderPublic;
+        renderPublic = function() {
+            renderPromos();
+            _origRenderPublicV54();
+        };
+
+        // ---------- 2. Promociones (panel de administración) ----------
+        var promoEditIdx = null;
+
+        function renderAdmPromos(body) {
+            var s = D.settings || (D.settings = {});
+            if (!Array.isArray(s.promos)) s.promos = [];
+            if (promoEditIdx !== null) { renderPromoForm(body); return; }
+            var h = '<div class="gen-box"><div class="gen-title">🎁 Sección de promociones</div>' +
+                '<label class="gen-check"><input type="checkbox" id="pr_on"' + (s.promoOn !== false ? ' checked' : '') + '> Mostrar la sección de promociones en la página</label>' +
+                '<label class="af-l" for="pr_title">Título de la sección</label><input class="af-i" id="pr_title" value="' + esc(s.promoTitle || '') + '" placeholder="Promociones navideñas">' +
+                '<label class="af-l" for="pr_desc">Texto debajo del título</label><input class="af-i" id="pr_desc" value="' + esc(s.promoDesc || '') + '" placeholder="Aprovecha estas promociones por tiempo limitado.">' +
+                '<div class="af-btns" style="margin-top:.4rem"><button class="af-btn af-btn-p" onclick="savePromoSection()">Guardar sección</button></div></div>' +
+                '<button class="adm-add-btn" onclick="editPromo(-1)">+ Nueva promoción</button>';
+            if (!s.promos.length) {
+                h += '<div class="adm-empty">Aún no hay promociones. Crea la primera con el botón de arriba.</div>';
+            }
+            s.promos.forEach(function(p, i) {
+                h += '<div class="al-item"><div class="al-item-info"><div class="al-item-t">' + esc(p.title || '(Sin título)') +
+                    (p.active === false ? ' <span class="toggle-badge off">Oculta</span>' : ' <span class="toggle-badge on">Visible</span>') + '</div>' +
+                    '<div class="al-item-s">' + esc([p.price, p.desc].filter(Boolean).join(' · ')) + '</div></div>' +
+                    '<div class="al-item-acts" style="display:flex; gap:.4rem; flex-wrap:wrap;">' +
+                    '<button class="al-btn" onclick="togglePromo(' + i + ')">' + (p.active === false ? '👁️ Mostrar' : '🙈 Ocultar') + '</button>' +
+                    '<button class="al-btn" onclick="editPromo(' + i + ')">Editar</button>' +
+                    '<button class="al-btn del" onclick="deletePromo(' + i + ')">Eliminar</button></div></div>';
+            });
+            body.innerHTML = h;
+        }
+
+        function renderPromoForm(body) {
+            var s = D.settings;
+            var isNew = promoEditIdx < 0;
+            var p = isNew ? { active: true } : (s.promos[promoEditIdx] || {});
+            body.innerHTML = '<h3 style="margin-bottom:1rem">' + (isNew ? 'Nueva' : 'Editar') + ' promoción</h3>' +
+                '<label class="af-l" for="pf_title">Título *</label><input class="af-i" id="pf_title" value="' + esc(p.title || '') + '" placeholder="Sesión navideña familiar">' +
+                '<label class="af-l" for="pf_desc">Descripción</label><textarea class="af-i af-ta" id="pf_desc" placeholder="30 minutos en set navideño · 10 fotos editadas · Impresión 8x10 de regalo">' + esc(p.desc || '') + '</textarea>' +
+                '<div class="af-row"><div><label class="af-l" for="pf_price">Precio de promoción</label><input class="af-i" id="pf_price" value="' + esc(p.price || '') + '" placeholder="$1,200"></div>' +
+                '<div><label class="af-l" for="pf_old">Precio normal (opcional, sale tachado)</label><input class="af-i" id="pf_old" value="' + esc(p.oldPrice || '') + '" placeholder="$1,600"></div></div>' +
+                '<div class="af-row"><div><label class="af-l" for="pf_tag">Etiqueta (opcional)</label><input class="af-i" id="pf_tag" value="' + esc(p.tag || '') + '" placeholder="Navidad · Cupo limitado"></div>' +
+                '<div><label class="af-l" for="pf_btn">Texto del botón</label><input class="af-i" id="pf_btn" value="' + esc(p.btnText || '') + '" placeholder="Lo quiero"></div></div>' +
+                '<label class="af-l" for="pf_img">Imagen (enlace o sube un archivo)</label>' +
+                '<div style="display:flex;gap:10px;margin-bottom:1rem;"><input class="af-i" id="pf_img" value="' + esc(p.img || '') + '" style="margin-bottom:0;flex:1;" placeholder="https://...">' +
+                '<input type="file" accept="image/*" onchange="uploadGeneralImg(this, \'pf_img\')" style="width:105px;font-size:0.7rem;padding-top:10px;"></div>' +
+                '<label class="gen-check"><input type="checkbox" id="pf_active"' + (p.active !== false ? ' checked' : '') + '> Visible en la página</label>' +
+                '<p class="adm-hint">El botón abre WhatsApp con el mensaje: "Hola, me interesa la promoción …".</p>' +
+                '<div class="af-btns"><button class="af-btn af-btn-p" onclick="savePromo()">Guardar</button><button class="af-btn af-btn-s" onclick="promoEditIdx=null;renderAdmBody()">Cancelar</button></div>';
+        }
+
+        function editPromo(i) { promoEditIdx = i; renderAdmBody(); }
+
+        function savePromo() {
+            var v = function(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+            var title = v('pf_title');
+            if (!title) { toast('⚠️ Escribe el título de la promoción'); document.getElementById('pf_title').focus(); return; }
+            var p = { title: title, desc: v('pf_desc'), price: v('pf_price'), oldPrice: v('pf_old'), tag: v('pf_tag'), btnText: v('pf_btn'), img: v('pf_img'), active: !!document.getElementById('pf_active').checked };
+            if (!Array.isArray(D.settings.promos)) D.settings.promos = [];
+            if (promoEditIdx < 0) D.settings.promos.push(p); else D.settings.promos[promoEditIdx] = p;
+            promoEditIdx = null;
+            saveData(function() { renderAdmBody(); renderPublic(); });
+        }
+
+        function togglePromo(i) {
+            var p = D.settings.promos[i]; if (!p) return;
+            p.active = p.active === false;
+            saveData(function() { renderAdmBody(); renderPublic(); });
+        }
+
+        function deletePromo(i) {
+            if (!confirm('¿Eliminar esta promoción?')) return;
+            D.settings.promos.splice(i, 1);
+            saveData(function() { renderAdmBody(); renderPublic(); });
+        }
+
+        function savePromoSection() {
+            D.settings.promoOn = !!document.getElementById('pr_on').checked;
+            D.settings.promoTitle = document.getElementById('pr_title').value.trim();
+            D.settings.promoDesc = document.getElementById('pr_desc').value.trim();
+            saveData(function() { renderAdmBody(); renderPublic(); });
+        }
+
+        var _origRenderAdmBodyV54 = renderAdmBody;
+        renderAdmBody = function() {
+            if (admState.tab === 'promos') { renderAdmPromos(document.getElementById('admBody')); return; }
+            promoEditIdx = null;
+            _origRenderAdmBodyV54.apply(this, arguments);
+        };
+
+        // ---------- 1. Ajustes del botón en el panel (General → Tema navideño) ----------
+        var _origRenderAdmSettingsV54 = renderAdmSettings;
+        renderAdmSettings = function(body) {
+            _origRenderAdmSettingsV54(body);
+            var msgIn = document.getElementById('se_navidadMsg');
+            if (!msgIn) return;
+            var cfg = xmasBtnConfig(D.settings);
+            var wrap = document.createElement('div');
+            wrap.innerHTML = '<label class="gen-check" style="margin-top:.6rem"><input type="checkbox" id="se_xbOn"' + (cfg.on ? ' checked' : '') + '> Mostrar botón en la franja</label>' +
+                '<div class="af-row"><div><label class="af-l" for="se_xbText">Texto del botón</label><input class="af-i" id="se_xbText" value="' + esc(cfg.text) + '" placeholder="Ver promociones"></div>' +
+                '<div><label class="af-l" for="se_xbAction">Al tocarlo</label><select class="af-i" id="se_xbAction" onchange="document.getElementById(\'se_xbUrlWrap\').style.display = this.value === \'link\' ? \'\' : \'none\'">' +
+                [['promos', 'Ir a la sección de promociones'], ['whatsapp', 'Abrir WhatsApp'], ['link', 'Abrir un enlace personalizado']].map(function(o) {
+                    return '<option value="' + o[0] + '"' + (o[0] === cfg.action ? ' selected' : '') + '>' + o[1] + '</option>';
+                }).join('') + '</select></div></div>' +
+                '<div id="se_xbUrlWrap" style="' + (cfg.action === 'link' ? '' : 'display:none') + '"><label class="af-l" for="se_xbUrl">Enlace</label><input class="af-i" id="se_xbUrl" value="' + esc(cfg.url) + '" placeholder="https://..."></div>';
+            msgIn.parentNode.insertBefore(wrap, msgIn.nextSibling);
+            var hint = wrap.parentNode.querySelector('.adm-hint');
+            if (hint && /Agendar/.test(hint.textContent)) hint.textContent = 'Las promociones se administran en la pestaña "Promociones".';
+        };
+
+        var _origSaveSettingsV54 = saveSettings;
+        saveSettings = function() {
+            var g = function(id) { return document.getElementById(id); };
+            if (D && D.settings && g('se_xbText')) {
+                D.settings.xmasBtnOn = !!g('se_xbOn').checked;
+                D.settings.xmasBtnText = g('se_xbText').value.trim();
+                D.settings.xmasBtnAction = g('se_xbAction').value;
+                D.settings.xmasBtnUrl = g('se_xbUrl').value.trim();
+            }
+            return _origSaveSettingsV54.apply(this, arguments);
         };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
