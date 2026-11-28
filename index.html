@@ -1161,6 +1161,21 @@
             .promo-btn { align-self: stretch; text-align: center; }
         }
         @media (prefers-reduced-motion: reduce) { .xmas-orn, .xmas-lights { animation: none; } }
+
+        /* =====================================================================
+           VERSIÓN 5.5 · Navidad en el área de clientes
+           ===================================================================== */
+        .cpw .xmas-orns, html.xmas-bar-on .cpw .xmas-orns { top: 0; }
+        html.xmas .cp-hdr::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 10px; pointer-events: none;
+            background-image: radial-gradient(circle at 12px 5px, #ffd98a 0 2.5px, transparent 3.5px), radial-gradient(circle at 36px 5px, #ff5a5f 0 2.5px, transparent 3.5px), radial-gradient(circle at 60px 5px, #7fe0a6 0 2.5px, transparent 3.5px);
+            background-size: 72px 10px; animation: xmasTwinkle 1.6s steps(2, jump-none) infinite; }
+        .cpw .xmas-greet { margin: 0 auto 1.2rem; }
+        .xmas-sprig { display: block; margin: 0 auto .9rem; width: 110px; height: 32px; color: var(--c-accent); }
+        .xmas-bow { position: absolute; top: -4px; right: 16px; z-index: 3; width: 58px; height: 64px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); pointer-events: none; }
+        .ac-media .xmas-ribbon { position: absolute; top: 0; bottom: 0; right: 41px; width: 10px; background: linear-gradient(90deg, #5e121c, #8e2533 50%, #5e121c); z-index: 2; opacity: .9; pointer-events: none; }
+        .px-header .xmas-greet { margin: 0 auto .9rem; }
+        .cp-ft .xmas-foot { margin: 0 0 1rem; }
+        @media (prefers-reduced-motion: reduce) { html.xmas .cp-hdr::after { animation: none; } }
     </style>
 </head>
 <body>
@@ -9473,6 +9488,7 @@
                 { r: 29, len: 190, size: 34, c1: '#e7c98e', c2: '#9a7432', d: 4.7 },
                 { r: 38, len: 140, size: 26, c1: '#b8323f', c2: '#5e121c', d: 4.0 }
             ];
+            var gidBase = 'og' + (addXmasOrnaments._n = (addXmasOrnaments._n || 0) + 1) + '_';
             orns.forEach(function(o, i) {
                 var el = document.createElement('div');
                 el.className = 'xmas-orn xmas-orn-' + i;
@@ -9481,10 +9497,10 @@
                 el.style.animationDelay = (-i * 0.7) + 's';
                 var h = o.len + o.size + 8, w = o.size + 4, cx = w / 2;
                 el.innerHTML = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
-                    '<defs><radialGradient id="og' + i + '" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85"></stop><stop offset=".18" stop-color="' + o.c1 + '"></stop><stop offset="1" stop-color="' + o.c2 + '"></stop></radialGradient></defs>' +
+                    '<defs><radialGradient id="' + gidBase + i + '" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85"></stop><stop offset=".18" stop-color="' + o.c1 + '"></stop><stop offset="1" stop-color="' + o.c2 + '"></stop></radialGradient></defs>' +
                     '<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + o.len + '" stroke="rgba(231,201,142,.75)" stroke-width="1"></line>' +
                     '<rect x="' + (cx - 4) + '" y="' + o.len + '" width="8" height="6" rx="1" fill="#c9a96a"></rect>' +
-                    '<circle cx="' + cx + '" cy="' + (o.len + 6 + o.size / 2) + '" r="' + (o.size / 2) + '" fill="url(#og' + i + ')"></circle></svg>';
+                    '<circle cx="' + cx + '" cy="' + (o.len + 6 + o.size / 2) + '" r="' + (o.size / 2) + '" fill="url(#' + gidBase + i + ')"></circle></svg>';
                 wrap.appendChild(el);
             });
             var ref = host.querySelector('.hero-shade');
@@ -9690,6 +9706,82 @@
                 D.settings.xmasBtnUrl = g('se_xbUrl').value.trim();
             }
             return _origSaveSettingsV54.apply(this, arguments);
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.5: Navidad en el área de clientes
+        // - Esferas, luces bajo el encabezado, saludo, ramita de acebo, moños en las tarjetas
+        // - Nieve y saludo en la portada de la galería de fotos
+        // =========================================================================
+        var XMAS_SPRIG_SVG = '<svg class="xmas-sprig" viewBox="0 0 120 34" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M8 26c18-2 34-8 52-20 18 12 34 18 52 20"></path><path d="M24 22l-6-8M24 22l7-7M40 15l-5-9M40 15l8-6M80 15l-8-6M80 15l5-9M96 22l-7-7M96 22l6-8"></path><circle cx="60" cy="10" r="3.5" fill="#b8323f" stroke="none"></circle><circle cx="54" cy="13" r="2.6" fill="#b8323f" stroke="none"></circle><circle cx="66" cy="13" r="2.6" fill="#b8323f" stroke="none"></circle></svg>';
+        var XMAS_BOW_SVG = '<svg class="xmas-bow" viewBox="0 0 58 64" aria-hidden="true"><defs><linearGradient id="bowg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8323f"></stop><stop offset="1" stop-color="#5e121c"></stop></linearGradient></defs>' +
+            '<path d="M29 22C20 8 4 6 4 16s14 12 25 6z" fill="url(#bowg)" stroke="#e3c88f" stroke-width=".8"></path>' +
+            '<path d="M29 22C38 8 54 6 54 16s-14 12-25 6z" fill="url(#bowg)" stroke="#e3c88f" stroke-width=".8"></path>' +
+            '<path d="M27 24l-9 36 7-5 4 7 4-38z" fill="#8e2533" stroke="#e3c88f" stroke-width=".6"></path>' +
+            '<path d="M31 24l9 36-7-5-4 7-2-38z" fill="#74202c" stroke="#e3c88f" stroke-width=".6"></path>' +
+            '<circle cx="29" cy="22" r="5" fill="#d9b46a" stroke="#9a7432" stroke-width=".8"></circle></svg>';
+
+        function makeXmasGreet() {
+            var g = document.createElement('div');
+            g.className = 'xmas-greet';
+            g.innerHTML = XMAS_STAR + '<span>Felices fiestas</span>';
+            return g;
+        }
+
+        function decoratePortalXmas() {
+            var s = (D && D.settings) || {};
+            if (!isXmasActive(s)) return;
+            var w = document.getElementById('cpWelcome');
+            if (w) {
+                addXmasOrnaments(w);
+                var inner = w.querySelector('.cpw-in');
+                var k = w.querySelector('.cpw-kicker');
+                if (inner && k && !inner.querySelector('.xmas-greet')) {
+                    inner.insertBefore(makeXmasGreet(), k);
+                    k.textContent = 'Bienvenidos a tu galería privada';
+                }
+            }
+            var label = document.querySelector('#accessCardsContainer .cp-label');
+            if (label && !document.querySelector('#accessCardsContainer .xmas-sprig')) label.insertAdjacentHTML('beforebegin', XMAS_SPRIG_SVG);
+            document.querySelectorAll('#accessCards .ac-media').forEach(function(m) {
+                if (m.querySelector('.xmas-bow')) return;
+                var bid = 'bowg' + (decoratePortalXmas._n = (decoratePortalXmas._n || 0) + 1);
+                m.insertAdjacentHTML('beforeend', '<span class="xmas-ribbon" aria-hidden="true"></span>' + XMAS_BOW_SVG.replace(/bowg/g, bid));
+            });
+            var ft = document.getElementById('cp-ft-main');
+            if (ft && !ft.querySelector('.xmas-foot')) {
+                var f = document.createElement('div');
+                f.className = 'xmas-foot';
+                f.textContent = 'Les deseamos una feliz Navidad y un próspero año nuevo';
+                var mono = ft.querySelector('.cp-ft-mono');
+                ft.insertBefore(f, mono ? mono.nextSibling : ft.firstChild);
+            }
+        }
+
+        var _origRenderAccessCardsV55 = renderAccessCards;
+        renderAccessCards = function() {
+            _origRenderAccessCardsV55.apply(this, arguments);
+            decoratePortalXmas();
+        };
+
+        var _origOpenGalleryViewV55 = openGalleryView;
+        openGalleryView = function() {
+            var r = _origOpenGalleryViewV55.apply(this, arguments);
+            var s = (D && D.settings) || {};
+            if (isXmasActive(s)) {
+                var hdr = document.getElementById('pxHeader');
+                attachSnow(hdr);
+                var tc = hdr ? hdr.querySelector('.px-title-container') : null;
+                if (tc && !tc.querySelector('.xmas-greet')) tc.insertBefore(makeXmasGreet(), tc.firstChild);
+                decoratePortalXmas();
+            }
+            return r;
+        };
+
+        var _origRemoveXmasV55 = removeXmas;
+        removeXmas = function() {
+            _origRemoveXmasV55();
+            document.querySelectorAll('.xmas-sprig:not(.promos-sprig), .xmas-bow, .xmas-ribbon').forEach(function(e) { e.remove(); });
         };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
