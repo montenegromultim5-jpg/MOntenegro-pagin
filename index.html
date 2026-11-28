@@ -40,7 +40,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #fafaf8; --surface: #ffffff; --text: #141414; --text-muted: #575757; --text-light: #8a8a8a;
@@ -838,6 +838,344 @@
         .zip-drive-link { display: inline-block; margin-top: .6rem; font-size: .78rem; color: var(--c-muted); }
         .vid-dl-bar { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-top: 1.2rem; text-align: center; }
         .vid-dl-hint { font-size: .74rem; color: var(--c-muted); max-width: 420px; }
+
+        /* =====================================================================
+           VERSIÓN 5.0 · Estilo cinematográfico oscuro (solo la página pública)
+           ===================================================================== */
+        .nav, #mainSite {
+            --bg: #0d1117; --bg2: #131a24; --card: #161e2a; --text: #efe9df; --text-strong: #f7f2ea; --accent: #cdb88f; --accent-hover: #dfcca6;
+            --bg-rgb: 13,17,23; --text-rgb: 239,233,223; --acc-rgb: 205,184,143;
+            --surface: var(--bg2); --text-muted: rgba(var(--text-rgb),.66); --text-light: rgba(var(--text-rgb),.5);
+            --accent-subtle: rgba(var(--acc-rgb),.1); --border: rgba(var(--text-rgb),.16); --border-light: rgba(var(--text-rgb),.08);
+            --fh: 'Cormorant Garamond', Georgia, serif; --fb: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            --shadow-sm: none; --shadow-md: 0 18px 50px rgba(0,0,0,.45);
+        }
+        html[data-paleta="cafe"] .nav, html[data-paleta="cafe"] #mainSite { --bg: #14100d; --bg2: #1c1713; --card: #211b16; --text: #f1e9dc; --text-strong: #f8f1e6; --accent: #c2996a; --accent-hover: #d4ad80; --bg-rgb: 20,16,13; --text-rgb: 241,233,220; --acc-rgb: 194,153,106; }
+        html[data-paleta="esmeralda"] .nav, html[data-paleta="esmeralda"] #mainSite { --bg: #0b1411; --bg2: #11201b; --card: #142620; --text: #ede8dc; --text-strong: #f6f2e9; --accent: #ccb37d; --accent-hover: #dcc594; --bg-rgb: 11,20,17; --text-rgb: 237,232,220; --acc-rgb: 204,179,125; }
+        html[data-paleta="vino"] .nav, html[data-paleta="vino"] #mainSite { --bg: #160c10; --bg2: #21131a; --card: #26161e; --text: #f3e8e1; --text-strong: #faf1ec; --accent: #d6ae93; --accent-hover: #e4c1a9; --bg-rgb: 22,12,16; --text-rgb: 243,232,225; --acc-rgb: 214,174,147; }
+        html[data-paleta="clasico"] .nav, html[data-paleta="clasico"] #mainSite { --bg: #0b0a09; --bg2: #12100e; --card: #14110e; --text: #ece6dc; --text-strong: #f3ede3; --accent: #d8b77e; --accent-hover: #e9cc98; --bg-rgb: 11,10,9; --text-rgb: 236,230,220; --acc-rgb: 216,183,126; }
+        #mainSite { background: var(--bg); color: var(--text); font-family: var(--fb); letter-spacing: 0; }
+        #mainSite h1, #mainSite h2, #mainSite h3 { font-family: var(--fh); font-weight: 300; letter-spacing: -.005em; }
+        #mainSite h2 { font-size: clamp(2.5rem, 5.2vw, 4.2rem); line-height: 1.02; }
+        #mainSite .section { padding-top: 7.5rem; padding-bottom: 7.5rem; }
+        #mainSite .section-label { font-size: .7rem; letter-spacing: .32em; font-weight: 500; color: var(--accent); margin-bottom: 1.1rem; }
+        #mainSite .section-desc { color: var(--text-muted); font-size: 1rem; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+        /* Botones */
+        #mainSite .btn { border-radius: 2px; text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 600; padding: 1rem 1.8rem; box-shadow: none; }
+        #mainSite .btn-primary, #mainSite .btn-accent { background: var(--accent); color: var(--bg); }
+        #mainSite .btn-primary:hover, #mainSite .btn-accent:hover { background: var(--accent-hover); color: var(--bg); transform: none; box-shadow: none; }
+        #mainSite .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+        #mainSite .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+        #mainSite .btn-light { background: var(--text); color: var(--bg); }
+        #mainSite .btn-light:hover { background: #fff; }
+        .link-line { display: inline-block; color: var(--text); text-decoration: none; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid var(--accent); padding-bottom: 5px; transition: color .25s; }
+        .link-line:hover { color: var(--accent); }
+
+        /* Menú */
+        .nav { background: linear-gradient(180deg, rgba(var(--bg-rgb),.72), rgba(var(--bg-rgb),0)); border-bottom: 1px solid transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .nav.scrolled { background: rgba(var(--bg-rgb),.94); border-bottom-color: var(--border-light); box-shadow: none; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .nav-logo { color: var(--text); display: flex; flex-direction: column; align-items: flex-start; line-height: 1; gap: 5px; }
+        .nav-logo .wm-main { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 400; letter-spacing: .3em; color: var(--text); margin: 0; }
+        .nav-logo .wm-sub { font-family: 'Manrope', sans-serif; font-size: .56rem; letter-spacing: .48em; color: var(--accent); margin: 0; font-weight: 500; }
+        .nav-links a { color: rgba(var(--text-rgb),.78); font-family: 'Manrope', sans-serif; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+        .nav-links a:hover { color: var(--text); }
+        .nav-cta { background: var(--accent) !important; color: var(--bg) !important; border-radius: 2px !important; padding: .7rem 1.3rem !important; font-size: .68rem !important; letter-spacing: .22em !important; font-weight: 600 !important; }
+        .nav-cta:hover { background: var(--accent-hover) !important; transform: none; box-shadow: none; }
+
+        /* Inicio a pantalla completa */
+        #mainSite .hero.hero-cine { position: relative; min-height: 100vh; min-height: 100svh; padding: 0; display: flex; align-items: flex-end; background: var(--bg); overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); opacity: 0; animation: heroBgIn 1.8s .1s cubic-bezier(.2,.7,.2,1) forwards; }
+        @keyframes heroBgIn { to { opacity: 1; transform: scale(1); } }
+        .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--bg-rgb),.55) 0%, rgba(var(--bg-rgb),0) 26%, rgba(var(--bg-rgb),0) 42%, rgba(var(--bg-rgb),.9) 100%); }
+        .hero-cine-inner { position: relative; z-index: 2; width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 1.4rem 5.5rem; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2.4rem; }
+        .hero-cine-text { max-width: 780px; animation: fadeUp .9s .35s ease both; }
+        .hero-kicker { font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem; font-weight: 500; }
+        #mainSite .hero-cine h1 { font-size: clamp(3rem, 7.6vw, 6.4rem); line-height: .98; color: var(--text-strong); font-weight: 300; }
+        #mainSite .hero-cine h1 em { font-style: italic; font-weight: 300; }
+        #mainSite .hero-cine .hero-desc { color: rgba(var(--text-rgb),.78); max-width: 520px; margin: 1.6rem 0 0; font-size: 1rem; line-height: 1.75; animation: none; opacity: 1; text-align: left; }
+        .hero-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; animation: fadeUp .9s .55s ease both; }
+
+        /* El estudio */
+        .studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem; align-items: center; text-align: left; }
+        #mainSite .studio .section-label { justify-content: flex-start; }
+        #mainSite .studio .section-label::before { display: none; }
+        .studio-lead { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.22; color: var(--text); margin-bottom: 2rem; }
+        .studio-lead em { font-style: italic; color: var(--text-strong); }
+        .studio-desc { color: var(--text-muted); font-size: 1rem; line-height: 1.85; max-width: 520px; margin-bottom: 2rem; }
+        .studio-visual { position: relative; display: flex; justify-content: flex-end; }
+        .studio-visual img { width: 86%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--card); }
+        .studio-sign { position: absolute; left: 0; bottom: -1.8rem; background: var(--bg); border: 1px solid rgba(var(--acc-rgb),.35); padding: 1.3rem 1.6rem; display: flex; flex-direction: column; gap: .35rem; }
+        .studio-sign span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.7rem; color: var(--accent); line-height: 1; }
+        .studio-sign small { font-size: .74rem; color: var(--text-muted); letter-spacing: .08em; }
+
+        /* Portafolio en mosaico */
+        #mainSite .port-filters { margin-top: 1.4rem; gap: 1.6rem; }
+        #mainSite .port-filter-btn { background: none; border: none; border-bottom: 1px solid transparent; border-radius: 0; color: var(--text-muted); padding: .4rem 0; min-height: 40px; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; }
+        #mainSite .port-filter-btn:hover { color: var(--text); }
+        #mainSite .port-filter-btn.active { background: none; color: var(--text); border-bottom-color: var(--accent); }
+        #mainSite .portfolio-item::after { height: 50%; background: linear-gradient(to top, rgba(var(--bg-rgb),.75), transparent); }
+        #mainSite .portfolio-item .il { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.25rem; font-weight: 400; left: 1.2rem; bottom: 1rem; }
+
+        /* Videos */
+        #mainSite #videos { background: var(--bg2) !important; }
+        #mainSite .video-item { border-radius: 0; border-color: var(--border-light); }
+
+        /* Paquetes en columnas */
+        #mainSite .services-grid { gap: 0; border-top: 1px solid rgba(var(--acc-rgb),.22); border-bottom: 1px solid rgba(var(--acc-rgb),.22); margin-top: 3rem; counter-reset: pkg; }
+        #mainSite .services-grid.is-shared { grid-template-columns: repeat(auto-fit, minmax(260px, 380px)); }
+        #mainSite #servGridAll { border-top: 1px solid rgba(var(--acc-rgb),.22) !important; padding-top: 0 !important; }
+        #mainSite .service-card, #mainSite .service-card.featured:not(.badge-top) { counter-increment: pkg; background: transparent; border: none; border-left: 1px solid rgba(var(--acc-rgb),.22); border-radius: 0; box-shadow: none; text-align: left; padding: 3.2rem 2.6rem 2.8rem; transform: none; position: relative; }
+        #mainSite .service-card:first-child { border-left: none; }
+        #mainSite .service-card:hover { transform: none; box-shadow: none; background: rgba(var(--text-rgb),.02); }
+        #mainSite .service-card.badge-top { background: var(--card); border: none; border-left: 1px solid rgba(var(--acc-rgb),.22); box-shadow: none; }
+        #mainSite .service-card.badge-top:first-child { border-left: none; }
+        #mainSite .service-card.badge-top::before { content: 'El más elegido'; top: 1.4rem; left: auto; right: 1.6rem; transform: none; background: none; color: var(--accent); border: 1px solid rgba(var(--acc-rgb),.45); padding: .3rem .7rem; border-radius: 0; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; box-shadow: none; }
+        #mainSite .service-card > div:first-child::before { content: counter(pkg, decimal-leading-zero); display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--accent); margin-bottom: 1rem; }
+        #mainSite .service-icon { display: none; }
+        #mainSite .service-card h3 { font-size: 2.1rem; font-weight: 400; margin-bottom: .7rem; }
+        #mainSite .service-card p { color: var(--text-muted); font-size: .9rem; line-height: 1.75; }
+        #mainSite .service-features li { color: rgba(var(--text-rgb),.84); font-size: .88rem; }
+        #mainSite .service-features li::before { content: ''; width: 12px; height: 1px; background: var(--accent); margin-top: .75em; }
+        #mainSite .service-price { border-top: none; padding-top: 0; margin-top: 1.6rem; font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 400; color: var(--text); }
+        #mainSite .service-cta { width: auto; min-height: 0; margin-top: 1.1rem; padding: 0 0 5px; background: none; border: none; border-bottom: 1px solid var(--accent); border-radius: 0; color: var(--text); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; }
+        #mainSite .service-cta:hover { color: var(--accent); background: none; }
+        #mainSite .service-card.badge-top .service-cta { background: var(--accent); color: var(--bg); padding: .9rem 1.4rem; border: none; }
+        #mainSite #servMoreBtn .btn { margin-top: .6rem; }
+        #mainSite .pkg-share-banner { background: rgba(var(--acc-rgb),.08); border-color: rgba(var(--acc-rgb),.3); border-radius: 0; }
+
+        /* Cómo trabajamos */
+        .process { background: var(--bg2); padding: 7rem 1.4rem; }
+        .process-inner { max-width: calc(var(--max-w) - 2.8rem); margin: 0 auto; }
+        .process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem; margin-top: 3.2rem; text-align: left; }
+        .process-num { display: block; font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 300; color: var(--accent); line-height: 1; margin-bottom: 1rem; }
+        #mainSite .process-step h3 { font-family: 'Manrope', sans-serif; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; margin-bottom: .7rem; }
+        .process-step p { color: var(--text-muted); font-size: .9rem; line-height: 1.75; }
+
+        /* Testimonios */
+        #mainSite .testimonials-grid { gap: 0; margin-top: 3rem; }
+        #mainSite .testimonial-card { background: transparent; border: none; border-left: 1px solid var(--border-light); border-radius: 0; box-shadow: none; padding: 1.2rem 2.4rem 1.6rem; }
+        #mainSite .testimonial-card:first-child { border-left: none; }
+        #mainSite .testimonial-card::before { display: none; }
+        #mainSite .stars { display: none; }
+        #mainSite .testimonial-text { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.45; color: var(--text); font-style: italic; font-weight: 300; }
+        #mainSite .testimonial-author { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; }
+
+        /* Franja de clientes */
+        .client-band { border-top: 1px solid rgba(var(--acc-rgb),.18); border-bottom: 1px solid rgba(var(--acc-rgb),.18); padding: 4.2rem 1.4rem; }
+        .client-band-inner { max-width: calc(var(--max-w) - 2.8rem); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
+        #mainSite .client-band h2 { font-size: clamp(2rem, 3.5vw, 2.6rem); margin-bottom: .4rem; }
+        .client-band p { color: var(--text-muted); font-size: .95rem; }
+        .client-band-form { display: flex; flex-wrap: wrap; gap: .7rem; }
+        .client-band-form input { background: transparent; border: 1px solid var(--border); color: var(--text); padding: .95rem 1.2rem; font-family: var(--fb); font-size: 16px; min-width: 250px; min-height: 48px; border-radius: 2px; }
+        .client-band-form input:focus { outline: none; border-color: var(--accent); }
+
+        /* Contacto */
+        #mainSite .contact-form input, #mainSite .contact-form textarea, #mainSite .contact-form select { background: transparent; border: none; border-bottom: 1px solid var(--border); border-radius: 0; padding: .9rem 0; color: var(--text); }
+        #mainSite .contact-form input:focus, #mainSite .contact-form textarea:focus, #mainSite .contact-form select:focus { border-bottom-color: var(--accent); box-shadow: none; }
+        #mainSite .contact-form select option { background: var(--bg2); color: var(--text); }
+        #mainSite .contact-form ::placeholder { color: rgba(var(--text-rgb),.45); }
+        #mainSite .contact-form .btn { width: auto !important; margin-top: .6rem; }
+        #mainSite #contactInfo .icon { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid rgba(var(--acc-rgb),.35); border-radius: 50%; color: var(--accent); background: none; }
+        #mainSite #contactInfo .icon svg { width: 16px; height: 16px; }
+        #mainSite .contact-detail { display: flex; flex-wrap: nowrap; align-items: center; gap: .9rem; }
+        #mainSite .contact-detail .icon { flex-shrink: 0; }
+        #mainSite #contactInfo a { color: var(--text) !important; }
+        #mainSite .map-container { border-radius: 0; border-color: var(--border-light); }
+        #mainSite .contact-wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #mainSite #contactInfo .btn { white-space: normal; letter-spacing: .14em; line-height: 1.5; text-align: center; }
+        #mainSite .map-container iframe { filter: invert(.9) hue-rotate(180deg) grayscale(.35) contrast(.92); }
+
+        /* Pie */
+        .ft-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; letter-spacing: .32em; font-weight: 400; }
+        .ft-sub { font-size: .6rem; letter-spacing: .46em; color: var(--accent); margin-top: -.4rem; text-transform: uppercase; }
+        .footer { background: var(--bg); border-top: 1px solid rgba(var(--text-rgb),.08); }
+
+        @media (max-width: 900px) {
+            .studio-grid { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+            .studio-visual { justify-content: center; }
+            .studio-visual img { width: 100%; }
+            .studio-sign { left: 1rem; }
+            .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem; }
+            #mainSite .services-grid, #mainSite .services-grid.is-shared, #mainSite .testimonials-grid { grid-template-columns: minmax(0, 1fr); }
+            #mainSite .service-card, #mainSite .service-card.featured:not(.badge-top), #mainSite .service-card.badge-top { border-left: none; border-top: 1px solid rgba(var(--acc-rgb),.22); padding: 2.6rem 1.4rem; }
+            #mainSite .service-card:first-child { border-top: none; }
+            #mainSite .testimonial-card { border-left: none; border-top: 1px solid var(--border-light); padding: 2rem .4rem; }
+            #mainSite .testimonial-card:first-child { border-top: none; }
+                .hero-cine-inner { padding-bottom: 4rem; }
+            #mainSite .section { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+            .client-band-form, .client-band-form input { width: 100%; min-width: 0; }
+            #mainSite .contact-wrapper { grid-template-columns: minmax(0, 1fr); }
+            .nav-links { background: var(--bg2) !important; }
+        }
+        @media (prefers-reduced-motion: reduce) { .hero-bg { animation: none; opacity: 1; transform: none; } }
+
+        /* ---------- Versión 5.1: premium (monograma, letras romanas, portafolio completo) ---------- */
+        #mainSite .portfolio-grid { display: block; columns: 3 300px; column-gap: 14px; }
+        #mainSite .portfolio-item { display: block; break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; margin: 0 0 14px; border-radius: 0; box-shadow: none; background: var(--card); }
+        #mainSite .portfolio-item img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+        #mainSite .section-label { font-family: 'Cinzel', serif; font-size: .74rem; letter-spacing: .3em; font-weight: 400; }
+        .nav-logo { flex-direction: row !important; align-items: center !important; gap: .85rem !important; }
+        .nav-logo .wm-mono { width: 40px; height: 40px; border: 1px solid var(--accent); border-radius: 50%; display: grid; place-items: center; font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--accent); margin: 0; flex-shrink: 0; }
+        .nav-logo .wm-txt { display: flex; flex-direction: column; gap: 5px; margin: 0; color: var(--text); }
+        .nav-logo .wm-main { font-family: 'Cinzel', serif; font-size: 1.2rem; letter-spacing: .34em; }
+        #mainSite .hero-cine h1 em { color: var(--accent); }
+        #mainSite .service-card > div:first-child::before { content: counter(pkg, upper-roman); font-family: 'Cinzel', serif; font-size: 1rem; letter-spacing: .1em; }
+        .studio-visual img { outline: 1px solid rgba(var(--acc-rgb),.3); outline-offset: 14px; }
+        .ft-mono { width: 46px; height: 46px; margin: 0 auto .4rem; border: 1px solid var(--accent); border-radius: 50%; display: grid; place-items: center; font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--accent); }
+        .ft-brand { font-family: 'Cinzel', serif !important; font-size: 1.35rem !important; letter-spacing: .4em !important; }
+        .ft-sub { color: var(--accent) !important; }
+        #mainSite .footer { background: var(--bg); }
+        @media (max-width: 900px) {
+            #mainSite .portfolio-grid { columns: 2; column-gap: 8px; }
+            #mainSite .portfolio-item { margin-bottom: 8px; }
+            .nav-logo .wm-mono { width: 34px; height: 34px; font-size: .95rem; }
+            .nav-logo .wm-main { font-size: 1rem; letter-spacing: .26em; }
+            .studio-visual img { width: calc(100% - 24px); outline-offset: 8px; }
+        }
+
+        /* =====================================================================
+           VERSIÓN 5.2 · Área de clientes premium (usa la misma paleta de la página)
+           ===================================================================== */
+        .cp, #lb { --c-bg: #0d1117; --c-surface: #131a24; --c-surface2: #182130; --c-text: #efe9df; --c-muted: rgba(239,233,223,.62); --c-border: rgba(205,184,143,.2); --c-accent: #cdb88f; --c-bg-rgb: 13,17,23; }
+        html[data-paleta="cafe"] .cp, html[data-paleta="cafe"] #lb { --c-bg: #14100d; --c-surface: #1c1713; --c-surface2: #231d18; --c-text: #f1e9dc; --c-muted: rgba(241,233,220,.62); --c-border: rgba(194,153,106,.22); --c-accent: #c2996a; --c-bg-rgb: 20,16,13; }
+        html[data-paleta="esmeralda"] .cp, html[data-paleta="esmeralda"] #lb { --c-bg: #0b1411; --c-surface: #11201b; --c-surface2: #162821; --c-text: #ede8dc; --c-muted: rgba(237,232,220,.62); --c-border: rgba(204,179,125,.22); --c-accent: #ccb37d; --c-bg-rgb: 11,20,17; }
+        html[data-paleta="vino"] .cp, html[data-paleta="vino"] #lb { --c-bg: #160c10; --c-surface: #21131a; --c-surface2: #291820; --c-text: #f3e8e1; --c-muted: rgba(243,232,225,.62); --c-border: rgba(214,174,147,.22); --c-accent: #d6ae93; --c-bg-rgb: 22,12,16; }
+        html[data-paleta="clasico"] .cp, html[data-paleta="clasico"] #lb { --c-bg: #08080a; --c-surface: #121215; --c-surface2: #1c1c21; --c-text: #f5f5f7; --c-muted: #9a9aa2; --c-border: #28282f; --c-accent: #c9a46c; --c-bg-rgb: 8,8,10; }
+        .cp { --fh: 'Cormorant Garamond', Georgia, serif; --fb: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif; font-family: var(--fb); }
+
+        .cp-hdr { background: rgba(var(--c-bg-rgb), .9); }
+        .cp-hdr-in { display: grid; grid-template-columns: 1fr auto 1fr; }
+        .cp-hdr-in .cp-info { justify-self: end; text-align: right; }
+        .cp-back { border-radius: 2px; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; justify-self: start; }
+        .cp-brand { display: flex; align-items: center; gap: .7rem; color: var(--c-text); }
+        .cp-mono { width: 34px; height: 34px; border: 1px solid var(--c-accent); border-radius: 50%; display: grid; place-items: center; font-family: 'Cinzel', serif; font-size: .95rem; color: var(--c-accent); }
+        .cp-brand-txt { font-family: 'Cinzel', serif; font-size: 1rem; letter-spacing: .34em; }
+        .cp-name { font-size: 1.15rem; font-weight: 400; }
+
+        .cpw { position: relative; min-height: 62vh; min-height: 62svh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: var(--c-surface); }
+        .cpw-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.05); opacity: 0; transition: opacity 1.2s ease, transform 2.4s cubic-bezier(.2,.7,.2,1); }
+        .cpw-bg.in { opacity: 1; transform: scale(1); }
+        .cpw-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--c-bg-rgb),.55) 0%, rgba(var(--c-bg-rgb),.25) 40%, rgba(var(--c-bg-rgb),.95) 100%); }
+        .cpw-in { position: relative; z-index: 2; padding: 5rem 1.4rem 4rem; max-width: 900px; animation: fadeUp .9s .2s ease both; }
+        .cpw-mono { width: 54px; height: 54px; margin: 0 auto 1.4rem; border: 1px solid var(--c-accent); border-radius: 50%; display: grid; place-items: center; font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--c-accent); }
+        .cpw-kicker { font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .34em; text-transform: uppercase; color: var(--c-accent); margin-bottom: 1rem; }
+        .cpw-name { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1; color: var(--c-text); margin: 0 0 1rem; }
+        .cpw-meta { font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: var(--c-muted); }
+        .cpw-scroll { margin-top: 2rem; display: inline-block; color: var(--c-text); background: none; border: none; border-bottom: 1px solid var(--c-accent); padding: 0 0 5px; font-family: var(--fb); font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; }
+
+        .cp-sec { padding-top: 3rem; }
+        .cp-label { font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--c-accent); text-align: center; margin-bottom: .6rem; }
+        .cp-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2.2rem, 4.5vw, 3.2rem); text-align: center; margin-bottom: .5rem; }
+        .cp-desc { text-align: center; }
+        .exp-card { background: transparent; border: 1px solid var(--c-border); border-radius: 2px; max-width: 640px; margin-left: auto; margin-right: auto; }
+
+        .access-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.4rem; margin-top: 2.2rem; counter-reset: ac; }
+        .access-card { counter-increment: ac; flex-direction: column; align-items: stretch; text-align: left; gap: 0; padding: 0; border-radius: 0; background: var(--c-surface); border: 1px solid var(--c-border); overflow: hidden; cursor: pointer; }
+        .access-card:hover { transform: translateY(-4px); border-color: var(--c-accent); box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+        .access-card.trailer-featured { background: var(--c-surface); border: 1px solid var(--c-accent); }
+        .ac-media { position: relative; aspect-ratio: 4 / 3; background: var(--c-surface2) center / cover no-repeat; overflow: hidden; }
+        .ac-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(var(--c-bg-rgb),.55)); }
+        .ac-badge { position: absolute; z-index: 2; left: 1rem; bottom: 1rem; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.65); background: rgba(var(--c-bg-rgb),.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; color: #fff; }
+        .ac-badge svg { width: 18px; height: 18px; }
+        .access-card .access-card-info { padding: 1.5rem 1.5rem .6rem; }
+        .access-card .access-card-info::before { content: counter(ac, upper-roman); display: block; font-family: 'Cinzel', serif; font-size: .85rem; color: var(--c-accent); margin-bottom: .6rem; letter-spacing: .1em; }
+        .access-card-info h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.7rem; line-height: 1.15; }
+        .access-card-info p { font-size: .86rem; line-height: 1.6; }
+        .access-card .btn { margin: .8rem 1.5rem 1.5rem; align-self: flex-start; width: auto !important; border-radius: 2px; text-transform: uppercase; letter-spacing: .18em; font-size: .68rem; font-weight: 600; padding: .85rem 1.3rem; box-shadow: none; }
+        .access-card .btn-accent { background: var(--c-accent); color: var(--c-bg); }
+        .access-card .btn-outline { background: transparent; color: var(--c-text) !important; border: 1px solid var(--c-border) !important; }
+
+        .px-title-container h1 { font-weight: 300; letter-spacing: 0; }
+        .px-title-container p { font-family: 'Cinzel', serif; letter-spacing: .34em; }
+        .px-scroll-btn { border-radius: 2px !important; letter-spacing: .14em; text-transform: uppercase; font-size: .66rem !important; }
+        .cp-ft-mono { width: 42px; height: 42px; margin: 0 auto 1rem; border: 1px solid var(--c-accent); border-radius: 50%; display: grid; place-items: center; font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--c-accent); }
+
+        @media (max-width: 700px) {
+            .cp-brand-txt { display: none; }
+            .cp-name { font-size: 1rem; }
+            .cpw { min-height: 56vh; min-height: 56svh; }
+            .access-card { text-align: left; }
+            .access-card .btn { width: calc(100% - 3rem) !important; align-self: stretch; }
+        }
+
+        /* =====================================================================
+           VERSIÓN 5.3 · Tema navideño (se activa del 1 dic al 6 ene o desde el panel)
+           ===================================================================== */
+        .xmas-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: 38px; display: flex; align-items: center; justify-content: center; gap: .9rem; padding: 0 2.6rem 0 1rem; background: linear-gradient(90deg, #4f121b, #74202c 50%, #4f121b); color: #f3e6cf; font-family: 'Manrope', sans-serif; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; box-sizing: border-box; }
+        .xmas-bar .xb-star { color: #e3c88f; }
+        .xmas-bar a { color: #f3e6cf; border-bottom: 1px solid #e3c88f; text-decoration: none; padding-bottom: 2px; font-weight: 600; white-space: nowrap; }
+        .xmas-bar .xb-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .xmas-bar button { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: #f3e6cf; font-size: 1.1rem; cursor: pointer; width: 32px; height: 32px; }
+        html.xmas-bar-on .nav { top: 38px; }
+        body:has(#cpPortal.active) .xmas-bar { display: none; }
+        .xmas-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .xmas-greet { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.2rem; padding: .45rem .95rem; border: 1px solid rgba(227,200,143,.55); color: #f3e6cf; background: rgba(116,32,44,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .28em; }
+        .xmas-greet svg { width: 16px; height: 16px; color: #e3c88f; }
+        .xmas-foot { margin-top: .6rem; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; color: #e3c88f; }
+        @media (max-width: 700px) {
+            .xmas-bar { font-size: .62rem; letter-spacing: .06em; gap: .6rem; }
+            .xmas-bar .xb-star { display: none; }
+        }
+
+        /* =====================================================================
+           VERSIÓN 5.4 · Más navideño + sección de promociones
+           ===================================================================== */
+        .xmas-bar { height: 46px; padding-bottom: 8px; }
+        html.xmas-bar-on .nav { top: 46px; }
+        .xmas-lights { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; pointer-events: none;
+            background-image: radial-gradient(circle at 12px 5px, #ffd98a 0 2.5px, transparent 3.5px), radial-gradient(circle at 36px 5px, #ff5a5f 0 2.5px, transparent 3.5px), radial-gradient(circle at 60px 5px, #7fe0a6 0 2.5px, transparent 3.5px);
+            background-size: 72px 10px; animation: xmasTwinkle 1.6s steps(2, jump-none) infinite; }
+        .xmas-lights::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: rgba(227,200,143,.35); }
+        @keyframes xmasTwinkle { 0% { filter: brightness(1) drop-shadow(0 0 3px rgba(255,217,138,.8)); opacity: 1; } 100% { filter: brightness(.65); opacity: .7; } }
+        .xmas-bar a { cursor: pointer; }
+        .xmas-orns { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--nav-h) + var(--safe-top)); pointer-events: none; z-index: 1; }
+        html.xmas-bar-on .xmas-orns { top: calc(var(--nav-h) + var(--safe-top) + 46px); }
+        .xmas-orn { position: absolute; top: 0; transform-origin: top center; animation: xmasSwing 4.5s ease-in-out infinite alternate; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+        @keyframes xmasSwing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+        .xmas-greet { font-size: .78rem; padding: .55rem 1.1rem; background: rgba(116,32,44,.55); }
+
+        .promos { position: relative; overflow: hidden; padding: 7.5rem 1.4rem; background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(116,32,44,.42), transparent 70%), var(--bg2); border-top: 1px solid rgba(var(--acc-rgb),.18); border-bottom: 1px solid rgba(var(--acc-rgb),.18); }
+        .promos-inner { position: relative; z-index: 2; max-width: calc(var(--max-w) - 2.8rem); margin: 0 auto; text-align: center; }
+        .promos-sprig { display: block; margin: 0 auto 1.2rem; width: 120px; height: 34px; color: var(--accent); }
+        .promos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 360px)); justify-content: center; gap: 1.6rem; margin-top: 3rem; text-align: left; }
+        .promo-card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid rgba(var(--acc-rgb),.3); transition: transform .3s, box-shadow .3s, border-color .3s; }
+        .promo-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+        .promo-img { aspect-ratio: 4 / 3; background: var(--bg) center / cover no-repeat; }
+        .promo-tag { position: absolute; top: 1rem; left: 0; background: #74202c; color: #f3e6cf; font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; padding: .45rem .9rem .45rem 1rem; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+        .promo-tag::after { content: ''; position: absolute; right: -10px; top: 0; border-style: solid; border-width: 13px 0 13px 10px; border-color: transparent transparent transparent #74202c; }
+        .promo-card.no-img { padding-top: 2.6rem; }
+        .promo-body { padding: 1.6rem 1.6rem 1.8rem; display: flex; flex-direction: column; gap: .8rem; flex: 1; }
+        #mainSite .promo-body h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.8rem; line-height: 1.15; margin: 0; }
+        .promo-desc { color: var(--text-muted); font-size: .9rem; line-height: 1.7; white-space: pre-line; }
+        .promo-price { display: flex; align-items: baseline; gap: .8rem; margin-top: auto; padding-top: .4rem; }
+        .promo-price s { color: var(--text-light); font-size: 1rem; }
+        .promo-price strong { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 2rem; color: var(--accent); }
+        .promo-btn { align-self: flex-start; background: var(--accent); color: var(--bg); text-decoration: none; padding: .9rem 1.4rem; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; }
+        .promo-btn:hover { background: var(--accent-hover); }
+        @media (max-width: 700px) {
+            .xmas-orn-1, .xmas-orn-3 { display: none; }
+            .xmas-orn svg { width: auto; height: auto; transform: scale(.75); transform-origin: top center; }
+            .promos { padding: 5.5rem 1rem; }
+            .promo-btn { align-self: stretch; text-align: center; }
+        }
+        @media (prefers-reduced-motion: reduce) { .xmas-orn, .xmas-lights { animation: none; } }
+
+        /* =====================================================================
+           VERSIÓN 5.5 · Navidad en el área de clientes
+           ===================================================================== */
+        .cpw .xmas-orns, html.xmas-bar-on .cpw .xmas-orns { top: 0; }
+        html.xmas .cp-hdr::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 10px; pointer-events: none;
+            background-image: radial-gradient(circle at 12px 5px, #ffd98a 0 2.5px, transparent 3.5px), radial-gradient(circle at 36px 5px, #ff5a5f 0 2.5px, transparent 3.5px), radial-gradient(circle at 60px 5px, #7fe0a6 0 2.5px, transparent 3.5px);
+            background-size: 72px 10px; animation: xmasTwinkle 1.6s steps(2, jump-none) infinite; }
+        .cpw .xmas-greet { margin: 0 auto 1.2rem; }
+        .xmas-sprig { display: block; margin: 0 auto .9rem; width: 110px; height: 32px; color: var(--c-accent); }
+        .xmas-bow { position: absolute; top: -4px; right: 16px; z-index: 3; width: 58px; height: 64px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); pointer-events: none; }
+        .ac-media .xmas-ribbon { position: absolute; top: 0; bottom: 0; right: 41px; width: 10px; background: linear-gradient(90deg, #5e121c, #8e2533 50%, #5e121c); z-index: 2; opacity: .9; pointer-events: none; }
+        .px-header .xmas-greet { margin: 0 auto .9rem; }
+        .cp-ft .xmas-foot { margin: 0 0 1rem; }
+        @media (prefers-reduced-motion: reduce) { html.xmas .cp-hdr::after { animation: none; } }
     </style>
 </head>
 <body>
@@ -855,37 +1193,44 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#portafolio" onclick="navTo('portafolio', event)">Portafolio</a></li>
                 <li><a href="#videos" onclick="navTo('videos', event)">Videos</a></li>
-                <li><a href="#servicios" onclick="navTo('servicios', event)">Servicios</a></li>
+                <li id="navPromosLi" style="display:none"><a href="#promociones" onclick="navTo('promociones', event)">Promociones</a></li>
+                <li><a href="#servicios" onclick="navTo('servicios', event)">Paquetes</a></li>
                 <li><a href="#testimonios" onclick="navTo('testimonios', event)">Testimonios</a></li>
                 <li><a href="#contacto" onclick="navTo('contacto', event)">Contacto</a></li>
-                <li><a href="#" class="nav-cta" onclick="openLogin(event);closeMenu()">Acceso a clientes</a></li>
+                <li><a href="#" class="nav-cta" onclick="openLogin(event);closeMenu()">Mi galería</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menú" onclick="toggleMenu()"><span></span><span></span><span></span></button>
         </div>
     </nav>
 
     <div id="mainSite">
-        <section class="hero">
-            <div class="hero-inner">
-                <div class="hero-content">
-                    <p class="section-label">Fotografía & Video Profesional</p>
-                    <h1>Momentos que merecen ser recordados</h1>
+        <section class="hero hero-cine" id="inicio">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=2400&fit=crop&auto=format" alt="Fotografía de boda de Foto y Video Montenegro" class="hero-bg" id="heroImgMain" loading="eager" fetchpriority="high">
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="hero-cine-inner">
+                <div class="hero-cine-text">
+                    <p class="hero-kicker">Fotografía y cine · Bodas · XV años · Capulhuac, Edo. Méx.</p>
+                    <h1 id="heroTitle">Historias reales,<br><em>contadas con luz.</em></h1>
                     <p class="hero-desc" id="heroDesc"></p>
-                    <div class="hero-buttons">
-                        <a href="#contacto" onclick="navTo('contacto', event)" class="btn btn-primary">Solicitar presupuesto</a>
-                        <a href="#portafolio" onclick="navTo('portafolio', event)" class="btn btn-outline">Ver portafolio</a>
-                    </div>
-                    <ul class="hero-trust" aria-label="Especialidades">
-                        <li>Bodas</li><li>XV Años</li><li>Sesiones</li><li>Video</li><li>Fotolibros</li>
-                    </ul>
                 </div>
-                <div class="hero-visual">
-                    <div class="hero-frame" aria-hidden="true"></div>
-                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&h=800&fit=crop&auto=format" alt="Fotógrafo profesional" class="hero-img-main" id="heroImgMain" loading="eager" width="600" height="800">
-                    <div class="hero-badge">
-                        <span class="hero-badge-ic" aria-hidden="true">✦</span>
-                        <div><strong>Galería privada</strong><small>Tus fotos en línea y en fotolibro</small></div>
-                    </div>
+                <div class="hero-ctas">
+                    <a href="#contacto" onclick="navTo('contacto', event)" class="btn btn-light">Consulta tu fecha</a>
+                    <a href="#portafolio" onclick="navTo('portafolio', event)" class="link-line">Ver portafolio</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section studio" id="estudio">
+            <div class="studio-grid">
+                <div class="studio-text">
+                    <p class="section-label">El estudio</p>
+                    <p class="studio-lead">No hacemos poses de catálogo. Acompañamos tu día con calma y guardamos lo que de verdad pasó: <em>las miradas, los nervios, las risas de tu familia.</em></p>
+                    <p class="studio-desc">Desde Capulhuac de Mirafuentes cubrimos bodas, XV años, sesiones y eventos con foto, video y fotolibros impresos en papel brillante.</p>
+                    <a href="#portafolio" onclick="navTo('portafolio', event)" class="link-line">Ver portafolio</a>
+                </div>
+                <div class="studio-visual">
+                    <img id="studioImg" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Foto y Video Montenegro" loading="lazy">
+                    <div class="studio-sign"><span>Montenegro</span><small>Foto &amp; Video · Capulhuac</small></div>
                 </div>
             </div>
         </section>
@@ -907,10 +1252,20 @@
             <div class="video-grid" id="vidGridPublic"></div>
         </section>
 
+        <section class="promos" id="promociones" style="display:none">
+            <div class="promos-inner">
+                <svg class="promos-sprig" viewBox="0 0 120 34" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M8 26c18-2 34-8 52-20 18 12 34 18 52 20"></path><path d="M24 22l-6-8M24 22l7-7M40 15l-5-9M40 15l8-6M80 15l-8-6M80 15l5-9M96 22l-7-7M96 22l6-8"></path><circle cx="60" cy="10" r="3.5" fill="#b8323f" stroke="none"></circle><circle cx="54" cy="13" r="2.6" fill="#b8323f" stroke="none"></circle><circle cx="66" cy="13" r="2.6" fill="#b8323f" stroke="none"></circle></svg>
+                <p class="section-label" id="promosLabel">Temporada navideña</p>
+                <h2 id="promosTitle">Promociones navideñas</h2>
+                <p class="section-desc" id="promosDesc"></p>
+                <div class="promos-grid" id="promosGrid"></div>
+            </div>
+        </section>
+
         <section class="section" id="servicios">
-            <p class="section-label">Servicios</p>
-            <h2>Paquetes y precios</h2>
-            <p class="section-desc">Elige el paquete ideal para tu evento y cotízalo directamente por WhatsApp.</p>
+            <p class="section-label">Inversión</p>
+            <h2>Elige cómo contar tu historia</h2>
+            <p class="section-desc">Cotiza tu paquete directamente por WhatsApp, sin compromiso.</p>
             <div class="pkg-share-banner" id="pkgShareBanner" style="display:none"></div>
             <div class="services-grid" id="servGridDestacados"></div>
             <div id="servMoreBtn" style="text-align: center; margin-top: 1.8rem; display: none;">
@@ -919,6 +1274,18 @@
             <div class="services-grid" id="servGridAll" style="display: none; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-light);"></div>
         </section>
         
+        <section class="process" id="proceso">
+            <div class="process-inner">
+                <p class="section-label">Cómo trabajamos</p>
+                <div class="process-grid">
+                    <div class="process-step"><span class="process-num">I</span><h3>Aparta tu fecha</h3><p>Platicamos por WhatsApp o en el estudio y armamos tu paquete.</p></div>
+                    <div class="process-step"><span class="process-num">II</span><h3>Nos conocemos</h3><p>Planeamos juntos tu día y, si quieres, hacemos una sesión previa.</p></div>
+                    <div class="process-step"><span class="process-num">III</span><h3>El gran día</h3><p>Foto y video sin interrumpir, atentos a cada momento.</p></div>
+                    <div class="process-step"><span class="process-num">IV</span><h3>Tu galería y fotolibro</h3><p>Eliges tus favoritas en línea, descargas todo y recibes tu fotolibro impreso.</p></div>
+                </div>
+            </div>
+        </section>
+
         <section class="section" id="testimonios">
             <p class="section-label">Testimonios</p>
             <h2>Clientes satisfechos</h2>
@@ -926,9 +1293,23 @@
             <div class="testimonials-grid" id="testGrid"></div>
         </section>
 
+        <section class="client-band" id="acceso">
+            <div class="client-band-inner">
+                <div>
+                    <h2>¿Ya eres cliente?</h2>
+                    <p>Entra a tu galería privada: fotos, video y fotolibro.</p>
+                </div>
+                <form class="client-band-form" onsubmit="bandLogin(event)">
+                    <label for="bandCodeIn" class="sr-only">Código de acceso</label>
+                    <input id="bandCodeIn" type="text" placeholder="Tu código de acceso" autocomplete="off" autocapitalize="none" spellcheck="false">
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+            </div>
+        </section>
+
         <section class="section" id="contacto">
             <p class="section-label">Contacto</p>
-            <h2>Visítanos o escríbenos</h2>
+            <h2>Hablemos de tu fecha</h2>
             <div class="contact-wrapper">
                 <div id="contactInfo"></div>
                 <form class="contact-form" onsubmit="handleContact(event)">
@@ -943,7 +1324,7 @@
 
         <footer class="footer">
             <div class="ft-inner">
-                <div class="ft-brand">Foto<span>&amp;</span>Video Montenegro</div>
+                <div class="ft-mono" aria-hidden="true">M</div><div class="ft-brand">MONTENEGRO</div><div class="ft-sub">Foto &amp; Video</div>
                 <p class="ft-tag">Fotografía y video profesional para los momentos que importan.</p>
                 <nav class="ft-links" aria-label="Pie de página">
                     <a href="#portafolio" onclick="navTo('portafolio', event)">Portafolio</a>
@@ -964,6 +1345,7 @@
         <header class="cp-hdr" id="cpHdrMain">
             <div class="cp-hdr-in">
                 <button class="cp-back" onclick="exitPortal()">← Salir</button>
+                <div class="cp-brand" aria-hidden="true"><span class="cp-mono">M</span><span class="cp-brand-txt">MONTENEGRO</span></div>
                 <div class="cp-info">
                     <div class="cp-name" id="cpName"></div>
                     <div class="cp-event" id="cpEvent"></div>
@@ -995,6 +1377,7 @@
                 </div>
 
                 <div id="accessCardsContainer">
+                    <p class="cp-label">Tu material</p>
                     <h2 class="cp-title">Tu contenido digital</h2>
                     <p class="cp-desc">Selecciona una sección para visualizar o descargar tus recuerdos.</p>
                     <div class="access-cards" id="accessCards"></div>
@@ -1095,6 +1478,7 @@
         </div>
 
         <footer class="cp-ft" id="cp-ft-main">
+            <div class="cp-ft-mono" aria-hidden="true">M</div>
             Foto y Video Montenegro · Capulhuac de Mirafuentes, Méx.<br>
             <a href="#" id="cpWaLink" style="color:var(--c-accent)"></a><br><br>
             <a href="#" onclick="reportProblem(event)" style="color:var(--c-muted); text-decoration:underline; font-size:0.76rem;">¿Problemas con tu galería? Reportar un problema</a>
@@ -1182,6 +1566,7 @@
                 <button data-t="clients">Clientes</button>
                 <button data-t="portfolio">Portafolio</button>
                 <button data-t="testimonials">Testimonios</button>
+                <button data-t="promos">Promociones</button>
                 <button data-t="settings">General</button>
             </div>
             <div class="adm-body" id="admBody"></div>
@@ -8643,6 +9028,760 @@
                 '<p class="adm-hint" style="margin-bottom:0.6rem;">Si tus videos están en <b>Google Drive</b>, el botón de descarga aparece solo. Si están en <b>YouTube</b>, sube también el archivo a Google Drive (compartido con "Cualquier persona con el enlace") y pega aquí ese enlace.</p>' +
                 '<input class="af-i" id="ce_vidDownload" value="' + esc(c.videoDownloadUrl || '') + '" placeholder="https://drive.google.com/file/d/..." style="margin-bottom:0;">';
             vidSec.appendChild(box);
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.0: Estilo cinematográfico oscuro
+        // - Logotipo en letras, frase principal editable, foto del estudio
+        // - Iconos finos en contacto y franja de acceso para clientes
+        // =========================================================================
+        var DEFAULT_HERO_TITLE = 'Historias reales, | contadas con luz.';
+        var DEFAULT_HERO_IMG = 'https://images.unsplash.com/photo-1519741497674-611481863552?w=2400&fit=crop&auto=format';
+
+        var CONTACT_ICONS = [
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>',
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>'
+        ];
+
+        function renderHeroTitle(raw) {
+            var el = document.getElementById('heroTitle');
+            if (!el) return;
+            var t = String(raw || DEFAULT_HERO_TITLE);
+            var parts = t.split('|');
+            el.innerHTML = esc(parts[0].trim()) + (parts.length > 1 ? '<br><em>' + esc(parts.slice(1).join(' ').trim()) + '</em>' : '');
+        }
+
+        var _origRenderPublicV5 = renderPublic;
+        renderPublic = function() {
+            _origRenderPublicV5();
+            var s = (D && D.settings) || {};
+
+            var logoBtn = document.getElementById('logoBtn');
+            if (logoBtn && !s.logoImage) logoBtn.innerHTML = '<span class="wm-main">MONTENEGRO</span><span class="wm-sub">FOTO &amp; VIDEO</span>';
+
+            var heroImg = document.getElementById('heroImgMain');
+            if (heroImg) heroImg.src = s.heroImage || DEFAULT_HERO_IMG;
+            renderHeroTitle(s.heroTitle);
+
+            var studio = document.getElementById('studioImg');
+            if (studio) {
+                var firstPhoto = (D.portfolio || []).filter(function(p) { return p && p.type !== 'video' && p.src; })[0];
+                studio.src = s.studioImage || (firstPhoto ? firstPhoto.src : '') || s.heroImage || DEFAULT_HERO_IMG;
+            }
+
+            document.querySelectorAll('#contactInfo .icon').forEach(function(ic, i) {
+                if (CONTACT_ICONS[i]) ic.innerHTML = CONTACT_ICONS[i];
+            });
+        };
+
+        function bandLogin(e) {
+            if (e) e.preventDefault();
+            var v = (document.getElementById('bandCodeIn') || {}).value || '';
+            if (!v.trim()) { document.getElementById('bandCodeIn').focus(); return; }
+            openLogin();
+            document.getElementById('codeIn').value = v.trim();
+            doLogin();
+        }
+
+        // Ajustes del panel: frase principal y foto del estudio
+        var _origRenderAdmSettingsV5 = renderAdmSettings;
+        renderAdmSettings = function(body) {
+            _origRenderAdmSettingsV5(body);
+            var heroIn = document.getElementById('se_heroImg');
+            if (!heroIn) return;
+            var s = D.settings || {};
+            var box = document.createElement('div');
+            box.className = 'gen-box';
+            box.innerHTML = '<div class="gen-title">🎬 Estilo de la página principal</div>' +
+                '<label class="af-l">Frase principal (usa | para pasar a la segunda línea en cursiva)</label>' +
+                '<input class="af-i" id="se_heroTitle" value="' + esc(s.heroTitle || DEFAULT_HERO_TITLE) + '">' +
+                '<label class="af-l">Foto del estudio (tu retrato con la cámara o una foto que te represente)</label>' +
+                '<div style="display:flex;gap:10px;margin-bottom:.4rem;"><input class="af-i" id="se_studioImg" value="' + esc(s.studioImage || '') + '" placeholder="Enlace de la imagen" style="margin-bottom:0;flex:1;">' +
+                '<input type="file" accept="image/*" onchange="uploadGeneralImg(this, \'se_studioImg\')" style="width:105px;font-size:0.7rem;padding-top:10px;"></div>' +
+                '<p class="adm-hint" style="margin:0">Consejo: para la imagen principal usa una foto <b>horizontal</b> de buena calidad; se mostrará a pantalla completa.</p>';
+            var row = heroIn.parentNode;
+            row.parentNode.insertBefore(box, row.nextSibling);
+        };
+
+        var _origSaveSettingsV5 = saveSettings;
+        saveSettings = function() {
+            var t = document.getElementById('se_heroTitle');
+            var st = document.getElementById('se_studioImg');
+            if (D && D.settings) {
+                if (t) D.settings.heroTitle = t.value.trim();
+                if (st) D.settings.studioImage = st.value.trim();
+            }
+            return _origSaveSettingsV5.apply(this, arguments);
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.1: Paletas premium elegibles desde el panel + logotipo con monograma
+        // =========================================================================
+        var PALETAS = [
+            { k: 'noche', l: 'Noche y champaña', bg: '#0d1117' },
+            { k: 'cafe', l: 'Café y bronce', bg: '#14100d' },
+            { k: 'esmeralda', l: 'Esmeralda y oro', bg: '#0b1411' },
+            { k: 'vino', l: 'Vino y oro rosa', bg: '#160c10' },
+            { k: 'clasico', l: 'Negro y oro', bg: '#0b0a09' }
+        ];
+
+        function applyPaleta(k) {
+            var pal = PALETAS.filter(function(x) { return x.k === k; })[0] || PALETAS[0];
+            document.documentElement.setAttribute('data-paleta', pal.k);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', pal.bg);
+        }
+
+        var _origRenderPublicV51 = renderPublic;
+        renderPublic = function() {
+            _origRenderPublicV51();
+            var s = (D && D.settings) || {};
+            applyPaleta(s.paleta);
+            var logoBtn = document.getElementById('logoBtn');
+            if (logoBtn && !s.logoImage) {
+                logoBtn.innerHTML = '<span class="wm-mono" aria-hidden="true">M</span><span class="wm-txt"><span class="wm-main">MONTENEGRO</span><span class="wm-sub">FOTO &amp; VIDEO</span></span>';
+            }
+        };
+
+        var _origRenderAdmSettingsV51 = renderAdmSettings;
+        renderAdmSettings = function(body) {
+            _origRenderAdmSettingsV51(body);
+            var titleIn = document.getElementById('se_heroTitle');
+            if (!titleIn) return;
+            var cur = (D.settings && D.settings.paleta) || 'noche';
+            var wrap = document.createElement('div');
+            wrap.innerHTML = '<label class="af-l" for="se_paleta">Colores de la página</label>' +
+                '<select class="af-i" id="se_paleta" onchange="applyPaleta(this.value)">' +
+                PALETAS.map(function(x) { return '<option value="' + x.k + '"' + (x.k === cur ? ' selected' : '') + '>' + x.l + '</option>'; }).join('') +
+                '</select>';
+            titleIn.parentNode.insertBefore(wrap, titleIn.previousElementSibling);
+        };
+
+        var _origSaveSettingsV51 = saveSettings;
+        saveSettings = function() {
+            var sel = document.getElementById('se_paleta');
+            if (sel && D && D.settings) D.settings.paleta = sel.value;
+            return _origSaveSettingsV51.apply(this, arguments);
+        };
+
+        var _origCloseAdmV51 = closeAdm;
+        closeAdm = function() {
+            _origCloseAdmV51.apply(this, arguments);
+            applyPaleta(D && D.settings ? D.settings.paleta : 'noche');
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.2: Área de clientes premium
+        // - Portada de bienvenida con foto del evento, nombre y fecha
+        // - Tarjetas de acceso con foto real en lugar de emojis
+        // =========================================================================
+        var AC_ICONS = {
+            video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>',
+            gallery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>',
+            book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V19.5"></path></svg>'
+        };
+
+        function clientPhotoUrl(c, idx, size) {
+            var list = (c && Array.isArray(c.photos)) ? c.photos.filter(function(p) { return p && (p.src || p.driveId); }) : [];
+            if (!list.length) return '';
+            var p = list[Math.min(idx, list.length - 1)];
+            try { return pSrc(p, size || 1200); } catch (e) { return p.src || ''; }
+        }
+
+        function setBgImage(el, url) {
+            if (!el) return;
+            el.style.backgroundImage = url ? 'url("' + String(url).replace(/"/g, '%22') + '")' : '';
+        }
+
+        function buildClientWelcome(c) {
+            var main = document.getElementById('cpMainView');
+            if (!main || !c) return;
+            var w = document.getElementById('cpWelcome');
+            if (!w) {
+                w = document.createElement('section');
+                w.className = 'cpw';
+                w.id = 'cpWelcome';
+                w.innerHTML = '<div class="cpw-bg" id="cpwBg"></div><div class="cpw-shade"></div>' +
+                    '<div class="cpw-in"><div class="cpw-mono" aria-hidden="true">M</div>' +
+                    '<p class="cpw-kicker">Bienvenidos a tu galería privada</p>' +
+                    '<h1 class="cpw-name" id="cpwName"></h1><p class="cpw-meta" id="cpwMeta"></p>' +
+                    '<button type="button" class="cpw-scroll" onclick="document.getElementById(\'accessCardsContainer\').scrollIntoView({behavior:\'smooth\'})">Ver mi material ↓</button></div>';
+                main.insertBefore(w, main.firstChild);
+            }
+            document.getElementById('cpwName').textContent = c.name || '';
+            var meta = [c.event || ''];
+            var fecha = (typeof formatEventDateEs === 'function') ? formatEventDateEs(c.eventDate) : '';
+            if (fecha && (c.event || '').indexOf(fecha) === -1) meta.push(fecha);
+            document.getElementById('cpwMeta').textContent = meta.filter(Boolean).join(' · ');
+            var pb = c.photobook || {};
+            var cover = c.galleryCover || clientPhotoUrl(c, 0, 2000) || pb.cover || '';
+            var bg = document.getElementById('cpwBg');
+            bg.classList.remove('in');
+            setBgImage(bg, cover);
+            if (cover) {
+                var im = new Image();
+                im.onload = function() { bg.classList.add('in'); };
+                im.onerror = function() { bg.classList.add('in'); };
+                im.src = cover;
+            }
+        }
+
+        function decorateAccessCards(c) {
+            var pb = (c && c.photobook) || {};
+            var firstSpread = (pb.spreads || []).filter(Boolean)[0] || '';
+            document.querySelectorAll('#accessCards .access-card').forEach(function(card) {
+                var oc = card.getAttribute('onclick') || '';
+                var type = oc.indexOf('openVideoView') !== -1 ? 'video' : (oc.indexOf('openGalleryView') !== -1 ? 'gallery' : (oc.indexOf('openPhotobookView') !== -1 || /Fotolibro/i.test(card.textContent) ? 'book' : 'gallery'));
+                var url = '';
+                if (type === 'video') url = c.galleryCover || clientPhotoUrl(c, 1, 1200) || pb.cover || '';
+                else if (type === 'gallery') url = clientPhotoUrl(c, 0, 1200) || c.galleryCover || '';
+                else url = pb.cover || firstSpread || c.galleryCover || clientPhotoUrl(c, 2, 1200);
+                var icon = card.querySelector('.access-card-icon');
+                var media = document.createElement('div');
+                media.className = 'ac-media';
+                setBgImage(media, url);
+                media.innerHTML = '<span class="ac-badge">' + AC_ICONS[type] + '</span>';
+                if (icon) icon.parentNode.replaceChild(media, icon);
+                else card.insertBefore(media, card.firstChild);
+            });
+        }
+
+        var _origRenderAccessCardsV52 = renderAccessCards;
+        renderAccessCards = function() {
+            _origRenderAccessCardsV52.apply(this, arguments);
+            var c = (curClient && D && D.clients) ? D.clients[curClient] : null;
+            if (!c) return;
+            buildClientWelcome(c);
+            decorateAccessCards(c);
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.3: Tema navideño elegante
+        // - Automático del 1 de diciembre al 6 de enero (o activado/desactivado desde el panel)
+        // - Franja superior con mensaje editable, nieve suave en la portada y saludo de temporada
+        // =========================================================================
+        var XMAS_DEFAULT_MSG = 'Sesiones navideñas disponibles · Aparta tu fecha';
+        var XMAS_STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"></path></svg>';
+
+        function isXmasActive(s) {
+            var mode = (s && s.navidad) || 'auto';
+            if (mode === 'on') return true;
+            if (mode === 'off') return false;
+            var d = new Date(), m = d.getMonth(), day = d.getDate();
+            return m === 11 || (m === 0 && day <= 6);
+        }
+
+        function xmasWaLink(s) {
+            var num = String((s && s.waNumber) || '527296990786').replace(/[^0-9]/g, '');
+            return 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola, me interesa una sesión navideña. ¿Qué fechas tienen disponibles?');
+        }
+
+        // Nieve suave con canvas: pocas partículas, se pausa fuera de pantalla y respeta "reducir movimiento"
+        function attachSnow(host) {
+            if (!host || host.querySelector('.xmas-snow')) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var cv = document.createElement('canvas');
+            cv.className = 'xmas-snow';
+            cv.setAttribute('aria-hidden', 'true');
+            var ref = host.querySelector('.hero-shade, .cpw-shade');
+            if (ref && ref.nextSibling) host.insertBefore(cv, ref.nextSibling); else host.appendChild(cv);
+            var ctx = cv.getContext('2d');
+            var flakes = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), visible = true, raf = null;
+            function resize() {
+                W = host.clientWidth; H = host.clientHeight;
+                cv.width = W * dpr; cv.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                var n = Math.round(Math.min(90, Math.max(30, W / 18)));
+                flakes = [];
+                for (var i = 0; i < n; i++) flakes.push(newFlake(true));
+            }
+            function newFlake(anyY) {
+                return { x: Math.random() * W, y: anyY ? Math.random() * H : -10, r: 0.8 + Math.random() * 2.2, s: 0.25 + Math.random() * 0.7, d: Math.random() * Math.PI * 2, o: 0.35 + Math.random() * 0.5 };
+            }
+            function tick() {
+                raf = null;
+                if (!visible || document.hidden || !host.isConnected) return;
+                ctx.clearRect(0, 0, W, H);
+                for (var i = 0; i < flakes.length; i++) {
+                    var f = flakes[i];
+                    f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.35;
+                    if (f.y > H + 6) flakes[i] = f = newFlake(false);
+                    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255,250,240,' + f.o + ')'; ctx.fill();
+                }
+                raf = requestAnimationFrame(tick);
+            }
+            function start() { if (!raf) raf = requestAnimationFrame(tick); }
+            resize();
+            window.addEventListener('resize', resize);
+            document.addEventListener('visibilitychange', start);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function(en) { visible = en[0].isIntersecting; if (visible) start(); }).observe(host);
+            }
+            start();
+        }
+
+        function removeXmas() {
+            document.documentElement.classList.remove('xmas', 'xmas-bar-on');
+            ['xmasBar'].forEach(function(id) { var e = document.getElementById(id); if (e) e.remove(); });
+            document.querySelectorAll('.xmas-snow, .xmas-greet, .xmas-foot').forEach(function(e) { e.remove(); });
+        }
+
+        function applyXmas() {
+            var s = (D && D.settings) || {};
+            if (!isXmasActive(s)) { removeXmas(); return; }
+            document.documentElement.classList.add('xmas');
+
+            var dismissed = false;
+            try { dismissed = sessionStorage.getItem('fvm_xmas_bar_closed') === '1'; } catch (e) {}
+            var bar = document.getElementById('xmasBar');
+            if (!dismissed) {
+                if (!bar) {
+                    bar = document.createElement('div');
+                    bar.id = 'xmasBar';
+                    bar.className = 'xmas-bar';
+                    bar.setAttribute('role', 'region');
+                    bar.setAttribute('aria-label', 'Aviso de temporada');
+                    document.body.insertBefore(bar, document.body.firstChild);
+                }
+                bar.innerHTML = '<span class="xb-star" aria-hidden="true">✦</span><span class="xb-txt"></span><a target="_blank" rel="noopener noreferrer">Agendar</a><span class="xb-star" aria-hidden="true">✦</span>' +
+                    '<button type="button" aria-label="Cerrar aviso" onclick="closeXmasBar()">×</button>';
+                bar.querySelector('.xb-txt').textContent = s.navidadMsg || XMAS_DEFAULT_MSG;
+                bar.querySelector('a').href = xmasWaLink(s);
+                document.documentElement.classList.add('xmas-bar-on');
+            }
+
+            attachSnow(document.getElementById('inicio'));
+            var heroText = document.querySelector('.hero-cine-text');
+            if (heroText && !heroText.querySelector('.xmas-greet')) {
+                var g = document.createElement('div');
+                g.className = 'xmas-greet';
+                g.innerHTML = XMAS_STAR + '<span>Felices fiestas</span>';
+                heroText.insertBefore(g, heroText.firstChild);
+            }
+            var ftCopy = document.querySelector('#mainSite .ft-copy');
+            if (ftCopy && !document.querySelector('#mainSite .xmas-foot')) {
+                var f = document.createElement('div');
+                f.className = 'xmas-foot';
+                f.textContent = 'Les deseamos una feliz Navidad y un próspero año nuevo';
+                ftCopy.parentNode.insertBefore(f, ftCopy);
+            }
+        }
+
+        function closeXmasBar() {
+            try { sessionStorage.setItem('fvm_xmas_bar_closed', '1'); } catch (e) {}
+            var b = document.getElementById('xmasBar');
+            if (b) b.remove();
+            document.documentElement.classList.remove('xmas-bar-on');
+        }
+
+        var _origRenderPublicV53 = renderPublic;
+        renderPublic = function() {
+            _origRenderPublicV53();
+            applyXmas();
+        };
+
+        var _origRenderAccessCardsV53 = renderAccessCards;
+        renderAccessCards = function() {
+            _origRenderAccessCardsV53.apply(this, arguments);
+            var s = (D && D.settings) || {};
+            if (!isXmasActive(s)) return;
+            var w = document.getElementById('cpWelcome');
+            attachSnow(w);
+            var k = w ? w.querySelector('.cpw-kicker') : null;
+            if (k) k.textContent = 'Felices fiestas · Bienvenidos a tu galería privada';
+        };
+
+        var _origRenderAdmSettingsV53 = renderAdmSettings;
+        renderAdmSettings = function(body) {
+            _origRenderAdmSettingsV53(body);
+            var titleIn = document.getElementById('se_heroTitle');
+            if (!titleIn) return;
+            var s = D.settings || {};
+            var mode = s.navidad || 'auto';
+            var box = document.createElement('div');
+            box.className = 'gen-box';
+            box.innerHTML = '<div class="gen-title">🎄 Tema navideño</div>' +
+                '<label class="af-l" for="se_navidad">Mostrar decoración navideña</label>' +
+                '<select class="af-i" id="se_navidad">' +
+                [['auto', 'Automático (del 1 de diciembre al 6 de enero)'], ['on', 'Siempre activado'], ['off', 'Desactivado']].map(function(o) {
+                    return '<option value="' + o[0] + '"' + (o[0] === mode ? ' selected' : '') + '>' + o[1] + '</option>';
+                }).join('') + '</select>' +
+                '<label class="af-l" for="se_navidadMsg">Mensaje de la franja superior</label>' +
+                '<input class="af-i" id="se_navidadMsg" value="' + esc(s.navidadMsg || XMAS_DEFAULT_MSG) + '">' +
+                '<p class="adm-hint" style="margin:0">El botón "Agendar" de la franja abre WhatsApp con un mensaje sobre sesiones navideñas.</p>';
+            var parentBox = titleIn.closest('.gen-box');
+            if (parentBox) parentBox.parentNode.insertBefore(box, parentBox.nextSibling);
+        };
+
+        var _origSaveSettingsV53 = saveSettings;
+        saveSettings = function() {
+            var m = document.getElementById('se_navidad');
+            var msg = document.getElementById('se_navidadMsg');
+            if (D && D.settings) {
+                if (m) D.settings.navidad = m.value;
+                if (msg) D.settings.navidadMsg = msg.value.trim();
+            }
+            var r = _origSaveSettingsV53.apply(this, arguments);
+            removeXmas();
+            try { sessionStorage.removeItem('fvm_xmas_bar_closed'); } catch (e) {}
+            applyXmas();
+            return r;
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.4:
+        // 1. Botón de la franja navideña personalizable (mostrar/ocultar, texto y destino)
+        // 2. Sección y pestaña de PROMOCIONES administrables desde el panel
+        // 3. Más ambiente navideño: esferas colgantes, luces y nieve en promociones
+        // =========================================================================
+
+        // ---------- 1. Botón de la franja ----------
+        function xmasBtnConfig(s) {
+            s = s || {};
+            return {
+                on: s.xmasBtnOn !== false,
+                text: (s.xmasBtnText || 'Ver promociones').trim(),
+                action: s.xmasBtnAction || 'promos',
+                url: (s.xmasBtnUrl || '').trim()
+            };
+        }
+
+        function xmasBarButtonClick(e) {
+            var s = (D && D.settings) || {};
+            var cfg = xmasBtnConfig(s);
+            if (cfg.action === 'promos') {
+                if (e) e.preventDefault();
+                var sec = document.getElementById('promociones');
+                scrollToSection(sec && sec.style.display !== 'none' ? 'promociones' : 'servicios');
+            }
+        }
+
+        function updateXmasBarButton() {
+            var bar = document.getElementById('xmasBar');
+            if (!bar) return;
+            var s = (D && D.settings) || {};
+            var cfg = xmasBtnConfig(s);
+            var a = bar.querySelector('a');
+            if (!a) return;
+            if (!cfg.on || !cfg.text) { a.style.display = 'none'; return; }
+            a.style.display = '';
+            a.textContent = cfg.text;
+            a.onclick = xmasBarButtonClick;
+            if (cfg.action === 'whatsapp') { a.href = xmasWaLink(s); a.target = '_blank'; }
+            else if (cfg.action === 'link' && /^https?:\/\//i.test(cfg.url)) { a.href = cfg.url; a.target = '_blank'; }
+            else { a.href = '#promociones'; a.removeAttribute('target'); }
+        }
+
+        // ---------- 3. Más ambiente navideño ----------
+        function addXmasOrnaments(host) {
+            if (!host || host.querySelector('.xmas-orns')) return;
+            var wrap = document.createElement('div');
+            wrap.className = 'xmas-orns';
+            wrap.setAttribute('aria-hidden', 'true');
+            var orns = [
+                { r: 6, len: 150, size: 30, c1: '#e7c98e', c2: '#9a7432', d: 4.2 },
+                { r: 13, len: 230, size: 40, c1: '#b8323f', c2: '#5e121c', d: 5.1 },
+                { r: 21, len: 120, size: 24, c1: '#2f7a5a', c2: '#123d2c', d: 3.8 },
+                { r: 29, len: 190, size: 34, c1: '#e7c98e', c2: '#9a7432', d: 4.7 },
+                { r: 38, len: 140, size: 26, c1: '#b8323f', c2: '#5e121c', d: 4.0 }
+            ];
+            var gidBase = 'og' + (addXmasOrnaments._n = (addXmasOrnaments._n || 0) + 1) + '_';
+            orns.forEach(function(o, i) {
+                var el = document.createElement('div');
+                el.className = 'xmas-orn xmas-orn-' + i;
+                el.style.right = o.r + '%';
+                el.style.animationDuration = o.d + 's';
+                el.style.animationDelay = (-i * 0.7) + 's';
+                var h = o.len + o.size + 8, w = o.size + 4, cx = w / 2;
+                el.innerHTML = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+                    '<defs><radialGradient id="' + gidBase + i + '" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85"></stop><stop offset=".18" stop-color="' + o.c1 + '"></stop><stop offset="1" stop-color="' + o.c2 + '"></stop></radialGradient></defs>' +
+                    '<line x1="' + cx + '" y1="0" x2="' + cx + '" y2="' + o.len + '" stroke="rgba(231,201,142,.75)" stroke-width="1"></line>' +
+                    '<rect x="' + (cx - 4) + '" y="' + o.len + '" width="8" height="6" rx="1" fill="#c9a96a"></rect>' +
+                    '<circle cx="' + cx + '" cy="' + (o.len + 6 + o.size / 2) + '" r="' + (o.size / 2) + '" fill="url(#' + gidBase + i + ')"></circle></svg>';
+                wrap.appendChild(el);
+            });
+            var ref = host.querySelector('.hero-shade');
+            if (ref && ref.nextSibling) host.insertBefore(wrap, ref.nextSibling); else host.appendChild(wrap);
+        }
+
+        var _origApplyXmasV54 = applyXmas;
+        applyXmas = function() {
+            _origApplyXmasV54();
+            var s = (D && D.settings) || {};
+            if (!isXmasActive(s)) return;
+            var bar = document.getElementById('xmasBar');
+            if (bar && !bar.querySelector('.xmas-lights')) {
+                var l = document.createElement('div');
+                l.className = 'xmas-lights';
+                l.setAttribute('aria-hidden', 'true');
+                bar.appendChild(l);
+            }
+            updateXmasBarButton();
+            addXmasOrnaments(document.getElementById('inicio'));
+            var promos = document.getElementById('promociones');
+            if (promos && promos.style.display !== 'none') attachSnow(promos);
+        };
+
+        var _origRemoveXmasV54 = removeXmas;
+        removeXmas = function() {
+            _origRemoveXmasV54();
+            document.querySelectorAll('.xmas-orns').forEach(function(e) { e.remove(); });
+        };
+
+        // ---------- 2. Promociones (sección pública) ----------
+        function getPromos() {
+            var s = (D && D.settings) || {};
+            return Array.isArray(s.promos) ? s.promos : [];
+        }
+
+        function promoWaLink(p) {
+            var s = (D && D.settings) || {};
+            var num = String(s.waNumber || '527296990786').replace(/[^0-9]/g, '');
+            var msg = 'Hola, me interesa la promoción *' + (p.title || '') + '*' + (p.price ? ' (' + p.price + ')' : '') + '. ¿Me pueden dar más información?';
+            return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
+        }
+
+        function renderPromos() {
+            var sec = document.getElementById('promociones');
+            if (!sec) return;
+            var s = (D && D.settings) || {};
+            var list = getPromos().filter(function(p) { return p && p.active !== false && p.title; });
+            var show = s.promoOn !== false && list.length > 0;
+            sec.style.display = show ? '' : 'none';
+            var navLi = document.getElementById('navPromosLi');
+            if (navLi) navLi.style.display = show ? '' : 'none';
+            if (!show) return;
+            var xm = isXmasActive(s);
+            document.getElementById('promosLabel').textContent = xm ? 'Temporada navideña' : 'Promociones';
+            document.getElementById('promosTitle').textContent = s.promoTitle || (xm ? 'Promociones navideñas' : 'Promociones');
+            var desc = document.getElementById('promosDesc');
+            desc.textContent = s.promoDesc || 'Aprovecha estas promociones por tiempo limitado.';
+            var grid = document.getElementById('promosGrid');
+            grid.innerHTML = '';
+            list.forEach(function(p) {
+                var card = document.createElement('article');
+                card.className = 'promo-card';
+                var h = '';
+                if (p.img) h += '<div class="promo-img"></div>';
+                h += '<span class="promo-tag">' + esc(p.tag || (xm ? 'Navidad' : 'Promoción')) + '</span>' +
+                    '<div class="promo-body"><h3></h3>' + (p.desc ? '<p class="promo-desc"></p>' : '') +
+                    '<div class="promo-price">' + (p.oldPrice ? '<s></s>' : '') + (p.price ? '<strong></strong>' : '') + '</div>' +
+                    '<a class="promo-btn" target="_blank" rel="noopener noreferrer"></a></div>';
+                card.innerHTML = h;
+                if (p.img) setBgImage(card.querySelector('.promo-img'), p.img);
+                card.querySelector('h3').textContent = p.title;
+                if (p.desc) card.querySelector('.promo-desc').textContent = p.desc;
+                if (p.oldPrice) card.querySelector('s').textContent = p.oldPrice;
+                if (p.price) card.querySelector('strong').textContent = p.price;
+                var a = card.querySelector('.promo-btn');
+                a.textContent = p.btnText || 'Lo quiero';
+                a.href = promoWaLink(p);
+                if (!p.img) card.classList.add('no-img');
+                grid.appendChild(card);
+            });
+        }
+
+        var _origRenderPublicV54 = renderPublic;
+        renderPublic = function() {
+            renderPromos();
+            _origRenderPublicV54();
+        };
+
+        // ---------- 2. Promociones (panel de administración) ----------
+        var promoEditIdx = null;
+
+        function renderAdmPromos(body) {
+            var s = D.settings || (D.settings = {});
+            if (!Array.isArray(s.promos)) s.promos = [];
+            if (promoEditIdx !== null) { renderPromoForm(body); return; }
+            var h = '<div class="gen-box"><div class="gen-title">🎁 Sección de promociones</div>' +
+                '<label class="gen-check"><input type="checkbox" id="pr_on"' + (s.promoOn !== false ? ' checked' : '') + '> Mostrar la sección de promociones en la página</label>' +
+                '<label class="af-l" for="pr_title">Título de la sección</label><input class="af-i" id="pr_title" value="' + esc(s.promoTitle || '') + '" placeholder="Promociones navideñas">' +
+                '<label class="af-l" for="pr_desc">Texto debajo del título</label><input class="af-i" id="pr_desc" value="' + esc(s.promoDesc || '') + '" placeholder="Aprovecha estas promociones por tiempo limitado.">' +
+                '<div class="af-btns" style="margin-top:.4rem"><button class="af-btn af-btn-p" onclick="savePromoSection()">Guardar sección</button></div></div>' +
+                '<button class="adm-add-btn" onclick="editPromo(-1)">+ Nueva promoción</button>';
+            if (!s.promos.length) {
+                h += '<div class="adm-empty">Aún no hay promociones. Crea la primera con el botón de arriba.</div>';
+            }
+            s.promos.forEach(function(p, i) {
+                h += '<div class="al-item"><div class="al-item-info"><div class="al-item-t">' + esc(p.title || '(Sin título)') +
+                    (p.active === false ? ' <span class="toggle-badge off">Oculta</span>' : ' <span class="toggle-badge on">Visible</span>') + '</div>' +
+                    '<div class="al-item-s">' + esc([p.price, p.desc].filter(Boolean).join(' · ')) + '</div></div>' +
+                    '<div class="al-item-acts" style="display:flex; gap:.4rem; flex-wrap:wrap;">' +
+                    '<button class="al-btn" onclick="togglePromo(' + i + ')">' + (p.active === false ? '👁️ Mostrar' : '🙈 Ocultar') + '</button>' +
+                    '<button class="al-btn" onclick="editPromo(' + i + ')">Editar</button>' +
+                    '<button class="al-btn del" onclick="deletePromo(' + i + ')">Eliminar</button></div></div>';
+            });
+            body.innerHTML = h;
+        }
+
+        function renderPromoForm(body) {
+            var s = D.settings;
+            var isNew = promoEditIdx < 0;
+            var p = isNew ? { active: true } : (s.promos[promoEditIdx] || {});
+            body.innerHTML = '<h3 style="margin-bottom:1rem">' + (isNew ? 'Nueva' : 'Editar') + ' promoción</h3>' +
+                '<label class="af-l" for="pf_title">Título *</label><input class="af-i" id="pf_title" value="' + esc(p.title || '') + '" placeholder="Sesión navideña familiar">' +
+                '<label class="af-l" for="pf_desc">Descripción</label><textarea class="af-i af-ta" id="pf_desc" placeholder="30 minutos en set navideño · 10 fotos editadas · Impresión 8x10 de regalo">' + esc(p.desc || '') + '</textarea>' +
+                '<div class="af-row"><div><label class="af-l" for="pf_price">Precio de promoción</label><input class="af-i" id="pf_price" value="' + esc(p.price || '') + '" placeholder="$1,200"></div>' +
+                '<div><label class="af-l" for="pf_old">Precio normal (opcional, sale tachado)</label><input class="af-i" id="pf_old" value="' + esc(p.oldPrice || '') + '" placeholder="$1,600"></div></div>' +
+                '<div class="af-row"><div><label class="af-l" for="pf_tag">Etiqueta (opcional)</label><input class="af-i" id="pf_tag" value="' + esc(p.tag || '') + '" placeholder="Navidad · Cupo limitado"></div>' +
+                '<div><label class="af-l" for="pf_btn">Texto del botón</label><input class="af-i" id="pf_btn" value="' + esc(p.btnText || '') + '" placeholder="Lo quiero"></div></div>' +
+                '<label class="af-l" for="pf_img">Imagen (enlace o sube un archivo)</label>' +
+                '<div style="display:flex;gap:10px;margin-bottom:1rem;"><input class="af-i" id="pf_img" value="' + esc(p.img || '') + '" style="margin-bottom:0;flex:1;" placeholder="https://...">' +
+                '<input type="file" accept="image/*" onchange="uploadGeneralImg(this, \'pf_img\')" style="width:105px;font-size:0.7rem;padding-top:10px;"></div>' +
+                '<label class="gen-check"><input type="checkbox" id="pf_active"' + (p.active !== false ? ' checked' : '') + '> Visible en la página</label>' +
+                '<p class="adm-hint">El botón abre WhatsApp con el mensaje: "Hola, me interesa la promoción …".</p>' +
+                '<div class="af-btns"><button class="af-btn af-btn-p" onclick="savePromo()">Guardar</button><button class="af-btn af-btn-s" onclick="promoEditIdx=null;renderAdmBody()">Cancelar</button></div>';
+        }
+
+        function editPromo(i) { promoEditIdx = i; renderAdmBody(); }
+
+        function savePromo() {
+            var v = function(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+            var title = v('pf_title');
+            if (!title) { toast('⚠️ Escribe el título de la promoción'); document.getElementById('pf_title').focus(); return; }
+            var p = { title: title, desc: v('pf_desc'), price: v('pf_price'), oldPrice: v('pf_old'), tag: v('pf_tag'), btnText: v('pf_btn'), img: v('pf_img'), active: !!document.getElementById('pf_active').checked };
+            if (!Array.isArray(D.settings.promos)) D.settings.promos = [];
+            if (promoEditIdx < 0) D.settings.promos.push(p); else D.settings.promos[promoEditIdx] = p;
+            promoEditIdx = null;
+            saveData(function() { renderAdmBody(); renderPublic(); });
+        }
+
+        function togglePromo(i) {
+            var p = D.settings.promos[i]; if (!p) return;
+            p.active = p.active === false;
+            saveData(function() { renderAdmBody(); renderPublic(); });
+        }
+
+        function deletePromo(i) {
+            if (!confirm('¿Eliminar esta promoción?')) return;
+            D.settings.promos.splice(i, 1);
+            saveData(function() { renderAdmBody(); renderPublic(); });
+        }
+
+        function savePromoSection() {
+            D.settings.promoOn = !!document.getElementById('pr_on').checked;
+            D.settings.promoTitle = document.getElementById('pr_title').value.trim();
+            D.settings.promoDesc = document.getElementById('pr_desc').value.trim();
+            saveData(function() { renderAdmBody(); renderPublic(); });
+        }
+
+        var _origRenderAdmBodyV54 = renderAdmBody;
+        renderAdmBody = function() {
+            if (admState.tab === 'promos') { renderAdmPromos(document.getElementById('admBody')); return; }
+            promoEditIdx = null;
+            _origRenderAdmBodyV54.apply(this, arguments);
+        };
+
+        // ---------- 1. Ajustes del botón en el panel (General → Tema navideño) ----------
+        var _origRenderAdmSettingsV54 = renderAdmSettings;
+        renderAdmSettings = function(body) {
+            _origRenderAdmSettingsV54(body);
+            var msgIn = document.getElementById('se_navidadMsg');
+            if (!msgIn) return;
+            var cfg = xmasBtnConfig(D.settings);
+            var wrap = document.createElement('div');
+            wrap.innerHTML = '<label class="gen-check" style="margin-top:.6rem"><input type="checkbox" id="se_xbOn"' + (cfg.on ? ' checked' : '') + '> Mostrar botón en la franja</label>' +
+                '<div class="af-row"><div><label class="af-l" for="se_xbText">Texto del botón</label><input class="af-i" id="se_xbText" value="' + esc(cfg.text) + '" placeholder="Ver promociones"></div>' +
+                '<div><label class="af-l" for="se_xbAction">Al tocarlo</label><select class="af-i" id="se_xbAction" onchange="document.getElementById(\'se_xbUrlWrap\').style.display = this.value === \'link\' ? \'\' : \'none\'">' +
+                [['promos', 'Ir a la sección de promociones'], ['whatsapp', 'Abrir WhatsApp'], ['link', 'Abrir un enlace personalizado']].map(function(o) {
+                    return '<option value="' + o[0] + '"' + (o[0] === cfg.action ? ' selected' : '') + '>' + o[1] + '</option>';
+                }).join('') + '</select></div></div>' +
+                '<div id="se_xbUrlWrap" style="' + (cfg.action === 'link' ? '' : 'display:none') + '"><label class="af-l" for="se_xbUrl">Enlace</label><input class="af-i" id="se_xbUrl" value="' + esc(cfg.url) + '" placeholder="https://..."></div>';
+            msgIn.parentNode.insertBefore(wrap, msgIn.nextSibling);
+            var hint = wrap.parentNode.querySelector('.adm-hint');
+            if (hint && /Agendar/.test(hint.textContent)) hint.textContent = 'Las promociones se administran en la pestaña "Promociones".';
+        };
+
+        var _origSaveSettingsV54 = saveSettings;
+        saveSettings = function() {
+            var g = function(id) { return document.getElementById(id); };
+            if (D && D.settings && g('se_xbText')) {
+                D.settings.xmasBtnOn = !!g('se_xbOn').checked;
+                D.settings.xmasBtnText = g('se_xbText').value.trim();
+                D.settings.xmasBtnAction = g('se_xbAction').value;
+                D.settings.xmasBtnUrl = g('se_xbUrl').value.trim();
+            }
+            return _origSaveSettingsV54.apply(this, arguments);
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.5: Navidad en el área de clientes
+        // - Esferas, luces bajo el encabezado, saludo, ramita de acebo, moños en las tarjetas
+        // - Nieve y saludo en la portada de la galería de fotos
+        // =========================================================================
+        var XMAS_SPRIG_SVG = '<svg class="xmas-sprig" viewBox="0 0 120 34" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M8 26c18-2 34-8 52-20 18 12 34 18 52 20"></path><path d="M24 22l-6-8M24 22l7-7M40 15l-5-9M40 15l8-6M80 15l-8-6M80 15l5-9M96 22l-7-7M96 22l6-8"></path><circle cx="60" cy="10" r="3.5" fill="#b8323f" stroke="none"></circle><circle cx="54" cy="13" r="2.6" fill="#b8323f" stroke="none"></circle><circle cx="66" cy="13" r="2.6" fill="#b8323f" stroke="none"></circle></svg>';
+        var XMAS_BOW_SVG = '<svg class="xmas-bow" viewBox="0 0 58 64" aria-hidden="true"><defs><linearGradient id="bowg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8323f"></stop><stop offset="1" stop-color="#5e121c"></stop></linearGradient></defs>' +
+            '<path d="M29 22C20 8 4 6 4 16s14 12 25 6z" fill="url(#bowg)" stroke="#e3c88f" stroke-width=".8"></path>' +
+            '<path d="M29 22C38 8 54 6 54 16s-14 12-25 6z" fill="url(#bowg)" stroke="#e3c88f" stroke-width=".8"></path>' +
+            '<path d="M27 24l-9 36 7-5 4 7 4-38z" fill="#8e2533" stroke="#e3c88f" stroke-width=".6"></path>' +
+            '<path d="M31 24l9 36-7-5-4 7-2-38z" fill="#74202c" stroke="#e3c88f" stroke-width=".6"></path>' +
+            '<circle cx="29" cy="22" r="5" fill="#d9b46a" stroke="#9a7432" stroke-width=".8"></circle></svg>';
+
+        function makeXmasGreet() {
+            var g = document.createElement('div');
+            g.className = 'xmas-greet';
+            g.innerHTML = XMAS_STAR + '<span>Felices fiestas</span>';
+            return g;
+        }
+
+        function decoratePortalXmas() {
+            var s = (D && D.settings) || {};
+            if (!isXmasActive(s)) return;
+            var w = document.getElementById('cpWelcome');
+            if (w) {
+                addXmasOrnaments(w);
+                var inner = w.querySelector('.cpw-in');
+                var k = w.querySelector('.cpw-kicker');
+                if (inner && k && !inner.querySelector('.xmas-greet')) {
+                    inner.insertBefore(makeXmasGreet(), k);
+                    k.textContent = 'Bienvenidos a tu galería privada';
+                }
+            }
+            var label = document.querySelector('#accessCardsContainer .cp-label');
+            if (label && !document.querySelector('#accessCardsContainer .xmas-sprig')) label.insertAdjacentHTML('beforebegin', XMAS_SPRIG_SVG);
+            document.querySelectorAll('#accessCards .ac-media').forEach(function(m) {
+                if (m.querySelector('.xmas-bow')) return;
+                var bid = 'bowg' + (decoratePortalXmas._n = (decoratePortalXmas._n || 0) + 1);
+                m.insertAdjacentHTML('beforeend', '<span class="xmas-ribbon" aria-hidden="true"></span>' + XMAS_BOW_SVG.replace(/bowg/g, bid));
+            });
+            var ft = document.getElementById('cp-ft-main');
+            if (ft && !ft.querySelector('.xmas-foot')) {
+                var f = document.createElement('div');
+                f.className = 'xmas-foot';
+                f.textContent = 'Les deseamos una feliz Navidad y un próspero año nuevo';
+                var mono = ft.querySelector('.cp-ft-mono');
+                ft.insertBefore(f, mono ? mono.nextSibling : ft.firstChild);
+            }
+        }
+
+        var _origRenderAccessCardsV55 = renderAccessCards;
+        renderAccessCards = function() {
+            _origRenderAccessCardsV55.apply(this, arguments);
+            decoratePortalXmas();
+        };
+
+        var _origOpenGalleryViewV55 = openGalleryView;
+        openGalleryView = function() {
+            var r = _origOpenGalleryViewV55.apply(this, arguments);
+            var s = (D && D.settings) || {};
+            if (isXmasActive(s)) {
+                var hdr = document.getElementById('pxHeader');
+                attachSnow(hdr);
+                var tc = hdr ? hdr.querySelector('.px-title-container') : null;
+                if (tc && !tc.querySelector('.xmas-greet')) tc.insertBefore(makeXmasGreet(), tc.firstChild);
+                decoratePortalXmas();
+            }
+            return r;
+        };
+
+        var _origRemoveXmasV55 = removeXmas;
+        removeXmas = function() {
+            _origRemoveXmasV55();
+            document.querySelectorAll('.xmas-sprig:not(.promos-sprig), .xmas-bow, .xmas-ribbon').forEach(function(e) { e.remove(); });
         };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
