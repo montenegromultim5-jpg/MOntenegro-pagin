@@ -1176,6 +1176,37 @@
         .px-header .xmas-greet { margin: 0 auto .9rem; }
         .cp-ft .xmas-foot { margin: 0 0 1rem; }
         @media (prefers-reduced-motion: reduce) { html.xmas .cp-hdr::after { animation: none; } }
+
+        /* =====================================================================
+           VERSIÓN 5.6 · Fotos de ejemplo en los paquetes
+           ===================================================================== */
+        .svc-samples-btn { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.3rem; background: none; border: 1px solid rgba(var(--acc-rgb),.4); color: var(--text); padding: .65rem 1rem; font-family: var(--fb); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: border-color .25s, color .25s; }
+        .svc-samples-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .svc-samples-btn svg { width: 16px; height: 16px; color: var(--accent); }
+        .pkx-ov { position: fixed; inset: 0; z-index: 9500; background: rgba(var(--bg-rgb),.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 4rem 1.2rem 3rem; }
+        .pkx-ov.active { display: flex; animation: fadeIn .3s ease; }
+        .pkx-box { position: relative; width: 100%; max-width: 1100px; text-align: center; }
+        #mainSite .pkx-box h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 .4rem; color: var(--text); }
+        .pkx-sub { color: var(--text-muted); font-size: .92rem; margin-bottom: 2rem; }
+        .pkx-x { position: fixed; top: 1rem; right: 1.2rem; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(var(--acc-rgb),.45); background: rgba(var(--bg-rgb),.7); color: var(--text); font-size: 1.5rem; cursor: pointer; z-index: 2; }
+        .pkx-grid { columns: 3 260px; column-gap: 12px; text-align: left; }
+        .pkx-item { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: none; background: var(--card); cursor: zoom-in; break-inside: avoid; -webkit-column-break-inside: avoid; overflow: hidden; }
+        .pkx-item img { display: block; width: 100%; height: auto; transition: transform .5s; }
+        .pkx-item:hover img { transform: scale(1.03); }
+        .pkx-loading { color: var(--text-muted); padding: 3rem 0; column-span: all; text-align: center; }
+        .pkx-foot { margin-top: 2rem; }
+        .pkx-viewer { position: fixed; inset: 0; z-index: 3; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; }
+        .pkx-viewer.active { display: flex; }
+        .pkx-viewer img { max-width: 92vw; max-height: 86vh; object-fit: contain; }
+        .pkx-vx { position: absolute; top: 1rem; right: 1.2rem; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        .pkx-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.35); color: #fff; font-size: 1.8rem; cursor: pointer; }
+        .pkx-prev { left: 1rem; } .pkx-next { right: 1rem; }
+        .pkx-count { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.75); font-size: .8rem; letter-spacing: .2em; }
+        .pk-thumbs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .pk-thumb { position: relative; width: 84px; height: 84px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-light); }
+        .pk-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .pk-thumb button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(0,0,0,.65); color: #fff; font-size: .9rem; line-height: 1; cursor: pointer; }
+        @media (max-width: 700px) { .pkx-grid { columns: 2; column-gap: 8px; } .pkx-item { margin-bottom: 8px; } .pkx-nav { width: 42px; height: 42px; } }
     </style>
 </head>
 <body>
@@ -9782,6 +9813,258 @@
         removeXmas = function() {
             _origRemoveXmasV55();
             document.querySelectorAll('.xmas-sprig:not(.promos-sprig), .xmas-bow, .xmas-ribbon').forEach(function(e) { e.remove(); });
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.6: Fotos de ejemplo en los paquetes
+        // - Se suben desde Panel > Paquetes > Editar (o se toma una carpeta de Google Drive)
+        // - Se guardan en un documento aparte por paquete (fvm_pb_paquete_<id>) para no llenar fvm_data
+        // - En la página, cada paquete muestra "Ver ejemplos del material"
+        // =========================================================================
+        var PKG_SAMPLES_MAX = 10;
+        var PKG_SAMPLES_MAX_BYTES = 880000;
+        var tempPkgSamples = [];
+        var pkgSamplesDirty = false;
+        var pkgViewer = { list: [], idx: 0, svc: null };
+
+        function pkgSamplesDocId(id) { return 'fvm_pb_paquete_' + safeDocKey(id); }
+
+        async function loadPkgSamples(id) {
+            if (!db || !id) return [];
+            try {
+                var snap = await db.collection('web_data').doc(pkgSamplesDocId(id)).get();
+                if (snap && snap.exists) { var d = snap.data() || {}; return Array.isArray(d.samples) ? d.samples : []; }
+            } catch (e) { console.warn('Fotos de ejemplo:', e); }
+            return [];
+        }
+
+        async function listDriveFolderImages(folderUrl) {
+            var folderId = extractDriveFolderIdFromUrl(folderUrl || '');
+            var key = (D && D.settings && D.settings.driveApiKey) ? D.settings.driveApiKey.trim() : '';
+            if (!folderId || !key) return [];
+            try {
+                var q = "'" + folderId + "' in parents and trashed=false and mimeType contains 'image/'";
+                var url = 'https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent(q) + '&orderBy=name&pageSize=100&fields=files(id,name)&key=' + encodeURIComponent(key);
+                var res = await fetch(url);
+                var data = await res.json();
+                return (data.files || []).map(function(f) { return { full: 'https://lh3.googleusercontent.com/d/' + f.id + '=s1800', thumb: 'https://lh3.googleusercontent.com/d/' + f.id + '=s700' }; });
+            } catch (e) { console.warn('Carpeta de ejemplos:', e); return []; }
+        }
+
+        function compressImageFile(file, maxW, quality) {
+            return new Promise(function(resolve) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var img = new Image();
+                    img.onload = function() {
+                        var w = img.width, h = img.height;
+                        if (w > maxW || h > maxW) { var r = Math.min(maxW / w, maxW / h); w = Math.round(w * r); h = Math.round(h * r); }
+                        var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(cv.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = function() { resolve(null); };
+                    img.src = e.target.result;
+                };
+                reader.onerror = function() { resolve(null); };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function pkgSamplesBytes() { return tempPkgSamples.reduce(function(a, s) { return a + (s ? s.length : 0); }, 0); }
+
+        function renderPkgThumbs() {
+            var box = document.getElementById('pk_thumbs');
+            if (!box) return;
+            if (!tempPkgSamples.length) { box.innerHTML = '<span class="adm-hint" style="margin:0">Aún no hay fotos de ejemplo.</span>'; }
+            else {
+                box.innerHTML = tempPkgSamples.map(function(src, i) {
+                    return '<div class="pk-thumb"><img alt="Ejemplo ' + (i + 1) + '"><button type="button" aria-label="Quitar foto" onclick="removePkgSample(' + i + ')">×</button></div>';
+                }).join('');
+                box.querySelectorAll('img').forEach(function(im, i) { im.src = tempPkgSamples[i]; });
+            }
+            var info = document.getElementById('pk_info');
+            if (info) info.textContent = tempPkgSamples.length + ' de ' + PKG_SAMPLES_MAX + ' fotos · ' + Math.round(pkgSamplesBytes() / 1024) + ' KB de ~860 KB';
+        }
+
+        async function addPkgSampleFiles(input) {
+            var files = Array.prototype.slice.call(input.files || []);
+            input.value = '';
+            for (var i = 0; i < files.length; i++) {
+                if (tempPkgSamples.length >= PKG_SAMPLES_MAX) { toast('Máximo ' + PKG_SAMPLES_MAX + ' fotos por paquete. Para más, usa una carpeta de Google Drive.', 4500); break; }
+                var data = await compressImageFile(files[i], 1100, 0.72);
+                if (data && data.length > 160000) data = await compressImageFile(files[i], 900, 0.66);
+                if (!data) continue;
+                if (pkgSamplesBytes() + data.length > PKG_SAMPLES_MAX_BYTES) { toast('Ya no cabe otra foto en este paquete. Quita alguna o usa una carpeta de Google Drive.', 5000); break; }
+                tempPkgSamples.push(data);
+                pkgSamplesDirty = true;
+                renderPkgThumbs();
+            }
+        }
+
+        function removePkgSample(i) { tempPkgSamples.splice(i, 1); pkgSamplesDirty = true; renderPkgThumbs(); }
+
+        var _origRenderAdmServicesV56 = renderAdmServices;
+        renderAdmServices = function(body) {
+            _origRenderAdmServicesV56(body);
+            if (admState.view !== 'edit') return;
+            var btns = body.querySelector('.af-btns');
+            if (!btns) return;
+            var id = admState.editId;
+            var svc = id ? D.services.find(function(s) { return s.id === id; }) : null;
+            var box = document.createElement('div');
+            box.className = 'gen-box';
+            box.id = 'pk_samples_box';
+            if (!svc) {
+                box.innerHTML = '<div class="gen-title">📸 Fotos de ejemplo del paquete</div><p class="adm-hint" style="margin:0">Guarda primero el paquete y después entra a <b>Editar</b> para agregar fotos de ejemplo.</p>';
+                btns.parentNode.insertBefore(box, btns);
+                return;
+            }
+            box.innerHTML = '<div class="gen-title">📸 Fotos de ejemplo del paquete</div>' +
+                '<p class="adm-hint">Sube fotos para que tus clientes vean cómo es el material de este paquete (fotos, álbum, impresiones…).</p>' +
+                '<div class="pk-thumbs" id="pk_thumbs"><span class="adm-hint" style="margin:0">Cargando…</span></div>' +
+                '<div class="gen-actions" style="margin:.7rem 0 .9rem"><label class="al-btn gen-btn" style="cursor:pointer">+ Subir fotos<input type="file" accept="image/*" multiple onchange="addPkgSampleFiles(this)" style="display:none"></label><span class="adm-hint" id="pk_info" style="margin:0"></span></div>' +
+                '<label class="af-l" for="pk_folder">O una carpeta de Google Drive con más ejemplos (opcional)</label>' +
+                '<input class="af-i" id="pk_folder" value="' + esc(svc.samplesFolder || '') + '" placeholder="https://drive.google.com/drive/folders/..." style="margin-bottom:0">';
+            btns.parentNode.insertBefore(box, btns);
+            tempPkgSamples = []; pkgSamplesDirty = false;
+            renderPkgThumbs();
+            loadPkgSamples(id).then(function(list) {
+                if (admState.view !== 'edit' || admState.editId !== id) return;
+                tempPkgSamples = list; pkgSamplesDirty = false; renderPkgThumbs();
+            });
+        };
+
+        var _origSaveServiceV56 = saveService;
+        saveService = async function(oldId) {
+            var box = document.getElementById('pk_samples_box');
+            var folderEl = document.getElementById('pk_folder');
+            if (oldId && box && folderEl) {
+                var svc = D.services.find(function(s) { return s.id === oldId; });
+                if (svc) {
+                    svc.samplesFolder = folderEl.value.trim();
+                    svc.sampleCount = tempPkgSamples.length;
+                    if (pkgSamplesDirty && db) {
+                        try {
+                            await db.collection('web_data').doc(pkgSamplesDocId(oldId)).set({ samples: tempPkgSamples, pkg: oldId, updatedAt: Date.now() });
+                            pkgSamplesDirty = false;
+                        } catch (e) { toast('❌ No se pudieron guardar las fotos de ejemplo: ' + (e.message || ''), 5000); return; }
+                    }
+                }
+            }
+            return _origSaveServiceV56.apply(this, arguments);
+        };
+
+        var _origDelServiceV56 = delService;
+        delService = function(id) {
+            var before = D.services.length;
+            _origDelServiceV56.apply(this, arguments);
+            if (D.services.length < before && db) db.collection('web_data').doc(pkgSamplesDocId(id)).delete().catch(function() {});
+        };
+
+        // ---------- Vista pública ----------
+        function ensurePkgModal() {
+            var ov = document.getElementById('pkxOv');
+            if (ov) return ov;
+            ov = document.createElement('div');
+            ov.id = 'pkxOv';
+            ov.className = 'pkx-ov';
+            ov.setAttribute('role', 'dialog');
+            ov.setAttribute('aria-modal', 'true');
+            ov.setAttribute('aria-labelledby', 'pkxTitle');
+            ov.innerHTML = '<div class="pkx-box">' +
+                '<button type="button" class="pkx-x" aria-label="Cerrar" onclick="closePkgSamples()">×</button>' +
+                '<p class="section-label">Ejemplos del material</p><h3 id="pkxTitle"></h3><p class="pkx-sub" id="pkxSub"></p>' +
+                '<div class="pkx-grid" id="pkxGrid"></div>' +
+                '<div class="pkx-foot"><button type="button" class="btn btn-primary" id="pkxQuote">Cotizar este paquete</button></div></div>' +
+                '<div class="pkx-viewer" id="pkxViewer"><button type="button" class="pkx-vx" aria-label="Cerrar foto" onclick="closePkgViewer()">×</button>' +
+                '<button type="button" class="pkx-nav pkx-prev" aria-label="Anterior" onclick="navPkgViewer(-1)">‹</button><img id="pkxImg" alt="Ejemplo del paquete">' +
+                '<button type="button" class="pkx-nav pkx-next" aria-label="Siguiente" onclick="navPkgViewer(1)">›</button><span class="pkx-count" id="pkxCount"></span></div>';
+            ov.addEventListener('click', function(e) { if (e.target === ov) closePkgSamples(); });
+            (document.getElementById('mainSite') || document.body).appendChild(ov);
+            return ov;
+        }
+
+        async function openPkgSamples(id) {
+            var svc = (D.services || []).find(function(s) { return s.id === id; });
+            if (!svc) return;
+            var ov = ensurePkgModal();
+            document.getElementById('pkxTitle').textContent = svc.title || '';
+            document.getElementById('pkxSub').textContent = 'Así se ve el material que incluye este paquete.';
+            var grid = document.getElementById('pkxGrid');
+            grid.innerHTML = '<p class="pkx-loading">Cargando fotos…</p>';
+            document.getElementById('pkxQuote').onclick = function() { quotePackage(svc.title || '', svc.price || ''); };
+            ov.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            var list = [];
+            if (svc.sampleCount) (await loadPkgSamples(id)).forEach(function(src) { list.push({ full: src, thumb: src }); });
+            if (svc.samplesFolder) list = list.concat(await listDriveFolderImages(svc.samplesFolder));
+            pkgViewer = { list: list, idx: 0, svc: svc };
+            if (!list.length) { grid.innerHTML = '<p class="pkx-loading">Pronto agregaremos ejemplos de este paquete.</p>'; return; }
+            grid.innerHTML = '';
+            list.forEach(function(it, i) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'pkx-item';
+                b.setAttribute('aria-label', 'Ver ejemplo ' + (i + 1));
+                var im = document.createElement('img');
+                im.loading = 'lazy'; im.alt = ''; im.src = it.thumb;
+                b.appendChild(im);
+                b.onclick = function() { openPkgViewer(i); };
+                grid.appendChild(b);
+            });
+        }
+
+        function closePkgSamples() {
+            var ov = document.getElementById('pkxOv');
+            if (ov) ov.classList.remove('active');
+            closePkgViewer();
+            document.body.style.overflow = '';
+        }
+        function openPkgViewer(i) {
+            pkgViewer.idx = i;
+            var it = pkgViewer.list[i]; if (!it) return;
+            document.getElementById('pkxImg').src = it.full;
+            document.getElementById('pkxCount').textContent = (i + 1) + ' / ' + pkgViewer.list.length;
+            document.getElementById('pkxViewer').classList.add('active');
+        }
+        function closePkgViewer() { var v = document.getElementById('pkxViewer'); if (v) v.classList.remove('active'); }
+        function navPkgViewer(d) {
+            var n = pkgViewer.list.length; if (!n) return;
+            openPkgViewer((pkgViewer.idx + d + n) % n);
+        }
+        document.addEventListener('keydown', function(e) {
+            var ov = document.getElementById('pkxOv');
+            if (!ov || !ov.classList.contains('active')) return;
+            var viewerOn = document.getElementById('pkxViewer').classList.contains('active');
+            if (e.key === 'Escape') { if (viewerOn) closePkgViewer(); else closePkgSamples(); }
+            else if (viewerOn && e.key === 'ArrowRight') navPkgViewer(1);
+            else if (viewerOn && e.key === 'ArrowLeft') navPkgViewer(-1);
+        });
+
+        function decorateServiceSamples() {
+            var byTitle = {};
+            (D.services || []).forEach(function(s) { if (s && s.title) byTitle[s.title.trim()] = s; });
+            document.querySelectorAll('#servGridDestacados .service-card, #servGridAll .service-card').forEach(function(card) {
+                if (card.querySelector('.svc-samples-btn')) return;
+                var h3 = card.querySelector('h3');
+                var svc = h3 ? byTitle[h3.textContent.trim()] : null;
+                if (!svc || !(svc.sampleCount > 0 || svc.samplesFolder)) return;
+                var first = card.firstElementChild;
+                if (!first) return;
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'svc-samples-btn';
+                b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg><span>Ver ejemplos del material</span>';
+                b.onclick = function(e) { e.stopPropagation(); openPkgSamples(svc.id); };
+                first.appendChild(b);
+            });
+        }
+
+        var _origRenderPublicV56 = renderPublic;
+        renderPublic = function() {
+            _origRenderPublicV56();
+            decorateServiceSamples();
         };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
