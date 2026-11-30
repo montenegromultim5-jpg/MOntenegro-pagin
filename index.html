@@ -1503,6 +1503,270 @@
             .nav-logo .wm-txt { height: 23px; }
         }
         @media (max-width: 700px) { .cp-brand-txt { display: none !important; } .cp-mono { height: 36px; } }
+        /* =====================================================================
+           VERSI\d3 N 6.2 \b7  Estilo opcional "Cristal l\ed quido"
+           (Panel > General > Estilo de la p\e1 gina, o ?estilo=cristal para verlo)
+           ===================================================================== */
+        #lqAmbient { display: none; }
+        html[data-estilo="cristal"] { background-color: #0b0d12; }
+        html[data-estilo="cristal"] body { background: transparent !important; }
+        html[data-estilo="cristal"] .nav, html[data-estilo="cristal"] #mainSite { --lq-tint: var(--bg-rgb); }
+        html[data-estilo="cristal"] .cp { --lq-tint: var(--c-bg-rgb); }
+
+        /* Luz de fondo: halos de color que se mueven muy despacio detr\e1 s del cristal */
+        html[data-estilo="cristal"] #lqAmbient { display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+            --a-bg: #0b0f16; --a-1: rgba(205,184,143,.34); --a-2: rgba(58,92,168,.36); --a-3: rgba(128,86,140,.26);
+            background: radial-gradient(110% 70% at 50% -8%, rgba(255,255,255,.05), transparent 60%), var(--a-bg); }
+        html[data-paleta="cafe"][data-estilo="cristal"] #lqAmbient { --a-bg: #120e0b; --a-1: rgba(194,153,106,.32); --a-2: rgba(160,96,52,.24); --a-3: rgba(40,86,92,.22); }
+        html[data-paleta="esmeralda"][data-estilo="cristal"] #lqAmbient { --a-bg: #08120f; --a-1: rgba(204,179,125,.28); --a-2: rgba(26,118,88,.30); --a-3: rgba(36,88,112,.22); }
+        html[data-paleta="vino"][data-estilo="cristal"] #lqAmbient { --a-bg: #130a0e; --a-1: rgba(214,174,147,.30); --a-2: rgba(140,36,68,.32); --a-3: rgba(86,48,112,.22); }
+        html[data-paleta="clasico"][data-estilo="cristal"] #lqAmbient { --a-bg: #0a0908; --a-1: rgba(216,183,126,.30); --a-2: rgba(150,108,58,.22); --a-3: rgba(240,228,206,.08); }
+        html[data-estilo="cristal"] #lqAmbient i { position: absolute; width: 64vmax; height: 64vmax; border-radius: 50%; will-change: transform; animation: lqDrift 40s ease-in-out infinite alternate; }
+        html[data-estilo="cristal"] #lqAmbient i:nth-child(1) { background: radial-gradient(closest-side, var(--a-1), transparent); top: -20vmax; left: -16vmax; }
+        html[data-estilo="cristal"] #lqAmbient i:nth-child(2) { background: radial-gradient(closest-side, var(--a-2), transparent); top: 26vh; right: -24vmax; animation-duration: 48s; animation-delay: -14s; }
+        html[data-estilo="cristal"] #lqAmbient i:nth-child(3) { background: radial-gradient(closest-side, var(--a-3), transparent); bottom: -30vmax; left: 14vw; animation-duration: 56s; animation-delay: -26s; }
+        html[data-estilo="cristal"] #lqAmbient b { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+        @keyframes lqDrift { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(9vw, 7vh, 0) scale(1.14); } 100% { transform: translate3d(-7vw, 11vh, 0) scale(.92); } }
+
+        /* Las secciones dejan ver la luz de fondo */
+        html[data-estilo="cristal"] #mainSite, html[data-estilo="cristal"] #mainSite .section, html[data-estilo="cristal"] #mainSite #videos, html[data-estilo="cristal"] .process, html[data-estilo="cristal"] #mainSite .footer, html[data-estilo="cristal"] .cp, html[data-estilo="cristal"] .cp-ft { background: transparent !important; }
+        html[data-estilo="cristal"] .client-band { background: transparent !important; border: 0 !important; padding: 3.2rem 1.4rem; }
+        html[data-estilo="cristal"] .promos { background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(116,32,44,.26), transparent 70%) !important; border: 0 !important; }
+
+        /* ---------- Material de cristal ---------- */
+        html[data-estilo="cristal"] .nav-inner::before, html[data-estilo="cristal"] .studio-sign, html[data-estilo="cristal"] .promo-card, html[data-estilo="cristal"] #mainSite .service-card, html[data-estilo="cristal"] #mainSite .service-card.featured:not(.badge-top), html[data-estilo="cristal"] .process-step, html[data-estilo="cristal"] #mainSite .testimonial-card, html[data-estilo="cristal"] .client-band-inner, html[data-estilo="cristal"] #mainSite .contact-form, html[data-estilo="cristal"] #loginModal .modal, html[data-estilo="cristal"] .cp-hdr-in, html[data-estilo="cristal"] .access-card, html[data-estilo="cristal"] .exp-card {
+            background: radial-gradient(120% 85% at var(--mx, 18%) var(--my, -12%), rgba(255,255,255,.15), rgba(255,255,255,0) 58%), linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.02) 45%, rgba(255,255,255,.05)), rgba(var(--lq-tint, 13,17,23), .36) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(175%); backdrop-filter: blur(24px) saturate(175%);
+            border: 0 !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -18px 32px -24px rgba(255,255,255,.22), 0 30px 70px -30px rgba(0,0,0,.75), 0 2px 8px rgba(0,0,0,.16) !important;
+        }
+        /* Filo de luz en el borde (m\e1 s brillante en las esquinas, como el vidrio real) */
+        html[data-estilo="cristal"] .nav-inner::after, html[data-estilo="cristal"] .studio-sign::after, html[data-estilo="cristal"] .promo-card::after, html[data-estilo="cristal"] #mainSite .service-card::after, html[data-estilo="cristal"] .process-step::after, html[data-estilo="cristal"] #mainSite .testimonial-card::after, html[data-estilo="cristal"] .client-band-inner::after, html[data-estilo="cristal"] #mainSite .contact-form::after, html[data-estilo="cristal"] #loginModal .modal::after, html[data-estilo="cristal"] .access-card::after, html[data-estilo="cristal"] .cp-hdr-in::after {
+            content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3;
+            background: linear-gradient(145deg, rgba(255,255,255,.58), rgba(255,255,255,.12) 22%, rgba(255,255,255,0) 46%, rgba(255,255,255,.05) 68%, rgba(255,255,255,.32));
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+        }
+        html[data-estilo="cristal"] #mainSite .service-card, html[data-estilo="cristal"] .process-step, html[data-estilo="cristal"] #mainSite .testimonial-card, html[data-estilo="cristal"] .client-band-inner, html[data-estilo="cristal"] #mainSite .contact-form, html[data-estilo="cristal"] .access-card, html[data-estilo="cristal"] .cp-hdr-in, html[data-estilo="cristal"] .exp-card { position: relative; }
+
+        /* Botones de cristal transparente */
+        html[data-estilo="cristal"] #mainSite .btn-outline, html[data-estilo="cristal"] .link-line, html[data-estilo="cristal"] .cp-back, html[data-estilo="cristal"] .cpw-scroll, html[data-estilo="cristal"] .cp .cine-btn:not(.cine-btn-main) {
+            background: radial-gradient(120% 120% at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.22), rgba(255,255,255,0) 60%), rgba(255,255,255,.06) !important;
+            -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+            border: 0 !important; color: #f6f1e8 !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(255,255,255,.13), 0 10px 26px -14px rgba(0,0,0,.7) !important;
+        }
+        html[data-estilo="cristal"] #mainSite .btn-outline:hover, html[data-estilo="cristal"] .link-line:hover, html[data-estilo="cristal"] .cp-back:hover, html[data-estilo="cristal"] .cpw-scroll:hover, html[data-estilo="cristal"] .cp .cine-btn:not(.cine-btn-main):hover { background: radial-gradient(120% 120% at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.3), rgba(255,255,255,0) 60%), rgba(255,255,255,.12) !important; color: #fff !important; }
+
+        /* Botones joya (dorado con brillo) */
+        html[data-estilo="cristal"] #mainSite .btn-primary, html[data-estilo="cristal"] #mainSite .btn-accent, html[data-estilo="cristal"] .nav-cta, html[data-estilo="cristal"] .promo-btn, html[data-estilo="cristal"] #mainSite .service-card.badge-top .service-cta, html[data-estilo="cristal"] #loginModal .btn-primary, html[data-estilo="cristal"] .cp .btn-accent, html[data-estilo="cristal"] .cp .btn-primary {
+            background: radial-gradient(120% 130% at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.5), rgba(255,255,255,0) 55%), linear-gradient(135deg, var(--accent-hover, #dfcca6), var(--accent, #cdb88f)) !important;
+            color: #17120b !important; border: 0 !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 4px rgba(0,0,0,.18), 0 12px 30px -12px rgba(var(--acc-rgb, 205,184,143), .75), 0 1px 2px rgba(0,0,0,.3) !important;
+        }
+        html[data-estilo="cristal"] #mainSite .btn-primary:hover, html[data-estilo="cristal"] #mainSite .btn-accent:hover, html[data-estilo="cristal"] .nav-cta:hover, html[data-estilo="cristal"] .promo-btn:hover, html[data-estilo="cristal"] #mainSite .service-card.badge-top .service-cta:hover, html[data-estilo="cristal"] #loginModal .btn-primary:hover, html[data-estilo="cristal"] .cp .btn-accent:hover, html[data-estilo="cristal"] .cp .btn-primary:hover { filter: brightness(1.06); }
+
+        /* Forma de c\e1 psula + movimiento el\e1 stico */
+        html[data-estilo="cristal"] #mainSite .btn, html[data-estilo="cristal"] .link-line, html[data-estilo="cristal"] .nav-cta, html[data-estilo="cristal"] .promo-btn, html[data-estilo="cristal"] .cp .btn, html[data-estilo="cristal"] .cp-back, html[data-estilo="cristal"] .cpw-scroll, html[data-estilo="cristal"] #loginModal .btn, html[data-estilo="cristal"] .cp .cine-btn {
+            border-radius: 999px !important; text-transform: none !important; letter-spacing: .01em !important; font-weight: 600 !important;
+            transition: transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease, background-color .3s, filter .3s, color .3s !important;
+        }
+        html[data-estilo="cristal"] #mainSite .btn:hover, html[data-estilo="cristal"] .link-line:hover, html[data-estilo="cristal"] .nav-cta:hover, html[data-estilo="cristal"] .promo-btn:hover, html[data-estilo="cristal"] .cp .btn:hover, html[data-estilo="cristal"] .cp-back:hover, html[data-estilo="cristal"] .cpw-scroll:hover, html[data-estilo="cristal"] #loginModal .btn:hover, html[data-estilo="cristal"] .cp .cine-btn:hover { transform: translateY(-2px) scale(1.02) !important; }
+        html[data-estilo="cristal"] #mainSite .btn:active, html[data-estilo="cristal"] .link-line:active, html[data-estilo="cristal"] .nav-cta:active, html[data-estilo="cristal"] .promo-btn:active, html[data-estilo="cristal"] .cp .btn:active, html[data-estilo="cristal"] .cp-back:active, html[data-estilo="cristal"] .cpw-scroll:active, html[data-estilo="cristal"] #loginModal .btn:active, html[data-estilo="cristal"] .cp .cine-btn:active { transform: scale(.96) !important; transition-duration: .15s !important; }
+        html[data-estilo="cristal"] #mainSite .btn, html[data-estilo="cristal"] .promo-btn { font-size: .9rem !important; padding: .95rem 1.6rem !important; }
+        html[data-estilo="cristal"] #mainSite .btn-sm { font-size: .82rem !important; padding: .8rem 1.2rem !important; }
+
+        /* ---------- Men\fa  flotante ---------- */
+        html[data-estilo="cristal"] .nav, html[data-estilo="cristal"] .nav.scrolled { background: transparent !important; border-bottom-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+        html[data-estilo="cristal"] .nav.scrolled { background: linear-gradient(180deg, rgba(var(--bg-rgb), .82) 0%, rgba(var(--bg-rgb), .4) 60%, rgba(var(--bg-rgb), 0) 100%) !important; }
+        html[data-estilo="cristal"] .nav-inner { position: relative; isolation: isolate; height: calc(var(--nav-h) - 14px); margin-top: 10px; max-width: min(1180px, calc(100% - 24px)); padding: 0 .55rem 0 1.15rem; transition: max-width .7s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1); }
+        html[data-estilo="cristal"] .nav-inner::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; }
+        html[data-estilo="cristal"] .nav.scrolled .nav-inner { max-width: min(1080px, calc(100% - 24px)); height: calc(var(--nav-h) - 20px); }
+        html[data-estilo="cristal"] .nav-logo .wm-mono { height: 40px; }
+        html[data-estilo="cristal"] .nav-logo .wm-txt { height: 22px; }
+        html[data-estilo="cristal"] .nav.scrolled .nav-logo .wm-mono { height: 36px; }
+        html[data-estilo="cristal"] .nav-links { gap: .15rem; }
+        html[data-estilo="cristal"] .nav-links a:not(.nav-cta) { text-transform: none; letter-spacing: .01em; font-size: .84rem; font-weight: 500; padding: .55rem .85rem; border-radius: 999px; color: rgba(var(--text-rgb), .78); transition: background-color .3s, color .3s; }
+        html[data-estilo="cristal"] .nav-links a:not(.nav-cta):hover { background: rgba(255,255,255,.08); color: #fff; }
+        html[data-estilo="cristal"] .nav-links a::after { display: none !important; }
+        html[data-estilo="cristal"] .nav-cta { padding: .62rem 1.15rem !important; font-size: .82rem !important; margin-left: .35rem; }
+        html[data-estilo="cristal"] .hamburger span { background: #f3ede3; }
+
+        html[data-estilo="cristal"] .nav-inner { border-radius: 999px; }
+        html[data-estilo="cristal"] .cp { --accent: var(--c-accent); --accent-hover: var(--c-accent); --acc-rgb: 205,184,143; }
+        html[data-estilo="cristal"] #loginModal { --accent: #cdb88f; --accent-hover: #dfcca6; --acc-rgb: 205,184,143; }
+        /* ---------- Inicio ---------- */
+        html[data-estilo="cristal"] .hero-kicker { display: inline-flex; align-items: center; padding: .5rem 1rem; border-radius: 999px; font-size: .64rem; letter-spacing: .24em; color: #f3ead9; background: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.12); }
+        html[data-estilo="cristal"] #mainSite .hero-cine h1 em { background: linear-gradient(100deg, #f7e9cc 0%, var(--accent) 30%, #fff4dc 50%, var(--accent) 70%, #f7e9cc 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: lqShine 9s ease-in-out infinite; padding-right: .06em; }
+        @keyframes lqShine { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        html[data-estilo="cristal"] .hero-ctas { flex-direction: row; align-items: center; flex-wrap: wrap; gap: .8rem; }
+        html[data-estilo="cristal"] #mainSite .hero-cine .btn-light { background: rgba(255,255,255,.86) !important; color: #121212 !important; -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: inset 0 1px 0 #fff, inset 0 -2px 4px rgba(0,0,0,.08), 0 14px 34px -12px rgba(0,0,0,.6) !important; }
+        html[data-estilo="cristal"] #mainSite .hero-cine .btn-light:hover { background: #fff !important; }
+        html[data-estilo="cristal"] .link-line { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.5rem; font-size: .9rem; border-bottom: 0; }
+        html[data-estilo="cristal"] .xmas-greet { border-radius: 999px; border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1px rgba(227,200,143,.45); }
+
+        /* ---------- T\ed tulos con acabado met\e1 lico ---------- */
+        html[data-estilo="cristal"] #mainSite h2, html[data-estilo="cristal"] .cp-title { background: linear-gradient(180deg, #fffaf1 15%, rgba(var(--text-rgb, 239,233,223), .9) 55%, var(--accent, #cdb88f) 135%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+        html[data-estilo="cristal"] .cp-title { background-image: linear-gradient(180deg, #fffaf1 15%, var(--c-text) 55%, var(--c-accent) 135%); }
+        html[data-estilo="cristal"] #mainSite .section-label, html[data-estilo="cristal"] .cp-label { display: flex; width: -webkit-fit-content; width: fit-content; margin-left: auto; margin-right: auto; padding: .5rem 1.05rem; border-radius: 999px; font-size: .62rem; letter-spacing: .26em; background: rgba(255,255,255,.06); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,.26), inset 0 0 0 1px rgba(255,255,255,.1); }
+        html[data-estilo="cristal"] #mainSite .section-label::before, html[data-estilo="cristal"] #mainSite .section-label::after { display: none; }
+        html[data-estilo="cristal"] #mainSite .studio .section-label { margin-left: 0; }
+
+        /* ---------- Estudio ---------- */
+        html[data-estilo="cristal"] .studio-visual img { border-radius: 34px; box-shadow: 0 40px 90px -34px rgba(0,0,0,.85); }
+        html[data-estilo="cristal"] .studio-sign { border-radius: 24px; bottom: -1.4rem; padding: 1.3rem 1.7rem; }
+
+        /* ---------- Portafolio ---------- */
+        html[data-estilo="cristal"] #mainSite .port-filters { position: relative; display: flex; width: -webkit-fit-content; width: fit-content; max-width: 100%; margin: 1.7rem auto 0; padding: 5px; gap: 2px; border-radius: 999px; overflow-x: auto; scrollbar-width: none; background: rgba(255,255,255,.05); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.08), 0 16px 40px -22px rgba(0,0,0,.8); }
+        html[data-estilo="cristal"] #mainSite .port-filters::-webkit-scrollbar { display: none; }
+        html[data-estilo="cristal"] #mainSite .port-filter-btn { position: relative; z-index: 1; border: 0 !important; border-radius: 999px; padding: .55rem 1.15rem; min-height: 38px; text-transform: none; letter-spacing: .01em; font-size: .84rem; font-weight: 500; color: rgba(var(--text-rgb), .68); white-space: nowrap; transition: color .35s; }
+        html[data-estilo="cristal"] #mainSite .port-filter-btn:hover, html[data-estilo="cristal"] #mainSite .port-filter-btn.active { color: #fff; background: none; }
+        html[data-estilo="cristal"] #mainSite .port-filters:not(.has-seg) .port-filter-btn.active { background: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+        html[data-estilo="cristal"] .lq-seg { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: radial-gradient(120% 120% at 30% 0%, rgba(255,255,255,.26), rgba(255,255,255,.08) 60%), rgba(255,255,255,.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.12), 0 6px 16px -6px rgba(0,0,0,.55); transition: transform .6s cubic-bezier(.34,1.45,.64,1), width .6s cubic-bezier(.34,1.45,.64,1); pointer-events: none; }
+        html[data-estilo="cristal"] #mainSite .portfolio-item { border-radius: 22px; overflow: hidden; box-shadow: 0 22px 50px -26px rgba(0,0,0,.8); }
+        html[data-estilo="cristal"] #mainSite .portfolio-item::after { opacity: .55; }
+        html[data-estilo="cristal"] #mainSite .portfolio-item .il { padding: .4rem .85rem; border-radius: 999px; font-family: var(--fb); font-style: normal; font-size: .74rem; font-weight: 600; letter-spacing: .02em; left: .8rem; bottom: .8rem; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.12); }
+        html[data-estilo="cristal"] #mainSite .video-item { border-radius: 24px; overflow: hidden; border: 0; box-shadow: 0 24px 60px -28px rgba(0,0,0,.85); }
+
+        /* ---------- Promociones ---------- */
+        html[data-estilo="cristal"] .promo-card { border-radius: 30px; overflow: hidden; transition: transform .6s cubic-bezier(.34,1.4,.64,1); }
+        html[data-estilo="cristal"] .promo-card:hover { transform: translateY(-6px); }
+        html[data-estilo="cristal"] .promo-img { margin: 8px 8px 0; border-radius: 22px; }
+        html[data-estilo="cristal"] .promo-tag { top: 1.1rem; left: 1.1rem; border-radius: 999px; padding: .42rem .85rem; font-family: var(--fb); font-weight: 700; font-size: .58rem; letter-spacing: .16em; background: rgba(116,32,44,.6); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.12); }
+        html[data-estilo="cristal"] .promo-card.no-img .promo-tag { top: 1.2rem; left: 1.4rem; }
+        html[data-estilo="cristal"] .promo-tag::after { display: none; }
+        html[data-estilo="cristal"] .promo-card.no-img { padding-top: 3.4rem; }
+
+        /* ---------- Paquetes ---------- */
+        html[data-estilo="cristal"] #mainSite .services-grid { gap: 1.2rem; border: 0; }
+        html[data-estilo="cristal"] #mainSite .service-card, html[data-estilo="cristal"] #mainSite .service-card.featured:not(.badge-top), html[data-estilo="cristal"] #mainSite .service-card.badge-top { border-radius: 30px !important; padding: 2.6rem 2rem 2.2rem; transition: transform .6s cubic-bezier(.34,1.4,.64,1); }
+        html[data-estilo="cristal"] #mainSite .service-card:hover { transform: translateY(-6px); }
+        html[data-estilo="cristal"] #mainSite .service-card.badge-top { background: radial-gradient(120% 85% at var(--mx, 18%) var(--my, -12%), rgba(255,255,255,.18), rgba(255,255,255,0) 58%), linear-gradient(160deg, rgba(var(--acc-rgb), .2), rgba(var(--acc-rgb), .05) 50%, rgba(var(--acc-rgb), .12)), rgba(var(--lq-tint), .36) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(var(--acc-rgb), .22), inset 0 -18px 32px -24px rgba(var(--acc-rgb), .4), 0 34px 80px -30px rgba(var(--acc-rgb), .42), 0 2px 8px rgba(0,0,0,.16) !important; }
+        html[data-estilo="cristal"] #mainSite .service-card.badge-top::before { border: 0; border-radius: 999px; padding: .38rem .8rem; font-family: var(--fb); font-weight: 700; letter-spacing: .14em; background: rgba(var(--acc-rgb), .16); box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .45), inset 0 1px 0 rgba(255,255,255,.25); z-index: 4; }
+
+        /* ---------- Proceso, testimonios ---------- */
+        html[data-estilo="cristal"] .process { padding-top: 6rem; padding-bottom: 6rem; }
+        html[data-estilo="cristal"] .process-grid { gap: 1rem; }
+        html[data-estilo="cristal"] .process-step { padding: 1.9rem 1.6rem 1.7rem; border-radius: 28px; }
+        html[data-estilo="cristal"] #mainSite .testimonials-grid { gap: 1.2rem; }
+        html[data-estilo="cristal"] #mainSite .testimonial-card { border-radius: 28px; padding: 2.1rem 1.9rem 1.8rem; }
+
+        /* ---------- \bf Ya eres cliente? ---------- */
+        html[data-estilo="cristal"] .client-band-inner { border-radius: 34px; padding: 2.4rem 2.6rem; }
+        html[data-estilo="cristal"] .client-band-form input { border: 0; border-radius: 999px; color: #fff; background: rgba(255,255,255,.06); box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.12); padding: .95rem 1.35rem; }
+        html[data-estilo="cristal"] .client-band-form input:focus { box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(var(--acc-rgb), .7), 0 0 0 4px rgba(var(--acc-rgb), .16); }
+
+        /* ---------- Contacto ---------- */
+        html[data-estilo="cristal"] #mainSite .contact-form { padding: 2.1rem 2rem 2rem; border-radius: 32px; align-self: start; }
+        html[data-estilo="cristal"] #mainSite .contact-form input, html[data-estilo="cristal"] #mainSite .contact-form textarea, html[data-estilo="cristal"] #mainSite .contact-form select { border: 0 !important; border-radius: 16px; padding: .95rem 1.15rem; margin-bottom: .8rem; background: rgba(255,255,255,.05); box-shadow: inset 0 1px 3px rgba(0,0,0,.32), inset 0 0 0 1px rgba(255,255,255,.1); }
+        html[data-estilo="cristal"] #mainSite .contact-form input:focus, html[data-estilo="cristal"] #mainSite .contact-form textarea:focus, html[data-estilo="cristal"] #mainSite .contact-form select:focus { box-shadow: inset 0 1px 3px rgba(0,0,0,.32), inset 0 0 0 1px rgba(var(--acc-rgb), .7), 0 0 0 4px rgba(var(--acc-rgb), .15); }
+        html[data-estilo="cristal"] #mainSite .contact-detail .icon { border: 0; background: rgba(255,255,255,.07); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.1); }
+        html[data-estilo="cristal"] #mainSite .map-container { border-radius: 26px; border: 0; box-shadow: 0 26px 60px -28px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.08); }
+
+        /* ---------- Pie, WhatsApp, franja navide\f1 a ---------- */
+        html[data-estilo="cristal"] #mainSite .footer { border-top: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+        html[data-estilo="cristal"] .wa-float { background: radial-gradient(120% 120% at 30% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 55%), rgba(37,211,102,.8); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 0 1px rgba(255,255,255,.2), 0 16px 34px -12px rgba(37,211,102,.65); }
+        html[data-estilo="cristal"] .xmas-bar { background: rgba(84,20,30,.66); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 -1px 0 rgba(255,255,255,.08); }
+
+        /* ---------- Acceso a clientes (ventana) ---------- */
+        html[data-estilo="cristal"] #loginModal { background: rgba(4,6,10,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+        html[data-estilo="cristal"] #loginModal .modal { border-radius: 34px; color: #f3ede3; --lq-tint: 18,20,26; }
+        html[data-estilo="cristal"] #loginModal .modal p { color: rgba(243,237,227,.7); }
+        html[data-estilo="cristal"] #loginModal .modal h3 { color: #fff; }
+        html[data-estilo="cristal"] #loginModal .modal-x { color: #f3ede3; }
+        html[data-estilo="cristal"] #loginModal input { border: 0; color: #fff; background: rgba(255,255,255,.07); box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.14); }
+        html[data-estilo="cristal"] #loginModal input:focus { background: rgba(255,255,255,.1); box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(205,184,143,.75), 0 0 0 4px rgba(205,184,143,.16); }
+
+        /* ---------- \c1 rea de clientes ---------- */
+        html[data-estilo="cristal"] .cp-hdr { background: transparent !important; border-bottom: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: calc(.6rem + var(--safe-top)) .8rem .5rem; }
+        html[data-estilo="cristal"] .cp-hdr-in { border-radius: 999px; padding: .45rem .6rem; max-width: min(1180px, 100%); }
+        html[data-estilo="cristal"] .cp-back { font-size: .8rem !important; padding: .5rem 1rem !important; min-height: 40px; }
+        html[data-estilo="cristal"] .cp-mono { height: 34px; }
+        html[data-estilo="cristal"] .cpw-scroll { padding: .85rem 1.4rem; font-size: .84rem; border-bottom: 0 !important; }
+        html[data-estilo="cristal"] .cpw-scroll::after { display: none !important; }
+        html[data-estilo="cristal"] .access-card { border-radius: 30px !important; overflow: hidden; }
+        html[data-estilo="cristal"] .exp-card { border-radius: 22px !important; }
+        html[data-estilo="cristal"] .cp .cine-btn { border-radius: 999px; }
+        html[data-estilo="cristal"] .cp .cine-btn-main { background: rgba(255,255,255,.9) !important; color: #111 !important; box-shadow: inset 0 1px 0 #fff, 0 14px 34px -12px rgba(0,0,0,.6) !important; }
+        html[data-estilo="cristal"] .cine-badge { border-radius: 999px; padding: .25rem .6rem; }
+        html[data-estilo="cristal"] .cine-thumb { border-radius: 16px; overflow: hidden; }
+
+        /* ---------- Celular ---------- */
+        @media (max-width: 768px) {
+            html[data-estilo="cristal"] .nav-inner { margin-top: 8px; max-width: calc(100% - 16px); height: 56px; padding: 0 .3rem 0 .9rem; }
+            html[data-estilo="cristal"] .nav.scrolled .nav-inner { max-width: calc(100% - 16px); height: 52px; }
+            html[data-estilo="cristal"] .nav-logo .wm-mono, html[data-estilo="cristal"] .nav.scrolled .nav-logo .wm-mono { height: 34px; }
+            html[data-estilo="cristal"] .nav-logo .wm-txt { height: 18px; }
+            html[data-estilo="cristal"] .nav-links { top: 8px !important; bottom: 8px; height: auto !important; right: -110%; border-radius: 30px; background: rgba(var(--bg-rgb), .62) !important; -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1px rgba(255,255,255,.08), -20px 0 60px rgba(0,0,0,.5) !important; }
+            html[data-estilo="cristal"] .nav-links.active { right: 8px; }
+            html[data-estilo="cristal"] .nav-links a:not(.nav-cta) { border-radius: 14px; font-size: 1rem; }
+            html[data-estilo="cristal"] .nav-cta { margin-left: 0; }
+            html[data-estilo="cristal"] .hero-ctas { width: 100%; }
+            html[data-estilo="cristal"] .hero-ctas .btn, html[data-estilo="cristal"] .hero-ctas .link-line { flex: 1 1 auto; justify-content: center; }
+            html[data-estilo="cristal"] .nav-inner::before, html[data-estilo="cristal"] .studio-sign, html[data-estilo="cristal"] .promo-card, html[data-estilo="cristal"] #mainSite .service-card, html[data-estilo="cristal"] #mainSite .service-card.featured:not(.badge-top), html[data-estilo="cristal"] .process-step, html[data-estilo="cristal"] #mainSite .testimonial-card, html[data-estilo="cristal"] .client-band-inner, html[data-estilo="cristal"] #mainSite .contact-form, html[data-estilo="cristal"] #loginModal .modal, html[data-estilo="cristal"] .cp-hdr-in, html[data-estilo="cristal"] .access-card, html[data-estilo="cristal"] .exp-card { -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+            html[data-estilo="cristal"] #mainSite .service-card, html[data-estilo="cristal"] #mainSite .service-card.featured:not(.badge-top), html[data-estilo="cristal"] #mainSite .service-card.badge-top { padding: 2.2rem 1.5rem 1.9rem; border-radius: 26px !important; }
+            html[data-estilo="cristal"] .client-band-inner { padding: 1.9rem 1.4rem; border-radius: 28px; }
+            html[data-estilo="cristal"] #mainSite .contact-form { padding: 1.5rem 1.2rem 1.3rem; border-radius: 26px; }
+            html[data-estilo="cristal"] .process-step { padding: 1.5rem 1.3rem; border-radius: 24px; }
+            html[data-estilo="cristal"] .cp-hdr { padding: calc(.45rem + var(--safe-top)) .5rem .4rem; }
+            html[data-estilo="cristal"] .hero-kicker { border-radius: 16px; line-height: 1.7; padding: .45rem .9rem; }
+            html[data-estilo="cristal"] .client-band-form .btn { flex: 1 1 100%; justify-content: center; }
+        }
+
+        /* Sin transparencias (accesibilidad o navegadores sin desenfoque) */
+        @media (prefers-reduced-transparency: reduce) {
+            html[data-estilo="cristal"] .nav-inner::before, html[data-estilo="cristal"] .studio-sign, html[data-estilo="cristal"] .promo-card, html[data-estilo="cristal"] #mainSite .service-card, html[data-estilo="cristal"] #mainSite .service-card.featured:not(.badge-top), html[data-estilo="cristal"] .process-step, html[data-estilo="cristal"] #mainSite .testimonial-card, html[data-estilo="cristal"] .client-band-inner, html[data-estilo="cristal"] #mainSite .contact-form, html[data-estilo="cristal"] #loginModal .modal, html[data-estilo="cristal"] .cp-hdr-in, html[data-estilo="cristal"] .access-card, html[data-estilo="cristal"] .exp-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(var(--lq-tint, 13,17,23), .94) !important; }
+        }
+        @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+            html[data-estilo="cristal"] .nav-inner::before, html[data-estilo="cristal"] .studio-sign, html[data-estilo="cristal"] .promo-card, html[data-estilo="cristal"] #mainSite .service-card, html[data-estilo="cristal"] #mainSite .service-card.featured:not(.badge-top), html[data-estilo="cristal"] .process-step, html[data-estilo="cristal"] #mainSite .testimonial-card, html[data-estilo="cristal"] .client-band-inner, html[data-estilo="cristal"] #mainSite .contact-form, html[data-estilo="cristal"] #loginModal .modal, html[data-estilo="cristal"] .cp-hdr-in, html[data-estilo="cristal"] .access-card, html[data-estilo="cristal"] .exp-card { background: rgba(var(--lq-tint, 13,17,23), .9) !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html[data-estilo="cristal"] #lqAmbient i, html[data-estilo="cristal"] #mainSite .hero-cine h1 em { animation: none; }
+            html[data-estilo="cristal"] .lq-seg { transition: none; }
+        }
+
+        /* El \ed cono de bienvenida va en su propio rengl\f3 n (no se empalma con "Felices fiestas") */
+        .cp .cpw-mono { display: block; }
+        /* Las fotos de portada se funden con la luz de fondo, sin l\ed nea de corte */
+        html[data-estilo="cristal"] #mainSite .hero.hero-cine, html[data-estilo="cristal"] .cpw, html[data-estilo="cristal"] .cine-hero { background: transparent !important; }
+        html[data-estilo="cristal"] #mainSite .hero.hero-cine, html[data-estilo="cristal"] .cpw, html[data-estilo="cristal"] .cine-hero { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 76px), transparent 100%); mask-image: linear-gradient(180deg, #000 calc(100% - 76px), transparent 100%); }
+        html[data-estilo="cristal"] .cpw-in { padding-bottom: 5rem; }
+        html[data-estilo="cristal"] .cine-in { padding-bottom: 5.2rem; }
+        html[data-estilo="cristal"] .cp-hdr { background: linear-gradient(180deg, rgba(var(--c-bg-rgb), .85) 0%, rgba(var(--c-bg-rgb), .4) 65%, rgba(var(--c-bg-rgb), 0) 100%) !important; }
+
+        /* Vista de la galer\ed a de fotos */
+        html[data-estilo="cristal"] .btn-regresar-fijo { border-radius: 999px !important; background: radial-gradient(120% 120% at 30% 0%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%), rgba(var(--c-bg-rgb), .42) !important; border: 0 !important; color: #f6f1e8 !important; -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14), 0 10px 26px -14px rgba(0,0,0,.7) !important; }
+        html[data-estilo="cristal"] .px-scroll-btn { border-radius: 999px !important; text-transform: none; letter-spacing: .01em; font-size: .8rem !important; padding: .55rem 1.05rem; background: radial-gradient(120% 120% at 30% 0%, rgba(255,255,255,.2), rgba(255,255,255,0) 60%), rgba(255,255,255,.07) !important; border: 0 !important; color: #f6f1e8 !important; -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14), 0 10px 26px -14px rgba(0,0,0,.7) !important; }
+        html[data-estilo="cristal"] .px-scroll-btn.accent-pill, html[data-estilo="cristal"] .cp .gal-btn.active, html[data-estilo="cristal"] .fab-print { background: radial-gradient(120% 130% at 30% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 55%), var(--c-accent) !important; color: #17120b !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 4px rgba(0,0,0,.18), 0 12px 30px -12px rgba(0,0,0,.6) !important; }
+        html[data-estilo="cristal"] .px-nav-wrapper { background: rgba(var(--c-bg-rgb), .58) !important; -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border-bottom: 0 !important; box-shadow: inset 0 -1px 0 rgba(255,255,255,.08), 0 12px 30px -22px rgba(0,0,0,.85); }
+        html[data-estilo="cristal"] .cp .gal-btn { border-radius: 999px !important; }
+        html[data-estilo="cristal"] .cp .gal-btn:not(.active) { background: rgba(255,255,255,.07) !important; border: 0 !important; color: #f6f1e8 !important; -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14), 0 10px 26px -14px rgba(0,0,0,.7) !important; }
+        html[data-estilo="cristal"] .cp .gal-btn, html[data-estilo="cristal"] .px-scroll-btn, html[data-estilo="cristal"] .fab-print, html[data-estilo="cristal"] .btn-regresar-fijo { transition: transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .35s, filter .3s !important; }
+        html[data-estilo="cristal"] .cp .gal-btn:active, html[data-estilo="cristal"] .px-scroll-btn:active, html[data-estilo="cristal"] .fab-print:active, html[data-estilo="cristal"] .btn-regresar-fijo:active { transform: scale(.96); }
+        /* Panel: selector del estilo de la p\e1 gina */
+        .est-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: .3rem 0 .5rem; }
+        .est-card { position: relative; display: flex; flex-direction: column; gap: .55rem; padding: .55rem; border-radius: 14px; border: 1.5px solid #e4e1dc; background: #fff; cursor: pointer; text-align: left; font-family: inherit; color: inherit; transition: border-color .2s, box-shadow .2s; }
+        .est-card:hover { border-color: #cdb88f; }
+        .est-card.on { border-color: #b8935a; box-shadow: 0 0 0 3px rgba(184,147,90,.18); }
+        .est-check { position: absolute; top: .95rem; right: .95rem; width: 22px; height: 22px; border-radius: 50%; background: #b8935a; color: #fff; font-size: .75rem; display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: .25s; }
+        .est-card.on .est-check { opacity: 1; transform: none; }
+        .est-shot { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 9px; overflow: hidden; }
+        .est-shot .est-nav, .est-shot .est-h, .est-shot .est-row { position: absolute; display: block; }
+        .est-label b { display: block; font-size: .86rem; color: #1a1a1a; }
+        .est-label small { display: block; font-size: .72rem; color: #777; line-height: 1.35; margin-top: .1rem; }
+        .est-cine { background: linear-gradient(180deg, #1a2230, #0d1117); }
+        .est-cine .est-nav { left: 0; right: 0; top: 0; height: 12%; border-bottom: 1px solid rgba(205,184,143,.35); }
+        .est-cine .est-h { left: 10%; top: 32%; width: 50%; height: 7%; background: rgba(239,233,223,.85); }
+        .est-cine .est-h2 { top: 44%; width: 34%; background: #cdb88f; }
+        .est-cine .est-row { left: 10%; right: 10%; bottom: 10%; height: 24%; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(205,184,143,.35); border-bottom: 1px solid rgba(205,184,143,.35); }
+        .est-cine .est-row i { border-left: 1px solid rgba(205,184,143,.3); }
+        .est-cine .est-row i:first-child { border-left: 0; }
+        .est-glass { background: radial-gradient(60% 70% at 12% 8%, rgba(205,184,143,.8), transparent 70%), radial-gradient(60% 75% at 92% 62%, rgba(58,92,168,.85), transparent 70%), radial-gradient(50% 60% at 40% 112%, rgba(128,86,140,.7), transparent 70%), #0b0f16; }
+        .est-glass .est-nav { left: 7%; right: 7%; top: 7%; height: 11%; border-radius: 99px; background: rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+        .est-glass .est-h { left: 10%; top: 32%; width: 50%; height: 7%; border-radius: 99px; background: rgba(255,255,255,.92); }
+        .est-glass .est-h2 { top: 44%; width: 34%; background: linear-gradient(90deg, #f7e9cc, #cdb88f); }
+        .est-glass .est-row { left: 7%; right: 7%; bottom: 9%; height: 27%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
+        .est-glass .est-row i { border-radius: 8px; background: rgba(255,255,255,.15); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+        .map-warn { background: #fff7e6; border: 1px solid #f5c26b; color: #7a4f00 !important; border-radius: 8px; padding: .6rem .8rem; margin: 0 0 .6rem !important; }
     </style>
 </head>
 <body>
@@ -10955,6 +11219,229 @@
             h.style.cssText = 'margin:-.4rem 0 1rem';
             h.textContent = 'Tu logotipo ya est\u00e1 integrado en la p\u00e1gina y toma el color de la paleta autom\u00e1ticamente. Este campo ya no es necesario.';
             li.parentNode.parentNode.insertBefore(h, li.parentNode.nextSibling);
+        };
+
+        // =========================================================================
+        // VERSI\u00d3N 6.2:
+        // 1. La ubicaci\u00f3n de Google Maps ya no se borra al guardar el panel
+        //    (el c\u00f3digo <iframe> tiene comillas y el campo se cortaba en "<iframe src=")
+        // 2. Estilo opcional "Cristal l\u00edquido": Panel > General > Estilo de la p\u00e1gina
+        //    (tambi\u00e9n se puede ver sin cambiarlo agregando ?estilo=cristal a la direcci\u00f3n)
+        // =========================================================================
+
+        // ---------- 1. Ubicaci\u00f3n ----------
+        // Escapar tambi\u00e9n las comillas para que los valores dentro de value="..." no se corten
+        esc = function(s) {
+            if (s === undefined || s === null) return '';
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        };
+
+        function isBrokenMapValue(v) {
+            v = String(v || '');
+            if (/%3Ciframe/i.test(v)) return true;
+            return /<iframe/i.test(v) && !/src\s*=\s*["'][^"']+["']/i.test(v);
+        }
+
+        function normalizeMapInput(v) {
+            v = String(v || '').trim();
+            if (/<iframe/i.test(v)) {
+                var m = v.match(/src\s*=\s*["']([^"']+)["']/i);
+                return m ? m[1].trim() : '';
+            }
+            return v;
+        }
+
+        var _origGetValidMapEmbedV62 = getValidMapEmbed;
+        getValidMapEmbed = function(raw, address) {
+            if (isBrokenMapValue(raw)) raw = '';
+            return _origGetValidMapEmbedV62(raw, address);
+        };
+
+        var _origGetDirectMapsLinkV62 = getDirectMapsLink;
+        getDirectMapsLink = function(raw, address) {
+            var s = (typeof D !== 'undefined' && D && D.settings) || {};
+            var typed = normalizeMapInput(s.mapRawInput);
+            // Un enlace normal de Google Maps (incluso los cortos maps.app.goo.gl) es el mejor destino para "C\u00f3mo llegar"
+            if (typed && !isBrokenMapValue(typed) && /^https?:\/\//i.test(typed) && !/\/maps\/embed|output=embed/i.test(typed)) {
+                return _origGetDirectMapsLinkV62(typed, address);
+            }
+            var v = isBrokenMapValue(raw) ? '' : String(raw || '');
+            if (!extractExactCoordsFromText(v)) {
+                // Mapas insertados (/maps/embed?pb=...!2dLNG!3dLAT...)
+                var m = v.match(/!2d(-?\d+\.\d+)!3d(-?\d+\.\d+)/);
+                if (m) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m[2] + ',' + m[1]);
+            }
+            return _origGetDirectMapsLinkV62(v, address);
+        };
+
+        // ---------- 2. Estilo "Cristal l\u00edquido" ----------
+        var ESTILO_URL = (function() {
+            try {
+                var v = new URLSearchParams(window.location.search).get('estilo');
+                return (v === 'cristal' || v === 'cine') ? v : '';
+            } catch (e) { return ''; }
+        })();
+
+        function savedEstilo() {
+            return ESTILO_URL || ((typeof D !== 'undefined' && D && D.settings && D.settings.estilo) || 'cine');
+        }
+
+        function isCristal() { return document.documentElement.getAttribute('data-estilo') === 'cristal'; }
+
+        function applyEstilo(k) {
+            var v = k === 'cristal' ? 'cristal' : 'cine';
+            document.documentElement.setAttribute('data-estilo', v);
+            if (v === 'cristal' && !document.getElementById('lqAmbient') && document.body) {
+                var a = document.createElement('div');
+                a.id = 'lqAmbient';
+                a.setAttribute('aria-hidden', 'true');
+                a.innerHTML = '<i></i><i></i><i></i><b></b>';
+                document.body.insertBefore(a, document.body.firstChild);
+            }
+            lqSegUpdate(true);
+        }
+
+        // Indicador de cristal que se desliza entre los filtros del portafolio
+        function lqSegUpdate(instant) {
+            var box = document.getElementById('portFilters');
+            if (!box) return;
+            var ind = box.querySelector('.lq-seg');
+            if (!isCristal()) {
+                if (ind) ind.parentNode.removeChild(ind);
+                box.classList.remove('has-seg');
+                return;
+            }
+            var act = box.querySelector('.port-filter-btn.active');
+            if (!act || !act.offsetWidth) return;
+            var fresh = false;
+            if (!ind) {
+                ind = document.createElement('span');
+                ind.className = 'lq-seg';
+                ind.setAttribute('aria-hidden', 'true');
+                box.insertBefore(ind, box.firstChild);
+                fresh = true;
+            }
+            box.classList.add('has-seg');
+            if (fresh || instant) ind.style.transition = 'none';
+            ind.style.width = act.offsetWidth + 'px';
+            ind.style.transform = 'translateX(' + act.offsetLeft + 'px)';
+            if (fresh || instant) { void ind.offsetWidth; ind.style.transition = ''; }
+        }
+
+        if (typeof filterPortfolio === 'function') {
+            var _origFilterPortfolioV62 = filterPortfolio;
+            filterPortfolio = function() {
+                var r = _origFilterPortfolioV62.apply(this, arguments);
+                lqSegUpdate();
+                return r;
+            };
+        }
+
+        var _lqResizeT = null;
+        window.addEventListener('resize', function() {
+            clearTimeout(_lqResizeT);
+            _lqResizeT = setTimeout(function() { lqSegUpdate(true); }, 150);
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { lqSegUpdate(true); });
+
+        // Brillo que sigue al cursor sobre el cristal (solo con mouse)
+        var LQ_SHEEN = '.nav-inner, .service-card, .promo-card, .process-step, .testimonial-card, .client-band-inner, .contact-form, .access-card, .studio-sign, .cp-hdr-in, .btn, .promo-btn, .link-line, .cine-btn, .cp-back, .modal';
+        document.addEventListener('pointermove', function(e) {
+            if (e.pointerType !== 'mouse' || !isCristal() || !e.target || !e.target.closest) return;
+            var el = e.target.closest(LQ_SHEEN);
+            if (!el) return;
+            var r = el.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+            el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+        }, { passive: true });
+
+        var _origRenderPublicV62 = renderPublic;
+        renderPublic = function() {
+            var r = _origRenderPublicV62.apply(this, arguments);
+            applyEstilo(savedEstilo());
+            return r;
+        };
+
+        // Panel > General: selector visual del estilo + aviso si la ubicaci\u00f3n se hab\u00eda da\u00f1ado
+        function selectEstilo(v) {
+            v = v === 'cristal' ? 'cristal' : 'cine';
+            var h = document.getElementById('se_estilo');
+            if (h) h.value = v;
+            document.querySelectorAll('.est-card').forEach(function(c) {
+                var on = c.getAttribute('data-estilo') === v;
+                c.classList.toggle('on', on);
+                c.setAttribute('aria-checked', on ? 'true' : 'false');
+            });
+            applyEstilo(v);
+        }
+
+        var _origRenderAdmSettingsV62 = renderAdmSettings;
+        renderAdmSettings = function(body) {
+            _origRenderAdmSettingsV62(body);
+            var s = D.settings || {};
+
+            var mi = document.getElementById('se_map');
+            if (mi) {
+                var warn = '';
+                if (isBrokenMapValue(s.mapRawInput) || isBrokenMapValue(mi.value)) {
+                    mi.value = '';
+                    warn = '\u26a0\ufe0f Tu ubicaci\u00f3n anterior se da\u00f1\u00f3 al guardar por un error que ya qued\u00f3 corregido. Vuelve a pegarla aqu\u00ed (coordenadas, link de Google Maps o el c\u00f3digo &lt;iframe&gt;) y toca <b>Guardar cambios</b>.';
+                } else if (/goo\.gl|maps\.app/i.test(mi.value)) {
+                    warn = 'Los enlaces cortos (maps.app.goo.gl) s\u00ed sirven para el bot\u00f3n "C\u00f3mo llegar", pero con ellos el mapa no puede marcar el punto exacto. Para el pin exacto pega las <b>coordenadas</b>.';
+                }
+                if (warn) {
+                    var w = document.createElement('p');
+                    w.className = 'adm-hint map-warn';
+                    w.innerHTML = warn;
+                    var row = mi.parentNode;
+                    row.parentNode.insertBefore(w, row);
+                    if (typeof updateAdminMapPreview === 'function') updateAdminMapPreview();
+                }
+            }
+
+            var pal = document.getElementById('se_paleta');
+            if (pal && pal.parentNode) {
+                var cur = (D.settings && D.settings.estilo) === 'cristal' ? 'cristal' : 'cine';
+                var wrap = document.createElement('div');
+                wrap.className = 'est-box';
+                wrap.innerHTML =
+                    '<label class="af-l">Estilo de la p\u00e1gina</label>' +
+                    '<input type="hidden" id="se_estilo" value="' + cur + '">' +
+                    '<div class="est-cards" role="radiogroup" aria-label="Estilo de la p\u00e1gina">' +
+                        '<button type="button" class="est-card" data-estilo="cine" role="radio" onclick="selectEstilo(\'cine\')">' +
+                            '<span class="est-shot est-cine"><span class="est-nav"></span><span class="est-h"></span><span class="est-h est-h2"></span><span class="est-row"><i></i><i></i><i></i></span></span>' +
+                            '<span class="est-label"><b>Cinematogr\u00e1fico</b><small>Oscuro, l\u00edneas finas y esquinas rectas</small></span><span class="est-check" aria-hidden="true">\u2713</span></button>' +
+                        '<button type="button" class="est-card" data-estilo="cristal" role="radio" onclick="selectEstilo(\'cristal\')">' +
+                            '<span class="est-shot est-glass"><span class="est-nav"></span><span class="est-h"></span><span class="est-h est-h2"></span><span class="est-row"><i></i><i></i><i></i></span></span>' +
+                            '<span class="est-label"><b>Cristal l\u00edquido</b><small>Paneles de vidrio, brillos y formas redondeadas</small></span><span class="est-check" aria-hidden="true">\u2713</span></button>' +
+                    '</div>' +
+                    '<p class="adm-hint" style="margin:.2rem 0 .9rem">Al tocar un estilo se aplica en la p\u00e1gina de fondo para que lo veas. Se queda para todos al tocar <b>Guardar cambios</b>. Para verlo sin cambiarlo a tus clientes, abre tu p\u00e1gina agregando <b>?estilo=cristal</b> al final de la direcci\u00f3n.</p>';
+                pal.parentNode.parentNode.insertBefore(wrap, pal.parentNode.nextSibling);
+                selectEstilo(cur);
+            }
+        };
+
+        var _origSaveSettingsV62 = saveSettings;
+        saveSettings = function() {
+            var mi = document.getElementById('se_map');
+            if (mi) {
+                var n = normalizeMapInput(mi.value);
+                if (isBrokenMapValue(n)) n = '';
+                mi.value = n;
+            }
+            var es = document.getElementById('se_estilo');
+            if (es && D && D.settings) D.settings.estilo = es.value === 'cristal' ? 'cristal' : 'cine';
+            var r = _origSaveSettingsV62.apply(this, arguments);
+            document.querySelectorAll('.map-warn').forEach(function(w) { w.parentNode.removeChild(w); });
+            return r;
+        };
+
+        var _origCloseAdmV62 = closeAdm;
+        closeAdm = function() {
+            var r = _origCloseAdmV62.apply(this, arguments);
+            applyEstilo(savedEstilo());
+            return r;
         };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
