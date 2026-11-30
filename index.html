@@ -1310,6 +1310,96 @@
             .ps-label small { display: none; }
             .cpk-main { grid-template-columns: minmax(0, 1fr); }
         }
+
+        /* =====================================================================
+           VERSIÓN 5.9 · Animaciones del área de clientes
+           (solo si el dispositivo no pide "reducir movimiento"; clase .cp-anim)
+           ===================================================================== */
+        @keyframes cpFade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes cpRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+        @keyframes cpBlurIn { from { opacity: 0; filter: blur(10px); transform: translateY(18px) scale(.98); } to { opacity: 1; filter: blur(0); transform: none; } }
+        @keyframes cpTrack { from { opacity: 0; letter-spacing: .7em; } to { opacity: 1; } }
+        @keyframes cpMono { 0% { opacity: 0; transform: scale(.6) rotate(-25deg); } 60% { opacity: 1; transform: scale(1.06) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+        @keyframes cpRing { from { box-shadow: 0 0 0 0 rgba(var(--c-acc-rgb, 205,184,143),.55); } to { box-shadow: 0 0 0 18px rgba(var(--c-acc-rgb, 205,184,143),0); } }
+        @keyframes cpKenBurns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-1.2%, -1%); } }
+        @keyframes cpExpFill { from { width: 0; } }
+        @keyframes cpHeartPop { 0% { transform: scale(1); } 35% { transform: scale(1.45); } 60% { transform: scale(.9); } 100% { transform: scale(1); } }
+        @keyframes cpHeartRing { from { opacity: .7; transform: scale(.6); } to { opacity: 0; transform: scale(2.2); } }
+        @keyframes cpLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+        /* Cambio entre secciones (solo opacidad para no mover botones fijos) */
+        .cp-anim .cp-enter { animation: cpFade .55s ease both; }
+
+        /* Bienvenida clásica: entrada escalonada */
+        .cp-anim .cpw-in { animation: none; }
+        .cp-anim .cpw-in > * { animation: cpRise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+        .cp-anim .cpw-in > .cpw-mono { animation: cpMono 1s cubic-bezier(.2,.7,.2,1) .15s backwards, cpRing 1.6s ease-out 1.1s 1; }
+        .cp-anim .cpw-in > .xmas-greet { animation-delay: .35s; }
+        .cp-anim .cpw-in > .cpw-kicker { animation: cpTrack 1.2s cubic-bezier(.2,.7,.2,1) .45s backwards; }
+        .cp-anim .cpw-in > .cpw-name { animation: cpBlurIn 1.2s cubic-bezier(.2,.7,.2,1) .6s backwards; }
+        .cp-anim .cpw-in > .cpw-meta { animation-delay: .9s; }
+        .cp-anim .cpw-in > .cpw-scroll { animation-delay: 1.1s; }
+        .cp-anim .cpw-bg.in { animation: cpKenBurns 26s ease-in-out 1.4s infinite alternate; }
+        .cp-anim .cpw-scroll::after { content: ''; display: block; height: 1px; background: var(--c-accent); transform-origin: left; animation: cpLine 1s ease 1.6s backwards; margin-top: -1px; }
+
+        /* Tarjetas: aparecen una tras otra y se acercan al pasar el mouse */
+        .cp-anim .access-card { opacity: 0; translate: 0 32px; transition: opacity .8s ease, translate .9s cubic-bezier(.2,.7,.2,1), transform .35s ease, border-color .3s, box-shadow .35s; transition-delay: var(--d, 0s), var(--d, 0s), 0s, 0s, 0s; }
+        .cp-anim .access-card.in { opacity: 1; translate: 0 0; }
+        .ac-media { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+        .access-card:hover .ac-media { transform: scale(1.06); }
+        .ac-media::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+        .access-card:hover .ac-media::before { transform: translateX(120%); transition: transform 1s ease; }
+        .ac-badge { transition: background .3s, transform .35s, border-color .3s; }
+        .access-card:hover .ac-badge { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); transform: scale(1.08); }
+        .access-card .btn { transition: transform .3s, background .3s, box-shadow .3s; }
+        .access-card:hover .btn-accent { box-shadow: 0 8px 22px rgba(0,0,0,.35); transform: translateY(-1px); }
+        .cp-anim .exp-bar-fill { animation: cpExpFill 1.4s cubic-bezier(.2,.7,.2,1) .4s backwards; }
+        .cp-anim .cp-label, .cp-anim .cp-title, .cp-anim .cp-desc, .cp-anim #accessCardsContainer .xmas-sprig { opacity: 0; translate: 0 18px; transition: opacity .8s ease, translate .9s cubic-bezier(.2,.7,.2,1); }
+        .cp-anim .cp-title { transition-delay: .1s; } .cp-anim .cp-desc { transition-delay: .2s; }
+        .cp-anim #accessCardsContainer.in .cp-label, .cp-anim #accessCardsContainer.in .cp-title, .cp-anim #accessCardsContainer.in .cp-desc, .cp-anim #accessCardsContainer.in .xmas-sprig { opacity: 1; translate: 0 0; }
+
+        /* Portada Cine */
+        .cp-anim .cine-in { animation: none; }
+        .cp-anim .cine-in > * { animation: cpRise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+        .cp-anim .cine-in > .cine-kicker { animation: cpTrack 1.1s cubic-bezier(.2,.7,.2,1) .25s backwards; }
+        .cp-anim .cine-in > .cine-title { animation: cpBlurIn 1.2s cubic-bezier(.2,.7,.2,1) .4s backwards; }
+        .cp-anim .cine-in > .cine-meta { animation-delay: .7s; }
+        .cp-anim .cine-in > .cine-desc { animation-delay: .85s; }
+        .cp-anim .cine-in > .cine-btns { animation-delay: 1s; }
+        .cp-anim .cine-bg.in { animation: cpKenBurns 28s ease-in-out 1.4s infinite alternate; }
+        .cp-anim .cine-row h2 { opacity: 0; translate: -16px 0; transition: opacity .7s ease, translate .8s cubic-bezier(.2,.7,.2,1); }
+        .cp-anim .cine-row .cine-card { opacity: 0; translate: 40px 0; transition: opacity .7s ease, translate .9s cubic-bezier(.2,.7,.2,1); }
+        .cp-anim .cine-row.in h2, .cp-anim .cine-row.in .cine-card { opacity: 1; translate: 0 0; }
+        .cp-anim .cine-row.in .cine-card:nth-child(2) { transition-delay: .08s; } .cp-anim .cine-row.in .cine-card:nth-child(3) { transition-delay: .16s; }
+        .cp-anim .cine-row.in .cine-card:nth-child(4) { transition-delay: .24s; } .cp-anim .cine-row.in .cine-card:nth-child(5) { transition-delay: .32s; }
+        .cp-anim .cine-row.in .cine-card:nth-child(6) { transition-delay: .4s; } .cp-anim .cine-row.in .cine-card:nth-child(n+7) { transition-delay: .48s; }
+        .cine-play { transition: transform .35s cubic-bezier(.2,.7,.2,1), background .3s, border-color .3s; }
+        .cine-card:hover .cine-play { transform: scale(1.18); background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
+        .cine-btn svg { transition: transform .3s; }
+        .cine-btn:hover svg { transform: scale(1.15); }
+        .cine-btn-main:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+
+        /* Galería de fotos */
+        .cp-anim .px-title-container > * { animation: cpRise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+        .cp-anim .px-title-container > .xmas-greet { animation-delay: .1s; }
+        .cp-anim .px-title-container > h1 { animation: cpBlurIn 1.1s cubic-bezier(.2,.7,.2,1) .2s backwards; }
+        .cp-anim .px-title-container > p { animation: cpTrack 1.1s ease .45s backwards; }
+        .cp-anim .px-title-container > .px-cover-actions { animation-delay: .65s; }
+        .cp-anim .pc { opacity: 0; translate: 0 22px; transition: opacity .7s ease, translate .8s cubic-bezier(.2,.7,.2,1), box-shadow .3s; transition-delay: var(--d, 0s); }
+        .cp-anim .pc.in { opacity: 1; translate: 0 0; }
+        .pc:hover { box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+        .favb.pop svg, .favb.pop { animation: cpHeartPop .5s cubic-bezier(.2,.7,.2,1); }
+        .favb.pop::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #ff6b81; animation: cpHeartRing .6s ease-out forwards; pointer-events: none; }
+
+        /* Video y visor de fotos */
+        .cp-anim .vid-swap { animation: cpFade .5s ease both; }
+        .cp-anim .vid-title { animation: cpRise .7s cubic-bezier(.2,.7,.2,1) backwards; }
+        .lb.active .lb-stage { animation: cpFade .35s ease; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cp-anim *, .cp-anim *::before, .cp-anim *::after { animation: none !important; transition: none !important; }
+            .cp-anim .access-card, .cp-anim .pc, .cp-anim .cine-card, .cp-anim .cine-row h2 { opacity: 1 !important; translate: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -10462,6 +10552,129 @@
                 if (n !== lastCount) { lastCount = n; renderCoverThumbs(); refreshCoverPicker(); }
                 if (el.value !== lastCover) { lastCover = el.value; refreshCoverPicker(); }
             }, 700);
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.9: Animaciones del área de clientes
+        // - Entradas escalonadas, Ken Burns en portadas, parallax suave al bajar
+        // - Tarjetas, filas y fotos aparecen al llegar a la pantalla
+        // - Transición entre secciones, corazón que "late" al marcar favorita
+        // =========================================================================
+        var CP_MOTION = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var cpRevealedPhotos = new Set();
+        var cpRevealIO = null;
+
+        (function initCpAnim() {
+            var portal = document.getElementById('cpPortal');
+            if (!portal || !CP_MOTION) return;
+            portal.classList.add('cp-anim');
+            // color de acento en RGB para el destello del monograma
+            // Transición al mostrar cada sección (solo opacidad)
+            ['cpMainView', 'cpGalleryView', 'cpVideoView', 'cpPhotobookView'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (!el || !('MutationObserver' in window)) return;
+                var wasHidden = getComputedStyle(el).display === 'none';
+                new MutationObserver(function() {
+                    var hidden = el.style.display === 'none' || getComputedStyle(el).display === 'none';
+                    if (wasHidden && !hidden) { el.classList.remove('cp-enter'); void el.offsetWidth; el.classList.add('cp-enter'); }
+                    wasHidden = hidden;
+                }).observe(el, { attributes: true, attributeFilter: ['style', 'class'] });
+            });
+            if ('IntersectionObserver' in window) {
+                cpRevealIO = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(en) {
+                        if (!en.isIntersecting) return;
+                        var t = en.target;
+                        t.classList.add('in');
+                        if (t.dataset.pidx) cpRevealedPhotos.add(t.dataset.pidx);
+                        cpRevealIO.unobserve(t);
+                    });
+                }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+            }
+            // Parallax suave de la portada al bajar
+            var ticking = false;
+            window.addEventListener('scroll', function() {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(function() {
+                    ticking = false;
+                    if (!portal.classList.contains('active')) return;
+                    var main = document.getElementById('cpMainView');
+                    if (!main || main.style.display === 'none') return;
+                    var hero = document.getElementById('cpCineHero');
+                    if (!hero || hero.style.display === 'none') hero = document.getElementById('cpWelcome');
+                    if (!hero || hero.style.display === 'none') return;
+                    var y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+                    var h = hero.offsetHeight || 1;
+                    if (y > h * 1.2) return;
+                    var bg = hero.querySelector('.cpw-bg, .cine-bg');
+                    var inner = hero.querySelector('.cpw-in, .cine-in');
+                    if (bg) bg.style.translate = '0 ' + Math.round(y * 0.35) + 'px';
+                    if (inner) { inner.style.translate = '0 ' + Math.round(y * 0.18) + 'px'; inner.style.opacity = String(Math.max(0, 1 - (y / h) * 1.15)); }
+                });
+            }, { passive: true });
+        })();
+
+        function cpReveal(el, delay) {
+            if (!el) return;
+            if (!CP_MOTION || !cpRevealIO) { el.classList.add('in'); return; }
+            if (typeof delay === 'number') el.style.setProperty('--d', delay + 's');
+            cpRevealIO.observe(el);
+        }
+
+        function cpResetHeroParallax() {
+            document.querySelectorAll('.cpw-bg, .cine-bg, .cpw-in, .cine-in').forEach(function(e) { e.style.translate = ''; e.style.opacity = ''; });
+        }
+
+        var _origRenderAccessCardsV59 = renderAccessCards;
+        renderAccessCards = function() {
+            _origRenderAccessCardsV59.apply(this, arguments);
+            cpResetHeroParallax();
+            document.querySelectorAll('#accessCards .access-card').forEach(function(card, i) { card.classList.remove('in'); cpReveal(card, Math.min(i, 5) * 0.13); });
+            var cont = document.getElementById('accessCardsContainer');
+            if (cont) { cont.classList.remove('in'); cpReveal(cont); }
+            document.querySelectorAll('#cpCineRows .cine-row').forEach(function(r) { cpReveal(r); });
+        };
+
+        var _origRenderGalleryV59 = renderPixiesetGallery;
+        renderPixiesetGallery = function() {
+            var r = _origRenderGalleryV59.apply(this, arguments);
+            var k = 0;
+            document.querySelectorAll('#pxContent .pc').forEach(function(pc) {
+                var img = pc.querySelector('img[id^="gimg-"]');
+                var idx = img ? img.id.replace('gimg-', '') : '';
+                pc.dataset.pidx = idx;
+                if (!CP_MOTION || !cpRevealIO || (idx && cpRevealedPhotos.has(idx))) { pc.classList.add('in'); return; }
+                cpReveal(pc, (k++ % 4) * 0.07);
+            });
+            return r;
+        };
+
+        var _origOpenGalleryViewV59 = openGalleryView;
+        openGalleryView = function() {
+            cpRevealedPhotos = new Set();
+            return _origOpenGalleryViewV59.apply(this, arguments);
+        };
+
+        var _origToggleFavV59 = toggleFav;
+        toggleFav = function(i, e) {
+            var r = _origToggleFavV59.apply(this, arguments);
+            if (CP_MOTION) {
+                var b = document.getElementById('fav-' + i);
+                if (b && b.classList.contains('on')) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(function() { b.classList.remove('pop'); }, 700); }
+            }
+            return r;
+        };
+
+        var _origSelectClientVideoV59 = selectClientVideo;
+        selectClientVideo = function(idx, doScroll) {
+            var r = _origSelectClientVideoV59.apply(this, arguments);
+            if (CP_MOTION) {
+                var w = document.getElementById('vidWrap');
+                var t = document.getElementById('vidTitle');
+                [w, t].forEach(function(el) { if (!el) return; el.classList.remove('vid-swap'); void el.offsetWidth; el.classList.add('vid-swap'); });
+            }
+            return r;
         };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
