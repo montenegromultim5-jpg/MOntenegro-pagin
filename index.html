@@ -157,7 +157,7 @@
         .service-price { display: inline-block; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border-light); font-family: var(--fh); font-size: 1.25rem; font-weight: 600; color: var(--accent); }
         .service-features { list-style: none; margin-top: 1rem; text-align: left; padding: 0; flex: 1; }
         .service-features li { font-size: .85rem; color: var(--text-muted); padding: .35rem 0; display: flex; align-items: flex-start; gap: .5rem; }
-        .service-features li::before { content: '✓'; color: var(--accent); font-weight: 700; font-size: .8rem; flex-shrink: 0; margin-top: 1px; }
+        .service-features li::before { content: '?'; color: var(--accent); font-weight: 700; font-size: .8rem; flex-shrink: 0; margin-top: 1px; }
         
         .service-card.featured { border: 2px solid var(--accent); box-shadow: var(--shadow-md); position: relative; background: linear-gradient(180deg, #fffdfa 0%, #ffffff 100%); }
         .service-card.featured::before { content: 'MÁS CONTRATADO'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; padding: 4px 14px; border-radius: 50px; font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; white-space: nowrap; box-shadow: 0 3px 10px rgba(184, 147, 90, 0.35); }
@@ -318,7 +318,7 @@
         .pc .dlb:active { transform: scale(.92); }
         .pc .dlb svg { width: 14px; height: 14px; fill: #fff; }
 
-        /* Botón de Favoritas (Corazón ♥) discreto y Set independiente de Favoritas */
+        /* Botón de Favoritas (Corazón ?) discreto y Set independiente de Favoritas */
         .pc .favb { position: absolute; top: .45rem; left: .45rem; width: 29px; height: 29px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(0, 0, 0, .35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 3; padding: 0; transition: transform .2s, background .2s, border-color .2s, opacity .2s; opacity: 0.58; color: #fff; touch-action: manipulation; }
         .pc:hover .favb { opacity: 0.95; background: rgba(0, 0, 0, .68); }
         .pc .favb svg { width: 14px; height: 14px; fill: rgba(255,255,255,0.15); stroke: #fff; stroke-width: 2; transition: .2s; }
@@ -1304,7 +1304,7 @@
         .cpk-thumb { flex: 0 0 auto; width: 74px; height: 74px; border-radius: 6px; border: 2px solid transparent; background: #ddd center / cover no-repeat; cursor: pointer; padding: 0; position: relative; transition: transform .15s, border-color .15s; }
         .cpk-thumb:hover { transform: scale(1.05); }
         .cpk-thumb.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(184,147,90,.35); }
-        .cpk-thumb.on::after { content: '✓'; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .68rem; display: grid; place-items: center; }
+        .cpk-thumb.on::after { content: '?'; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .68rem; display: grid; place-items: center; }
         @media (max-width: 640px) {
             .ps-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; }
             .ps-label small { display: none; }
@@ -1568,7 +1568,7 @@
     <div class="cp" id="cpPortal">
         <header class="cp-hdr" id="cpHdrMain">
             <div class="cp-hdr-in">
-                <button class="cp-back" onclick="exitPortal()">← Salir</button>
+                <button class="cp-back" onclick="exitPortal()">? Salir</button>
                 <div class="cp-brand" aria-hidden="true"><span class="cp-mono">M</span><span class="cp-brand-txt">MONTENEGRO</span></div>
                 <div class="cp-info">
                     <div class="cp-name" id="cpName"></div>
@@ -1584,17 +1584,17 @@
                 </div>
                 
                 <div id="cpHiddenLock" class="hidden-unavailable-box" style="display:none;">
-                    <span class="hu-icon">🚫</span>
+                    <span class="hu-icon">??</span>
                     <h3>El set no se encuentra disponible</h3>
                     <p>El set no se encuentra disponible, comunícate con el administrador.</p>
                     <div class="hu-phone" id="cpHiddenPhoneLbl">WhatsApp: 729 699 0786</div>
                     <div>
-                        <button type="button" onclick="contactAdminHiddenSet()" class="btn btn-wa" style="border:none; padding: 0.85rem 1.8rem;">💬 Comunicarme por WhatsApp</button>
+                        <button type="button" onclick="contactAdminHiddenSet()" class="btn btn-wa" style="border:none; padding: 0.85rem 1.8rem;">?? Comunicarme por WhatsApp</button>
                     </div>
                 </div>
 
                 <div id="cpExpiredLock" style="display:none; text-align:center; padding: 3.5rem 1.2rem; background: var(--c-surface2); border-radius: var(--radius-lg); border: 1px dashed var(--c-border);">
-                    <span style="font-size: 3rem; margin-bottom: 1rem; display: block;">🔒</span>
+                    <span style="font-size: 3rem; margin-bottom: 1rem; display: block;">??</span>
                     <h3 style="font-family: var(--fh); font-size: 1.5rem; margin-bottom: .5rem;">Acceso Expirado</h3>
                     <p style="color: var(--c-muted); font-size: .92rem; max-width: 420px; margin: 0 auto 1.5rem;">El tiempo de alojamiento para esta galería ha concluido. Si deseas recuperar el acceso a tus fotos y video, puedes solicitar una extensión de almacenamiento.</p>
                     <button onclick="requestExtension()" class="btn btn-accent" style="border:none;">Solicitar Extensión</button>
@@ -1610,7 +1610,7 @@
         </div>
 
         <div id="cpVideoView" style="display:none">
-            <button class="btn-regresar-fijo" id="btnBackVideo" onclick="closeVideoView()">← Regresar al menú</button>
+            <button class="btn-regresar-fijo" id="btnBackVideo" onclick="closeVideoView()">? Regresar al menú</button>
             <section class="vid-sec">
                 <div id="vidTabsBar" class="vid-tabs-bar"></div>
                 <div class="vid-title" id="vidTitle"></div>
@@ -1620,15 +1620,15 @@
         </div>
 
         <div id="cpGalleryView" style="display:none">
-            <button class="btn-regresar-fijo" id="btnBackGallery" onclick="closeGalleryView()">← Regresar</button>
+            <button class="btn-regresar-fijo" id="btnBackGallery" onclick="closeGalleryView()">? Regresar</button>
             <div class="px-header" id="pxHeader">
                 <div class="px-title-container">
                     <h1 id="pxTitle">Evento</h1>
                     <p id="pxSubtitle">Galería Digital</p>
                     <div class="px-cover-actions">
-                        <button class="px-scroll-btn" onclick="document.getElementById('pxNav').scrollIntoView({behavior:'smooth'})">↓ Ver fotos</button>
-                        <button class="px-scroll-btn accent-pill" onclick="openDownloadModal()">⬇ Descargar</button>
-                        <button class="px-scroll-btn" onclick="shareCurrentGallery()" title="Compartir enlace">🔗 Compartir</button>
+                        <button class="px-scroll-btn" onclick="document.getElementById('pxNav').scrollIntoView({behavior:'smooth'})">? Ver fotos</button>
+                        <button class="px-scroll-btn accent-pill" onclick="openDownloadModal()">? Descargar</button>
+                        <button class="px-scroll-btn" onclick="shareCurrentGallery()" title="Compartir enlace">?? Compartir</button>
                     </div>
                 </div>
             </div>
@@ -1636,9 +1636,9 @@
             <div class="px-nav-wrapper" id="pxNav">
                 <div class="px-nav-inner" id="pxNavInner"></div>
                 <div class="px-actions">
-                    <button class="gal-btn port-filter-btn" id="btnLayoutSwitch" onclick="cycleGalleryLayout()" style="background:var(--c-surface2); color:var(--c-text); border-color:var(--c-border); padding:0.35rem 0.75rem; min-height:34px; font-size:0.76rem;" title="Cambiar acomodo de las fotos">📐 Vista</button>
+                    <button class="gal-btn port-filter-btn" id="btnLayoutSwitch" onclick="cycleGalleryLayout()" style="background:var(--c-surface2); color:var(--c-text); border-color:var(--c-border); padding:0.35rem 0.75rem; min-height:34px; font-size:0.76rem;" title="Cambiar acomodo de las fotos">?? Vista</button>
                     <button class="gal-btn port-filter-btn" id="btnSelAll" onclick="toggleSelAll()" style="display:none; background:var(--c-surface2); color:var(--c-text); border-color:var(--c-border); padding:0.35rem 0.75rem; min-height:34px; font-size:0.76rem;">Todo</button>
-                    <button class="gal-btn port-filter-btn active" style="background:var(--c-accent); color:#fff; border:none; padding:0.35rem 0.85rem; min-height:34px; font-size:0.76rem;" onclick="openDownloadModal()">⬇ Descargar</button>
+                    <button class="gal-btn port-filter-btn active" style="background:var(--c-accent); color:#fff; border:none; padding:0.35rem 0.85rem; min-height:34px; font-size:0.76rem;" onclick="openDownloadModal()">? Descargar</button>
                 </div>
             </div>
 
@@ -1653,9 +1653,9 @@
         </div>
 
         <div id="cpPhotobookView">
-            <button class="btn-regresar-fijo" id="btnBackPB" onclick="closePhotobookView()">← Regresar al menú</button>
-            <button class="pb-rotate-view-btn" id="pb-rotate-view-btn" onclick="togglePhotobookRotatedLandscape()" title="Girar fotolibro en pantalla">🔄 Girar vista</button>
-            <button class="pb-fullscreen-btn" id="pb-fullscreen-btn" onclick="toggleFullscreen()" title="Pantalla completa">⛶</button>
+            <button class="btn-regresar-fijo" id="btnBackPB" onclick="closePhotobookView()">? Regresar al menú</button>
+            <button class="pb-rotate-view-btn" id="pb-rotate-view-btn" onclick="togglePhotobookRotatedLandscape()" title="Girar fotolibro en pantalla">?? Girar vista</button>
+            <button class="pb-fullscreen-btn" id="pb-fullscreen-btn" onclick="toggleFullscreen()" title="Pantalla completa">?</button>
             
             <button class="pb-landscape-arrow pb-arrow-left" id="pb-arrow-left" onclick="prevPage()">‹</button>
             <button class="pb-landscape-arrow pb-arrow-right" id="pb-arrow-right" onclick="nextPage()">›</button>
@@ -1695,8 +1695,8 @@
                 <h3 style="font-family:var(--fh); font-size:1.55rem; margin-bottom:0.55rem; color:#fff;">Fotolibro Interactivo 3D</h3>
                 <p style="font-size:0.92rem; color:var(--c-muted); max-width: 340px; line-height:1.55; margin-bottom:1.4rem;">Tu fotolibro se ha ajustado automáticamente a tu pantalla vertical.<br><br>Si deseas apreciarlo en <b style="color:var(--c-accent)">tamaño grande panorámico</b>, gira tu teléfono o toca el botón de abajo:</p>
                 <div style="display:flex; flex-direction:column; gap:0.65rem; width:100%; max-width:270px;" onclick="event.stopPropagation();">
-                    <button type="button" class="pb-nav-btn pb-accent-btn" onclick="enablePhotobookRotatedLandscape();" style="padding:11px 20px; font-size:0.78rem; width:100%;">🔄 Ver en Horizontal (Grande)</button>
-                    <button type="button" class="pb-nav-btn" onclick="hideRotateHint();" style="padding:10px 20px; font-size:0.76rem; width:100%; background:rgba(255,255,255,0.08);">📱 Continuar en Vertical</button>
+                    <button type="button" class="pb-nav-btn pb-accent-btn" onclick="enablePhotobookRotatedLandscape();" style="padding:11px 20px; font-size:0.78rem; width:100%;">?? Ver en Horizontal (Grande)</button>
+                    <button type="button" class="pb-nav-btn" onclick="hideRotateHint();" style="padding:10px 20px; font-size:0.76rem; width:100%; background:rgba(255,255,255,0.08);">?? Continuar en Vertical</button>
                 </div>
             </div>
         </div>
@@ -1717,8 +1717,8 @@
                 <span class="ob-tot" id="obTot" style="margin-left:4px;">$0</span>
             </div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                <button class="btn btn-sm" style="background:var(--c-surface2); color:#fff; border:1px solid var(--c-border);" onclick="sendFavoritesWA()" title="Enviar lista de fotos para tu paquete o fotolibro">❤️ Enviar Favoritas</button>
-                <button class="btn btn-accent btn-sm" onclick="openOrder()">🖨️ Pedir Impresión</button>
+                <button class="btn btn-sm" style="background:var(--c-surface2); color:#fff; border:1px solid var(--c-border);" onclick="sendFavoritesWA()" title="Enviar lista de fotos para tu paquete o fotolibro">?? Enviar Favoritas</button>
+                <button class="btn btn-accent btn-sm" onclick="openOrder()">??? Pedir Impresión</button>
             </div>
         </div>
     </div>
@@ -1799,7 +1799,7 @@
 
     <div class="lb" id="lb">
         <div class="lb-top">
-            <button type="button" class="lb-back" onclick="closeLB()">← Volver a la galería</button>
+            <button type="button" class="lb-back" onclick="closeLB()">? Volver a la galería</button>
             <button type="button" class="lb-x" onclick="closeLB()" aria-label="Cerrar">×</button>
         </div>
         <div class="lb-hint" id="lbHint">Desliza para cambiar de foto · Pellizca o toca 2 veces para zoom</div>
@@ -1811,14 +1811,14 @@
         </div>
         <div class="lb-bot">
             <span class="lb-c" id="lbC"></span>
-            <button type="button" class="lb-dl" id="lbFavBtn" onclick="toggleCurrentLBFav()" style="padding:.5rem 0.95rem;" title="Agregar o quitar de tu apartado de Favoritas">♡ Favorita</button>
+            <button type="button" class="lb-dl" id="lbFavBtn" onclick="toggleCurrentLBFav()" style="padding:.5rem 0.95rem;" title="Agregar o quitar de tu apartado de Favoritas">? Favorita</button>
             <div class="lb-zoom-ctrl" id="lbZoomCtrl">
-                <button type="button" class="lb-zbtn" onclick="zoomLB(-0.5)" title="Alejar">−</button>
+                <button type="button" class="lb-zbtn" onclick="zoomLB(-0.5)" title="Alejar">?</button>
                 <span class="lb-zlbl" id="lbZoomLbl" onclick="resetZoomLB()" title="Restablecer zoom">100%</span>
                 <button type="button" class="lb-zbtn" onclick="zoomLB(0.5)" title="Acercar">+</button>
             </div>
-            <button type="button" class="lb-dl" id="lbHdBtn" onclick="toggleLBHighRes()" style="padding:.5rem 0.9rem;" title="Ver en calidad original de Google Drive (Máxima nitidez al hacer zoom)">✨ HD Original</button>
-            <button type="button" class="lb-dl" id="lbRotBtn" onclick="rotateCurrentLB()" style="padding:.5rem 0.85rem;" title="Girar foto 90°">↻</button>
+            <button type="button" class="lb-dl" id="lbHdBtn" onclick="toggleLBHighRes()" style="padding:.5rem 0.9rem;" title="Ver en calidad original de Google Drive (Máxima nitidez al hacer zoom)">? HD Original</button>
+            <button type="button" class="lb-dl" id="lbRotBtn" onclick="rotateCurrentLB()" style="padding:.5rem 0.85rem;" title="Girar foto 90°">?</button>
             <a class="lb-dl" id="lbDl" style="cursor:pointer;"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Descargar</a>
         </div>
     </div>
@@ -1956,9 +1956,9 @@
                     { size: '33x48', label: 'Póster', measure: '33 x 48 cm', price: 80 }
                 ],
                 services: [
-                    { id: 's1', icon: '💍', title: 'Boda Premium', desc: 'Cobertura completa de tu día especial.', price: 'Desde $6,000', features: ['200+ fotos editadas digitales', 'Video completo + resumen', 'Drone (si aplica)', 'Galería online privada', '10 impresiones de regalo'], order: 1, isFeatured: true },
-                    { id: 's2', icon: '📷', title: 'Boda Básico', desc: 'Cobertura de 4 horas en tu boda.', price: 'Desde $3,500', features: ['100 fotos editadas digitales', 'Video resumen de 3 minutos', 'Entrega en USB', 'Galería online para ver y descargar'], order: 2, isFeatured: false },
-                    { id: 's3', icon: '🎬', title: 'Video Profesional', desc: 'Producción de video para cualquier proyecto.', price: 'Desde $2,000', features: ['Grabación con equipo profesional', 'Edición completa', 'Subtítulos si se requiere', 'Entrega en formato digital'], order: 3, isFeatured: false }
+                    { id: 's1', icon: '??', title: 'Boda Premium', desc: 'Cobertura completa de tu día especial.', price: 'Desde $6,000', features: ['200+ fotos editadas digitales', 'Video completo + resumen', 'Drone (si aplica)', 'Galería online privada', '10 impresiones de regalo'], order: 1, isFeatured: true },
+                    { id: 's2', icon: '??', title: 'Boda Básico', desc: 'Cobertura de 4 horas en tu boda.', price: 'Desde $3,500', features: ['100 fotos editadas digitales', 'Video resumen de 3 minutos', 'Entrega en USB', 'Galería online para ver y descargar'], order: 2, isFeatured: false },
+                    { id: 's3', icon: '??', title: 'Video Profesional', desc: 'Producción de video para cualquier proyecto.', price: 'Desde $2,000', features: ['Grabación con equipo profesional', 'Edición completa', 'Subtítulos si se requiere', 'Entrega en formato digital'], order: 3, isFeatured: false }
                 ],
                 portfolio: [
                     { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=500&h=650&fit=crop&auto=format', label: 'Bodas', type: 'image' },
@@ -1970,7 +1970,7 @@
                     { src: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&h=650&fit=crop&auto=format', label: 'Video Demo', type: 'video', videoUrl: 'https://www.youtube.com/watch?v=ScMzIvxBSi4' }
                 ],
                 testimonials: [
-                    { text: '"Hola, la verdad me gusta ir a ese lugar para imprimir mis fotos, el chico es eficiente y da buen trato a la gente, además que no cobra caro, que más puede uno pedir!!!! La verdad lo recomiendo mucho 😊😚, gracias."', author: 'Roberto Alvarado' },
+                    { text: '"Hola, la verdad me gusta ir a ese lugar para imprimir mis fotos, el chico es eficiente y da buen trato a la gente, además que no cobra caro, que más puede uno pedir!!!! La verdad lo recomiendo mucho ????, gracias."', author: 'Roberto Alvarado' },
                     { text: '"Muy buena calidad de las fotos, buen servicio y todo en tiempo y forma"', author: 'Hannia Neri' },
                     { text: '"Excelente trabajo. Excelente servicio."', author: 'Yessica Marlen Santana Arellano' },
                     { text: '"Excelente servicio"', author: 'Maritza Corona' },
@@ -2110,12 +2110,12 @@
 
             return db.collection("web_data").doc("fvm_data").set(D)
                 .then(() => { 
-                    toast('✅ Datos guardados en la nube correctamente', 2500); 
+                    toast('? Datos guardados en la nube correctamente', 2500); 
                     if (typeof callback === 'function') callback(true);
                 })
                 .catch((error) => {
                     console.error("Error detallado de Firebase:", error);
-                    toast('❌ Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
+                    toast('? Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
                     if (typeof callback === 'function') callback(false);
                 })
                 .finally(() => {
@@ -2131,7 +2131,7 @@
             document.body.appendChild(downloadAnchorNode); 
             downloadAnchorNode.click();
             downloadAnchorNode.remove();
-            toast('✅ Archivo JSON descargado', 3000);
+            toast('? Archivo JSON descargado', 3000);
         }
 
         var curClient = null, selected = {}, allSel = false, lbIdx = 0, portalPhotos = [];
@@ -2240,10 +2240,10 @@
             var url = base + "?c=" + encodeURIComponent(code.trim().toLowerCase());
             
             if(navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(url).then(function() { toast('🔗 Enlace copiado: ' + url); });
+                navigator.clipboard.writeText(url).then(function() { toast('?? Enlace copiado: ' + url); });
             } else {
                 var textArea = document.createElement("textarea"); textArea.value = url; textArea.style.position = "fixed"; textArea.style.opacity = "0"; document.body.appendChild(textArea); textArea.focus(); textArea.select();
-                try { document.execCommand('copy'); toast('🔗 Enlace copiado: ' + url); } catch (err) { toast('No se pudo copiar el enlace'); } document.body.removeChild(textArea);
+                try { document.execCommand('copy'); toast('?? Enlace copiado: ' + url); } catch (err) { toast('No se pudo copiar el enlace'); } document.body.removeChild(textArea);
             }
         }
 
@@ -2315,7 +2315,7 @@
             var fileName = normalizePhotoFileName(name);
             var dId = explicitDriveId || extractDriveId({ src: src || '' });
 
-            toast('⏳ Descargando ' + fileName + ' directamente...', 3500);
+            toast('? Descargando ' + fileName + ' directamente...', 3500);
 
             try {
                 var blob = null;
@@ -2368,7 +2368,7 @@
 
                 if (blob) {
                     saveBlobDirectlyToDevice(blob, fileName);
-                    toast('✅ Descargada en tu dispositivo: ' + fileName, 3000);
+                    toast('? Descargada en tu dispositivo: ' + fileName, 3000);
                     return;
                 }
 
@@ -2382,7 +2382,7 @@
                     setTimeout(function() {
                         if (hiddenFrame.parentNode) hiddenFrame.parentNode.removeChild(hiddenFrame);
                     }, 15000);
-                    toast('✅ Descarga iniciada: ' + fileName, 3000);
+                    toast('? Descarga iniciada: ' + fileName, 3000);
                 } else if (src) {
                     var aFallback = document.createElement('a');
                     aFallback.style.display = 'none';
@@ -2391,7 +2391,7 @@
                     document.body.appendChild(aFallback);
                     aFallback.click();
                     document.body.removeChild(aFallback);
-                    toast('✅ Descarga iniciada: ' + fileName, 3000);
+                    toast('? Descarga iniciada: ' + fileName, 3000);
                 }
             } finally {
                 if (btnEl) {
@@ -2476,7 +2476,7 @@
 
             sortedServices.forEach(function(svc) {
                 var feat = svc.features ? svc.features.map(function(f) { return '<li>' + esc(f) + '</li>'; }).join('') : '';
-                var cardHtml = '<div class="service-card' + (svc.isFeatured ? ' featured' : '') + '"><div><span class="service-icon">' + esc(svc.icon) + '</span><h3>' + esc(svc.title) + '</h3><p>' + esc(svc.desc) + '</p>' + (feat ? '<ul class="service-features">' + feat + '</ul>' : '') + '</div><div><span class="service-price" style="display:block;">' + esc(svc.price) + '</span><button type="button" class="btn btn-outline service-cta" onclick="quotePackage(\'' + esc(svc.title).replace(/'/g, "\\'") + '\', \'' + esc(svc.price).replace(/'/g, "\\'") + '\')">Cotizar paquete →</button></div></div>';
+                var cardHtml = '<div class="service-card' + (svc.isFeatured ? ' featured' : '') + '"><div><span class="service-icon">' + esc(svc.icon) + '</span><h3>' + esc(svc.title) + '</h3><p>' + esc(svc.desc) + '</p>' + (feat ? '<ul class="service-features">' + feat + '</ul>' : '') + '</div><div><span class="service-price" style="display:block;">' + esc(svc.price) + '</span><button type="button" class="btn btn-outline service-cta" onclick="quotePackage(\'' + esc(svc.title).replace(/'/g, "\\'") + '\', \'' + esc(svc.price).replace(/'/g, "\\'") + '\')">Cotizar paquete ?</button></div></div>';
                 
                 if (svc.isFeatured) {
                     sgDestHtml += cardHtml;
@@ -2495,18 +2495,18 @@
             var tg = document.getElementById('testGrid');
             var tgHtml = '';
             D.testimonials.forEach(function(t) { 
-                tgHtml += '<div class="testimonial-card"><div><div class="stars">★★★★★</div><p class="testimonial-text">' + esc(t.text) + '</p></div><p class="testimonial-author">' + esc(t.author) + '</p></div>'; 
+                tgHtml += '<div class="testimonial-card"><div><div class="stars">?????</div><p class="testimonial-text">' + esc(t.text) + '</p></div><p class="testimonial-author">' + esc(t.author) + '</p></div>'; 
             });
             tg.innerHTML = tgHtml;
 
             var ci = document.getElementById('contactInfo');
             ci.innerHTML = '<p class="section-desc" style="margin-bottom:1.4rem; text-align:left; margin-left:0;">Estamos en Capulhuac de Mirafuentes. Llámanos, envíanos un WhatsApp o visítanos directamente en el estudio.</p>' +
-                '<div class="contact-detail"><span class="icon">📞</span> <a href="tel:' + s.phoneRaw + '" style="color:var(--text);font-weight:500;text-decoration:none">' + esc(s.phone) + '</a></div>' +
-                '<div class="contact-detail"><span class="icon">📍</span> <span>' + esc(s.address) + '</span></div>' +
-                '<div class="contact-detail"><span class="icon">🕒</span> <span>' + esc(s.hours) + '</span></div>' +
-                '<div class="contact-detail"><span class="icon">🔗</span> <a href="' + esc(s.facebook) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:500;">Síguenos en Facebook</a></div>' +
+                '<div class="contact-detail"><span class="icon">??</span> <a href="tel:' + s.phoneRaw + '" style="color:var(--text);font-weight:500;text-decoration:none">' + esc(s.phone) + '</a></div>' +
+                '<div class="contact-detail"><span class="icon">??</span> <span>' + esc(s.address) + '</span></div>' +
+                '<div class="contact-detail"><span class="icon">??</span> <span>' + esc(s.hours) + '</span></div>' +
+                '<div class="contact-detail"><span class="icon">??</span> <a href="' + esc(s.facebook) + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:500;">Síguenos en Facebook</a></div>' +
                 '<div class="map-container"><iframe src="' + esc(getValidMapEmbed(s.mapEmbed, s.address)) + '" title="Ubicación Foto y Video Montenegro" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
-                '<div style="margin-top:0.65rem;"><a href="' + esc(getDirectMapsLink(s.mapEmbed, s.address)) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; font-size:0.82rem;">📍 Abrir ubicación exacta en Google Maps (Cómo llegar)</a></div>';
+                '<div style="margin-top:0.65rem;"><a href="' + esc(getDirectMapsLink(s.mapEmbed, s.address)) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; font-size:0.82rem;">?? Abrir ubicación exacta en Google Maps (Cómo llegar)</a></div>';
             
             var sel = document.getElementById('servSelect'); 
             var selHtml = '<option value="" disabled selected>Tipo de servicio</option>';
@@ -2648,7 +2648,7 @@
                 if (code === 'auth/invalid-email') msg = 'El correo no es válido.';
                 else if (code === 'auth/too-many-requests') msg = 'Demasiados intentos. Espera unos minutos.';
                 else if (code === 'auth/network-request-failed') msg = 'Sin conexión. Revisa tu internet.';
-                else if (code === 'auth/operation-not-allowed') msg = 'Activa "Correo/contraseña" en Firebase → Authentication.';
+                else if (code === 'auth/operation-not-allowed') msg = 'Activa "Correo/contraseña" en Firebase ? Authentication.';
                 showAdmLoginErr(msg);
             }).finally(function() {
                 btn.disabled = false; btn.textContent = 'Entrar';
@@ -2889,15 +2889,15 @@
             }
 
             if (c.hasVideo && c.video && c.video.youtubeId) { 
-                cardsHtml += ('<div class="access-card" onclick="openVideoView()"><div class="access-card-icon">🎬</div><div class="access-card-info"><h3>Película del Evento</h3><p>' + esc(c.video.title || 'Tu video del evento') + '</p></div><button class="btn btn-accent btn-sm">Reproducir video</button></div>'); 
+                cardsHtml += ('<div class="access-card" onclick="openVideoView()"><div class="access-card-icon">??</div><div class="access-card-info"><h3>Película del Evento</h3><p>' + esc(c.video.title || 'Tu video del evento') + '</p></div><button class="btn btn-accent btn-sm">Reproducir video</button></div>'); 
             }
             if (c.hasPhotos && c.photos && c.photos.length) { 
-                cardsHtml += ('<div class="access-card" onclick="openGalleryView()"><div class="access-card-icon">📸</div><div class="access-card-info"><h3>Galería Fotográfica</h3><p>' + c.photos.length + ' fotografías en alta resolución</p></div><button class="btn btn-accent btn-sm">Abrir galería</button></div>'); 
+                cardsHtml += ('<div class="access-card" onclick="openGalleryView()"><div class="access-card-icon">??</div><div class="access-card-info"><h3>Galería Fotográfica</h3><p>' + c.photos.length + ' fotografías en alta resolución</p></div><button class="btn btn-accent btn-sm">Abrir galería</button></div>'); 
             }
             if (c.hasPhotobook) {
                 var pb = c.photobook || { cover: null, spreads: [null], hasBackCover: false, back: null };
                 var filledCount = (pb.cover ? 1 : 0) + pb.spreads.filter(function(s) { return !!s; }).length + (pb.hasBackCover && pb.back ? 1 : 0);
-                cardsHtml += ('<div class="access-card" ' + (filledCount > 0 ? 'onclick="openPhotobookView()"' : '') + '><div class="access-card-icon">📖</div><div class="access-card-info"><h3>Fotolibro Interactivo 3D</h3><p>' + (filledCount > 0 ? filledCount + ' lienzos diseñados' : 'Próximamente disponible') + '</p></div><button class="btn btn-accent btn-sm"' + (filledCount === 0 ? ' disabled style="opacity:.4;cursor:default"' : '') + '>Ver fotolibro</button></div>');
+                cardsHtml += ('<div class="access-card" ' + (filledCount > 0 ? 'onclick="openPhotobookView()"' : '') + '><div class="access-card-icon">??</div><div class="access-card-info"><h3>Fotolibro Interactivo 3D</h3><p>' + (filledCount > 0 ? filledCount + ' lienzos diseñados' : 'Próximamente disponible') + '</p></div><button class="btn btn-accent btn-sm"' + (filledCount === 0 ? ' disabled style="opacity:.4;cursor:default"' : '') + '>Ver fotolibro</button></div>');
             }
             if (!cardsHtml) { cardsHtml = '<div class="adm-empty">Aún estamos preparando el material digital de tu evento. Vuelve pronto.</div>'; }
             
@@ -2917,8 +2917,8 @@
             
             var count = getActiveItemsCount(c);
             var btn2 = document.getElementById('btnBackVideo');
-            if (count === 1) { btn2.innerHTML = '← Salir'; btn2.onclick = exitPortal; }
-            else { btn2.innerHTML = '← Menú'; btn2.onclick = closeVideoView; }
+            if (count === 1) { btn2.innerHTML = '? Salir'; btn2.onclick = exitPortal; }
+            else { btn2.innerHTML = '? Menú'; btn2.onclick = closeVideoView; }
             
             pushUrlState(curClient, 'video');
         }
@@ -3022,7 +3022,7 @@
                 renderFavoritesSetSection();
             } else if (isFav) {
                 var totalFavs = getFavIndices().length;
-                toast('♥ Guardada en el set Favoritas (' + totalFavs + ')', 1800);
+                toast('? Guardada en el set Favoritas (' + totalFavs + ')', 1800);
             }
         }
 
@@ -3041,7 +3041,7 @@
             favBtn.style.display = 'inline-flex';
             var isFav = !!clientFavs[lbIdx];
             favBtn.classList.toggle('fav-on', isFav);
-            favBtn.innerHTML = isFav ? '♥ En Favoritas' : '♡ Favorita';
+            favBtn.innerHTML = isFav ? '? En Favoritas' : '? Favorita';
         }
 
         function openFavSetTab(el) {
@@ -3074,9 +3074,9 @@
 
         function sendFavSetWA() {
             var favs = getFavIndices();
-            if (!favs.length) { toast('Primero marca tus fotos favoritas con el corazón ♥.'); return; }
+            if (!favs.length) { toast('Primero marca tus fotos favoritas con el corazón ?.'); return; }
             var c = D.clients[curClient];
-            var msg = '*Mis Fotografías Favoritas ♥*\nCliente: ' + c.name + '\nEvento: ' + c.event + '\nTotal seleccionadas: ' + favs.length + ' fotos\n\n';
+            var msg = '*Mis Fotografías Favoritas ?*\nCliente: ' + c.name + '\nEvento: ' + c.event + '\nTotal seleccionadas: ' + favs.length + ' fotos\n\n';
             favs.forEach(function(i, idx) {
                 var p = portalPhotos[i];
                 if (p) msg += (idx + 1) + '. ' + (p.name || 'Foto ' + (i + 1)) + (p.set && p.set !== 'General' ? ' (' + p.set + ')' : '') + '\n';
@@ -3086,7 +3086,7 @@
 
         function moveFavsToPrintOrder() {
             var favs = getFavIndices();
-            if (!favs.length) { toast('Primero marca tus fotos favoritas con el corazón ♥.'); return; }
+            if (!favs.length) { toast('Primero marca tus fotos favoritas con el corazón ?.'); return; }
             favs.forEach(function(i) {
                 if (!selected[i]) selected[i] = '10x15';
             });
@@ -3125,21 +3125,21 @@
             var html = '<div class="px-set-section" id="set-favoritas">' +
                 '<div class="fav-set-toolbar">' +
                     '<div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">' +
-                        '<button type="button" class="btn btn-sm" style="background:var(--c-surface2); color:var(--c-text); border:1px solid var(--c-border); min-height:36px; padding:0.35rem 0.9rem;" onclick="exitFavSetView()">← Ver todas las fotos</button>' +
-                        '<span style="font-family:var(--fh); font-size:1.2rem; color:var(--c-text);">♥ Favoritas (' + favIndices.length + ')</span>' +
+                        '<button type="button" class="btn btn-sm" style="background:var(--c-surface2); color:var(--c-text); border:1px solid var(--c-border); min-height:36px; padding:0.35rem 0.9rem;" onclick="exitFavSetView()">? Ver todas las fotos</button>' +
+                        '<span style="font-family:var(--fh); font-size:1.2rem; color:var(--c-text);">? Favoritas (' + favIndices.length + ')</span>' +
                     '</div>' +
                     '<div class="fav-set-actions">' +
                         (favIndices.length > 0 ? (
-                            '<button type="button" class="btn btn-sm" id="btnDlAllFavs" style="background:var(--c-accent); color:#fff; border:none; min-height:36px; padding:0.35rem 1rem; font-weight:600;" onclick="downloadAllFavoritesDirect(event)">⬇ Descargar todas</button>' +
-                            '<button type="button" class="btn btn-sm" style="background:#25D366; color:#fff; border:none; min-height:36px; padding:0.35rem 0.95rem;" onclick="sendFavSetWA()">📲 Enviar lista por WhatsApp</button>' +
-                            '<button type="button" class="btn btn-accent btn-sm" style="min-height:36px; padding:0.35rem 0.95rem;" onclick="moveFavsToPrintOrder()">🖨️ Pedir Impresión</button>' +
+                            '<button type="button" class="btn btn-sm" id="btnDlAllFavs" style="background:var(--c-accent); color:#fff; border:none; min-height:36px; padding:0.35rem 1rem; font-weight:600;" onclick="downloadAllFavoritesDirect(event)">? Descargar todas</button>' +
+                            '<button type="button" class="btn btn-sm" style="background:#25D366; color:#fff; border:none; min-height:36px; padding:0.35rem 0.95rem;" onclick="sendFavSetWA()">?? Enviar lista por WhatsApp</button>' +
+                            '<button type="button" class="btn btn-accent btn-sm" style="min-height:36px; padding:0.35rem 0.95rem;" onclick="moveFavsToPrintOrder()">??? Pedir Impresión</button>' +
                             '<button type="button" class="btn btn-sm" style="background:transparent; color:var(--c-muted); border:1px solid var(--c-border); min-height:36px; padding:0.35rem 0.75rem;" onclick="clearAllFavs()">Vaciar</button>'
                         ) : '') +
                     '</div>' +
                 '</div>';
 
             if (favIndices.length === 0) {
-                html += '<div class="fav-empty-msg">Aún no has seleccionado fotografías favoritas.<br><span style="font-size:0.82rem; opacity:0.8;">Explora los sets de tu galería y toca el icono <b>♡</b> en tus fotos preferidas para reunirlas en este apartado.</span><br><br><button type="button" class="btn btn-outline btn-sm" style="color:var(--c-text); border-color:var(--c-border);" onclick="exitFavSetView()">Explorar fotografías</button></div></div>';
+                html += '<div class="fav-empty-msg">Aún no has seleccionado fotografías favoritas.<br><span style="font-size:0.82rem; opacity:0.8;">Explora los sets de tu galería y toca el icono <b>?</b> en tus fotos preferidas para reunirlas en este apartado.</span><br><br><button type="button" class="btn btn-outline btn-sm" style="color:var(--c-text); border-color:var(--c-border);" onclick="exitFavSetView()">Explorar fotografías</button></div></div>';
                 wrap.innerHTML = html;
                 return;
             }
@@ -3220,8 +3220,8 @@
             
             var count = getActiveItemsCount(c);
             var btn = document.getElementById('btnBackGallery');
-            if (count === 1) { btn.innerHTML = '← Salir'; btn.onclick = exitPortal; }
-            else { btn.innerHTML = '← Menú'; btn.onclick = closeGalleryView; }
+            if (count === 1) { btn.innerHTML = '? Salir'; btn.onclick = exitPortal; }
+            else { btn.innerHTML = '? Menú'; btn.onclick = closeGalleryView; }
             
             pushUrlState(curClient, 'galeria');
         }
@@ -3235,7 +3235,7 @@
             if (isPrintMode) {
                 galleryView.classList.add('gallery-print-mode');
                 btnSelAll.style.display = 'block';
-                toast('🖨️ Modo Impresión: Toca las fotos para agregarlas a tu pedido.');
+                toast('??? Modo Impresión: Toca las fotos para agregarlas a tu pedido.');
             } else {
                 galleryView.classList.remove('gallery-print-mode');
                 btnSelAll.style.display = 'none';
@@ -3260,10 +3260,10 @@
         function cycleGalleryLayout() {
             var modes = ['auto', 'masonry', 'vertical', 'horizontal'];
             var labels = {
-                'auto': '📐 Auto',
-                'masonry': '📐 Completa',
-                'vertical': '📐 Vertical',
-                'horizontal': '📐 Horizontal'
+                'auto': '?? Auto',
+                'masonry': '?? Completa',
+                'vertical': '?? Vertical',
+                'horizontal': '?? Horizontal'
             };
             var idx = modes.indexOf(currentGalleryLayout);
             currentGalleryLayout = modes[(idx + 1) % modes.length];
@@ -3307,13 +3307,13 @@
                 currentGalleryLayout = c.defaultLayout;
             }
             var labels = {
-                'auto': '📐 Auto',
-                'masonry': '📐 Completa',
-                'vertical': '📐 Vertical',
-                'horizontal': '📐 Horizontal'
+                'auto': '?? Auto',
+                'masonry': '?? Completa',
+                'vertical': '?? Vertical',
+                'horizontal': '?? Horizontal'
             };
             var btnL = document.getElementById('btnLayoutSwitch');
-            if (btnL) btnL.textContent = labels[currentGalleryLayout] || '📐 Vista';
+            if (btnL) btnL.textContent = labels[currentGalleryLayout] || '?? Vista';
             
             photos.forEach((p, i) => {
                 var setName = p.set || 'General';
@@ -3328,7 +3328,7 @@
             var navHtml = '';
             var contentFrag = document.createDocumentFragment();
 
-            // Contenedor del Set de Favoritas (oculto de principio hasta que el cliente toque la pestaña ♥ Favoritas)
+            // Contenedor del Set de Favoritas (oculto de principio hasta que el cliente toque la pestaña ? Favoritas)
             var favWrap = document.createElement('div');
             favWrap.id = 'set-favoritas-wrap';
             favWrap.style.display = isFavSetActive ? 'block' : 'none';
@@ -3397,7 +3397,7 @@
                     moreBtn.className = 'btn btn-outline';
                     moreBtn.style.color = 'var(--c-text)';
                     moreBtn.style.borderColor = 'var(--c-border)';
-                    moreBtn.textContent = 'Mostrar más fotos (' + rem + ' restantes) ↓';
+                    moreBtn.textContent = 'Mostrar más fotos (' + rem + ' restantes) ?';
                     moreBtn.onclick = function() { showMoreInSet(setName); };
                     moreWrap.appendChild(moreBtn);
                     section.appendChild(moreWrap);
@@ -3410,7 +3410,7 @@
 
             // Pestaña del Set Favoritas al final de los sets normales para no ser invasiva de principio
             var favCount = getFavIndices().length;
-            navHtml += `<div class="px-nav-item fav-tab ${isFavSetActive ? 'active' : ''} ${favCount > 0 ? 'has-favs' : ''}" id="navFavTab" onclick="openFavSetTab(this)">♥ Favoritas <span class="fav-cnt-pill" id="favNavCnt">${favCount}</span></div>`;
+            navHtml += `<div class="px-nav-item fav-tab ${isFavSetActive ? 'active' : ''} ${favCount > 0 ? 'has-favs' : ''}" id="navFavTab" onclick="openFavSetTab(this)">? Favoritas <span class="fav-cnt-pill" id="favNavCnt">${favCount}</span></div>`;
             
             navInner.innerHTML = navHtml;
             content.innerHTML = '';
@@ -3494,7 +3494,7 @@
                 total += subPrice; 
                 var opts = '';
                 D.printPrices.forEach(function(ps) { opts += '<option value="' + ps.size + '"' + (ps.size === sz ? ' selected' : '') + '>' + ps.label + ' ($' + ps.price + ')</option>'; });
-                itemsHtml += ('<div class="oi"><img class="oi-img" src="' + pSrc(p, 200) + '" alt=""><div class="oi-info"><div class="oi-nm">' + esc(p.name || 'Foto ' + (i + 1)) + '</div><div class="oi-ctrl"><select onchange="changeSize(' + i + ',this.value)">' + opts + '</select><div class="qty-c"><button class="qty-b" onclick="changeQty(\'' + i + '\',-1)">−</button><span class="qty-v" id="qty_' + i + '">' + qty + '</span><button class="qty-b" onclick="changeQty(\'' + i + '\',1)">+</button></div></div><div class="oi-sub" id="sub_' + i + '">$' + subPrice + '</div></div></div>');
+                itemsHtml += ('<div class="oi"><img class="oi-img" src="' + pSrc(p, 200) + '" alt=""><div class="oi-info"><div class="oi-nm">' + esc(p.name || 'Foto ' + (i + 1)) + '</div><div class="oi-ctrl"><select onchange="changeSize(' + i + ',this.value)">' + opts + '</select><div class="qty-c"><button class="qty-b" onclick="changeQty(\'' + i + '\',-1)">?</button><span class="qty-v" id="qty_' + i + '">' + qty + '</span><button class="qty-b" onclick="changeQty(\'' + i + '\',1)">+</button></div></div><div class="oi-sub" id="sub_' + i + '">$' + subPrice + '</div></div></div>');
             });
             items.innerHTML = itemsHtml;
             document.getElementById('omTotV').textContent = '$' + total; 
@@ -3594,7 +3594,7 @@
             lbCurrentIsHD = true;
             var myToken = lbLoadToken;
             if (hdBtn) {
-                hdBtn.textContent = '⏳ Cargando HD...';
+                hdBtn.textContent = '? Cargando HD...';
                 hdBtn.classList.add('hd-on');
             }
 
@@ -3607,15 +3607,15 @@
             hiImg.onload = function() {
                 if (lbLoadToken === myToken && portalPhotos[lbIdx] === p) {
                     imgEl.src = origUrl;
-                    if (hdBtn) hdBtn.textContent = '✨ HD Activo';
-                    if (showFeedback) toast('✨ Calidad original de Google Drive aplicada', 2000);
+                    if (hdBtn) hdBtn.textContent = '? HD Activo';
+                    if (showFeedback) toast('? Calidad original de Google Drive aplicada', 2000);
                 }
             };
             hiImg.onerror = function() {
                 var fallbackUrl = pSrc(p, 4096);
                 if (lbLoadToken === myToken && portalPhotos[lbIdx] === p && fallbackUrl) {
                     imgEl.src = fallbackUrl;
-                    if (hdBtn) hdBtn.textContent = '✨ HD Activo';
+                    if (hdBtn) hdBtn.textContent = '? HD Activo';
                 }
             };
             hiImg.src = origUrl;
@@ -3628,7 +3628,7 @@
             } else {
                 var hdBtn = document.getElementById('lbHdBtn');
                 if (hdBtn) {
-                    hdBtn.textContent = '✨ HD Original';
+                    hdBtn.textContent = '? HD Original';
                     hdBtn.classList.remove('hd-on');
                 }
                 toast('Modo estándar activado (se activará HD al hacer zoom)', 2000);
@@ -3728,7 +3728,7 @@
                 if (zoomCtrl) zoomCtrl.style.display = 'inline-flex';
                 if (hdBtn) {
                     hdBtn.style.display = '';
-                    hdBtn.textContent = lbAlwaysHD ? '⏳ Cargando HD...' : '✨ HD Original';
+                    hdBtn.textContent = lbAlwaysHD ? '? Cargando HD...' : '? HD Original';
                     hdBtn.classList.toggle('hd-on', lbAlwaysHD);
                 }
 
@@ -3791,7 +3791,7 @@
                 lbHintShown = true;
                 var hintEl = document.getElementById('lbHint');
                 if (hintEl) {
-                    hintEl.textContent = isTouchDevice ? '↔ Desliza para cambiar de foto · Pellizca o toca 2 veces para zoom' : 'Usa las flechas ◀ ▶ del teclado · Rueda o doble clic para hacer zoom';
+                    hintEl.textContent = isTouchDevice ? '? Desliza para cambiar de foto · Pellizca o toca 2 veces para zoom' : 'Usa las flechas ? ? del teclado · Rueda o doble clic para hacer zoom';
                     hintEl.classList.add('vis');
                     setTimeout(function() { hintEl.classList.remove('vis'); }, 3200);
                 }
@@ -3989,8 +3989,8 @@
             var c = D.clients[curClient];
             var count = getActiveItemsCount(c);
             var btn3 = document.getElementById('btnBackPB');
-            if (count === 1) { btn3.innerHTML = '← Salir del Portal'; btn3.onclick = exitPortal; } 
-            else { btn3.innerHTML = '← Regresar al menú'; btn3.onclick = closePhotobookView; }
+            if (count === 1) { btn3.innerHTML = '? Salir del Portal'; btn3.onclick = exitPortal; } 
+            else { btn3.innerHTML = '? Regresar al menú'; btn3.onclick = closePhotobookView; }
 
             pushUrlState(curClient, 'fotolibro');
         }
@@ -4175,7 +4175,7 @@
                 body.innerHTML = '<h3 style="margin-bottom:1rem">' + (isEdit ? 'Editar' : 'Nuevo') + ' paquete</h3>' +
                     '<div class="toggle-row" style="background:#f4ede4; padding:0.5rem 1rem; border-radius:8px; margin-bottom:1rem;">' +
                     '<label><div class="toggle-sw"><input type="checkbox" id="ae_featured" ' + (svc && svc.isFeatured ? 'checked' : '') + '><div class="toggle-track"></div><div class="toggle-thumb"></div></div>Destacar como "Más contratado"</label></div>' +
-                    '<label class="af-l">Icono (emoji)</label><input class="af-i" id="ae_icon" value="' + esc(svc ? svc.icon : '') + '" placeholder="💍">' +
+                    '<label class="af-l">Icono (emoji)</label><input class="af-i" id="ae_icon" value="' + esc(svc ? svc.icon : '') + '" placeholder="??">' +
                     '<label class="af-l">Título</label><input class="af-i" id="ae_title" value="' + esc(svc ? svc.title : '') + '" placeholder="Boda Básico">' +
                     '<label class="af-l">Descripción</label><input class="af-i" id="ae_desc" value="' + esc(svc ? svc.desc : '') + '" placeholder="Cobertura de...">' +
                     '<label class="af-l">Precio</label><input class="af-i" id="ae_price" value="' + esc(svc ? svc.price : '') + '" placeholder="Desde $3,500">' +
@@ -4203,7 +4203,7 @@
                 if (c.hasPhotobook) badges += '<span class="toggle-badge on">Fotolibro</span> ';
                 if (!badges) badges = '<span class="toggle-badge off">Sin contenido</span>';
                 
-                h += ('<div class="al-item" style="flex-wrap:wrap"><div class="al-item-info"><div class="al-item-t">' + esc(c.name) + '</div><div class="al-item-s">' + esc(c.event) + ' · Código: <strong>' + esc(code) + '</strong></div><div style="margin-top:.3rem">' + badges + '</div></div><div class="al-acts" style="flex-wrap:wrap"><button class="al-btn" onclick="copyClientUrl(\'' + code + '\')">🔗 Copiar Link</button><button class="al-btn" onclick="editClient(\'' + code + '\')">Editar</button>' + (c.hasPhotobook ? '<button class="al-btn" onclick="editPhotobook(\'' + code + '\')">Fotolibro</button>' : '') + '<button class="al-btn del" onclick="delClient(\'' + code + '\')">Eliminar</button></div></div>');
+                h += ('<div class="al-item" style="flex-wrap:wrap"><div class="al-item-info"><div class="al-item-t">' + esc(c.name) + '</div><div class="al-item-s">' + esc(c.event) + ' · Código: <strong>' + esc(code) + '</strong></div><div style="margin-top:.3rem">' + badges + '</div></div><div class="al-acts" style="flex-wrap:wrap"><button class="al-btn" onclick="copyClientUrl(\'' + code + '\')">?? Copiar Link</button><button class="al-btn" onclick="editClient(\'' + code + '\')">Editar</button>' + (c.hasPhotobook ? '<button class="al-btn" onclick="editPhotobook(\'' + code + '\')">Fotolibro</button>' : '') + '<button class="al-btn del" onclick="delClient(\'' + code + '\')">Eliminar</button></div></div>');
             });
             body.innerHTML = h;
         }
@@ -4278,11 +4278,11 @@
                 
                 '<label class="af-l" style="margin-top:.5rem">Fotos en la galería</label>' +
                 
-                '<div id="ce_photosSummary" class="adm-hint" style="padding: 1rem; background: var(--accent-subtle); border: 1px dashed var(--accent); border-radius: var(--radius); text-align: center; font-weight: 600; color: var(--accent); font-size: 0.9rem; margin-top:0.5rem;">📸 ' + (c.photos ? c.photos.length : 0) + ' fotos cargadas</div>' +
+                '<div id="ce_photosSummary" class="adm-hint" style="padding: 1rem; background: var(--accent-subtle); border: 1px dashed var(--accent); border-radius: var(--radius); text-align: center; font-weight: 600; color: var(--accent); font-size: 0.9rem; margin-top:0.5rem;">?? ' + (c.photos ? c.photos.length : 0) + ' fotos cargadas</div>' +
                 
                 '<div style="display:flex; gap:0.5rem; margin-top:0.5rem; flex-wrap:wrap;">' +
                     '<button type="button" class="af-btn af-btn-p" style="flex:1; background:#1da851;" onclick="sortClientPhotosAsc()">2. Ordenar de Menor a Mayor y Guardar</button>' +
-                    '<button type="button" class="af-btn af-btn-s" style="flex:1;" onclick="autoDetectAllPhotosOrientation()">🔄 Auto-detectar Vertical/Horizontal</button>' +
+                    '<button type="button" class="af-btn af-btn-s" style="flex:1;" onclick="autoDetectAllPhotosOrientation()">?? Auto-detectar Vertical/Horizontal</button>' +
                     '<button type="button" class="af-btn af-btn-s" style="flex:1;" onclick="document.getElementById(\'ce_photosList\').style.display=\'block\'; this.style.display=\'none\';">Ver / Girar Fotos Manualmente</button>' +
                 '</div>' +
                 
@@ -4317,7 +4317,7 @@
             if (dDays) dDays.value = days || 90;
             document.querySelectorAll('.dur-chip').forEach(function(c) { c.classList.remove('active'); });
             if (chipEl) chipEl.classList.add('active');
-            toast('📅 Vigencia configurada al ' + toDisplayDate(d.getTime()), 2200);
+            toast('?? Vigencia configurada al ' + toDisplayDate(d.getTime()), 2200);
         }
 
         function saveNewDurationPreset() {
@@ -4352,7 +4352,7 @@
             var html = '<div class="dur-presets">';
             presets.forEach(function(p) {
                 var isAct = (p.days === curDays) ? ' active' : '';
-                html += '<button type="button" class="dur-chip' + isAct + '" onclick="applyDurationPreset(' + p.value + ', \'' + p.unit + '\', ' + (p.days || 90) + ', this)">⚡ ' + esc(p.label) +
+                html += '<button type="button" class="dur-chip' + isAct + '" onclick="applyDurationPreset(' + p.value + ', \'' + p.unit + '\', ' + (p.days || 90) + ', this)">? ' + esc(p.label) +
                     (!p.builtin ? '<span class="del-chip" onclick="deleteDurationPreset(\'' + p.id + '\', event)" title="Eliminar acceso rápido">×</span>' : '') +
                     '</button>';
             });
@@ -4409,8 +4409,8 @@
                     done++;
                     if (done === total) {
                         renderClientPhotosList(tempClientPhotos);
-                        if (status) status.textContent = '✅ Orientación detectada: ' + vCount + ' verticales y ' + hCount + ' horizontales. Haz clic en "Guardar Evento".';
-                        toast('✅ ' + vCount + ' verticales y ' + hCount + ' horizontales detectadas');
+                        if (status) status.textContent = '? Orientación detectada: ' + vCount + ' verticales y ' + hCount + ' horizontales. Haz clic en "Guardar Evento".';
+                        toast('? ' + vCount + ' verticales y ' + hCount + ' horizontales detectadas');
                     }
                 };
                 img.onerror = function() {
@@ -4462,15 +4462,15 @@
             var list = document.getElementById('ce_photosList'); if (!list) return; 
             var h = '';
             (photos || []).forEach(function(p, i) { 
-                var oLabel = p.orient === 'vertical' ? '↕ Vert' : (p.orient === 'horizontal' ? '↔ Horiz' : 'Auto');
+                var oLabel = p.orient === 'vertical' ? '? Vert' : (p.orient === 'horizontal' ? '? Horiz' : 'Auto');
                 var rotDeg = p.rot || 0;
                 h += `<div class="adm-photo-item" draggable="true" ondragstart="dragPhotoStart(event, ${i})" ondragover="dragPhotoOver(event)" ondrop="dropPhoto(event, ${i})" style="cursor:grab; flex-wrap:wrap">
-                    <span style="color:#999; margin-right:5px; font-size:1.2rem;" title="Arrastrar para ordenar">↕</span>
+                    <span style="color:#999; margin-right:5px; font-size:1.2rem;" title="Arrastrar para ordenar">?</span>
                     <img src="${esc(pSrc(p, 200))}" alt="" loading="lazy" style="transform:rotate(${rotDeg}deg)">
                     <input type="text" value="${esc(p.name || '')}" placeholder="Nombre" onchange="updateClientPhotoName(${i},this.value)" style="flex:1; min-width:80px;">
                     <input type="text" value="${esc(p.set || 'General')}" placeholder="Set" onchange="updateClientPhotoSet(${i},this.value)" style="flex:1; min-width:80px;">
                     <button type="button" class="al-btn" onclick="toggleAdminPhotoOrient(${i})" style="color:var(--text); font-size:0.74rem; padding:0.25rem 0.5rem; min-height:34px; min-width:62px;" title="Cambiar entre Vertical y Horizontal">${oLabel}</button>
-                    <button type="button" class="al-btn" onclick="rotateAdminPhoto(${i})" style="color:var(--text); font-size:0.74rem; padding:0.25rem 0.5rem; min-height:34px; min-width:52px;" title="Girar 90°">↻ ${rotDeg}°</button>
+                    <button type="button" class="al-btn" onclick="rotateAdminPhoto(${i})" style="color:var(--text); font-size:0.74rem; padding:0.25rem 0.5rem; min-height:34px; min-width:52px;" title="Girar 90°">? ${rotDeg}°</button>
                     <button type="button" onclick="removeClientPhoto(${i})" title="Quitar">×</button>
                 </div>`; 
             });
@@ -4545,7 +4545,7 @@
                 }
 
                 tempClientPhotos = allPhotos;
-                document.getElementById('ce_photosSummary').innerHTML = '✅ ' + allPhotos.length + ' fotos extraídas con orientación detectada. Ahora presiona "Guardar Evento".';
+                document.getElementById('ce_photosSummary').innerHTML = '? ' + allPhotos.length + ' fotos extraídas con orientación detectada. Ahora presiona "Guardar Evento".';
                 renderClientPhotosList(tempClientPhotos);
                 status.textContent = `¡Éxito! Se importaron ${allPhotos.length} fotos organizadas en ${folders.length + (looseImages.length?1:0)} sets con su orientación real.`;
                 toast('Galería extraída con orientación. Recuerda guardar el evento.');
@@ -4640,7 +4640,7 @@
             var code = admState.editId; var c = D.clients[code]; if (!c) { admState.view = 'list'; renderAdmBody(); return; }
             var pb = c.photobook || { cover: null, spreads: [null], hasBackCover: false, back: null }; if (!pb.spreads || !pb.spreads.length) pb.spreads = [null]; c.photobook = pb;
             body.innerHTML =
-                '<div class="gallery-header" style="margin-bottom:1rem; display:flex; align-items:center; gap:1rem;"><button class="cp-back" style="background:var(--border-light);color:var(--text-muted);border-color:var(--border)" onclick="admState.view=\'list\';renderAdmBody()">← Volver a clientes</button><div><h3 style="font-family:var(--fh);margin-bottom:0">Fotolibro: ' + esc(c.name) + '</h3></div></div>' +
+                '<div class="gallery-header" style="margin-bottom:1rem; display:flex; align-items:center; gap:1rem;"><button class="cp-back" style="background:var(--border-light);color:var(--text-muted);border-color:var(--border)" onclick="admState.view=\'list\';renderAdmBody()">? Volver a clientes</button><div><h3 style="font-family:var(--fh);margin-bottom:0">Fotolibro: ' + esc(c.name) + '</h3></div></div>' +
                 '<div style="margin-bottom:1.5rem;padding:1rem;background:#fafafa;border-radius:var(--radius);border:1px solid var(--border-light)">' +
                 '<label class="af-l" style="color:var(--accent)">Galería Rápida desde Google Drive</label>' +
                 '<div style="display:flex;gap:.5rem;flex-wrap:wrap">' +
@@ -4829,7 +4829,7 @@
                 if (mapIn) {
                     mapIn.value = coordsStr;
                     updateAdminMapPreview();
-                    toast('📍 Coordenadas exactas colocadas (' + coordsStr + '). Haz clic en Guardar cambios.');
+                    toast('?? Coordenadas exactas colocadas (' + coordsStr + '). Haz clic en Guardar cambios.');
                 }
             }, function(err) {
                 toast('No se pudo obtener el GPS: ' + err.message);
@@ -4852,18 +4852,18 @@
                 '<label class="af-l">Imagen Principal (Inicio)</label>' +
                 '<div style="display:flex;gap:10px;margin-bottom:1rem;"><input class="af-i" id="se_heroImg" value="' + esc(s.heroImage || '') + '" style="margin-bottom:0;flex:1;"><input type="file" accept="image/*" onchange="uploadGeneralImg(this, \'se_heroImg\')" style="width:105px;font-size:0.7rem;padding-top:10px;"></div>' +
                 '<div style="background:#fafafa; border:1px solid var(--border-light); border-radius:var(--radius); padding:1rem; margin-bottom:1rem;">' +
-                    '<label class="af-l" style="color:var(--accent);">📍 Ubicación Exacta en Google Maps (Coordenadas, Link o Iframe)</label>' +
+                    '<label class="af-l" style="color:var(--accent);">?? Ubicación Exacta en Google Maps (Coordenadas, Link o Iframe)</label>' +
                     '<p class="adm-hint" style="margin-bottom:0.5rem;">Para que el pin caiga en el punto exacto de tu estudio: en Google Maps haz <b>clic derecho exactamente sobre tu local</b>, haz clic en los números de arriba (ej. <code>19.19345, -99.52412</code>) para copiarlos y pégalos aquí (también acepta el link largo de Google Maps o código <code>&lt;iframe&gt;</code>).</p>' +
                     '<div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">' +
                         '<input class="af-i" id="se_map" value="' + esc(shownMapVal) + '" placeholder="Pega aquí las coordenadas (ej. 19.19345, -99.52412), link o iframe" oninput="updateAdminMapPreview()" style="margin-bottom:0; flex:1; min-width:200px;">' +
-                        '<button type="button" class="af-btn af-btn-s" style="margin:0;" onclick="useCurrentGpsForMap()">📍 Usar mi GPS actual</button>' +
+                        '<button type="button" class="af-btn af-btn-s" style="margin:0;" onclick="useCurrentGpsForMap()">?? Usar mi GPS actual</button>' +
                     '</div>' +
                     '<div style="border-radius:8px; overflow:hidden; border:1px solid var(--border); height:170px; background:#eee;">' +
                         '<iframe id="se_mapPreview" src="' + esc(previewUrl) + '" style="width:100%; height:100%; border:0; display:block;" loading="lazy"></iframe>' +
                     '</div>' +
                 '</div>' +
                 '<label class="af-l" style="margin-top:0.5rem; color:var(--accent)">Clave API de Google Drive</label><input class="af-i" id="se_driveApi" value="' + esc(s.driveApiKey || '') + '">' +
-                '<p style="margin-top:1rem; font-size:.8rem; color:var(--text-light)">🔐 Tu contraseña de administrador se cambia en Firebase Console → Authentication.</p>' +
+                '<p style="margin-top:1rem; font-size:.8rem; color:var(--text-light)">?? Tu contraseña de administrador se cambia en Firebase Console ? Authentication.</p>' +
                 '<div class="af-btns"><button class="af-btn af-btn-p" onclick="saveSettings()">Guardar cambios</button></div>' +
                 '<hr style="border:none; border-top:1px solid var(--border-light); margin: 2rem 0;">' +
                 '<h3 style="margin-bottom:1rem; color:var(--accent);">Sincronización de la Página</h3>' +
@@ -4940,13 +4940,13 @@
                 curClient = matchedKey;
                 enterPortal(viewParam);
             } else {
-                toast('⚠️ La galería "' + cleanRaw + '" no existe o aún no se ha guardado en la nube.', 4500);
+                toast('?? La galería "' + cleanRaw + '" no existe o aún no se ha guardado en la nube.', 4500);
             }
         }
 
         // =========================================================================
         // VERSIÓN 1.8:
-        // 1. Corrección definitiva de botones "← Regresar al menú"
+        // 1. Corrección definitiva de botones "? Regresar al menú"
         // 2. Contador Discreto de Visitas y Dispositivos (excluye tus 3 equipos)
         // =========================================================================
         function backToPortalMenu(e) {
@@ -4954,7 +4954,7 @@
             if (typeof isFavSetActive !== 'undefined' && isFavSetActive && document.getElementById('cpGalleryView').style.display !== 'none') {
                 exitFavSetView();
                 var bGal = document.getElementById('btnBackGallery');
-                if (bGal) bGal.innerHTML = '← Regresar al menú';
+                if (bGal) bGal.innerHTML = '? Regresar al menú';
                 return;
             }
             try { exitFullscreenMode(); } catch(err) {}
@@ -4996,7 +4996,7 @@
             ['btnBackGallery', 'btnBackVideo', 'btnBackPB'].forEach(function(id) {
                 var btn = document.getElementById(id);
                 if (btn) {
-                    btn.innerHTML = '← Regresar al menú';
+                    btn.innerHTML = '? Regresar al menú';
                     btn.setAttribute('onclick', 'backToPortalMenu(event)');
                     btn.onclick = backToPortalMenu;
                 }
@@ -5036,12 +5036,12 @@
         function getDeviceLabel() {
             var ua = navigator.userAgent || '';
             var os = 'Dispositivo';
-            if (/iPhone/i.test(ua)) os = '📱 iPhone';
-            else if (/iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) os = '📱 iPad';
-            else if (/Android/i.test(ua)) os = '📱 Android';
-            else if (/Windows/i.test(ua)) os = '💻 PC Windows';
-            else if (/Macintosh|Mac OS/i.test(ua)) os = '💻 Mac';
-            else if (/Linux/i.test(ua)) os = '💻 PC Linux';
+            if (/iPhone/i.test(ua)) os = '?? iPhone';
+            else if (/iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) os = '?? iPad';
+            else if (/Android/i.test(ua)) os = '?? Android';
+            else if (/Windows/i.test(ua)) os = '?? PC Windows';
+            else if (/Macintosh|Mac OS/i.test(ua)) os = '?? Mac';
+            else if (/Linux/i.test(ua)) os = '?? PC Linux';
 
             var br = '';
             if (/Edg\//i.test(ua)) br = 'Edge';
@@ -5090,7 +5090,7 @@
                 db.collection("web_data").doc("fvm_data").set(D).catch(function(){});
             }
             if (!silent) {
-                toast(isOwner ? '🛡️ Dispositivo marcado como tuyo (No sumará visitas)' : 'Dispositivo desmarcado (Contará como cliente)');
+                toast(isOwner ? '??? Dispositivo marcado como tuyo (No sumará visitas)' : 'Dispositivo desmarcado (Contará como cliente)');
             }
         }
 
@@ -5212,18 +5212,18 @@
 
             var h = '<div style="margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.8rem;">' +
                 '<div style="display:flex; align-items:center; gap:0.8rem;">' +
-                    '<button class="cp-back" style="background:var(--border-light);color:var(--text-muted);border-color:var(--border)" onclick="admState.view=\'list\';renderAdmBody()">← Volver a clientes</button>' +
+                    '<button class="cp-back" style="background:var(--border-light);color:var(--text-muted);border-color:var(--border)" onclick="admState.view=\'list\';renderAdmBody()">? Volver a clientes</button>' +
                     '<div><h3 style="font-family:var(--fh);margin-bottom:0">Accesos a la Galería: ' + esc(c.name) + '</h3><div style="font-size:0.78rem; color:var(--text-light);">Código: <b>' + esc(code) + '</b></div></div>' +
                 '</div>' +
-                '<button class="al-btn del" onclick="resetClientStats(\'' + esc(code) + '\')">🗑️ Reiniciar contador</button>' +
+                '<button class="al-btn del" onclick="resetClientStats(\'' + esc(code) + '\')">??? Reiniciar contador</button>' +
             '</div>' +
             '<div class="stats-summary-grid">' +
-                '<div class="stats-box"><b>' + st.clientVisits + '</b><span>👁️ Visitas de Clientes</span></div>' +
-                '<div class="stats-box"><b>' + st.clientDevices + '</b><span>📱 Dispositivos Clientes</span></div>' +
-                '<div class="stats-box"><b style="color:var(--text-light)">' + st.ownerVisits + '</b><span>🛡️ Tus pruebas (Ignoradas)</span></div>' +
+                '<div class="stats-box"><b>' + st.clientVisits + '</b><span>??? Visitas de Clientes</span></div>' +
+                '<div class="stats-box"><b>' + st.clientDevices + '</b><span>?? Dispositivos Clientes</span></div>' +
+                '<div class="stats-box"><b style="color:var(--text-light)">' + st.ownerVisits + '</b><span>??? Tus pruebas (Ignoradas)</span></div>' +
             '</div>' +
             '<p class="adm-hint" style="background:#f8fafc; padding:0.75rem 1rem; border-radius:8px; border:1px solid var(--border-light); margin-bottom:1rem;">' +
-                '💡 <b>¿Cómo funciona?</b> Tus 3 dispositivos (laptop, celular y PC) se marcan automáticamente como tuyos al abrir este Panel de Administración. Si ves en la lista de abajo alguno de tus equipos que aún no estaba marcado, toca <b>"🛡️ Es mi dispositivo"</b> para que nunca sume visitas.' +
+                '?? <b>¿Cómo funciona?</b> Tus 3 dispositivos (laptop, celular y PC) se marcan automáticamente como tuyos al abrir este Panel de Administración. Si ves en la lista de abajo alguno de tus equipos que aún no estaba marcado, toca <b>"??? Es mi dispositivo"</b> para que nunca sume visitas.' +
             '</p>' +
             '<label class="af-l">Dispositivos que han entrado (' + st.list.length + ')</label>';
 
@@ -5237,7 +5237,7 @@
                             '<div class="dev-name">' +
                                 esc(item.label) +
                                 (isCurrent ? ' <span class="toggle-badge on" style="font-size:0.68rem;">Este equipo actual</span>' : '') +
-                                (item.isOwner ? ' <span class="toggle-badge off" style="font-size:0.68rem;">🛡️ Tuyo (No cuenta)</span>' : ' <span class="toggle-badge stats-b" style="font-size:0.68rem;">Cliente / Invitado</span>') +
+                                (item.isOwner ? ' <span class="toggle-badge off" style="font-size:0.68rem;">??? Tuyo (No cuenta)</span>' : ' <span class="toggle-badge stats-b" style="font-size:0.68rem;">Cliente / Invitado</span>') +
                             '</div>' +
                             '<div class="dev-meta">' +
                                 'Entradas: <b>' + item.count + '</b> · Última vez: <b>' + formatDateTimeShort(item.lastSeen) + '</b> (1ra vez: ' + formatDateTimeShort(item.firstSeen) + ')' +
@@ -5246,7 +5246,7 @@
                         '<div>' +
                             (item.isOwner ?
                                 '<button type="button" class="al-btn" onclick="markDeviceAsOwner(\'' + item.id + '\', false); renderAdmBody();">Contar como cliente</button>' :
-                                '<button type="button" class="al-btn" style="background:#eef6ff; border-color:#bfdbfe; color:#1d4ed8;" onclick="markDeviceAsOwner(\'' + item.id + '\', true); renderAdmBody();">🛡️ Es mi dispositivo (Ignorar)</button>'
+                                '<button type="button" class="al-btn" style="background:#eef6ff; border-color:#bfdbfe; color:#1d4ed8;" onclick="markDeviceAsOwner(\'' + item.id + '\', true); renderAdmBody();">??? Es mi dispositivo (Ignorar)</button>'
                             ) +
                         '</div>' +
                     '</div>';
@@ -5260,7 +5260,7 @@
             if (admState.view === 'photobook') { renderPhotobookAdmin(body); return; }
             if (admState.view === 'stats') { renderClientStatsAdmin(body); return; }
 
-            var h = '<button class="adm-add-btn" onclick="newClient()">+ Nuevo evento / cliente</button><p class="adm-hint">Cada cliente tiene un código único. El contador 👁️ muestra únicamente las visitas reales de clientes (ignorando tus dispositivos).</p>';
+            var h = '<button class="adm-add-btn" onclick="newClient()">+ Nuevo evento / cliente</button><p class="adm-hint">Cada cliente tiene un código único. El contador ??? muestra únicamente las visitas reales de clientes (ignorando tus dispositivos).</p>';
             var codes = Object.keys(D.clients);
             if (!codes.length) { body.innerHTML = h + '<div class="adm-empty">No hay clientes registrados.</div>'; return; }
 
@@ -5272,9 +5272,9 @@
                 if (!badges) badges = '<span class="toggle-badge off">Sin contenido</span> ';
 
                 var st = getClientStatsSummary(c);
-                badges += '<span class="toggle-badge stats-b" onclick="viewClientStats(\'' + esc(code) + '\')" title="Ver qué dispositivos han entrado">👁️ ' + st.clientVisits + ' visitas · 📱 ' + st.clientDevices + ' disp.</span>';
+                badges += '<span class="toggle-badge stats-b" onclick="viewClientStats(\'' + esc(code) + '\')" title="Ver qué dispositivos han entrado">??? ' + st.clientVisits + ' visitas · ?? ' + st.clientDevices + ' disp.</span>';
 
-                h += ('<div class="al-item" style="flex-wrap:wrap"><div class="al-item-info"><div class="al-item-t">' + esc(c.name) + '</div><div class="al-item-s">' + esc(c.event) + ' · Código: <strong>' + esc(code) + '</strong></div><div style="margin-top:.35rem; display:flex; gap:0.35rem; flex-wrap:wrap;">' + badges + '</div></div><div class="al-acts" style="flex-wrap:wrap"><button class="al-btn" onclick="viewClientStats(\'' + code + '\')">📊 Accesos</button><button class="al-btn" onclick="copyClientUrl(\'' + code + '\')">🔗 Copiar Link</button><button class="al-btn" onclick="editClient(\'' + code + '\')">Editar</button>' + (c.hasPhotobook ? '<button class="al-btn" onclick="editPhotobook(\'' + code + '\')">Fotolibro</button>' : '') + '<button class="al-btn del" onclick="delClient(\'' + code + '\')">Eliminar</button></div></div>');
+                h += ('<div class="al-item" style="flex-wrap:wrap"><div class="al-item-info"><div class="al-item-t">' + esc(c.name) + '</div><div class="al-item-s">' + esc(c.event) + ' · Código: <strong>' + esc(code) + '</strong></div><div style="margin-top:.35rem; display:flex; gap:0.35rem; flex-wrap:wrap;">' + badges + '</div></div><div class="al-acts" style="flex-wrap:wrap"><button class="al-btn" onclick="viewClientStats(\'' + code + '\')">?? Accesos</button><button class="al-btn" onclick="copyClientUrl(\'' + code + '\')">?? Copiar Link</button><button class="al-btn" onclick="editClient(\'' + code + '\')">Editar</button>' + (c.hasPhotobook ? '<button class="al-btn" onclick="editPhotobook(\'' + code + '\')">Fotolibro</button>' : '') + '<button class="al-btn del" onclick="delClient(\'' + code + '\')">Eliminar</button></div></div>');
             });
             body.innerHTML = h;
         };
@@ -5318,12 +5318,12 @@
             var phoneDisp = esc(getAdminWaPhoneDisplay());
             var safeSet = setName ? esc(setName).replace(/'/g, "\\'") : '';
             return '<div class="hidden-unavailable-box">' +
-                '<span class="hu-icon">🚫</span>' +
+                '<span class="hu-icon">??</span>' +
                 '<h3>El set no se encuentra disponible</h3>' +
                 '<p>El set no se encuentra disponible, comunícate con el administrador.</p>' +
-                '<div class="hu-phone">📱 WhatsApp: ' + phoneDisp + '</div>' +
+                '<div class="hu-phone">?? WhatsApp: ' + phoneDisp + '</div>' +
                 '<div>' +
-                    '<button type="button" onclick="contactAdminHiddenSet(\'' + safeSet + '\')" class="btn btn-wa" style="border:none; padding: 0.85rem 1.8rem;">💬 Comunicarme por WhatsApp (' + phoneDisp + ')</button>' +
+                    '<button type="button" onclick="contactAdminHiddenSet(\'' + safeSet + '\')" class="btn btn-wa" style="border:none; padding: 0.85rem 1.8rem;">?? Comunicarme por WhatsApp (' + phoneDisp + ')</button>' +
                 '</div>' +
             '</div>';
         }
@@ -5334,7 +5334,7 @@
             c.isHidden = !c.isHidden;
             saveData(function() {
                 renderAdmBody();
-                toast(c.isHidden ? '🙈 Cliente oculto (Mostrará aviso de No Disponible)' : '👁️ Cliente visible nuevamente');
+                toast(c.isHidden ? '?? Cliente oculto (Mostrará aviso de No Disponible)' : '??? Cliente visible nuevamente');
             });
         }
 
@@ -5454,7 +5454,7 @@
                 return;
             }
             wrap.style.display = 'block';
-            var h = '<label class="af-l" style="margin-bottom:0.45rem; color:#c0392b;">🙈 Ocultar Sets individuales de esta galería (Opcional)</label>' +
+            var h = '<label class="af-l" style="margin-bottom:0.45rem; color:#c0392b;">?? Ocultar Sets individuales de esta galería (Opcional)</label>' +
                 '<p class="adm-hint" style="margin-bottom:0.6rem;">Si marcas un set aquí, en lugar de sus fotos aparecerá el mensaje: <i>"El set no se encuentra disponible, comunícate con el administrador"</i> con tu WhatsApp.</p>' +
                 '<div style="display:flex; gap:0.6rem; flex-wrap:wrap;">';
             setNames.forEach(function(sName) {
@@ -5484,7 +5484,7 @@
                 if (toggleContainer) {
                     var hideBox = document.createElement('div');
                     hideBox.style.cssText = 'margin-bottom:0.85rem; padding:0.75rem 0.9rem; background:#fef2f2; border:1px solid #fecaca; border-radius:8px;';
-                    hideBox.innerHTML = '<div class="toggle-row" style="margin:0; padding:0;"><label style="font-weight:600; color:#991b1b;"><div class="toggle-sw"><input type="checkbox" id="ce_isHidden" ' + (c.isHidden ? 'checked' : '') + '><div class="toggle-track"></div><div class="toggle-thumb"></div></div>🙈 Ocultar este cliente / set completo (Mostrar aviso: "El set no se encuentra disponible, comunícate con el administrador")</label></div>';
+                    hideBox.innerHTML = '<div class="toggle-row" style="margin:0; padding:0;"><label style="font-weight:600; color:#991b1b;"><div class="toggle-sw"><input type="checkbox" id="ce_isHidden" ' + (c.isHidden ? 'checked' : '') + '><div class="toggle-track"></div><div class="toggle-thumb"></div></div>?? Ocultar este cliente / set completo (Mostrar aviso: "El set no se encuentra disponible, comunícate con el administrador")</label></div>';
                     toggleContainer.insertBefore(hideBox, toggleContainer.firstChild);
                 }
             }
@@ -5529,20 +5529,20 @@
             }
         };
 
-        // Actualizar la lista de Clientes en el Panel Admin con el botón rápido "🙈 Ocultar" / "👁️ Mostrar"
+        // Actualizar la lista de Clientes en el Panel Admin con el botón rápido "?? Ocultar" / "??? Mostrar"
         renderAdmClients = function(body) {
             if (admState.view === 'edit') { renderClientForm(body); return; }
             if (admState.view === 'photobook') { renderPhotobookAdmin(body); return; }
             if (admState.view === 'stats') { renderClientStatsAdmin(body); return; }
 
-            var h = '<button class="adm-add-btn" onclick="newClient()">+ Nuevo evento / cliente</button><p class="adm-hint">Cada cliente tiene un código único. Usa el botón <b>"🙈 Ocultar"</b> para suspender temporalmente una galería y mostrar el aviso de comunicarse al WhatsApp del administrador.</p>';
+            var h = '<button class="adm-add-btn" onclick="newClient()">+ Nuevo evento / cliente</button><p class="adm-hint">Cada cliente tiene un código único. Usa el botón <b>"?? Ocultar"</b> para suspender temporalmente una galería y mostrar el aviso de comunicarse al WhatsApp del administrador.</p>';
             var codes = Object.keys(D.clients);
             if (!codes.length) { body.innerHTML = h + '<div class="adm-empty">No hay clientes registrados.</div>'; return; }
 
             codes.forEach(function(code) {
                 var c = D.clients[code], badges = '';
                 if (c.isHidden) {
-                    badges += '<span class="toggle-badge hidden-b">🚫 Oculto (No disponible)</span> ';
+                    badges += '<span class="toggle-badge hidden-b">?? Oculto (No disponible)</span> ';
                 }
                 if (c.hasVideo) badges += '<span class="toggle-badge on">Video</span> ';
                 if (c.hasPhotos) badges += '<span class="toggle-badge on">Fotos (' + (c.photos ? c.photos.length : 0) + ')</span> ';
@@ -5555,20 +5555,20 @@
                 }
 
                 var st = getClientStatsSummary(c);
-                badges += '<span class="toggle-badge stats-b" onclick="viewClientStats(\'' + esc(code) + '\')" title="Ver qué dispositivos han entrado">👁️ ' + st.clientVisits + ' visitas · 📱 ' + st.clientDevices + ' disp.</span>';
+                badges += '<span class="toggle-badge stats-b" onclick="viewClientStats(\'' + esc(code) + '\')" title="Ver qué dispositivos han entrado">??? ' + st.clientVisits + ' visitas · ?? ' + st.clientDevices + ' disp.</span>';
 
                 var toggleHideBtn = c.isHidden
-                    ? '<button class="al-btn" style="background:#e8f5e9; border-color:#a5d6a7; color:#2e7d32; font-weight:600;" onclick="toggleClientHiddenQuick(\'' + esc(code) + '\')" title="Hacer visible nuevamente">👁️ Mostrar</button>'
-                    : '<button class="al-btn" style="background:#fff5f5; border-color:#fecaca; color:#c0392b;" onclick="toggleClientHiddenQuick(\'' + esc(code) + '\')" title="Ocultar y mostrar mensaje de No Disponible">🙈 Ocultar</button>';
+                    ? '<button class="al-btn" style="background:#e8f5e9; border-color:#a5d6a7; color:#2e7d32; font-weight:600;" onclick="toggleClientHiddenQuick(\'' + esc(code) + '\')" title="Hacer visible nuevamente">??? Mostrar</button>'
+                    : '<button class="al-btn" style="background:#fff5f5; border-color:#fecaca; color:#c0392b;" onclick="toggleClientHiddenQuick(\'' + esc(code) + '\')" title="Ocultar y mostrar mensaje de No Disponible">?? Ocultar</button>';
 
-                h += ('<div class="al-item" style="flex-wrap:wrap;' + (c.isHidden ? ' background:#fffafa; border-color:#fecaca;' : '') + '"><div class="al-item-info"><div class="al-item-t">' + esc(c.name) + (c.isHidden ? ' <span style="font-size:0.75rem; color:#c0392b; font-weight:600;">(OCULTO)</span>' : '') + '</div><div class="al-item-s">' + esc(c.event) + ' · Código: <strong>' + esc(code) + '</strong></div><div style="margin-top:.35rem; display:flex; gap:0.35rem; flex-wrap:wrap;">' + badges + '</div></div><div class="al-acts" style="flex-wrap:wrap">' + toggleHideBtn + '<button class="al-btn" onclick="viewClientStats(\'' + code + '\')">📊 Accesos</button><button class="al-btn" onclick="copyClientUrl(\'' + code + '\')">🔗 Copiar Link</button><button class="al-btn" onclick="editClient(\'' + code + '\')">Editar</button>' + (c.hasPhotobook ? '<button class="al-btn" onclick="editPhotobook(\'' + code + '\')">Fotolibro</button>' : '') + '<button class="al-btn del" onclick="delClient(\'' + code + '\')">Eliminar</button></div></div>');
+                h += ('<div class="al-item" style="flex-wrap:wrap;' + (c.isHidden ? ' background:#fffafa; border-color:#fecaca;' : '') + '"><div class="al-item-info"><div class="al-item-t">' + esc(c.name) + (c.isHidden ? ' <span style="font-size:0.75rem; color:#c0392b; font-weight:600;">(OCULTO)</span>' : '') + '</div><div class="al-item-s">' + esc(c.event) + ' · Código: <strong>' + esc(code) + '</strong></div><div style="margin-top:.35rem; display:flex; gap:0.35rem; flex-wrap:wrap;">' + badges + '</div></div><div class="al-acts" style="flex-wrap:wrap">' + toggleHideBtn + '<button class="al-btn" onclick="viewClientStats(\'' + code + '\')">?? Accesos</button><button class="al-btn" onclick="copyClientUrl(\'' + code + '\')">?? Copiar Link</button><button class="al-btn" onclick="editClient(\'' + code + '\')">Editar</button>' + (c.hasPhotobook ? '<button class="al-btn" onclick="editPhotobook(\'' + code + '\')">Fotolibro</button>' : '') + '<button class="al-btn del" onclick="delClient(\'' + code + '\')">Eliminar</button></div></div>');
             });
             body.innerHTML = h;
         };
 
         // =========================================================================
         // VERSIÓN 2.1:
-        // 1. Favoritas (♥) 100% Compartidas en Tiempo Real entre Cliente, Invitados y Administrador
+        // 1. Favoritas (?) 100% Compartidas en Tiempo Real entre Cliente, Invitados y Administrador
         // 2. Visor y Gestor de Fotos Favoritas dentro del Panel de Administración
         // =========================================================================
         function applyRealtimeFavsUpdateForActiveClient() {
@@ -5669,7 +5669,7 @@
 
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(names).then(function() {
-                    toast('📋 Lista de ' + favList.length + ' favoritas copiada al portapapeles');
+                    toast('?? Lista de ' + favList.length + ' favoritas copiada al portapapeles');
                 });
             } else {
                 var ta = document.createElement('textarea');
@@ -5678,7 +5678,7 @@
                 ta.style.opacity = '0';
                 document.body.appendChild(ta);
                 ta.select();
-                try { document.execCommand('copy'); toast('📋 Lista de ' + favList.length + ' favoritas copiada'); } catch(e) {}
+                try { document.execCommand('copy'); toast('?? Lista de ' + favList.length + ' favoritas copiada'); } catch(e) {}
                 document.body.removeChild(ta);
             }
         }
@@ -5728,22 +5728,22 @@
             if (gridBoxes) {
                 var favBox = document.createElement('div');
                 favBox.className = 'stats-box';
-                favBox.innerHTML = '<b style="color:#e11d48">' + favList.length + '</b><span>♥ Fotos Favoritas</span>';
+                favBox.innerHTML = '<b style="color:#e11d48">' + favList.length + '</b><span>? Fotos Favoritas</span>';
                 gridBoxes.appendChild(favBox);
             }
 
             var favSec = document.createElement('div');
             favSec.style.cssText = 'margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--border-light);';
             var h = '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.6rem;">' +
-                '<label class="af-l" style="margin:0; color:#e11d48; font-size:0.86rem;">♥ Fotografías Favoritas Seleccionadas (' + favList.length + ')</label>' +
+                '<label class="af-l" style="margin:0; color:#e11d48; font-size:0.86rem;">? Fotografías Favoritas Seleccionadas (' + favList.length + ')</label>' +
                 '<div style="display:flex; gap:0.45rem; flex-wrap:wrap;">' +
-                    (favList.length > 0 ? '<button type="button" class="al-btn" id="btnAdmDlFavsZip" style="background:var(--accent); color:#fff; border-color:var(--accent);" onclick="downloadAdminClientFavsZip(\'' + esc(code) + '\', event)">⬇ Descargar todas las Favoritas</button>' : '') +
-                    (favList.length > 0 ? '<button type="button" class="al-btn" style="background:#eef6ff; border-color:#bfdbfe; color:#1d4ed8;" onclick="copyAdminClientFavFilterForPC(\'' + esc(code) + '\')" title="Copia el filtro para pegarlo en el buscador de carpetas de Windows o Lightroom">🔍 Copiar filtro Windows / Lightroom</button>' : '') +
-                    (favList.length > 0 ? '<button type="button" class="al-btn" onclick="copyAdminClientFavNames(\'' + esc(code) + '\')">📋 Copiar lista</button>' : '') +
-                    '<button type="button" class="al-btn" style="background:#fff0f3; border-color:#fecdd3; color:#e11d48;" onclick="openClientGalleryOnFavsFromAdmin(\'' + esc(code) + '\')">👁️ Ver Set Favoritas en Galería</button>' +
+                    (favList.length > 0 ? '<button type="button" class="al-btn" id="btnAdmDlFavsZip" style="background:var(--accent); color:#fff; border-color:var(--accent);" onclick="downloadAdminClientFavsZip(\'' + esc(code) + '\', event)">? Descargar todas las Favoritas</button>' : '') +
+                    (favList.length > 0 ? '<button type="button" class="al-btn" style="background:#eef6ff; border-color:#bfdbfe; color:#1d4ed8;" onclick="copyAdminClientFavFilterForPC(\'' + esc(code) + '\')" title="Copia el filtro para pegarlo en el buscador de carpetas de Windows o Lightroom">?? Copiar filtro Windows / Lightroom</button>' : '') +
+                    (favList.length > 0 ? '<button type="button" class="al-btn" onclick="copyAdminClientFavNames(\'' + esc(code) + '\')">?? Copiar lista</button>' : '') +
+                    '<button type="button" class="al-btn" style="background:#fff0f3; border-color:#fecdd3; color:#e11d48;" onclick="openClientGalleryOnFavsFromAdmin(\'' + esc(code) + '\')">??? Ver Set Favoritas en Galería</button>' +
                 '</div>' +
             '</div>' +
-            '<p class="adm-hint" style="margin-bottom:0.8rem;">Esta selección es compartida en tiempo real: cualquier foto que el cliente (o tú) marque con el corazón <b>♥</b> aparece aquí y en el apartado <b>♥ Favoritas</b> de todos los dispositivos.</p>';
+            '<p class="adm-hint" style="margin-bottom:0.8rem;">Esta selección es compartida en tiempo real: cualquier foto que el cliente (o tú) marque con el corazón <b>?</b> aparece aquí y en el apartado <b>? Favoritas</b> de todos los dispositivos.</p>';
 
             if (!favList.length) {
                 h += '<div class="adm-empty" style="padding:1.5rem;">Aún no se han marcado fotografías como favoritas en esta galería.</div>';
@@ -5767,20 +5767,20 @@
             body.appendChild(favSec);
         };
 
-        // Mostrar insignia "♥ X favoritas" en cada cliente dentro de la lista del Panel Admin
+        // Mostrar insignia "? X favoritas" en cada cliente dentro de la lista del Panel Admin
         renderAdmClients = function(body) {
             if (admState.view === 'edit') { renderClientForm(body); return; }
             if (admState.view === 'photobook') { renderPhotobookAdmin(body); return; }
             if (admState.view === 'stats') { renderClientStatsAdmin(body); return; }
 
-            var h = '<button class="adm-add-btn" onclick="newClient()">+ Nuevo evento / cliente</button><p class="adm-hint">Cada cliente tiene un código único. Las <b>♥ Favoritas</b> se sincronizan en tiempo real entre todos los dispositivos.</p>';
+            var h = '<button class="adm-add-btn" onclick="newClient()">+ Nuevo evento / cliente</button><p class="adm-hint">Cada cliente tiene un código único. Las <b>? Favoritas</b> se sincronizan en tiempo real entre todos los dispositivos.</p>';
             var codes = Object.keys(D.clients);
             if (!codes.length) { body.innerHTML = h + '<div class="adm-empty">No hay clientes registrados.</div>'; return; }
 
             codes.forEach(function(code) {
                 var c = D.clients[code], badges = '';
                 if (c.isHidden) {
-                    badges += '<span class="toggle-badge hidden-b">🚫 Oculto (No disponible)</span> ';
+                    badges += '<span class="toggle-badge hidden-b">?? Oculto (No disponible)</span> ';
                 }
                 if (c.hasVideo) badges += '<span class="toggle-badge on">Video</span> ';
                 if (c.hasPhotos) badges += '<span class="toggle-badge on">Fotos (' + (c.photos ? c.photos.length : 0) + ')</span> ';
@@ -5793,16 +5793,16 @@
                 }
 
                 var favCount = getClientSharedFavList(c).length;
-                badges += '<span class="toggle-badge favs-b" onclick="viewClientStats(\'' + esc(code) + '\')" title="Ver fotos favoritas seleccionadas">♥ ' + favCount + ' favoritas</span> ';
+                badges += '<span class="toggle-badge favs-b" onclick="viewClientStats(\'' + esc(code) + '\')" title="Ver fotos favoritas seleccionadas">? ' + favCount + ' favoritas</span> ';
 
                 var st = getClientStatsSummary(c);
-                badges += '<span class="toggle-badge stats-b" onclick="viewClientStats(\'' + esc(code) + '\')" title="Ver qué dispositivos han entrado">👁️ ' + st.clientVisits + ' visitas · 📱 ' + st.clientDevices + ' disp.</span>';
+                badges += '<span class="toggle-badge stats-b" onclick="viewClientStats(\'' + esc(code) + '\')" title="Ver qué dispositivos han entrado">??? ' + st.clientVisits + ' visitas · ?? ' + st.clientDevices + ' disp.</span>';
 
                 var toggleHideBtn = c.isHidden
-                    ? '<button class="al-btn" style="background:#e8f5e9; border-color:#a5d6a7; color:#2e7d32; font-weight:600;" onclick="toggleClientHiddenQuick(\'' + esc(code) + '\')" title="Hacer visible nuevamente">👁️ Mostrar</button>'
-                    : '<button class="al-btn" style="background:#fff5f5; border-color:#fecaca; color:#c0392b;" onclick="toggleClientHiddenQuick(\'' + esc(code) + '\')" title="Ocultar y mostrar mensaje de No Disponible">🙈 Ocultar</button>';
+                    ? '<button class="al-btn" style="background:#e8f5e9; border-color:#a5d6a7; color:#2e7d32; font-weight:600;" onclick="toggleClientHiddenQuick(\'' + esc(code) + '\')" title="Hacer visible nuevamente">??? Mostrar</button>'
+                    : '<button class="al-btn" style="background:#fff5f5; border-color:#fecaca; color:#c0392b;" onclick="toggleClientHiddenQuick(\'' + esc(code) + '\')" title="Ocultar y mostrar mensaje de No Disponible">?? Ocultar</button>';
 
-                h += ('<div class="al-item" style="flex-wrap:wrap;' + (c.isHidden ? ' background:#fffafa; border-color:#fecaca;' : '') + '"><div class="al-item-info"><div class="al-item-t">' + esc(c.name) + (c.isHidden ? ' <span style="font-size:0.75rem; color:#c0392b; font-weight:600;">(OCULTO)</span>' : '') + '</div><div class="al-item-s">' + esc(c.event) + ' · Código: <strong>' + esc(code) + '</strong></div><div style="margin-top:.35rem; display:flex; gap:0.35rem; flex-wrap:wrap;">' + badges + '</div></div><div class="al-acts" style="flex-wrap:wrap">' + toggleHideBtn + '<button class="al-btn" onclick="viewClientStats(\'' + code + '\')">📊 Accesos / ♥</button><button class="al-btn" onclick="copyClientUrl(\'' + code + '\')">🔗 Copiar Link</button><button class="al-btn" onclick="editClient(\'' + code + '\')">Editar</button>' + (c.hasPhotobook ? '<button class="al-btn" onclick="editPhotobook(\'' + code + '\')">Fotolibro</button>' : '') + '<button class="al-btn del" onclick="delClient(\'' + code + '\')">Eliminar</button></div></div>');
+                h += ('<div class="al-item" style="flex-wrap:wrap;' + (c.isHidden ? ' background:#fffafa; border-color:#fecaca;' : '') + '"><div class="al-item-info"><div class="al-item-t">' + esc(c.name) + (c.isHidden ? ' <span style="font-size:0.75rem; color:#c0392b; font-weight:600;">(OCULTO)</span>' : '') + '</div><div class="al-item-s">' + esc(c.event) + ' · Código: <strong>' + esc(code) + '</strong></div><div style="margin-top:.35rem; display:flex; gap:0.35rem; flex-wrap:wrap;">' + badges + '</div></div><div class="al-acts" style="flex-wrap:wrap">' + toggleHideBtn + '<button class="al-btn" onclick="viewClientStats(\'' + code + '\')">?? Accesos / ?</button><button class="al-btn" onclick="copyClientUrl(\'' + code + '\')">?? Copiar Link</button><button class="al-btn" onclick="editClient(\'' + code + '\')">Editar</button>' + (c.hasPhotobook ? '<button class="al-btn" onclick="editPhotobook(\'' + code + '\')">Fotolibro</button>' : '') + '<button class="al-btn del" onclick="delClient(\'' + code + '\')">Eliminar</button></div></div>');
             });
             body.innerHTML = h;
         };
@@ -5847,8 +5847,8 @@
                 list.push({
                     key: 'trailer',
                     isTrailer: true,
-                    badge: '✨ Apartado Principal · Mini Tráiler',
-                    shortTab: '✨ Mini Tráiler',
+                    badge: '? Apartado Principal · Mini Tráiler',
+                    shortTab: '? Mini Tráiler',
                     title: (v.trailerTitle && v.trailerTitle.trim()) ? v.trailerTitle.trim() : 'Mini Tráiler Oficial',
                     html: trHtml
                 });
@@ -5860,8 +5860,8 @@
                 list.push({
                     key: 'full',
                     isTrailer: false,
-                    badge: list.length > 0 ? '🎬 Película Completa' : '🎬 Video del Evento',
-                    shortTab: '🎬 Video Completo',
+                    badge: list.length > 0 ? '?? Película Completa' : '?? Video del Evento',
+                    shortTab: '?? Video Completo',
                     title: (v.title && v.title.trim()) ? v.title.trim() : 'Película Completa del Evento',
                     html: fullHtml
                 });
@@ -5877,8 +5877,8 @@
                         list.push({
                             key: 'extra_' + idx,
                             isTrailer: false,
-                            badge: '📹 Video Adicional',
-                            shortTab: '📹 ' + t,
+                            badge: '?? Video Adicional',
+                            shortTab: '?? ' + t,
                             title: t,
                             html: evHtml
                         });
@@ -5953,31 +5953,31 @@
             if (hasTrailer) {
                 var trItem = vItems.find(function(x) { return x.key === 'trailer'; });
                 cardsHtml += '<div class="access-card trailer-featured" onclick="openVideoView(\'trailer\')">' +
-                    '<div class="access-card-icon" style="background:rgba(201,164,108,0.18); border:1px solid rgba(201,164,108,0.4);">✨</div>' +
+                    '<div class="access-card-icon" style="background:rgba(201,164,108,0.18); border:1px solid rgba(201,164,108,0.4);">?</div>' +
                     '<div class="access-card-info">' +
                         '<div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:1.2px; color:var(--c-accent); margin-bottom:0.2rem;">Apartado Principal · Ver Primero</div>' +
                         '<h3>' + esc(trItem.title) + '</h3>' +
                         '<p>' + (nonTrailerVideos.length > 0 ? 'Mira primero el mini tráiler y después continúa con la película completa' : 'Avance cinematográfico principal de tu evento') + '</p>' +
                     '</div>' +
-                    '<button class="btn btn-accent btn-sm">▶ Ver Mini Tráiler</button>' +
+                    '<button class="btn btn-accent btn-sm">? Ver Mini Tráiler</button>' +
                 '</div>';
 
                 if (nonTrailerVideos.length > 0) {
                     var mainFull = nonTrailerVideos[0];
                     var extraCount = nonTrailerVideos.length - 1;
                     cardsHtml += '<div class="access-card" onclick="openVideoView(\'full\')">' +
-                        '<div class="access-card-icon">🎬</div>' +
+                        '<div class="access-card-icon">??</div>' +
                         '<div class="access-card-info">' +
                             '<h3>' + esc(mainFull.title) + (extraCount > 0 ? ' (+' + extraCount + ' más)' : '') + '</h3>' +
                             '<p>Película completa y videos adicionales de tu evento</p>' +
                         '</div>' +
-                        '<button class="btn btn-outline btn-sm" style="color:var(--c-text); border-color:var(--c-border);">Ver Película Completa →</button>' +
+                        '<button class="btn btn-outline btn-sm" style="color:var(--c-text); border-color:var(--c-border);">Ver Película Completa ?</button>' +
                     '</div>';
                 }
             } else if (vItems.length > 0) {
                 var firstV = vItems[0];
                 cardsHtml += '<div class="access-card" onclick="openVideoView(0)">' +
-                    '<div class="access-card-icon">🎬</div>' +
+                    '<div class="access-card-icon">??</div>' +
                     '<div class="access-card-info">' +
                         '<h3>Película del Evento</h3>' +
                         '<p>' + esc(firstV.title) + (vItems.length > 1 ? ' (' + vItems.length + ' videos disponibles)' : '') + '</p>' +
@@ -5987,12 +5987,12 @@
             }
 
             if (c.hasPhotos && c.photos && c.photos.length) {
-                cardsHtml += '<div class="access-card" onclick="openGalleryView()"><div class="access-card-icon">📸</div><div class="access-card-info"><h3>Galería Fotográfica</h3><p>' + c.photos.length + ' fotografías en alta resolución</p></div><button class="btn btn-accent btn-sm">Abrir galería</button></div>';
+                cardsHtml += '<div class="access-card" onclick="openGalleryView()"><div class="access-card-icon">??</div><div class="access-card-info"><h3>Galería Fotográfica</h3><p>' + c.photos.length + ' fotografías en alta resolución</p></div><button class="btn btn-accent btn-sm">Abrir galería</button></div>';
             }
             if (c.hasPhotobook) {
                 var pb = c.photobook || { cover: null, spreads: [null], hasBackCover: false, back: null };
                 var filledCount = (pb.cover ? 1 : 0) + pb.spreads.filter(function(s) { return !!s; }).length + (pb.hasBackCover && pb.back ? 1 : 0);
-                cardsHtml += '<div class="access-card" ' + (filledCount > 0 ? 'onclick="openPhotobookView()"' : '') + '><div class="access-card-icon">📖</div><div class="access-card-info"><h3>Fotolibro Interactivo 3D</h3><p>' + (filledCount > 0 ? filledCount + ' lienzos diseñados' : 'Próximamente disponible') + '</p></div><button class="btn btn-accent btn-sm"' + (filledCount === 0 ? ' disabled style="opacity:.4;cursor:default"' : '') + '>Ver fotolibro</button></div>';
+                cardsHtml += '<div class="access-card" ' + (filledCount > 0 ? 'onclick="openPhotobookView()"' : '') + '><div class="access-card-icon">??</div><div class="access-card-info"><h3>Fotolibro Interactivo 3D</h3><p>' + (filledCount > 0 ? filledCount + ' lienzos diseñados' : 'Próximamente disponible') + '</p></div><button class="btn btn-accent btn-sm"' + (filledCount === 0 ? ' disabled style="opacity:.4;cursor:default"' : '') + '>Ver fotolibro</button></div>';
             }
             if (!cardsHtml) {
                 cardsHtml = '<div class="adm-empty">Aún estamos preparando el material digital de tu evento. Vuelve pronto.</div>';
@@ -6050,18 +6050,18 @@
                     nHtml += '<div class="vid-next-card">' +
                         '<div class="vid-next-info">' +
                             '<div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--c-accent); font-weight:600; margin-bottom:0.2rem;">Siguiente apartado</div>' +
-                            '<h4>🎬 ' + esc(nextItem.title) + '</h4>' +
+                            '<h4>?? ' + esc(nextItem.title) + '</h4>' +
                             '<p>Cuando termines de ver el mini tráiler, toca aquí para reproducir el video completo.</p>' +
                         '</div>' +
-                        '<button type="button" class="btn btn-accent" onclick="selectClientVideo(' + nextIdx + ', true)">▶ Ver Video Completo →</button>' +
+                        '<button type="button" class="btn btn-accent" onclick="selectClientVideo(' + nextIdx + ', true)">? Ver Video Completo ?</button>' +
                     '</div>';
                 } else if (!curItem.isTrailer && vItems[0].isTrailer) {
                     nHtml += '<div class="vid-next-card" style="border-color:var(--c-border);">' +
                         '<div class="vid-next-info">' +
-                            '<h4>✨ ' + esc(vItems[0].title) + '</h4>' +
+                            '<h4>? ' + esc(vItems[0].title) + '</h4>' +
                             '<p>Puedes volver al apartado principal del Mini Tráiler cuando gustes.</p>' +
                         '</div>' +
-                        '<button type="button" class="btn btn-outline btn-sm" style="color:var(--c-text); border-color:var(--c-border);" onclick="selectClientVideo(0, true)">← Volver al Mini Tráiler</button>' +
+                        '<button type="button" class="btn btn-outline btn-sm" style="color:var(--c-text); border-color:var(--c-border);" onclick="selectClientVideo(0, true)">? Volver al Mini Tráiler</button>' +
                     '</div>';
                 }
 
@@ -6071,10 +6071,10 @@
                         var isAct = (i === idx);
                         nHtml += '<div class="vid-pl-item' + (isAct ? ' active' : '') + '" onclick="selectClientVideo(' + i + ', true)">' +
                             '<div style="min-width:0;">' +
-                                '<div style="font-size:0.68rem; color:var(--c-accent); text-transform:uppercase; letter-spacing:0.8px; font-weight:600;">' + (item.isTrailer ? '✨ Apartado Principal' : ('Video ' + (i + 1))) + '</div>' +
+                                '<div style="font-size:0.68rem; color:var(--c-accent); text-transform:uppercase; letter-spacing:0.8px; font-weight:600;">' + (item.isTrailer ? '? Apartado Principal' : ('Video ' + (i + 1))) + '</div>' +
                                 '<div style="font-family:var(--fh); font-size:1rem; color:var(--c-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + esc(item.title) + '</div>' +
                             '</div>' +
-                            '<span style="font-size:0.78rem; color:' + (isAct ? 'var(--c-accent)' : 'var(--c-muted)') + '; font-weight:600; white-space:nowrap;">' + (isAct ? '▶ Viendo' : 'Ver →') + '</span>' +
+                            '<span style="font-size:0.78rem; color:' + (isAct ? 'var(--c-accent)' : 'var(--c-muted)') + '; font-weight:600; white-space:nowrap;">' + (isAct ? '? Viendo' : 'Ver ?') + '</span>' +
                         '</div>';
                     });
                     nHtml += '</div></div>';
@@ -6132,7 +6132,7 @@
             tempExtraVideos.forEach(function(ev, idx) {
                 h += '<div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:0.75rem; margin-bottom:0.55rem; position:relative;">' +
                     '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">' +
-                        '<span style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">📹 Video Adicional #' + (idx + 1) + '</span>' +
+                        '<span style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">?? Video Adicional #' + (idx + 1) + '</span>' +
                         '<button type="button" class="al-btn del" style="min-height:28px; padding:0.15rem 0.55rem; font-size:0.72rem;" onclick="removeExtraClientVideo(' + idx + ')">× Quitar</button>' +
                     '</div>' +
                     '<input class="af-i" value="' + esc(ev.title || '') + '" placeholder="Título (Ej. Ceremonia Religiosa / Recepción)" onchange="updateExtraClientVideoTitle(' + idx + ', this.value)" style="margin-bottom:0.45rem; min-height:38px; padding:0.45rem 0.75rem;">' +
@@ -6174,7 +6174,7 @@
             if (vidSec) {
                 vidSec.innerHTML =
                     '<div style="background:#fffdf9; border:1.5px solid var(--accent); border-radius:var(--radius); padding:0.95rem; margin-bottom:1rem;">' +
-                        '<label class="af-l" style="color:var(--accent); font-size:0.84rem; margin-bottom:0.25rem;">✨ 1. Apartado Principal: Mini Tráiler / Highlight (Se muestra primero)</label>' +
+                        '<label class="af-l" style="color:var(--accent); font-size:0.84rem; margin-bottom:0.25rem;">? 1. Apartado Principal: Mini Tráiler / Highlight (Se muestra primero)</label>' +
                         '<p class="adm-hint" style="margin-bottom:0.6rem;">Si agregas un Mini Tráiler aquí, será el <b>apartado principal</b> que verá primero el cliente al entrar, y después podrá pasar a ver el Video Completo.</p>' +
                         '<label class="af-l">Título del Mini Tráiler</label>' +
                         '<input class="af-i" id="ce_trailerTitle" value="' + esc(vidObj.trailerTitle || 'Mini Tráiler Oficial') + '" placeholder="Mini Tráiler Oficial" style="margin-bottom:0.6rem;">' +
@@ -6182,7 +6182,7 @@
                         '<textarea class="af-i af-ta" id="ce_trailerId" style="min-height:70px; margin-bottom:0;" placeholder="Pega aquí el link de Google Drive, YouTube o iframe del Mini Tráiler...">' + esc(vidObj.trailerId || '') + '</textarea>' +
                     '</div>' +
                     '<div style="background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:0.95rem; margin-bottom:0.85rem;">' +
-                        '<label class="af-l" style="font-size:0.84rem; color:var(--text); margin-bottom:0.5rem;">🎬 2. Video Completo / Película Principal del Evento</label>' +
+                        '<label class="af-l" style="font-size:0.84rem; color:var(--text); margin-bottom:0.5rem;">?? 2. Video Completo / Película Principal del Evento</label>' +
                         '<label class="af-l">Título del Video Completo</label>' +
                         '<input class="af-i" id="ce_vidTitle" value="' + esc(vidObj.title || 'Película Completa del Evento') + '" placeholder="Película Completa del Evento" style="margin-bottom:0.6rem;">' +
                         '<label class="af-l">Enlace de Google Drive, YouTube o Iframe del Video Completo</label>' +
@@ -6552,14 +6552,14 @@
                 await Promise.all(writes);
                 if (showLoaderAndToast) {
                     var kb = Math.round(estimateJsonBytes(shards.mainDoc) / 1024);
-                    toast('✅ Guardado en la nube correctamente (' + kb + ' KB)', 2800);
+                    toast('? Guardado en la nube correctamente (' + kb + ' KB)', 2800);
                 }
                 if (typeof callback === 'function') callback(true);
                 return true;
             } catch (error) {
                 console.error("Error detallado de Firebase:", error);
                 if (showLoaderAndToast) {
-                    toast('❌ Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
+                    toast('? Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
                 }
                 if (typeof callback === 'function') callback(false);
                 return false;
@@ -6666,7 +6666,7 @@
                 curClient = matchedKey;
                 enterPortal(viewParam);
             } else {
-                toast('⚠️ La galería "' + cleanRaw + '" no existe o aún no se ha guardado en la nube.', 4500);
+                toast('?? La galería "' + cleanRaw + '" no existe o aún no se ha guardado en la nube.', 4500);
             }
         };
 
@@ -6743,7 +6743,7 @@
                 saveToFirestoreCompact(false);
             }
             if (!silent) {
-                toast(isOwner ? '🛡️ Dispositivo marcado como tuyo (No sumará visitas)' : 'Dispositivo desmarcado (Contará como cliente)');
+                toast(isOwner ? '??? Dispositivo marcado como tuyo (No sumará visitas)' : 'Dispositivo desmarcado (Contará como cliente)');
             }
         };
 
@@ -6808,15 +6808,15 @@
             meterDiv.style.cssText = 'margin-top: 1.2rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--border-light); border-radius: var(--radius);';
             meterDiv.innerHTML =
                 '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">' +
-                    '<span style="font-size:0.82rem; font-weight:600; color:var(--text);">☁️ Espacio del Documento Principal en Firebase</span>' +
+                    '<span style="font-size:0.82rem; font-weight:600; color:var(--text);">?? Espacio del Documento Principal en Firebase</span>' +
                     '<span style="font-size:0.8rem; font-weight:700; color:var(--accent);">' + packedKB + ' KB / 1,024 KB (' + pct + '%)</span>' +
                 '</div>' +
                 '<div style="width:100%; height:8px; background:#e2e8f0; border-radius:10px; overflow:hidden; margin-bottom:0.55rem;">' +
                     '<div style="width:' + pct + '%; height:100%; background:linear-gradient(90deg, var(--accent), #2ecc71); border-radius:10px;"></div>' +
                 '</div>' +
                 '<div style="font-size:0.76rem; color:var(--text-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">' +
-                    '<span>Tamaño original sin comprimir: <b>' + rawKB + ' KB</b> → Tamaño comprimido en nube: <b>' + packedKB + ' KB</b>' + (extCount > 0 ? (' + ' + extCount + ' doc(s) extra') : '') + '</span>' +
-                    '<button type="button" class="al-btn" onclick="saveData(function(){ renderAdmBody(); })">⚡ Optimizar y Guardar Ahora</button>' +
+                    '<span>Tamaño original sin comprimir: <b>' + rawKB + ' KB</b> ? Tamaño comprimido en nube: <b>' + packedKB + ' KB</b>' + (extCount > 0 ? (' + ' + extCount + ' doc(s) extra') : '') + '</span>' +
+                    '<button type="button" class="al-btn" onclick="saveData(function(){ renderAdmBody(); })">? Optimizar y Guardar Ahora</button>' +
                 '</div>';
             body.appendChild(meterDiv);
         };
@@ -6833,7 +6833,7 @@
             if (!pbView) return;
             var isRot = pbView.classList.toggle('pb-rotated-landscape');
             if (btn) {
-                btn.innerHTML = isRot ? '📱 Vista vertical' : '🔄 Girar vista';
+                btn.innerHTML = isRot ? '?? Vista vertical' : '?? Girar vista';
             }
             hideRotateHint();
         }
@@ -6842,7 +6842,7 @@
             var pbView = document.getElementById('cpPhotobookView');
             var btn = document.getElementById('pb-rotate-view-btn');
             if (pbView) pbView.classList.add('pb-rotated-landscape');
-            if (btn) btn.innerHTML = '📱 Vista vertical';
+            if (btn) btn.innerHTML = '?? Vista vertical';
             hideRotateHint();
         }
 
@@ -6852,7 +6852,7 @@
                 var btn = document.getElementById('pb-rotate-view-btn');
                 if (pbView && pbView.classList.contains('pb-rotated-landscape')) {
                     pbView.classList.remove('pb-rotated-landscape');
-                    if (btn) btn.innerHTML = '🔄 Girar vista';
+                    if (btn) btn.innerHTML = '?? Girar vista';
                 }
                 hideRotateHint();
             }
@@ -6934,14 +6934,14 @@
             var fileName = normalizePhotoFileName(name);
             var dId = explicitDriveId || extractDriveId({ src: src || '' });
 
-            toast('⬇ Descargando ' + fileName + '...', 2400);
+            toast('? Descargando ' + fileName + '...', 2400);
 
             try {
                 // 1. Intento ultrarrápido de Blob binario (si hay API Key activa) para conservar el nombre exacto del archivo
                 var fastBlob = await tryFastPhotoBlobFetch(dId, src);
                 if (fastBlob) {
                     saveBlobDirectlyToDevice(fastBlob, fileName);
-                    toast('✅ Descargada en tu dispositivo: ' + fileName, 2600);
+                    toast('? Descargada en tu dispositivo: ' + fileName, 2600);
                     return;
                 }
 
@@ -6968,7 +6968,7 @@
 
             if (isCascadeDownloading) {
                 cancelCascadeRequested = true;
-                toast('⏹ Descarga múltiple detenida.');
+                toast('? Descarga múltiple detenida.');
                 return;
             }
 
@@ -6977,7 +6977,7 @@
             var origHtml = btnEl ? btnEl.innerHTML : null;
             var total = photoItemsList.length;
 
-            toast('⬇ Descargando ' + total + ' foto(s) favorita(s) directamente...', 3200);
+            toast('? Descargando ' + total + ' foto(s) favorita(s) directamente...', 3200);
 
             try {
                 for (var i = 0; i < total; i++) {
@@ -6989,9 +6989,9 @@
                     var dId = extractDriveId(photo);
 
                     if (btnEl) {
-                        btnEl.innerHTML = '⬇ ' + (i + 1) + ' / ' + total + ' (Toca para parar)';
+                        btnEl.innerHTML = '? ' + (i + 1) + ' / ' + total + ' (Toca para parar)';
                     }
-                    toast('⬇ Descargando (' + (i + 1) + '/' + total + '): ' + fileName, 2000);
+                    toast('? Descargando (' + (i + 1) + '/' + total + '): ' + fileName, 2000);
 
                     var blob = await tryFastPhotoBlobFetch(dId, photo.src);
                     if (blob) {
@@ -7007,7 +7007,7 @@
                 }
 
                 if (!cancelCascadeRequested) {
-                    toast('✅ ¡Listo! Se descargaron las ' + total + ' fotos favoritas en tu dispositivo.', 4500);
+                    toast('? ¡Listo! Se descargaron las ' + total + ' fotos favoritas en tu dispositivo.', 4500);
                 }
             } catch (err) {
                 console.error('Error en descarga de favoritas:', err);
@@ -7024,7 +7024,7 @@
             if (e) { e.preventDefault(); e.stopPropagation(); }
             var favs = getFavIndices();
             if (!favs || !favs.length) {
-                toast('Primero marca tus fotos favoritas con el corazón ♥.');
+                toast('Primero marca tus fotos favoritas con el corazón ?.');
                 return;
             }
             var btnEl = (e && e.currentTarget) ? e.currentTarget : document.getElementById('btnDlAllFavs');
@@ -7065,7 +7065,7 @@
 
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(winQuery).then(function() {
-                    toast('🔍 Filtro copiado (' + favList.length + ' fotos). Pégalo en el buscador de tu carpeta en Windows o Lightroom.', 4500);
+                    toast('?? Filtro copiado (' + favList.length + ' fotos). Pégalo en el buscador de tu carpeta en Windows o Lightroom.', 4500);
                 });
             } else {
                 var ta = document.createElement('textarea');
@@ -7076,7 +7076,7 @@
                 ta.select();
                 try {
                     document.execCommand('copy');
-                    toast('🔍 Filtro copiado (' + favList.length + ' fotos). Pégalo en el buscador de Windows.', 4500);
+                    toast('?? Filtro copiado (' + favList.length + ' fotos). Pégalo en el buscador de Windows.', 4500);
                 } catch (e) {}
                 document.body.removeChild(ta);
             }
@@ -7283,14 +7283,14 @@
                 if (showLoaderAndToast) {
                     var kb = Math.round(estimateJsonBytes(shards.mainDoc) / 1024);
                     var totalClients = D.clients ? Object.keys(D.clients).length : 0;
-                    toast('✅ Guardado en la nube (' + totalClients + ' clientes · ' + kb + ' KB)', 3000);
+                    toast('? Guardado en la nube (' + totalClients + ' clientes · ' + kb + ' KB)', 3000);
                 }
                 if (typeof callback === 'function') callback(true);
                 return true;
             } catch (error) {
                 console.error("Error detallado de Firebase:", error);
                 if (showLoaderAndToast) {
-                    toast('❌ Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
+                    toast('? Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
                 }
                 if (typeof callback === 'function') callback(false);
                 return false;
@@ -7313,7 +7313,7 @@
                 if (cloudData) {
                     D = cloudData;
                     isCloudReady = true;
-                    if (forceServer) toast('✅ Datos actualizados desde el servidor', 2500);
+                    if (forceServer) toast('? Datos actualizados desde el servidor', 2500);
                 }
             } catch (error) {
                 console.warn("Intentando lectura secundaria de Firebase:", error);
@@ -7424,7 +7424,7 @@
             renderClientPhotosList(tempClientPhotos);
             var sumEl = document.getElementById('ce_photosSummary');
             if (sumEl) {
-                sumEl.innerHTML = '✅ ' + tempClientPhotos.length + ' fotos ordenadas de menor a mayor.';
+                sumEl.innerHTML = '? ' + tempClientPhotos.length + ' fotos ordenadas de menor a mayor.';
             }
 
             var codeEl = document.getElementById('ce_code');
@@ -7433,7 +7433,7 @@
             if (hasCodeAndName) {
                 saveClient(admState.editId);
             } else {
-                toast('✅ Fotos ordenadas. Ahora completa el Código y Nombre arriba y toca "Guardar Evento".', 4000);
+                toast('? Fotos ordenadas. Ahora completa el Código y Nombre arriba y toca "Guardar Evento".', 4000);
                 if (codeEl && !codeEl.value.trim()) codeEl.focus();
                 else if (nameEl && !nameEl.value.trim()) nameEl.focus();
             }
@@ -7452,13 +7452,13 @@
             var event = eventEl ? eventEl.value.trim() : '';
 
             if (!code || !name) {
-                toast('⚠️ El código de acceso y el nombre del cliente son obligatorios');
+                toast('?? El código de acceso y el nombre del cliente son obligatorios');
                 if (!code) codeEl.focus();
                 else nameEl.focus();
                 return;
             }
             if (!oldCode && D.clients && D.clients[code]) {
-                toast('⚠️ Ese código ya existe. Elige uno diferente o edita el cliente existente.');
+                toast('?? Ese código ya existe. Elige uno diferente o edita el cliente existente.');
                 codeEl.focus();
                 return;
             }
@@ -7903,14 +7903,14 @@
                 isCloudReady = true;
                 if (showFeedback) {
                     var kb = Math.round(estimateJsonBytes(packed.clientDoc) / 1024);
-                    toast('✅ Guardado y verificado en Firebase (' + verifiedPhotos + ' fotos · ' + kb + ' KB)', 3500);
+                    toast('? Guardado y verificado en Firebase (' + verifiedPhotos + ' fotos · ' + kb + ' KB)', 3500);
                 }
                 if (typeof callback === 'function') callback(true);
                 return true;
             } catch (error) {
                 console.error("Error guardando cliente en Firebase:", error);
                 if (showFeedback) {
-                    toast('❌ Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
+                    toast('? Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
                 }
                 if (typeof callback === 'function') callback(false);
                 return false;
@@ -8020,12 +8020,12 @@
 
                 isCloudReady = true;
                 var kb = Math.round(estimateJsonBytes(mainDocLight) / 1024);
-                toast('✅ Guardado en la nube (' + Object.keys(mergedClientDocs).length + ' clientes · Base ' + kb + ' KB)', 3000);
+                toast('? Guardado en la nube (' + Object.keys(mergedClientDocs).length + ' clientes · Base ' + kb + ' KB)', 3000);
                 if (typeof callback === 'function') callback(true);
                 return true;
             } catch (error) {
                 console.error("Error detallado de Firebase:", error);
-                toast('❌ Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
+                toast('? Error al guardar en la nube: ' + (error.message || "Verifica conexión"), 5000);
                 if (typeof callback === 'function') callback(false);
                 return false;
             } finally {
@@ -8123,7 +8123,7 @@
                     }, { merge: true }).catch(function(){});
                 }
                 renderAdmBody();
-                toast('✅ Contador de visitas reiniciado');
+                toast('? Contador de visitas reiniciado');
             }
         };
 
@@ -8158,7 +8158,7 @@
                 }).catch(function(){});
             }
             if (!silent) {
-                toast(isOwner ? '🛡️ Dispositivo marcado como tuyo (No sumará visitas)' : 'Dispositivo desmarcado (Contará como cliente)');
+                toast(isOwner ? '??? Dispositivo marcado como tuyo (No sumará visitas)' : 'Dispositivo desmarcado (Contará como cliente)');
             }
         };
 
@@ -8211,7 +8211,7 @@
                     await db.collection("web_data").doc("fvm_data").update(new FP('clientDocs', code), delField, new FP('clients', code), delField).catch(function() {});
                 }
                 renderAdmBody();
-                toast('🗑️ Evento eliminado de la nube');
+                toast('??? Evento eliminado de la nube');
             } catch (err) {
                 toast('Error al eliminar: ' + (err.message || ''));
             } finally {
@@ -8226,7 +8226,7 @@
             c.isHidden = !c.isHidden;
             saveSingleClientToCloud(code, true, function() {
                 renderAdmBody();
-                toast(c.isHidden ? '🙈 Cliente oculto (Mostrará aviso de No Disponible)' : '👁️ Cliente visible nuevamente');
+                toast(c.isHidden ? '?? Cliente oculto (Mostrará aviso de No Disponible)' : '??? Cliente visible nuevamente');
             });
         };
 
@@ -8278,13 +8278,13 @@
             var event = eventEl ? eventEl.value.trim() : '';
 
             if (!code || !name) {
-                toast('⚠️ El código de acceso y el nombre del cliente son obligatorios');
+                toast('?? El código de acceso y el nombre del cliente son obligatorios');
                 if (!code) codeEl.focus();
                 else nameEl.focus();
                 return;
             }
             if (!oldCode && D.clients && D.clients[code]) {
-                toast('⚠️ Ese código ya existe. Elige uno diferente o edita el cliente existente.');
+                toast('?? Ese código ya existe. Elige uno diferente o edita el cliente existente.');
                 codeEl.focus();
                 return;
             }
@@ -8309,7 +8309,7 @@
                     if (folderInEl && !folderInEl.value.trim()) {
                         folderInEl.value = 'https://drive.google.com/drive/folders/' + effectiveFolderId;
                     }
-                    toast('⏳ Extrayendo automáticamente las fotos de tu link de Google Drive...', 3500);
+                    toast('? Extrayendo automáticamente las fotos de tu link de Google Drive...', 3500);
                     await fetchDriveGalleryForClient();
                 }
             }
@@ -8429,7 +8429,7 @@
             if (!folderId || !apiKey) return false;
 
             try {
-                toast('🔄 Sincronizando fotos desde Google Drive...', 3000);
+                toast('?? Sincronizando fotos desde Google Drive...', 3000);
                 async function getAllDriveImgs(fId, onlyImages) {
                     var all = [], pToken = '';
                     var q = "'" + fId + "' in parents and trashed=false" + (onlyImages ? " and mimeType contains 'image/'" : "");
@@ -8516,7 +8516,7 @@
             meterDiv.style.cssText = 'margin-top: 1.2rem; padding: 1rem; background: #f8fafc; border: 1px solid var(--border-light); border-radius: var(--radius);';
             meterDiv.innerHTML =
                 '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.45rem;">' +
-                    '<span style="font-size:0.82rem; font-weight:600; color:var(--text);">🛡️ Arquitectura v3.0 · Espacio por Cliente Independiente</span>' +
+                    '<span style="font-size:0.82rem; font-weight:600; color:var(--text);">??? Arquitectura v3.0 · Espacio por Cliente Independiente</span>' +
                     '<span style="font-size:0.8rem; font-weight:700; color:#2e7d32;">Base: ' + baseKB + ' KB / 1,024 KB (' + pct + '%)</span>' +
                 '</div>' +
                 '<div style="width:100%; height:8px; background:#e2e8f0; border-radius:10px; overflow:hidden; margin-bottom:0.55rem;">' +
@@ -8524,7 +8524,7 @@
                 '</div>' +
                 '<div style="font-size:0.76rem; color:var(--text-light); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">' +
                     '<span><b>' + clientCount + ' clientes</b> protegidos en documentos independientes (1 MB c/u). Visitas y Favoritas aisladas.</span>' +
-                    '<button type="button" class="al-btn" onclick="saveData(function(){ renderAdmBody(); })">⚡ Migrar y Respaldar Todos Ahora</button>' +
+                    '<button type="button" class="al-btn" onclick="saveData(function(){ renderAdmBody(); })">? Migrar y Respaldar Todos Ahora</button>' +
                 '</div>';
             body.appendChild(meterDiv);
         };
@@ -8744,13 +8744,13 @@
 
         function copyPkgShareLink() {
             if (!getPkgShareSelected().length) return;
-            copyTextToClipboard(buildPkgShareUrl(), '🔗 Enlace de paquetes copiado');
+            copyTextToClipboard(buildPkgShareUrl(), '?? Enlace de paquetes copiado');
         }
 
         function sendPkgShareWA() {
             var list = getPkgShareSelected();
             if (!list.length) return;
-            var msg = 'Hola 👋 Te comparto ' + (list.length === 1 ? 'nuestro paquete' : 'nuestros paquetes') + ' de *Foto y Video Montenegro*:\n\n';
+            var msg = 'Hola ?? Te comparto ' + (list.length === 1 ? 'nuestro paquete' : 'nuestros paquetes') + ' de *Foto y Video Montenegro*:\n\n';
             list.forEach(function(sv) { msg += '• *' + sv.title + '*' + (sv.price ? ' — ' + sv.price : '') + '\n'; });
             msg += '\nPuedes ver todos los detalles aquí:\n' + buildPkgShareUrl();
             window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
@@ -8763,7 +8763,7 @@
                 if (admState.view === 'edit') return;
                 var bar = document.createElement('div');
                 bar.className = 'adm-toolbar';
-                bar.innerHTML = '<button type="button" class="al-btn gen-btn" onclick="startPkgShare()">🔗 Compartir paquetes</button>' +
+                bar.innerHTML = '<button type="button" class="al-btn gen-btn" onclick="startPkgShare()">?? Compartir paquetes</button>' +
                     '<span class="adm-hint" style="margin:0">Elige uno o varios paquetes y envíale a tu cliente un enlace directo.</span>';
                 var addBtn = body.querySelector('.adm-add-btn');
                 body.insertBefore(bar, addBtn ? addBtn.nextSibling : body.firstChild);
@@ -8782,8 +8782,8 @@
                     '<span class="pkg-pick-t"><b>' + esc(sv.title || '') + '</b><small>' + esc(sv.price || '') + '</small></span></label>';
             });
             h += '<div class="pkg-share-actions">' +
-                '<button type="button" class="af-btn af-btn-p"' + (n ? '' : ' disabled') + ' onclick="sendPkgShareWA()">💬 Enviar por WhatsApp</button>' +
-                '<button type="button" class="af-btn af-btn-s"' + (n ? '' : ' disabled') + ' onclick="copyPkgShareLink()">🔗 Copiar enlace</button>' +
+                '<button type="button" class="af-btn af-btn-p"' + (n ? '' : ' disabled') + ' onclick="sendPkgShareWA()">?? Enviar por WhatsApp</button>' +
+                '<button type="button" class="af-btn af-btn-s"' + (n ? '' : ' disabled') + ' onclick="copyPkgShareLink()">?? Copiar enlace</button>' +
                 '<button type="button" class="af-btn af-btn-s" onclick="cancelPkgShare()">Volver</button></div>';
             h += n ? '<div class="gen-preview" style="margin-top:.8rem">' + esc(buildPkgShareUrl()) + '</div>'
                    : '<p class="adm-hint" style="margin-top:.8rem">Selecciona al menos un paquete.</p>';
@@ -8810,7 +8810,7 @@
         }
 
         function slugNamePart(name) {
-            var str = String(name || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+            var str = String(name || '').normalize('NFD').replace(/[?-?]/g, '').toLowerCase();
             var parts = str.split(/\s*(?:&|\+|,|\by\b)\s*/).map(function(x) { return x.trim(); }).filter(Boolean);
             var words = parts.slice(0, 2).map(function(x) { return (x.split(/\s+/)[0] || '').replace(/[^a-z0-9]/g, ''); }).filter(Boolean);
             return words.join('-').slice(0, 22);
@@ -8881,7 +8881,7 @@
             var nameEl = document.getElementById('ce_name');
             if (nameEl && !nameEl.value.trim()) { toast('Escribe primero el nombre del cliente'); nameEl.focus(); return; }
             updateAutoClientCode(true);
-            toast('✨ Código generado');
+            toast('? Código generado');
         }
 
         var _origRenderClientFormV4 = renderClientForm;
@@ -8898,14 +8898,14 @@
             var box = document.createElement('div');
             box.className = 'gen-box';
             box.innerHTML =
-                '<div class="gen-title">' + (isNew ? '✨ Datos del evento y código automático' : '📅 Datos del evento') + '</div>' +
+                '<div class="gen-title">' + (isNew ? '? Datos del evento y código automático' : '?? Datos del evento') + '</div>' +
                 '<div class="af-row"><div><label class="af-l">Tipo de evento</label><select class="af-i" id="ce_eventType">' + opts + '</select></div>' +
                 '<div><label class="af-l">Fecha del evento</label><input class="af-i" type="date" id="ce_eventDate" value="' + esc(c.eventDate || '') + '"></div></div>' +
                 '<label class="gen-check"><input type="checkbox" id="ce_provisional"' + (c.isProvisional ? ' checked' : '') + '> Código provisional (solo para que el cliente elija sus fotos)</label>' +
-                (isNew ? '<div class="gen-actions"><button type="button" class="al-btn gen-btn" onclick="fillGeneratedCode()">✨ Generar código</button>' +
+                (isNew ? '<div class="gen-actions"><button type="button" class="al-btn gen-btn" onclick="fillGeneratedCode()">? Generar código</button>' +
                          '<span class="adm-hint" style="margin:0">Se arma con el tipo, el nombre y la fecha. Puedes editarlo.</span></div>' : '');
 
-            // Orden: nombre / evento → datos del evento → código
+            // Orden: nombre / evento ? datos del evento ? código
             var nameEl = document.getElementById('ce_name');
             var row = nameEl && nameEl.closest ? nameEl.closest('.af-row') : null;
             var anchor = row || codeEl;
@@ -8941,7 +8941,7 @@
             if (c && c.eventDate) { var t = Date.parse(c.eventDate + 'T12:00:00'); if (!isNaN(t)) return t; }
             return null;
         }
-        function normSearch(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+        function normSearch(t) { return String(t || '').normalize('NFD').replace(/[?-?]/g, '').toLowerCase(); }
 
         function setClientSort(v) {
             clientListSort = v;
@@ -8987,7 +8987,7 @@
             var sortOpts = [['recent', 'Más recientes primero'], ['oldest', 'Más antiguos primero'], ['event', 'Por fecha del evento'], ['name', 'Por nombre (A-Z)']];
             var bar = document.createElement('div');
             bar.className = 'adm-toolbar';
-            bar.innerHTML = '<input class="af-i" type="search" id="clSearch" placeholder="🔎 Buscar por nombre, evento o código..." oninput="filterClientList(this.value)">' +
+            bar.innerHTML = '<input class="af-i" type="search" id="clSearch" placeholder="?? Buscar por nombre, evento o código..." oninput="filterClientList(this.value)">' +
                 '<select class="af-i" id="clSort" onchange="setClientSort(this.value)">' +
                 sortOpts.map(function(o) { return '<option value="' + o[0] + '"' + (o[0] === clientListSort ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
                 '</select>';
@@ -9003,10 +9003,10 @@
                 if (!item) return;
                 item.setAttribute('data-search', normSearch([c.name, c.event, code, eventTypeLabel(c.eventType)].join(' ')));
                 var title = item.querySelector('.al-item-t');
-                if (title && c.isProvisional) title.insertAdjacentHTML('beforeend', ' <span class="toggle-badge prov-b">⏳ Provisional</span>');
+                if (title && c.isProvisional) title.insertAdjacentHTML('beforeend', ' <span class="toggle-badge prov-b">? Provisional</span>');
                 var sub = item.querySelector('.al-item-s');
                 var fecha = formatEventDateEs(c.eventDate);
-                if (sub && fecha) sub.insertAdjacentHTML('beforeend', ' · <span class="cl-date">📅 ' + esc(fecha) + '</span>');
+                if (sub && fecha) sub.insertAdjacentHTML('beforeend', ' · <span class="cl-date">?? ' + esc(fecha) + '</span>');
             });
             if (clientListQuery) filterClientList(clientListQuery);
         };
@@ -9042,7 +9042,7 @@
         }
 
         function safeFilePart(t) {
-            return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9 _-]+/g, '').trim().replace(/\s+/g, '_').slice(0, 40) || 'Galeria';
+            return String(t || '').normalize('NFD').replace(/[?-?]/g, '').replace(/[^a-zA-Z0-9 _-]+/g, '').trim().replace(/\s+/g, '_').slice(0, 40) || 'Galeria';
         }
 
         async function fetchPhotoBlobForZip(photo) {
@@ -9142,10 +9142,10 @@
                     await flushPart(partsSaved === 0);
                     if (failed === total) {
                         setZipProgress('No se pudieron descargar las fotos desde aquí.', 0);
-                        toast('⚠️ No se pudieron descargar. Usa el botón de Google Drive de abajo.', 6000);
+                        toast('?? No se pudieron descargar. Usa el botón de Google Drive de abajo.', 6000);
                     } else {
-                        setZipProgress('✅ ¡Listo! ' + (total - failed) + ' fotos descargadas' + (partsSaved > 1 ? ' en ' + partsSaved + ' archivos ZIP' : '') + (failed ? ' (' + failed + ' no se pudieron)' : '') + '.', 100);
-                        toast('✅ Descarga lista', 3000);
+                        setZipProgress('? ¡Listo! ' + (total - failed) + ' fotos descargadas' + (partsSaved > 1 ? ' en ' + partsSaved + ' archivos ZIP' : '') + (failed ? ' (' + failed + ' no se pudieron)' : '') + '.', 100);
+                        toast('? Descarga lista', 3000);
                     }
                 } else {
                     setZipProgress('Descarga detenida.', null);
@@ -9175,7 +9175,7 @@
             var h = '<button class="modal-x-c" onclick="closeDownloadModal()">×</button>' +
                 '<h3>Descarga de Galería</h3>' +
                 '<p style="color:var(--c-muted); font-size:.9rem; margin-bottom:1rem;">Descarga tus fotos en <b>calidad original</b> directamente a tu dispositivo.</p>' +
-                '<button type="button" class="btn btn-accent zip-dl-btn" style="width:100%; border:none;" onclick="downloadGalleryZip()">⬇ Descargar todas (' + photos.length + ' fotos · ~' + weightText + ')</button>';
+                '<button type="button" class="btn btn-accent zip-dl-btn" style="width:100%; border:none;" onclick="downloadGalleryZip()">? Descargar todas (' + photos.length + ' fotos · ~' + weightText + ')</button>';
             if (setNames.length > 1) {
                 h += '<p style="font-size:.78rem; color:var(--c-muted); margin:1rem 0 .5rem; text-transform:uppercase; letter-spacing:.12em;">O descarga por set</p><div class="zip-sets">';
                 setNames.forEach(function(s) {
@@ -9185,7 +9185,7 @@
             }
             h += '<div id="zipDlProgress" class="zip-progress" style="display:none"><div class="zip-progress-track"><div id="zipDlBar" class="zip-progress-bar"></div></div><div id="zipDlText" class="zip-progress-text"></div>' +
                 '<button type="button" id="zipDlStop" class="zip-stop" style="display:none" onclick="downloadGalleryZip()">Detener</button></div>' +
-                '<p class="zip-note">' + (isIOS ? '📱 En iPhone el archivo ZIP se guarda en la app <b>Archivos</b>; ábrelo ahí para ver tus fotos. ' : '') +
+                '<p class="zip-note">' + (isIOS ? '?? En iPhone el archivo ZIP se guarda en la app <b>Archivos</b>; ábrelo ahí para ver tus fotos. ' : '') +
                 'Las galerías grandes se descargan en varias partes. No cierres esta ventana mientras se descarga.</p>';
             if (c.driveFolderUrl) {
                 h += '<a class="zip-drive-link" href="' + esc(c.driveFolderUrl) + '" target="_blank" rel="noopener noreferrer">¿Problemas? Abrir la carpeta en Google Drive</a>';
@@ -9232,7 +9232,7 @@
             if (!url && c && c.videoDownloadUrl && (!cur || !cur.isTrailer || items.length === 1)) { url = toDirectVideoDownloadUrl(c.videoDownloadUrl); label = 'video del evento'; }
             if (!url) { bar.innerHTML = ''; bar.style.display = 'none'; return; }
             bar.style.display = 'flex';
-            bar.innerHTML = '<a class="btn btn-accent" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="border:none; text-decoration:none;">⬇ Descargar ' + label + '</a>' +
+            bar.innerHTML = '<a class="btn btn-accent" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" style="border:none; text-decoration:none;">? Descargar ' + label + '</a>' +
                 '<span class="vid-dl-hint">Si aparece un aviso de Google sobre archivos grandes, pulsa <b>"Descargar de todos modos"</b>.</span>';
         }
 
@@ -9250,7 +9250,7 @@
             var c = (admState.editId && D.clients[admState.editId]) ? D.clients[admState.editId] : {};
             var box = document.createElement('div');
             box.style.cssText = 'background:#f6fbf7; border:1px solid #cfe8d6; border-radius:var(--radius); padding:0.95rem; margin-top:1rem;';
-            box.innerHTML = '<label class="af-l" style="font-size:0.84rem; color:var(--text); margin-bottom:0.3rem;">⬇ Enlace para descargar el video (opcional)</label>' +
+            box.innerHTML = '<label class="af-l" style="font-size:0.84rem; color:var(--text); margin-bottom:0.3rem;">? Enlace para descargar el video (opcional)</label>' +
                 '<p class="adm-hint" style="margin-bottom:0.6rem;">Si tus videos están en <b>Google Drive</b>, el botón de descarga aparece solo. Si están en <b>YouTube</b>, sube también el archivo a Google Drive (compartido con "Cualquier persona con el enlace") y pega aquí ese enlace.</p>' +
                 '<input class="af-i" id="ce_vidDownload" value="' + esc(c.videoDownloadUrl || '') + '" placeholder="https://drive.google.com/file/d/..." style="margin-bottom:0;">';
             vidSec.appendChild(box);
@@ -9320,7 +9320,7 @@
             var s = D.settings || {};
             var box = document.createElement('div');
             box.className = 'gen-box';
-            box.innerHTML = '<div class="gen-title">🎬 Estilo de la página principal</div>' +
+            box.innerHTML = '<div class="gen-title">?? Estilo de la página principal</div>' +
                 '<label class="af-l">Frase principal (usa | para pasar a la segunda línea en cursiva)</label>' +
                 '<input class="af-i" id="se_heroTitle" value="' + esc(s.heroTitle || DEFAULT_HERO_TITLE) + '">' +
                 '<label class="af-l">Foto del estudio (tu retrato con la cámara o una foto que te represente)</label>' +
@@ -9433,7 +9433,7 @@
                     '<div class="cpw-in"><div class="cpw-mono" aria-hidden="true">M</div>' +
                     '<p class="cpw-kicker">Bienvenidos a tu galería privada</p>' +
                     '<h1 class="cpw-name" id="cpwName"></h1><p class="cpw-meta" id="cpwMeta"></p>' +
-                    '<button type="button" class="cpw-scroll" onclick="document.getElementById(\'accessCardsContainer\').scrollIntoView({behavior:\'smooth\'})">Ver mi material ↓</button></div>';
+                    '<button type="button" class="cpw-scroll" onclick="document.getElementById(\'accessCardsContainer\').scrollIntoView({behavior:\'smooth\'})">Ver mi material ?</button></div>';
                 main.insertBefore(w, main.firstChild);
             }
             document.getElementById('cpwName').textContent = c.name || '';
@@ -9572,7 +9572,7 @@
                     bar.setAttribute('aria-label', 'Aviso de temporada');
                     document.body.insertBefore(bar, document.body.firstChild);
                 }
-                bar.innerHTML = '<span class="xb-star" aria-hidden="true">✦</span><span class="xb-txt"></span><a target="_blank" rel="noopener noreferrer">Agendar</a><span class="xb-star" aria-hidden="true">✦</span>' +
+                bar.innerHTML = '<span class="xb-star" aria-hidden="true">?</span><span class="xb-txt"></span><a target="_blank" rel="noopener noreferrer">Agendar</a><span class="xb-star" aria-hidden="true">?</span>' +
                     '<button type="button" aria-label="Cerrar aviso" onclick="closeXmasBar()">×</button>';
                 bar.querySelector('.xb-txt').textContent = s.navidadMsg || XMAS_DEFAULT_MSG;
                 bar.querySelector('a').href = xmasWaLink(s);
@@ -9629,7 +9629,7 @@
             var mode = s.navidad || 'auto';
             var box = document.createElement('div');
             box.className = 'gen-box';
-            box.innerHTML = '<div class="gen-title">🎄 Tema navideño</div>' +
+            box.innerHTML = '<div class="gen-title">?? Tema navideño</div>' +
                 '<label class="af-l" for="se_navidad">Mostrar decoración navideña</label>' +
                 '<select class="af-i" id="se_navidad">' +
                 [['auto', 'Automático (del 1 de diciembre al 6 de enero)'], ['on', 'Siempre activado'], ['off', 'Desactivado']].map(function(o) {
@@ -9823,7 +9823,7 @@
             var s = D.settings || (D.settings = {});
             if (!Array.isArray(s.promos)) s.promos = [];
             if (promoEditIdx !== null) { renderPromoForm(body); return; }
-            var h = '<div class="gen-box"><div class="gen-title">🎁 Sección de promociones</div>' +
+            var h = '<div class="gen-box"><div class="gen-title">?? Sección de promociones</div>' +
                 '<label class="gen-check"><input type="checkbox" id="pr_on"' + (s.promoOn !== false ? ' checked' : '') + '> Mostrar la sección de promociones en la página</label>' +
                 '<label class="af-l" for="pr_title">Título de la sección</label><input class="af-i" id="pr_title" value="' + esc(s.promoTitle || '') + '" placeholder="Promociones navideñas">' +
                 '<label class="af-l" for="pr_desc">Texto debajo del título</label><input class="af-i" id="pr_desc" value="' + esc(s.promoDesc || '') + '" placeholder="Aprovecha estas promociones por tiempo limitado.">' +
@@ -9837,7 +9837,7 @@
                     (p.active === false ? ' <span class="toggle-badge off">Oculta</span>' : ' <span class="toggle-badge on">Visible</span>') + '</div>' +
                     '<div class="al-item-s">' + esc([p.price, p.desc].filter(Boolean).join(' · ')) + '</div></div>' +
                     '<div class="al-item-acts" style="display:flex; gap:.4rem; flex-wrap:wrap;">' +
-                    '<button class="al-btn" onclick="togglePromo(' + i + ')">' + (p.active === false ? '👁️ Mostrar' : '🙈 Ocultar') + '</button>' +
+                    '<button class="al-btn" onclick="togglePromo(' + i + ')">' + (p.active === false ? '??? Mostrar' : '?? Ocultar') + '</button>' +
                     '<button class="al-btn" onclick="editPromo(' + i + ')">Editar</button>' +
                     '<button class="al-btn del" onclick="deletePromo(' + i + ')">Eliminar</button></div></div>';
             });
@@ -9868,7 +9868,7 @@
         function savePromo() {
             var v = function(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
             var title = v('pf_title');
-            if (!title) { toast('⚠️ Escribe el título de la promoción'); document.getElementById('pf_title').focus(); return; }
+            if (!title) { toast('?? Escribe el título de la promoción'); document.getElementById('pf_title').focus(); return; }
             var p = { title: title, desc: v('pf_desc'), price: v('pf_price'), oldPrice: v('pf_old'), tag: v('pf_tag'), btnText: v('pf_btn'), img: v('pf_img'), active: !!document.getElementById('pf_active').checked };
             if (!Array.isArray(D.settings.promos)) D.settings.promos = [];
             if (promoEditIdx < 0) D.settings.promos.push(p); else D.settings.promos[promoEditIdx] = p;
@@ -9902,7 +9902,7 @@
             _origRenderAdmBodyV54.apply(this, arguments);
         };
 
-        // ---------- 1. Ajustes del botón en el panel (General → Tema navideño) ----------
+        // ---------- 1. Ajustes del botón en el panel (General ? Tema navideño) ----------
         var _origRenderAdmSettingsV54 = renderAdmSettings;
         renderAdmSettings = function(body) {
             _origRenderAdmSettingsV54(body);
@@ -10111,11 +10111,11 @@
             box.className = 'gen-box';
             box.id = 'pk_samples_box';
             if (!svc) {
-                box.innerHTML = '<div class="gen-title">📸 Fotos de ejemplo del paquete</div><p class="adm-hint" style="margin:0">Guarda primero el paquete y después entra a <b>Editar</b> para agregar fotos de ejemplo.</p>';
+                box.innerHTML = '<div class="gen-title">?? Fotos de ejemplo del paquete</div><p class="adm-hint" style="margin:0">Guarda primero el paquete y después entra a <b>Editar</b> para agregar fotos de ejemplo.</p>';
                 btns.parentNode.insertBefore(box, btns);
                 return;
             }
-            box.innerHTML = '<div class="gen-title">📸 Fotos de ejemplo del paquete</div>' +
+            box.innerHTML = '<div class="gen-title">?? Fotos de ejemplo del paquete</div>' +
                 '<p class="adm-hint">Sube fotos para que tus clientes vean cómo es el material de este paquete (fotos, álbum, impresiones…).</p>' +
                 '<div class="pk-thumbs" id="pk_thumbs"><span class="adm-hint" style="margin:0">Cargando…</span></div>' +
                 '<div class="gen-actions" style="margin:.7rem 0 .9rem"><label class="al-btn gen-btn" style="cursor:pointer">+ Subir fotos<input type="file" accept="image/*" multiple onchange="addPkgSampleFiles(this)" style="display:none"></label><span class="adm-hint" id="pk_info" style="margin:0"></span></div>' +
@@ -10143,7 +10143,7 @@
                         try {
                             await db.collection('web_data').doc(pkgSamplesDocId(oldId)).set({ samples: tempPkgSamples, pkg: oldId, updatedAt: Date.now() });
                             pkgSamplesDirty = false;
-                        } catch (e) { toast('❌ No se pudieron guardar las fotos de ejemplo: ' + (e.message || ''), 5000); return; }
+                        } catch (e) { toast('? No se pudieron guardar las fotos de ejemplo: ' + (e.message || ''), 5000); return; }
                     }
                 }
             }
@@ -10285,7 +10285,7 @@
             if (!curClient) return;
             var url = window.location.protocol + '//' + window.location.host + window.location.pathname + '?c=' + encodeURIComponent(curClient);
             if (navigator.share) { navigator.share({ title: (D.clients[curClient] || {}).name || 'Mi galería', url: url }).catch(function() {}); }
-            else copyTextToClipboard(url, '🔗 Enlace copiado');
+            else copyTextToClipboard(url, '?? Enlace copiado');
         }
 
         function removeCinePortal() {
@@ -10393,7 +10393,7 @@
             var style = c.portalStyle === 'cine' ? 'cine' : 'clasica';
             var box = document.createElement('div');
             box.className = 'gen-box';
-            box.innerHTML = '<div class="gen-title">🎬 Estilo de la portada de su galería</div>' +
+            box.innerHTML = '<div class="gen-title">?? Estilo de la portada de su galería</div>' +
                 '<label class="af-l" for="ce_portalStyle">Portada</label>' +
                 '<select class="af-i" id="ce_portalStyle" onchange="document.getElementById(\'ce_cineWrap\').style.display = this.value === \'cine\' ? \'\' : \'none\'">' +
                 '<option value="clasica"' + (style === 'clasica' ? ' selected' : '') + '>Clásica (tarjetas con foto)</option>' +
@@ -10462,7 +10462,7 @@
 
         function uploadCoverPhoto(input) {
             uploadGeneralImg(input, 'ce_galleryCover');
-            toast('⏳ Preparando foto…', 1500);
+            toast('? Preparando foto…', 1500);
         }
 
         function previewClientPortal() {
@@ -10508,19 +10508,19 @@
 
             box.classList.add('ps-box');
             box.innerHTML =
-                '<div class="gen-title">🎬 Portada de su galería</div>' +
+                '<div class="gen-title">?? Portada de su galería</div>' +
                 '<input type="hidden" id="ce_portalStyle" value="' + style + '">' +
                 '<div class="ps-cards" role="radiogroup" aria-label="Estilo de la portada">' +
                     '<button type="button" class="ps-card" data-style="clasica" role="radio" onclick="selectPortalStyle(\'clasica\')">' +
                         '<span class="ps-shot ps-clasica"><span class="ps-shot-bg"></span><span class="ps-cl-shade"></span>' +
                             '<span class="ps-cl-mono"></span><span class="ps-cl-line ps-w40"></span><span class="ps-cl-name"></span><span class="ps-cl-line ps-w30"></span>' +
                             '<span class="ps-cl-cards"><i></i><i></i><i></i></span></span>' +
-                        '<span class="ps-label"><b>Clásica</b><small>Bienvenida centrada y tarjetas con foto</small></span><span class="ps-check" aria-hidden="true">✓</span></button>' +
+                        '<span class="ps-label"><b>Clásica</b><small>Bienvenida centrada y tarjetas con foto</small></span><span class="ps-check" aria-hidden="true">?</span></button>' +
                     '<button type="button" class="ps-card" data-style="cine" role="radio" onclick="selectPortalStyle(\'cine\')">' +
                         '<span class="ps-shot ps-cine"><span class="ps-shot-bg"></span><span class="ps-ci-shade"></span>' +
                             '<span class="ps-ci-txt"><span class="ps-cl-line ps-w30 gold"></span><span class="ps-ci-name"></span><span class="ps-cl-line ps-w50"></span><span class="ps-ci-btns"><i class="w"></i><i></i></span></span>' +
                             '<span class="ps-ci-row"><i></i><i></i><i></i><i></i></span></span>' +
-                        '<span class="ps-label"><b>Cine</b><small>Estilo plataforma de películas</small></span><span class="ps-check" aria-hidden="true">✓</span></button>' +
+                        '<span class="ps-label"><b>Cine</b><small>Estilo plataforma de películas</small></span><span class="ps-check" aria-hidden="true">?</span></button>' +
                 '</div>' +
                 '<div id="ce_cineWrap" style="' + (style === 'cine' ? '' : 'display:none') + '">' +
                     '<label class="af-l" for="ce_cineDesc">Texto de la película (opcional)</label>' +
@@ -10531,9 +10531,9 @@
                     '<div class="cpk-main"><div class="cpk-big" id="cpkBig"></div>' +
                         '<div class="cpk-actions">' +
                             '<p class="adm-hint" style="margin:0 0 .5rem">Toca una foto de abajo para usarla de portada. Mejor si es <b>horizontal</b>.</p>' +
-                            '<label class="al-btn" style="cursor:pointer">⬆ Subir otra foto<input type="file" accept="image/*" onchange="uploadCoverPhoto(this)" style="display:none"></label>' +
+                            '<label class="al-btn" style="cursor:pointer">? Subir otra foto<input type="file" accept="image/*" onchange="uploadCoverPhoto(this)" style="display:none"></label>' +
                             '<button type="button" class="al-btn" onclick="clearCoverPhoto()">Quitar</button>' +
-                            '<button type="button" class="al-btn gen-btn" onclick="previewClientPortal()">👁 Ver cómo queda</button>' +
+                            '<button type="button" class="al-btn gen-btn" onclick="previewClientPortal()">?? Ver cómo queda</button>' +
                         '</div></div>' +
                     '<div class="cpk-strip" id="cpkStrip"></div>' +
                 '</div>';
