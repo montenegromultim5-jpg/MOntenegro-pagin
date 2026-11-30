@@ -10783,8 +10783,8 @@
         function finishCineIntro(target) {
             var ov = document.getElementById('cineIntro');
             clearIntroTimers();
-            cpAutoplayNext = true;
-            _origOpenVideoViewV60(target);
+            var portalOn = document.getElementById('cpPortal') && document.getElementById('cpPortal').classList.contains('active');
+            if (portalOn && curClient) { cpAutoplayNext = true; _origOpenVideoViewV60(target); }
             if (ov) {
                 ov.classList.add('out');
                 cpIntro.timers.push(setTimeout(function() { ov.classList.remove('active', 'out', 'quick'); cpIntro.busy = false; }, 750));
