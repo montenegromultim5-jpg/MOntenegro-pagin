@@ -1257,6 +1257,59 @@
             .cine-desc { margin-left: auto; margin-right: auto; }
             .cine-btn-main { flex: 1 1 100%; justify-content: center; }
         }
+
+        /* =====================================================================
+           VERSIÓN 5.8 · Selector visual de portada (panel)
+           ===================================================================== */
+        .ps-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-bottom: 1rem; }
+        .ps-card { position: relative; display: flex; flex-direction: column; gap: .6rem; padding: .6rem; border: 2px solid var(--border-light); border-radius: 12px; background: #fff; cursor: pointer; text-align: left; transition: border-color .2s, box-shadow .2s, transform .2s; font-family: var(--fb); }
+        .ps-card:hover { border-color: var(--border); transform: translateY(-2px); }
+        .ps-card.on { border-color: var(--accent); box-shadow: 0 10px 26px rgba(184,147,90,.25); }
+        .ps-check { position: absolute; top: .9rem; right: .9rem; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: none; place-items: center; font-size: .85rem; font-weight: 700; z-index: 3; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+        .ps-card.on .ps-check { display: grid; }
+        .ps-label b { display: block; font-size: .92rem; color: var(--text); }
+        .ps-label small { color: var(--text-muted); font-size: .76rem; }
+        .ps-shot { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #10141c; }
+        .ps-shot-bg { position: absolute; inset: 0; background: #2a2f3a center / cover no-repeat; }
+        .ps-shot i, .ps-shot span { display: block; }
+        .ps-cl-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,17,23,.45), rgba(13,17,23,.25) 40%, rgba(13,17,23,.95) 74%); }
+        .ps-cl-mono { position: absolute; top: 7%; left: 50%; width: 14px; height: 14px; margin-left: -7px; border: 1px solid #cdb88f; border-radius: 50%; }
+        .ps-cl-line { position: relative; height: 3px; border-radius: 2px; background: rgba(255,255,255,.55); margin: 0 auto; }
+        .ps-clasica .ps-cl-line.ps-w40 { position: absolute; top: 24%; left: 30%; width: 40%; background: rgba(205,184,143,.8); }
+        .ps-cl-name { position: absolute; top: 30%; left: 25%; width: 50%; height: 9px; border-radius: 2px; background: rgba(255,255,255,.92); }
+        .ps-clasica .ps-cl-line.ps-w30 { position: absolute; top: 42%; left: 35%; width: 30%; }
+        .ps-cl-cards { position: absolute; left: 8%; right: 8%; bottom: 8%; display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 5%; }
+        .ps-cl-cards i { aspect-ratio: 4 / 4.4; border-radius: 2px; background: linear-gradient(180deg, rgba(205,184,143,.55) 0 58%, #18202c 58%); border: 1px solid rgba(205,184,143,.35); }
+        .ps-ci-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,17,23,.92) 0%, rgba(13,17,23,.4) 45%, rgba(13,17,23,0) 75%), linear-gradient(180deg, rgba(13,17,23,0) 50%, rgba(13,17,23,1) 82%); }
+        .ps-ci-txt { position: absolute; left: 7%; top: 24%; width: 52%; display: flex !important; flex-direction: column; gap: 6px; }
+        .ps-ci-txt .ps-cl-line { margin: 0; }
+        .ps-ci-txt .ps-w30 { width: 45%; }
+        .ps-ci-txt .ps-w50 { width: 80%; background: rgba(255,255,255,.4); }
+        .ps-cl-line.gold { background: #cdb88f; }
+        .ps-ci-name { height: 12px; width: 92%; border-radius: 2px; background: #fff; }
+        .ps-ci-btns { display: flex !important; gap: 5px; margin-top: 2px; }
+        .ps-ci-btns i { width: 30%; height: 9px; border-radius: 2px; background: rgba(255,255,255,.3); }
+        .ps-ci-btns i.w { background: #fff; }
+        .ps-ci-row { position: absolute; left: 7%; right: -10%; bottom: 7%; display: flex !important; gap: 4%; }
+        .ps-ci-row i { flex: 0 0 26%; aspect-ratio: 16 / 9; border-radius: 2px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.18); }
+        .cpk { border-top: 1px dashed rgba(184,147,90,.45); padding-top: .9rem; }
+        .cpk-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin-bottom: .6rem; flex-wrap: wrap; }
+        .cpk-note { font-size: .74rem; color: var(--text-muted); }
+        .cpk-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: .9rem; align-items: start; margin-bottom: .8rem; }
+        .cpk-big { aspect-ratio: 16 / 9; border-radius: 8px; background: #e9e4dc center / cover no-repeat; border: 1px solid var(--border-light); }
+        .cpk-big.empty { display: grid; place-items: center; }
+        .cpk-big.empty::after { content: 'Sin foto'; color: var(--text-light); font-size: .8rem; }
+        .cpk-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+        .cpk-strip { display: flex; gap: .45rem; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: thin; }
+        .cpk-thumb { flex: 0 0 auto; width: 74px; height: 74px; border-radius: 6px; border: 2px solid transparent; background: #ddd center / cover no-repeat; cursor: pointer; padding: 0; position: relative; transition: transform .15s, border-color .15s; }
+        .cpk-thumb:hover { transform: scale(1.05); }
+        .cpk-thumb.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(184,147,90,.35); }
+        .cpk-thumb.on::after { content: '✓'; position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .68rem; display: grid; place-items: center; }
+        @media (max-width: 640px) {
+            .ps-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; }
+            .ps-label small { display: none; }
+            .cpk-main { grid-template-columns: minmax(0, 1fr); }
+        }
     </style>
 </head>
 <body>
@@ -10260,6 +10313,155 @@
                 '<textarea class="af-i af-ta" id="ce_cineDesc" style="min-height:70px" placeholder="Su boda en el jardín, contada en una película y tres videos para redes. Gracias por dejarnos contar su historia.">' + esc(c.cineDesc || '') + '</textarea>' +
                 '<p class="adm-hint" style="margin:0">Tip: pon una <b>portada de galería</b> horizontal para que la portada de cine luzca más.</p></div>';
             gen.parentNode.insertBefore(box, gen.nextSibling);
+        };
+
+        // =========================================================================
+        // VERSIÓN 5.8: Selector visual de portada en Panel > Clientes > Editar
+        // - Dos miniaturas dibujadas (Clásica / Cine) con la foto real del cliente
+        // - Elegir la foto de portada tocando una de las fotos de la galería
+        // - Botón para ver cómo queda
+        // =========================================================================
+        var _coverWatch = null;
+
+        function currentCoverUrl() {
+            var el = document.getElementById('ce_galleryCover');
+            var v = el ? el.value.trim() : '';
+            if (v) return v;
+            var list = (Array.isArray(tempClientPhotos) && tempClientPhotos.length) ? tempClientPhotos : [];
+            var p = list.filter(function(x) { return x && (x.src || x.driveId); })[0];
+            if (!p) return '';
+            try { return pSrc(p, 1200); } catch (e) { return p.src || ''; }
+        }
+
+        function refreshCoverPicker() {
+            var url = currentCoverUrl();
+            document.querySelectorAll('.ps-shot-bg').forEach(function(el) { setBgImage(el, url); });
+            var big = document.getElementById('cpkBig');
+            if (big) { setBgImage(big, url); big.classList.toggle('empty', !url); }
+            var el = document.getElementById('ce_galleryCover');
+            var chosen = el ? el.value.trim() : '';
+            document.querySelectorAll('.cpk-thumb').forEach(function(t) { t.classList.toggle('on', !!chosen && t.getAttribute('data-full') === chosen); });
+            var note = document.getElementById('cpkNote');
+            if (note) note.textContent = chosen ? 'Foto de portada elegida' : 'Sin elegir: se usa la primera foto de la galería';
+        }
+
+        function selectPortalStyle(v) {
+            var h = document.getElementById('ce_portalStyle');
+            if (h) h.value = v;
+            document.querySelectorAll('.ps-card').forEach(function(c) {
+                var on = c.getAttribute('data-style') === v;
+                c.classList.toggle('on', on);
+                c.setAttribute('aria-checked', on ? 'true' : 'false');
+            });
+            var w = document.getElementById('ce_cineWrap');
+            if (w) w.style.display = v === 'cine' ? '' : 'none';
+        }
+
+        function pickCoverPhoto(btn) {
+            var el = document.getElementById('ce_galleryCover');
+            if (!el) return;
+            el.value = btn.getAttribute('data-full');
+            refreshCoverPicker();
+        }
+
+        function clearCoverPhoto() {
+            var el = document.getElementById('ce_galleryCover');
+            if (el) el.value = '';
+            refreshCoverPicker();
+        }
+
+        function uploadCoverPhoto(input) {
+            uploadGeneralImg(input, 'ce_galleryCover');
+            toast('⏳ Preparando foto…', 1500);
+        }
+
+        function previewClientPortal() {
+            var code = admState.editId;
+            if (!code) { toast('Guarda primero el cliente para poder verlo'); return; }
+            var url = window.location.protocol + '//' + window.location.host + window.location.pathname + '?c=' + encodeURIComponent(code);
+            window.open(url, '_blank');
+        }
+
+        function renderCoverThumbs() {
+            var strip = document.getElementById('cpkStrip');
+            if (!strip) return;
+            var list = (Array.isArray(tempClientPhotos) ? tempClientPhotos : []).filter(function(p) { return p && (p.src || p.driveId); });
+            if (!list.length) {
+                strip.innerHTML = '<p class="adm-hint" style="margin:0">Cuando el cliente tenga fotos en su galería, aquí podrás tocar una para ponerla de portada.</p>';
+                return;
+            }
+            strip.innerHTML = '';
+            list.slice(0, 60).forEach(function(p, i) {
+                var full, thumb;
+                try { full = pSrc(p, 2000); thumb = pSrc(p, 300); } catch (e) { full = thumb = p.src; }
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'cpk-thumb';
+                b.setAttribute('data-full', full);
+                b.setAttribute('aria-label', 'Usar foto ' + (i + 1) + ' como portada');
+                setBgImage(b, thumb);
+                b.onclick = function() { pickCoverPhoto(b); };
+                strip.appendChild(b);
+            });
+        }
+
+        var _origRenderClientFormV58 = renderClientForm;
+        renderClientForm = function(body) {
+            _origRenderClientFormV58(body);
+            var sel = document.getElementById('ce_portalStyle');
+            if (!sel) return;
+            var box = sel.closest('.gen-box');
+            if (!box) return;
+            var c = (admState.editId && D.clients[admState.editId]) ? D.clients[admState.editId] : {};
+            var style = c.portalStyle === 'cine' ? 'cine' : 'clasica';
+            var desc = (document.getElementById('ce_cineDesc') || {}).value || c.cineDesc || '';
+
+            box.classList.add('ps-box');
+            box.innerHTML =
+                '<div class="gen-title">🎬 Portada de su galería</div>' +
+                '<input type="hidden" id="ce_portalStyle" value="' + style + '">' +
+                '<div class="ps-cards" role="radiogroup" aria-label="Estilo de la portada">' +
+                    '<button type="button" class="ps-card" data-style="clasica" role="radio" onclick="selectPortalStyle(\'clasica\')">' +
+                        '<span class="ps-shot ps-clasica"><span class="ps-shot-bg"></span><span class="ps-cl-shade"></span>' +
+                            '<span class="ps-cl-mono"></span><span class="ps-cl-line ps-w40"></span><span class="ps-cl-name"></span><span class="ps-cl-line ps-w30"></span>' +
+                            '<span class="ps-cl-cards"><i></i><i></i><i></i></span></span>' +
+                        '<span class="ps-label"><b>Clásica</b><small>Bienvenida centrada y tarjetas con foto</small></span><span class="ps-check" aria-hidden="true">✓</span></button>' +
+                    '<button type="button" class="ps-card" data-style="cine" role="radio" onclick="selectPortalStyle(\'cine\')">' +
+                        '<span class="ps-shot ps-cine"><span class="ps-shot-bg"></span><span class="ps-ci-shade"></span>' +
+                            '<span class="ps-ci-txt"><span class="ps-cl-line ps-w30 gold"></span><span class="ps-ci-name"></span><span class="ps-cl-line ps-w50"></span><span class="ps-ci-btns"><i class="w"></i><i></i></span></span>' +
+                            '<span class="ps-ci-row"><i></i><i></i><i></i><i></i></span></span>' +
+                        '<span class="ps-label"><b>Cine</b><small>Estilo plataforma de películas</small></span><span class="ps-check" aria-hidden="true">✓</span></button>' +
+                '</div>' +
+                '<div id="ce_cineWrap" style="' + (style === 'cine' ? '' : 'display:none') + '">' +
+                    '<label class="af-l" for="ce_cineDesc">Texto de la película (opcional)</label>' +
+                    '<textarea class="af-i af-ta" id="ce_cineDesc" style="min-height:64px" placeholder="Su boda en el jardín, contada en una película y tres videos para redes. Gracias por dejarnos contar su historia."></textarea>' +
+                '</div>' +
+                '<div class="cpk">' +
+                    '<div class="cpk-head"><label class="af-l" style="margin:0">Foto de portada</label><span class="cpk-note" id="cpkNote"></span></div>' +
+                    '<div class="cpk-main"><div class="cpk-big" id="cpkBig"></div>' +
+                        '<div class="cpk-actions">' +
+                            '<p class="adm-hint" style="margin:0 0 .5rem">Toca una foto de abajo para usarla de portada. Mejor si es <b>horizontal</b>.</p>' +
+                            '<label class="al-btn" style="cursor:pointer">⬆ Subir otra foto<input type="file" accept="image/*" onchange="uploadCoverPhoto(this)" style="display:none"></label>' +
+                            '<button type="button" class="al-btn" onclick="clearCoverPhoto()">Quitar</button>' +
+                            '<button type="button" class="al-btn gen-btn" onclick="previewClientPortal()">👁 Ver cómo queda</button>' +
+                        '</div></div>' +
+                    '<div class="cpk-strip" id="cpkStrip"></div>' +
+                '</div>';
+            document.getElementById('ce_cineDesc').value = desc;
+            selectPortalStyle(style);
+            renderCoverThumbs();
+            refreshCoverPicker();
+
+            clearInterval(_coverWatch);
+            var lastCover = (document.getElementById('ce_galleryCover') || {}).value;
+            var lastCount = (tempClientPhotos || []).length;
+            _coverWatch = setInterval(function() {
+                var el = document.getElementById('ce_galleryCover');
+                if (!el || !document.getElementById('cpkBig')) { clearInterval(_coverWatch); return; }
+                var n = (tempClientPhotos || []).length;
+                if (n !== lastCount) { lastCount = n; renderCoverThumbs(); refreshCoverPicker(); }
+                if (el.value !== lastCover) { lastCover = el.value; refreshCoverPicker(); }
+            }, 700);
         };
 
         window.addEventListener('DOMContentLoaded', function() { loadData(); });
