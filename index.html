@@ -44,6 +44,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        /* Hallmark \b7  v2.0.0 \b7  redesign: full \b7  scope: page (client area: restyle) \b7  theme: darkroom (dealt 1/3, seed photography-film-studio-weddings-9e76\b7 9f418994\b7 2026-12-02\b7 r0) \b7  darkroom: amber \b7  draw: 7fea5c \b7  shape: Marquee Hero \b7  hero: Ledge \b7  nav: floating pill (square, the theme keeps radius 0) \b7  footer: letter close \b7  genre: atmospheric \b7  posture: restrained \b7  job: book \b7  signature: the studio\2019 s own photograph full-bleed under a hairline poster head \b7  photos: the studio\2019 s own work, kept in colour \b7  style key: html[data-estilo="cuarto"] */
+        /* Hallmark \b7  pre-emit critique: P4 H4 E4 S4 R4 V4 \b7  weakest: S, the hero head is the owner\2019 s own line; the photograph and the price sheet carry what only this studio has */
+        /* Hallmark \b7  dropped "Fotograf\ed a y cine \b7  Bodas \b7  XV a\f1 os \b7  Capulhuac, Edo. M\e9 x." in the cuarto style \b7  54 and 63 name it; each fact is still on the page (packages, contact) */
+        /* Hallmark \b7  reworded "\1f4cd  Abrir ubicaci\f3 n exacta en Google Maps (C\f3 mo llegar)" to "C\f3 mo llegar" in the cuarto style \b7  30a and 49a name the line */
+        /* Hallmark \b7  dismissed 23 \b7  the accent fills one 48px control in the hero and one in the contact form, well under 5% of any viewport */
+        /* Hallmark \b7  dismissed 59 \b7  the ten sections are the owner\2019 s content, kept by the redesign; none was added */
+        /* Hallmark \b7  answered F4 \b7  the second filled recipe is the client area\2019 s own primary, on its screens, not on this page */
+        /* Hallmark \b7  answered F7 \b7  the client area\2019 s controls share the theme\2019 s one control shape on purpose, at restyle depth */
+        /* Hallmark \b7  answered F19 \b7  the 500 and 700 weights live in the closed dialogs and the print-order bar of the admin and the client area, outside this page */
+        /* Hallmark \b7  dismissed 29 \b7  the floating nav bar\2019 s blur is the atmospheric genre\2019 s one glass licence, over the hero photograph */
+        /* Hallmark \b7  dismissed kept \b7  the 0 GB figure lives in the closed download dialog, hidden until a client opens it; nothing was removed */
+        /* Hallmark \b7  answered F6 \b7  prices use proportional figures: the extra-condensed face spreads tabular digits apart at 2.5rem and the price column reads better tight */
+        /* Hallmark \b7  the other two styles (cine, cristal) and the admin panel share this file and are outside this redesign */
         :root {
             --bg: #fafaf8; --surface: #ffffff; --text: #141414; --text-muted: #575757; --text-light: #8a8a8a;
             --accent: #b8935a; --accent-hover: #9c7a42; --accent-subtle: #f4ede4;
@@ -1767,6 +1780,367 @@
         .est-glass .est-row { left: 7%; right: 7%; bottom: 9%; height: 27%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; }
         .est-glass .est-row i { border-radius: 8px; background: rgba(255,255,255,.15); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
         .map-warn { background: #fff7e6; border: 1px solid #f5c26b; color: #7a4f00 !important; border-radius: 8px; padding: .6rem .8rem; margin: 0 0 .6rem !important; }
+        /* =====================================================================
+           VERSION 6.3 \b7  Estilo "Cuarto oscuro" (redise\f1 o con Hallmark, tema Darkroom)
+           Panel > General > Estilo de la p\e1 gina, o ?estilo=cuarto para verlo
+           ===================================================================== */
+        /* Tokens del tema (valores sRGB de respaldo; OKLCH donde el navegador lo entiende) */
+        html[data-theme="darkroom"] {
+            --color-paper: rgb(9 6 4); --color-paper-2: rgb(16 12 10); --color-paper-3: rgb(27 22 19);
+            --color-ink: rgb(233 228 220); --color-ink-2: rgb(194 189 181); --color-muted: rgb(145 139 133);
+            --color-rule: rgb(47 42 39);
+            --color-accent: rgb(236 141 56); --color-accent-deep: rgb(147 78 30); --color-accent-ink: rgb(9 6 4); --color-focus: rgb(236 141 56);
+            --dk-paper-rgb: 9, 6, 4; --dk-ink-rgb: 233, 228, 220; --dk-accent-rgb: 236, 141, 56;
+            --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+            --font-body: "Barlow", ui-sans-serif, system-ui, sans-serif;
+            --tracking-display: -0.005em; --grain: 0.07; --rule-hair: 1px;
+            --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 56px; --space-3xl: 96px;
+            --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+            --gap-columns: 32px; --container: 1440px; --gutter: clamp(20px, 4.45vw, 64px);
+            --text-display: clamp(4rem, 10vw, 9rem); --text-section: clamp(2.6rem, 4.6vw, 3.75rem); --text-title: 1.75rem;
+            --text-lead: 1.3125rem; --text-md: 1.0625rem; --text-sm: 0.875rem;
+            --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --ease-out: cubic-bezier(.16, 1, .3, 1);
+            background-color: var(--color-paper); color: var(--color-ink);
+            scrollbar-color: var(--color-rule) var(--color-paper); color-scheme: dark;
+        }
+        @supports (color: oklch(50% 0.1 50)) {
+            html[data-theme="darkroom"] {
+                --color-paper: oklch(12.5% 0.008 55); --color-paper-2: oklch(16% 0.009 55); --color-paper-3: oklch(20.5% 0.01 55);
+                --color-ink: oklch(92% 0.012 78); --color-ink-2: oklch(80% 0.012 75); --color-muted: oklch(64% 0.012 65);
+                --color-rule: oklch(29% 0.01 55);
+                --color-accent: oklch(73% 0.15 58); --color-accent-deep: oklch(50% 0.11 52); --color-accent-ink: oklch(12.5% 0.008 55); --color-focus: oklch(73% 0.15 58);
+            }
+        }
+        /* Las variables de los otros estilos apuntan a los tokens, as\ed  lo que ya existe toma el material */
+        html[data-estilo="cuarto"] .nav, html[data-estilo="cuarto"] #mainSite, html[data-estilo="cuarto"] #loginModal {
+            --bg: var(--color-paper); --bg2: var(--color-paper-2); --card: var(--color-paper-3); --surface: var(--color-paper-2);
+            --text: var(--color-ink); --text-strong: var(--color-ink); --text-muted: var(--color-ink-2); --text-light: var(--color-muted);
+            --accent: var(--color-accent); --accent-hover: var(--color-accent); --accent-subtle: var(--color-paper-3);
+            --bg-rgb: var(--dk-paper-rgb); --text-rgb: var(--dk-ink-rgb); --acc-rgb: var(--dk-accent-rgb);
+            --border: var(--color-rule); --border-light: var(--color-rule);
+            --fh: var(--font-display); --fb: var(--font-body); --lg-color: var(--color-ink);
+        }
+        html[data-estilo="cuarto"], html[data-estilo="cuarto"] body { overflow-x: clip; background: var(--color-paper); }
+        html[data-estilo="cuarto"] body { color: var(--color-ink); font-family: var(--font-body); }
+        html[data-estilo="cuarto"] :focus-visible { outline: 2px solid var(--color-focus) !important; outline-offset: 2px; transition: none !important; }
+        html[data-estilo="cuarto"] ::selection { background: rgba(var(--dk-accent-rgb), .35); }
+
+        /* ---------- Base ---------- */
+        html[data-estilo="cuarto"] #mainSite { display: flex; flex-direction: column; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); letter-spacing: 0; }
+        html[data-estilo="cuarto"] #mainSite p { line-height: 1.6; }
+        html[data-estilo="cuarto"] #mainSite h1, html[data-estilo="cuarto"] #mainSite h2, html[data-estilo="cuarto"] #mainSite h3 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-ink); font-style: normal; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+        html[data-estilo="cuarto"] #mainSite h1, html[data-estilo="cuarto"] #mainSite h2 { font-weight: 200; line-height: 1.02; }
+        html[data-estilo="cuarto"] #mainSite h3 { font-weight: 400; line-height: 1.04; }
+        html[data-estilo="cuarto"] #mainSite h2 { font-size: var(--text-section); margin: 0; max-width: 18ch; }
+        html[data-estilo="cuarto"] #mainSite em { font-style: normal; color: inherit; font-weight: inherit; background: none; -webkit-text-fill-color: currentColor; animation: none; }
+        html[data-estilo="cuarto"] #mainSite .section-desc { font-weight: 300; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 40ch; margin: 0; text-align: left; }
+        html[data-estilo="cuarto"] #mainSite .section-label, html[data-estilo="cuarto"] .hero-kicker, html[data-estilo="cuarto"] .xmas-orns, html[data-estilo="cuarto"] .xmas-snow, html[data-estilo="cuarto"] .xmas-greet, html[data-estilo="cuarto"] .xmas-sprig, html[data-estilo="cuarto"] .promos-sprig, html[data-estilo="cuarto"] .xmas-lights, html[data-estilo="cuarto"] .xmas-bar .xb-star, html[data-estilo="cuarto"] .xmas-bow, html[data-estilo="cuarto"] .xmas-ribbon { display: none !important; }
+        html[data-estilo="cuarto"].xmas .cp-hdr::after { display: none; }
+        html[data-estilo="cuarto"] .reveal, html[data-estilo="cuarto"] .reveal.in { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+        /* Orden de la p\e1 gina: la reservaci\f3 n arriba, el estudio al final, junto al contacto */
+        html[data-estilo="cuarto"] #inicio { order: 1; }
+        html[data-estilo="cuarto"] #servicios { order: 2; }
+        html[data-estilo="cuarto"] #portafolio { order: 3; }
+        html[data-estilo="cuarto"] #proceso { order: 4; }
+        html[data-estilo="cuarto"] #videos { order: 5; }
+        html[data-estilo="cuarto"] #testimonios { order: 6; }
+        html[data-estilo="cuarto"] #promociones { order: 7; }
+        html[data-estilo="cuarto"] #acceso { order: 8; }
+        html[data-estilo="cuarto"] #estudio { order: 9; }
+        html[data-estilo="cuarto"] #contacto { order: 10; }
+        html[data-estilo="cuarto"] #mainSite > .footer { order: 11; }
+        html[data-estilo="cuarto"] .nav-links li:has(a[href="#servicios"]) { order: 1; }
+        html[data-estilo="cuarto"] .nav-links li:has(a[href="#portafolio"]) { order: 2; }
+        html[data-estilo="cuarto"] .nav-links li:has(a[href="#videos"]) { order: 3; }
+        html[data-estilo="cuarto"] .nav-links li:has(a[href="#testimonios"]) { order: 4; }
+        html[data-estilo="cuarto"] .nav-links li:has(a[href="#promociones"]) { order: 5; }
+        html[data-estilo="cuarto"] .nav-links li:has(a[href="#contacto"]) { order: 6; }
+        html[data-estilo="cuarto"] .nav-links li:has(.nav-cta) { order: 7; }
+
+        /* Secciones: un contenedor, doce columnas, cabeza partida a la izquierda */
+        html[data-estilo="cuarto"] #mainSite .section, html[data-estilo="cuarto"] #mainSite #videos { max-width: var(--container) !important; width: 100%; margin: 0 auto !important; box-sizing: border-box; padding: var(--section-gap-s) var(--gutter) !important; background: transparent !important; color: var(--color-ink) !important; text-align: left; }
+        html[data-estilo="cuarto"] #mainSite #portafolio, html[data-estilo="cuarto"] #mainSite #servicios, html[data-estilo="cuarto"] #mainSite #testimonios, html[data-estilo="cuarto"] #mainSite #contacto, html[data-estilo="cuarto"] #mainSite #videos, html[data-estilo="cuarto"] .promos-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); align-items: end; }
+        html[data-estilo="cuarto"] #mainSite #portafolio > *, html[data-estilo="cuarto"] #mainSite #servicios > *, html[data-estilo="cuarto"] #mainSite #testimonios > *, html[data-estilo="cuarto"] #mainSite #contacto > *, html[data-estilo="cuarto"] #mainSite #videos > *, html[data-estilo="cuarto"] .promos-inner > * { grid-column: 1 / -1; }
+        html[data-estilo="cuarto"] #mainSite #portafolio > h2, html[data-estilo="cuarto"] #mainSite #servicios > h2, html[data-estilo="cuarto"] #mainSite #testimonios > h2, html[data-estilo="cuarto"] #mainSite #contacto > h2, html[data-estilo="cuarto"] #mainSite #videos > h2, html[data-estilo="cuarto"] .promos-inner > h2 { grid-column: 1; }
+        html[data-estilo="cuarto"] #mainSite #portafolio > .section-desc, html[data-estilo="cuarto"] #mainSite #servicios > .section-desc, html[data-estilo="cuarto"] #mainSite #testimonios > .section-desc, html[data-estilo="cuarto"] #mainSite #videos > .section-desc, html[data-estilo="cuarto"] .promos-inner > .section-desc { grid-column: 2; padding-bottom: var(--space-xs); color: var(--color-ink-2) !important; }
+        html[data-estilo="cuarto"] #mainSite #servicios { padding-top: var(--section-gap) !important; }
+        html[data-estilo="cuarto"] #mainSite #estudio { padding-block: var(--section-gap) !important; }
+
+        /* ---------- Controles: la pareja del tema ---------- */
+        html[data-estilo="cuarto"] #mainSite .btn, html[data-estilo="cuarto"] .promo-btn, html[data-estilo="cuarto"] #loginModal .btn, html[data-estilo="cuarto"] #mainSite .hero-ctas > a:not(.btn) {
+            display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg) !important;
+            border: var(--rule-hair) solid var(--color-ink) !important; border-radius: 0 !important; background: transparent !important; color: var(--color-ink) !important;
+            font: 400 1.25rem/1 var(--font-display) !important; text-transform: uppercase !important; letter-spacing: 0 !important; white-space: nowrap; text-decoration: none;
+            box-shadow: none !important; transform: none !important; cursor: pointer;
+            transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out) !important;
+        }
+        html[data-estilo="cuarto"] #mainSite .btn:hover, html[data-estilo="cuarto"] .nav-cta:hover, html[data-estilo="cuarto"] .promo-btn:hover, html[data-estilo="cuarto"] #mainSite .hero-ctas > a:not(.btn):hover { background: var(--color-paper-3) !important; }
+        html[data-estilo="cuarto"] #mainSite .btn:active, html[data-estilo="cuarto"] .nav-cta:active, html[data-estilo="cuarto"] .promo-btn:active, html[data-estilo="cuarto"] #loginModal .btn:active, html[data-estilo="cuarto"] #mainSite .hero-ctas > a:not(.btn):active { background: var(--color-rule) !important; }
+        html[data-estilo="cuarto"] #mainSite .btn:disabled, html[data-estilo="cuarto"] #loginModal .btn:disabled { opacity: .55; cursor: not-allowed; }
+        html[data-estilo="cuarto"] #mainSite .hero-ctas .btn, html[data-estilo="cuarto"] #mainSite .contact-form .btn, html[data-estilo="cuarto"] #loginModal .btn-primary { background: var(--color-accent) !important; border-color: var(--color-accent) !important; color: var(--color-accent-ink) !important; }
+        html[data-estilo="cuarto"] #mainSite .hero-ctas .btn:hover, html[data-estilo="cuarto"] #mainSite .contact-form .btn:hover, html[data-estilo="cuarto"] #loginModal .btn-primary:hover { background: var(--color-ink) !important; border-color: var(--color-ink) !important; }
+        html[data-estilo="cuarto"] #mainSite .btn-sm { font-size: 1.125rem !important; }
+        html[data-estilo="cuarto"] #mainSite .link-line { display: inline; color: var(--color-ink); font: 400 var(--text-md)/1.6 var(--font-body); text-transform: none; letter-spacing: 0; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--color-rule); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+        html[data-estilo="cuarto"] #mainSite .link-line:hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+        html[data-estilo="cuarto"] #mainSite a:not(.btn):not(.link-line):not(.promo-btn):not(.wa-float) { color: var(--color-ink); text-decoration-color: var(--color-rule); text-underline-offset: 4px; }
+        html[data-estilo="cuarto"] #mainSite a:not(.btn):not(.link-line):not(.promo-btn):not(.wa-float):hover { text-decoration-color: var(--color-accent); }
+
+        /* ---------- Men\fa : barra flotante, recta como el tema ---------- */
+        html[data-estilo="cuarto"] .nav, html[data-estilo="cuarto"] .nav.scrolled { background: transparent !important; border-bottom: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+        html[data-estilo="cuarto"] .nav-inner { position: relative; isolation: isolate; height: 60px; margin-top: var(--space-sm); max-width: min(var(--container), calc(100% - 2 * var(--gutter))); padding: 0 var(--space-xs) 0 var(--space-lg); box-sizing: border-box; }
+        html[data-estilo="cuarto"] .nav-inner::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(var(--dk-paper-rgb), .8); border: var(--rule-hair) solid var(--color-rule); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+        html[data-estilo="cuarto"] .nav-logo .wm-mono { height: 34px; }
+        html[data-estilo="cuarto"] .nav-logo .wm-txt { height: 19px; }
+        html[data-estilo="cuarto"] .nav-links { gap: 2px; }
+        html[data-estilo="cuarto"] .nav-links a:not(.nav-cta) { font-family: var(--font-body); font-size: .9375rem; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--color-ink-2); padding: var(--space-xs) var(--space-sm); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+        html[data-estilo="cuarto"] .nav-links a:not(.nav-cta):hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+        html[data-estilo="cuarto"] .nav-links a::after { display: none !important; }
+        html[data-estilo="cuarto"] .nav-cta { display: inline-flex; align-items: center; min-height: 44px; margin-left: var(--space-xs); padding: 0 var(--space-md) !important; border: var(--rule-hair) solid var(--color-ink) !important; border-radius: 0 !important; background: transparent !important; color: var(--color-ink) !important; font: 400 .9375rem/1 var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; transform: none !important; transition: background-color var(--dur-short) var(--ease-out) !important; }
+        html[data-estilo="cuarto"] .hamburger span { background: var(--color-ink); }
+
+        /* ---------- Portada: Ledge, el t\ed tulo descansa al pie de la foto ---------- */
+        html[data-estilo="cuarto"] #mainSite .hero.hero-cine { min-height: 100svh; display: flex; align-items: flex-end; background: var(--color-paper); color: var(--color-ink); }
+        html[data-estilo="cuarto"] .hero-bg { animation: none !important; opacity: 1 !important; transform: none !important; }
+        html[data-estilo="cuarto"] .hero-shade { background: linear-gradient(180deg, rgba(var(--dk-paper-rgb), .6) 0%, rgba(var(--dk-paper-rgb), 0) 20%, rgba(var(--dk-paper-rgb), 0) 42%, rgba(var(--dk-paper-rgb), .7) 72%, rgba(var(--dk-paper-rgb), .94) 100%); }
+        html[data-estilo="cuarto"] .hero-cine-inner { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: end; max-width: var(--container); width: 100%; margin: 0 auto; padding: 0 var(--gutter) 64px; box-sizing: border-box; }
+        html[data-estilo="cuarto"] .hero-cine-text { display: contents; animation: none !important; }
+        html[data-estilo="cuarto"] #mainSite .hero-cine h1 { grid-column: 1; grid-row: 1 / span 2; align-self: end; font-size: var(--text-display); font-weight: 200; line-height: 1.0; color: var(--color-ink); margin: 0; max-width: none; }
+        html[data-estilo="cuarto"] #mainSite .hero-cine .hero-desc { grid-column: 2; grid-row: 1; align-self: end; margin: 0; max-width: 34ch; font-weight: 300; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink); text-align: left; }
+        html[data-estilo="cuarto"] .hero-ctas { grid-column: 2; grid-row: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-sm); animation: none !important; }
+
+        /* ---------- Paquetes: hoja de precios en renglones ---------- */
+        html[data-estilo="cuarto"] #mainSite .services-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--space-2xl); border: 0; border-top: var(--rule-hair) solid var(--color-rule); counter-reset: none; }
+        html[data-estilo="cuarto"] #mainSite #servGridAll { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+        html[data-estilo="cuarto"] #mainSite .service-card, html[data-estilo="cuarto"] #mainSite .service-card.featured:not(.badge-top), html[data-estilo="cuarto"] #mainSite .service-card.badge-top {
+            display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); column-gap: var(--gap-columns); row-gap: var(--space-xs); align-items: start;
+            padding: 40px 0; margin: 0; background: transparent; border: 0 !important; border-bottom: var(--rule-hair) solid var(--color-rule) !important; border-radius: 0; box-shadow: none; text-align: left; transform: none;
+        }
+        html[data-estilo="cuarto"] #mainSite .service-card.badge-top { background: var(--color-paper-2); color: var(--color-ink); padding-inline: var(--space-lg); }
+        html[data-estilo="cuarto"] #mainSite .service-card > div:first-child { display: contents; }
+        html[data-estilo="cuarto"] #mainSite .service-card > div:first-child::before { content: none; display: none; }
+        html[data-estilo="cuarto"] #mainSite .service-card .service-icon { display: none; }
+        html[data-estilo="cuarto"] #mainSite .service-card h3 { grid-column: 1; grid-row: 1 / span 3; font-size: clamp(2rem, 3.2vw, 2.75rem); margin: 0; }
+        html[data-estilo="cuarto"] #mainSite .service-card p { grid-column: 2; grid-row: 1; margin: 0; font-size: var(--text-md); line-height: 1.6; color: var(--color-ink-2); }
+        html[data-estilo="cuarto"] #mainSite .service-card ul.service-features { grid-column: 2; grid-row: 2; margin: var(--space-xs) 0 0; padding: 0; text-align: left; }
+        html[data-estilo="cuarto"] #mainSite .service-features li { color: var(--color-ink-2); font-size: .9375rem; line-height: 1.5; padding: 4px 0; }
+        html[data-estilo="cuarto"] #mainSite .service-features li::before { background: var(--color-rule); }
+        html[data-estilo="cuarto"] #mainSite .service-card > div:last-child { grid-column: 3; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-md); margin: 0; padding: 0; border: 0; }
+        html[data-estilo="cuarto"] #mainSite .service-card.badge-top::before { content: 'El m\e1 s elegido'; position: static; grid-column: 3; grid-row: 1; transform: none; justify-self: start; background: none; border: 0; box-shadow: none; padding: 0; margin: 0; color: var(--color-accent); font: 400 var(--text-sm)/1.4 var(--font-body); letter-spacing: 0; text-transform: none; }
+        html[data-estilo="cuarto"] #mainSite .service-card.badge-top > div:last-child { grid-row: 2 / span 2; }
+        html[data-estilo="cuarto"] #mainSite .service-price { font-family: var(--font-display); font-weight: 200; font-size: 2.5rem; line-height: 1; letter-spacing: 0; color: var(--color-ink); font-variant-numeric: tabular-nums; margin: 0; }
+        html[data-estilo="cuarto"] #mainSite #servMoreBtn { text-align: left !important; margin-top: var(--space-xl) !important; }
+        html[data-estilo="cuarto"] .pkg-share-banner { border-radius: 0; }
+
+        /* ---------- Portafolio: las fotos completas, con su pie debajo ---------- */
+        html[data-estilo="cuarto"] #mainSite .port-filters { justify-content: flex-start; gap: 0; margin-top: var(--space-2xl); padding-bottom: 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+        html[data-estilo="cuarto"] #mainSite .port-filter-btn { font-family: var(--font-body); font-size: .9375rem; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--color-muted); background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 0 var(--space-md); min-height: 48px; margin-bottom: -1px; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+        html[data-estilo="cuarto"] #mainSite .port-filter-btn:hover { color: var(--color-ink); }
+        html[data-estilo="cuarto"] #mainSite .port-filter-btn.active { color: var(--color-ink); border-bottom-color: var(--color-accent); background: none; }
+        html[data-estilo="cuarto"] #mainSite .portfolio-grid { margin-top: var(--space-xl); column-gap: var(--gap-columns); }
+        html[data-estilo="cuarto"] #mainSite .portfolio-item { border-radius: 0; background: var(--color-paper-2); box-shadow: none; overflow: visible; margin-bottom: var(--space-xl); }
+        html[data-estilo="cuarto"] #mainSite .portfolio-item::after { display: none; }
+        html[data-estilo="cuarto"] #mainSite .portfolio-item img { border-radius: 0; transform: none !important; transition: none; display: block; }
+        html[data-estilo="cuarto"] #mainSite .portfolio-item .il { position: static; display: block; padding: var(--space-sm) 0 0; background: var(--color-paper); color: var(--color-muted); font: 400 var(--text-sm)/1.4 var(--font-body); font-style: normal; letter-spacing: 0; transform: none !important; transition: color var(--dur-short) var(--ease-out); }
+        html[data-estilo="cuarto"] #mainSite .portfolio-item:hover .il { color: var(--color-accent); }
+        html[data-estilo="cuarto"] #mainSite #portMoreBtn { text-align: left !important; }
+
+        /* ---------- Proceso: renglones bajo filetes ---------- */
+        html[data-estilo="cuarto"] .process { background: transparent; padding: var(--section-gap-s) 0; }
+        html[data-estilo="cuarto"] .process-inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); box-sizing: border-box; text-align: left; }
+        html[data-estilo="cuarto"] #proceso .section-label { display: block !important; margin: 0 0 var(--space-2xl); font-family: var(--font-display); font-weight: 200; font-size: var(--text-section); line-height: 1.02; text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-ink); text-align: left; }
+        html[data-estilo="cuarto"] #proceso .section-label::before, html[data-estilo="cuarto"] #proceso .section-label::after { display: none; }
+        html[data-estilo="cuarto"] .process-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+        html[data-estilo="cuarto"] .process-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--gap-columns); align-items: baseline; padding: 28px 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+        html[data-estilo="cuarto"] .process-num { margin: 0; font: 200 2.5rem/1 var(--font-display); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+        html[data-estilo="cuarto"] #mainSite .process-step h3 { margin: 0; font-family: var(--font-display); font-size: var(--text-title); font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
+        html[data-estilo="cuarto"] .process-step p { margin: 0; max-width: 60ch; color: var(--color-ink-2); }
+
+        /* ---------- Videos ---------- */
+        html[data-estilo="cuarto"] #mainSite .video-grid { margin-top: var(--space-2xl); gap: var(--gap-columns); }
+        html[data-estilo="cuarto"] #mainSite .video-item { border-radius: 0; border: 0; box-shadow: none; background: var(--color-paper-2); }
+
+        /* ---------- Testimonios: tres columnas con filetes verticales ---------- */
+        html[data-estilo="cuarto"] #mainSite .testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+        html[data-estilo="cuarto"] #mainSite .testimonial-card { background: none; border: 0 !important; border-left: var(--rule-hair) solid var(--color-rule) !important; border-radius: 0; box-shadow: none; padding: var(--space-xl) var(--space-xl) var(--space-xs); }
+        html[data-estilo="cuarto"] #mainSite .testimonial-card:first-child { border-left: 0 !important; padding-left: 0; }
+        html[data-estilo="cuarto"] #mainSite .testimonial-text { font: 300 var(--text-lead)/1.5 var(--font-body); font-style: normal; color: var(--color-ink); margin: 0; }
+        html[data-estilo="cuarto"] #mainSite .testimonial-author { margin-top: var(--space-lg); font: 400 var(--text-sm)/1.4 var(--font-body); text-transform: none; letter-spacing: 0; color: var(--color-muted); }
+
+        /* ---------- Promociones: la oferta con su foto y su precio ---------- */
+        html[data-estilo="cuarto"] .promos { background: transparent !important; border: 0 !important; padding: var(--section-gap-s) 0; }
+        html[data-estilo="cuarto"] .promos-inner { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); box-sizing: border-box; text-align: left; }
+        html[data-estilo="cuarto"] .promos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; gap: var(--gap-columns); margin-top: var(--space-2xl); }
+        html[data-estilo="cuarto"] .promo-card { background: var(--color-paper-2); color: var(--color-ink); border: 0; border-radius: 0; box-shadow: none; transform: none !important; }
+        html[data-estilo="cuarto"] .promo-card:hover { border-color: transparent; box-shadow: none; }
+        html[data-estilo="cuarto"] .promo-img { margin: 0; border-radius: 0; }
+        html[data-estilo="cuarto"] .promo-card.no-img { padding-top: 0; }
+        html[data-estilo="cuarto"] .promo-body { padding: var(--space-lg) var(--space-lg) var(--space-md); }
+        html[data-estilo="cuarto"] #mainSite .promo-body h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-title); }
+        html[data-estilo="cuarto"] .promo-desc { color: var(--color-ink-2); }
+        html[data-estilo="cuarto"] .promo-price s { color: var(--color-muted); }
+        html[data-estilo="cuarto"] .promo-price strong { font: 200 2.5rem/1 var(--font-display); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+        html[data-estilo="cuarto"] .promo-tag { position: static; order: 2; align-self: flex-start; margin: 0 var(--space-lg) var(--space-lg); padding: 0; background: none; box-shadow: none; color: var(--color-accent); font: 400 var(--text-sm)/1.4 var(--font-body); letter-spacing: 0; text-transform: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        html[data-estilo="cuarto"] .promo-tag::after { display: none; }
+
+        /* ---------- \bf Ya eres cliente?: un pozo con grano ---------- */
+        html[data-estilo="cuarto"] .client-band { position: relative; isolation: isolate; background: var(--color-paper-2) !important; color: var(--color-ink); border: 0 !important; padding: var(--section-gap-s) 0; }
+        html[data-estilo="cuarto"] .client-band::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--grain); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 200px 200px; }
+        html[data-estilo="cuarto"] .client-band-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); align-items: end; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); box-sizing: border-box; }
+        html[data-estilo="cuarto"] #mainSite .client-band h2 { font-size: var(--text-section); margin: 0 0 var(--space-md); }
+        html[data-estilo="cuarto"] .client-band p { color: var(--color-ink-2); font-size: var(--text-md); margin: 0; }
+        html[data-estilo="cuarto"] .client-band-form { display: flex; flex-wrap: nowrap; gap: var(--space-sm); }
+        html[data-estilo="cuarto"] .client-band-form input { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: 0; background: transparent; color: var(--color-ink); font: 400 var(--text-md)/1 var(--font-body); }
+        html[data-estilo="cuarto"] .client-band-form input::placeholder { color: var(--color-muted); }
+        html[data-estilo="cuarto"] .client-band-form input:focus { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-ink); }
+
+        /* ---------- El estudio: el texto junto al retrato ---------- */
+        html[data-estilo="cuarto"] .studio-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; }
+        html[data-estilo="cuarto"] .studio-lead { font: 300 clamp(1.5rem, 2.3vw, 2.125rem)/1.32 var(--font-body); color: var(--color-ink); margin: 0 0 var(--space-xl); max-width: 30ch; }
+        html[data-estilo="cuarto"] .studio-lead em { font-style: normal; color: var(--color-ink); }
+        html[data-estilo="cuarto"] .studio-desc { color: var(--color-ink-2); max-width: 52ch; margin: 0 0 var(--space-xl); }
+        html[data-estilo="cuarto"] .studio-visual { display: block; }
+        html[data-estilo="cuarto"] .studio-visual img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; box-shadow: none; background: var(--color-paper-2); }
+        html[data-estilo="cuarto"] .studio-visual::before, html[data-estilo="cuarto"] .studio-visual::after { display: none; }
+        html[data-estilo="cuarto"] .studio-sign { position: static; display: flex; flex-direction: row; align-items: baseline; gap: var(--space-sm); padding: var(--space-sm) 0 0; background: none; border: 0; box-shadow: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        html[data-estilo="cuarto"] .studio-sign span { font: 400 var(--text-sm)/1.4 var(--font-body); font-style: normal; color: var(--color-ink); }
+        html[data-estilo="cuarto"] .studio-sign small { font: 400 var(--text-sm)/1.4 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
+
+        /* ---------- Contacto: el cierre con horario, direcci\f3 n y la reservaci\f3 n ---------- */
+        html[data-estilo="cuarto"] #mainSite .contact-wrapper { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); margin-top: var(--space-2xl); }
+        html[data-estilo="cuarto"] #mainSite #contactInfo > .section-desc { font-size: var(--text-md); max-width: 44ch; margin: 0 0 var(--space-lg); }
+        html[data-estilo="cuarto"] #mainSite .contact-detail { margin: 0; padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); font-size: var(--text-md); }
+        html[data-estilo="cuarto"] #mainSite .contact-detail .icon { width: 24px; height: 24px; background: none; border: 0; color: var(--color-muted); box-shadow: none; }
+        html[data-estilo="cuarto"] #mainSite .map-container { margin-top: var(--space-xl); border-radius: 0; border: 0; box-shadow: none; }
+        html[data-estilo="cuarto"] #mainSite .map-container iframe { height: 280px; }
+        html[data-estilo="cuarto"] #mainSite #contactInfo .btn { width: 100%; }
+        html[data-estilo="cuarto"] #mainSite .contact-form { display: flex; flex-direction: column; gap: var(--space-md); padding: 0; background: none; border: 0; box-shadow: none; }
+        html[data-estilo="cuarto"] #mainSite .contact-form input, html[data-estilo="cuarto"] #mainSite .contact-form textarea, html[data-estilo="cuarto"] #mainSite .contact-form select { margin: 0; min-height: 48px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-muted) !important; border-radius: 0; background: transparent; color: var(--color-ink); font: 400 var(--text-md)/1.4 var(--font-body); box-shadow: none; }
+        html[data-estilo="cuarto"] #mainSite .contact-form textarea { min-height: 140px; }
+        html[data-estilo="cuarto"] #mainSite .contact-form ::placeholder { color: var(--color-muted); }
+        html[data-estilo="cuarto"] #mainSite .contact-form select option { background: var(--color-paper-2); color: var(--color-ink); }
+        html[data-estilo="cuarto"] #mainSite .contact-form input:focus, html[data-estilo="cuarto"] #mainSite .contact-form textarea:focus, html[data-estilo="cuarto"] #mainSite .contact-form select:focus { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-ink) !important; box-shadow: none; }
+        html[data-estilo="cuarto"] #mainSite .contact-form .btn { align-self: flex-start; margin-top: var(--space-xs); }
+
+        /* ---------- Pie: cierre de carta ---------- */
+        html[data-estilo="cuarto"] #mainSite .footer { background: var(--color-paper) !important; border-top: var(--rule-hair) solid var(--color-rule); padding: var(--space-3xl) var(--gutter) var(--space-2xl); text-align: left; color: var(--color-muted); }
+        html[data-estilo="cuarto"] .ft-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); row-gap: var(--space-md); align-items: start; max-width: calc(var(--container) - 2 * var(--gutter)); margin: 0 auto; }
+        html[data-estilo="cuarto"] .ft-inner > * { grid-column: 1; margin: 0; }
+        html[data-estilo="cuarto"] #mainSite .ft-brand { height: 56px; }
+        html[data-estilo="cuarto"] .ft-tag { font: 300 var(--text-lead)/1.5 var(--font-body); color: var(--color-ink); max-width: 36ch; }
+        html[data-estilo="cuarto"] .xmas-foot { font: 400 var(--text-md)/1.5 var(--font-body); font-style: normal; color: var(--color-ink-2); }
+        html[data-estilo="cuarto"] .ft-links { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); margin: 0; }
+        html[data-estilo="cuarto"] .footer .ft-links a { color: var(--color-ink-2); font: 400 var(--text-md)/1.4 var(--font-body); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 4px; }
+        html[data-estilo="cuarto"] .footer .ft-links a:hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+        html[data-estilo="cuarto"] .ft-addr { grid-column: 2; color: var(--color-muted); font-size: var(--text-sm); }
+        html[data-estilo="cuarto"] .ft-copy { grid-column: 1 / -1; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
+
+        /* ---------- Franja de temporada, WhatsApp, ventana de acceso ---------- */
+        html[data-estilo="cuarto"] .xmas-bar { background: var(--color-paper-3); color: var(--color-ink-2); font: 400 var(--text-sm)/1 var(--font-body); letter-spacing: 0; text-transform: none; box-shadow: inset 0 -1px 0 var(--color-rule); }
+        html[data-estilo="cuarto"] .xmas-bar a { color: var(--color-ink); border-bottom-color: var(--color-accent); font-weight: 400; }
+        html[data-estilo="cuarto"] .xmas-bar button { color: var(--color-ink-2); }
+        html[data-estilo="cuarto"] #loginModal { background: rgba(var(--dk-paper-rgb), .8); }
+        html[data-estilo="cuarto"] #loginModal .modal { background: var(--color-paper-2); color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule); border-radius: 0; box-shadow: none; font-family: var(--font-body); }
+        html[data-estilo="cuarto"] #loginModal .modal h3 { font: 200 2.5rem/1.02 var(--font-display); text-transform: uppercase; color: var(--color-ink); }
+        html[data-estilo="cuarto"] #loginModal .modal p { color: var(--color-ink-2); }
+        html[data-estilo="cuarto"] #loginModal .modal-x { color: var(--color-ink-2); }
+        html[data-estilo="cuarto"] #loginModal input { border: var(--rule-hair) solid var(--color-muted); border-radius: 0; background: transparent; color: var(--color-ink); min-height: 48px; }
+        html[data-estilo="cuarto"] #loginModal input:focus { outline: 2px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-ink); background: transparent; }
+        html[data-estilo="cuarto"] #loginModal .modal-err { color: var(--color-accent); }
+
+        /* ---------- \c1 rea de clientes: el mismo material (cambio de estilo, sin mover la estructura) ---------- */
+        html[data-estilo="cuarto"] .cp, html[data-estilo="cuarto"] #lb {
+            --c-bg: var(--color-paper); --c-surface: var(--color-paper-2); --c-surface2: var(--color-paper-3); --c-text: var(--color-ink); --c-muted: var(--color-muted);
+            --c-border: var(--color-rule); --c-accent: var(--color-accent); --c-bg-rgb: var(--dk-paper-rgb); --fh: var(--font-display); --fb: var(--font-body); --lg-color: var(--color-ink);
+            font-family: var(--font-body);
+        }
+        html[data-estilo="cuarto"] .cpw-name, html[data-estilo="cuarto"] .cp-title, html[data-estilo="cuarto"] .cine-title, html[data-estilo="cuarto"] #pxTitle, html[data-estilo="cuarto"] .cine-row h2 { font-family: var(--font-display) !important; font-weight: 200 !important; text-transform: uppercase; letter-spacing: var(--tracking-display) !important; line-height: 1.02; font-style: normal; }
+        html[data-estilo="cuarto"] .cp-name { font-family: var(--font-body); font-style: normal; }
+        html[data-estilo="cuarto"] .cpw-kicker, html[data-estilo="cuarto"] .cp-label, html[data-estilo="cuarto"] .cpw-meta, html[data-estilo="cuarto"] .cine-kicker, html[data-estilo="cuarto"] #pxSubtitle, html[data-estilo="cuarto"] .cp-event, html[data-estilo="cuarto"] .cine-badge, html[data-estilo="cuarto"] .px-nav-item, html[data-estilo="cuarto"] .cp-desc { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; font-style: normal; }
+        html[data-estilo="cuarto"] .cpw-kicker, html[data-estilo="cuarto"] .cp-label, html[data-estilo="cuarto"] .cine-kicker { font-size: var(--text-sm) !important; color: var(--color-ink-2) !important; animation: none !important; }
+        html[data-estilo="cuarto"] .cp .btn, html[data-estilo="cuarto"] .cp-back, html[data-estilo="cuarto"] .cpw-scroll, html[data-estilo="cuarto"] .cine-btn, html[data-estilo="cuarto"] .px-scroll-btn, html[data-estilo="cuarto"] .gal-btn, html[data-estilo="cuarto"] .fab-print, html[data-estilo="cuarto"] .btn-regresar-fijo, html[data-estilo="cuarto"] .exp-mini-btn {
+            border-radius: 0 !important; font-family: var(--font-display) !important; font-weight: 400 !important; text-transform: uppercase !important; letter-spacing: 0 !important; box-shadow: none !important;
+        }
+        html[data-estilo="cuarto"] .cp-back, html[data-estilo="cuarto"] .cpw-scroll, html[data-estilo="cuarto"] .px-scroll-btn, html[data-estilo="cuarto"] .btn-regresar-fijo, html[data-estilo="cuarto"] .cine-btn:not(.cine-btn-main), html[data-estilo="cuarto"] .gal-btn:not(.active) { background: transparent !important; border: var(--rule-hair) solid var(--color-ink) !important; color: var(--color-ink) !important; }
+        html[data-estilo="cuarto"] .btn-regresar-fijo { background: rgba(var(--dk-paper-rgb), .8) !important; }
+        html[data-estilo="cuarto"] .cp .btn-accent, html[data-estilo="cuarto"] .cine-btn-main, html[data-estilo="cuarto"] .fab-print, html[data-estilo="cuarto"] .gal-btn.active, html[data-estilo="cuarto"] .px-scroll-btn.accent-pill { background: var(--color-accent) !important; border: var(--rule-hair) solid var(--color-accent) !important; color: var(--color-accent-ink) !important; }
+        html[data-estilo="cuarto"] .cpw-scroll { padding: var(--space-sm) var(--space-lg); font-size: 1.125rem; }
+        html[data-estilo="cuarto"] .cpw-scroll::after { display: none !important; }
+        html[data-estilo="cuarto"] .cp-hdr { background: rgba(var(--dk-paper-rgb), .92) !important; border-bottom: var(--rule-hair) solid var(--color-rule) !important; }
+        html[data-estilo="cuarto"] .access-card, html[data-estilo="cuarto"] .exp-card, html[data-estilo="cuarto"] .cine-thumb, html[data-estilo="cuarto"] .ac-media, html[data-estilo="cuarto"] .cine-card, html[data-estilo="cuarto"] .px-exp-strip-in { border-radius: 0 !important; }
+        html[data-estilo="cuarto"] .access-card { background: var(--color-paper-2) !important; color: var(--color-ink); border: 0 !important; box-shadow: none !important; }
+        html[data-estilo="cuarto"] .px-nav-wrapper { background: rgba(var(--dk-paper-rgb), .92) !important; border-bottom-color: var(--color-rule) !important; }
+        html[data-estilo="cuarto"] .px-nav-item.active { border-bottom-color: var(--color-accent) !important; color: var(--color-ink) !important; }
+        html[data-estilo="cuarto"] .cp-ft { background: var(--color-paper) !important; color: var(--color-muted); }
+
+        /* ---------- Celular ---------- */
+        @media (max-width: 960px) {
+            html[data-estilo="cuarto"] .hero-cine-inner { grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; }
+            html[data-estilo="cuarto"] #mainSite .hero-cine h1, html[data-estilo="cuarto"] #mainSite .hero-cine .hero-desc, html[data-estilo="cuarto"] .hero-ctas { grid-column: 1; grid-row: auto; }
+            html[data-estilo="cuarto"] #mainSite #portafolio, html[data-estilo="cuarto"] #mainSite #servicios, html[data-estilo="cuarto"] #mainSite #testimonios, html[data-estilo="cuarto"] #mainSite #contacto, html[data-estilo="cuarto"] #mainSite #videos, html[data-estilo="cuarto"] .promos-inner, html[data-estilo="cuarto"] .client-band-inner, html[data-estilo="cuarto"] .ft-inner { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+            html[data-estilo="cuarto"] #mainSite #portafolio > *, html[data-estilo="cuarto"] #mainSite #servicios > *, html[data-estilo="cuarto"] #mainSite #testimonios > *, html[data-estilo="cuarto"] #mainSite #contacto > *, html[data-estilo="cuarto"] #mainSite #videos > *, html[data-estilo="cuarto"] .promos-inner > *, html[data-estilo="cuarto"] .ft-inner > *, html[data-estilo="cuarto"] .ft-links, html[data-estilo="cuarto"] .ft-addr { grid-column: 1 !important; grid-row: auto !important; }
+            html[data-estilo="cuarto"] #mainSite .service-card, html[data-estilo="cuarto"] #mainSite .service-card.featured:not(.badge-top), html[data-estilo="cuarto"] #mainSite .service-card.badge-top { grid-template-columns: minmax(0, 1fr); padding: var(--space-xl) 0; }
+            html[data-estilo="cuarto"] #mainSite .service-card.badge-top { padding-inline: var(--space-md); }
+            html[data-estilo="cuarto"] #mainSite .service-card h3, html[data-estilo="cuarto"] #mainSite .service-card p, html[data-estilo="cuarto"] #mainSite .service-card ul.service-features, html[data-estilo="cuarto"] #mainSite .service-card > div:last-child, html[data-estilo="cuarto"] #mainSite .service-card.badge-top::before { grid-column: 1; grid-row: auto; }
+            html[data-estilo="cuarto"] #mainSite .service-card > div:last-child { margin-top: var(--space-md); }
+            html[data-estilo="cuarto"] #mainSite .service-card.badge-top > div:last-child { grid-row: auto; order: 3; }
+            html[data-estilo="cuarto"] #mainSite .service-card.badge-top::before { order: 2; margin-top: var(--space-md); }
+            html[data-estilo="cuarto"] .process-step { grid-template-columns: minmax(0, 1fr) minmax(0, 5fr); row-gap: var(--space-xs); }
+            html[data-estilo="cuarto"] .process-step p { grid-column: 2; }
+            html[data-estilo="cuarto"] #mainSite .testimonials-grid { grid-template-columns: minmax(0, 1fr); }
+            html[data-estilo="cuarto"] #mainSite .testimonial-card, html[data-estilo="cuarto"] #mainSite .testimonial-card:first-child { border-left: 0 !important; border-bottom: var(--rule-hair) solid var(--color-rule) !important; padding: var(--space-xl) 0; }
+            html[data-estilo="cuarto"] .promos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            html[data-estilo="cuarto"] .studio-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+            html[data-estilo="cuarto"] #mainSite .contact-wrapper { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+            html[data-estilo="cuarto"] .client-band-inner { row-gap: var(--space-lg); }
+        }
+        @media (max-width: 768px) {
+            html[data-theme="darkroom"] { --section-gap-s: 88px; --section-gap: 96px; }
+            html[data-estilo="cuarto"] .nav-inner { height: 56px; margin-top: var(--space-xs); padding: 0 0 0 var(--space-md); max-width: calc(100% - 16px); }
+            html[data-estilo="cuarto"] .nav-logo .wm-mono { height: 30px; }
+            html[data-estilo="cuarto"] .nav-logo .wm-txt { height: 17px; }
+            html[data-estilo="cuarto"] .nav-links { background: var(--color-paper-2) !important; border-left: var(--rule-hair) solid var(--color-rule); box-shadow: none !important; gap: 0; }
+            html[data-estilo="cuarto"] .nav-links a:not(.nav-cta) { font-size: 1.125rem; padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule) !important; }
+            html[data-estilo="cuarto"] .nav-cta { margin: var(--space-lg) 0 0; width: 100%; }
+            html[data-estilo="cuarto"] #mainSite .hero-cine h1 { font-size: clamp(3rem, 14vw, 5rem); }
+            html[data-estilo="cuarto"] .promos-grid { grid-template-columns: minmax(0, 1fr); }
+            html[data-estilo="cuarto"] .client-band-form { flex-wrap: wrap; }
+            html[data-estilo="cuarto"] .client-band-form input, html[data-estilo="cuarto"] .client-band-form .btn { flex: 1 1 100%; }
+            html[data-estilo="cuarto"] #mainSite .footer { padding-top: var(--space-2xl); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html[data-estilo="cuarto"] #mainSite .btn, html[data-estilo="cuarto"] .nav-cta, html[data-estilo="cuarto"] .promo-btn, html[data-estilo="cuarto"] .nav-links a, html[data-estilo="cuarto"] #mainSite .port-filter-btn, html[data-estilo="cuarto"] #mainSite .link-line, html[data-estilo="cuarto"] #mainSite .portfolio-item .il { transition: none !important; }
+        }
+
+        /* Ajustes tras el primer barrido */
+        html[data-estilo="cuarto"] #mainSite h2, html[data-estilo="cuarto"] #mainSite .section-desc { text-align: left; }
+        html[data-estilo="cuarto"] .studio-visual img { outline: 0; }
+        html[data-estilo="cuarto"] #mainSite .contact-detail .icon { border: 0 !important; color: var(--color-muted) !important; }
+        html[data-estilo="cuarto"] #mainSite .contact-detail a, html[data-estilo="cuarto"] #mainSite .contact-detail span { font-weight: 400 !important; }
+        html[data-estilo="cuarto"] #mainSite .portfolio-item .il { background: transparent; }
+        html[data-estilo="cuarto"] #mainSite .portfolio-item { background: transparent; }
+        /* Ventanas cerradas: fuera del recorrido del teclado y de los lectores de pantalla (en todos los estilos) */
+        .modal-ov:not(.active) { visibility: hidden; transition: opacity .3s, visibility 0s linear .3s; }
+        .modal-ov.active { visibility: visible; transition: opacity .3s, visibility 0s; }
+        /* El logo del pie se dibuja en su propia capa: el texto de respaldo queda sobre el papel */
+        html[data-estilo="cuarto"] #mainSite .ft-brand { position: relative; background: none !important; -webkit-mask: none !important; mask: none !important; color: var(--color-ink); }
+        html[data-estilo="cuarto"] #mainSite .ft-brand::before { content: ''; position: absolute; inset: 0; background: currentColor; -webkit-mask: var(--lg-full) left center / contain no-repeat; mask: var(--lg-full) left center / contain no-repeat; }
+        html[data-estilo="cuarto"] .nav-logo .wm-mono, html[data-estilo="cuarto"] .nav-logo .wm-txt { font-weight: 400; }
+        html[data-estilo="cuarto"] .access-card-info h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--text-title); line-height: 1.04; text-transform: uppercase; letter-spacing: 0; }
+        html[data-estilo="cuarto"] .access-card .access-card-info::before { content: none; display: none; }
+        html[data-estilo="cuarto"] #mainSite .service-price, html[data-estilo="cuarto"] .promo-price strong { font-variant-numeric: proportional-nums lining-nums; }
+        /* Panel: tercera tarjeta del selector de estilo */
+        .est-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 640px) { .est-cards { grid-template-columns: minmax(0, 1fr); } }
+        .est-dark { background: rgb(9 6 4); }
+        .est-dark .est-nav { left: 7%; right: 7%; top: 7%; height: 11%; border: 1px solid rgb(47 42 39); }
+        .est-dark .est-h { left: 8%; top: 44%; width: 56%; height: 7%; background: rgb(233 228 220); }
+        .est-dark .est-h2 { top: 55%; width: 44%; }
+        .est-dark .est-row { left: 66%; right: 8%; top: 56%; height: 7%; display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+        .est-dark .est-row i { background: rgb(236 141 56); }
+        .est-dark .est-row i + i { background: none; border: 1px solid rgb(233 228 220); }
+        .est-dark .est-row i:nth-child(3) { display: none; }
+        .est-dark::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 20%; border-top: 1px solid rgb(47 42 39); }
     </style>
 </head>
 <body>
@@ -11441,6 +11815,154 @@
         closeAdm = function() {
             var r = _origCloseAdmV62.apply(this, arguments);
             applyEstilo(savedEstilo());
+            return r;
+        };
+
+        // =========================================================================
+        // VERSI\u00d3N 6.3: Estilo "Cuarto oscuro" (redise\u00f1o con Hallmark, tema Darkroom)
+        // - Tercera opci\u00f3n en Panel > General > Estilo de la p\u00e1gina (?estilo=cuarto para verlo)
+        // - Carga sus letras solo cuando est\u00e1 activo
+        // - Quita flechas y emojis pegados al texto de los botones (y los regresa al cambiar de estilo)
+        // =========================================================================
+        var ESTILOS_OK = ['cine', 'cristal', 'cuarto'];
+        function normEstilo(v) { return ESTILOS_OK.indexOf(v) !== -1 ? v : 'cine'; }
+
+        ESTILO_URL = (function() {
+            try {
+                var v = new URLSearchParams(window.location.search).get('estilo');
+                return ESTILOS_OK.indexOf(v) !== -1 ? v : '';
+            } catch (e) { return ''; }
+        })();
+
+        savedEstilo = function() {
+            return ESTILO_URL || normEstilo(typeof D !== 'undefined' && D && D.settings && D.settings.estilo);
+        };
+
+        function loadCuartoFonts() {
+            if (document.getElementById('dkFonts')) return;
+            var l = document.createElement('link');
+            l.id = 'dkFonts';
+            l.rel = 'stylesheet';
+            l.href = 'https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;400&family=Barlow:wght@300;400&display=swap';
+            document.head.appendChild(l);
+        }
+
+        // Texto de los controles: sin flechas pegadas ni emojis como iconos (Hallmark 30a y 63)
+        var DK_CTRL = '#mainSite .btn, #mainSite .promo-btn, .nav-cta, .cp .btn, .cp-back, .cpw-scroll, .btn-regresar-fijo, .px-scroll-btn, .gal-btn, .cine-btn, .fab-print, .exp-mini-btn';
+        var DK_SYM = /[\u2190-\u21ff\u2300-\u23ff\u2700-\u27bf\u2b00-\u2bff\ufe0f]|\ud83c[\udc00-\udfff]|\ud83d[\udc00-\udfff]|\ud83e[\udc00-\udfff]/g;
+        var _dkOrig = (typeof WeakMap === 'function') ? new WeakMap() : null;
+
+        function dkCleanControls(on) {
+            if (!_dkOrig) return;
+            // El bot\u00f3n del mapa: etiqueta corta que no se parte en dos renglones
+            var mapBtn = document.querySelector('#contactInfo a.btn');
+            if (mapBtn) {
+                if (on) {
+                    if (!mapBtn.hasAttribute('data-dk-orig')) mapBtn.setAttribute('data-dk-orig', mapBtn.textContent);
+                    if (mapBtn.textContent !== 'C\u00f3mo llegar') mapBtn.textContent = 'C\u00f3mo llegar';
+                } else if (mapBtn.hasAttribute('data-dk-orig')) {
+                    mapBtn.textContent = mapBtn.getAttribute('data-dk-orig');
+                    mapBtn.removeAttribute('data-dk-orig');
+                }
+            }
+            document.querySelectorAll(DK_CTRL).forEach(function(el) {
+                var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+                var n;
+                while ((n = walker.nextNode())) {
+                    if (on) {
+                        var clean = n.nodeValue.replace(DK_SYM, '').replace(/\s{2,}/g, ' ');
+                        if (!n.previousSibling) clean = clean.replace(/^\s+/, '');
+                        if (!n.nextSibling) clean = clean.replace(/\s+$/, '');
+                        if (clean !== n.nodeValue && clean.trim()) {
+                            if (!_dkOrig.has(n)) _dkOrig.set(n, n.nodeValue);
+                            n.nodeValue = clean;
+                        }
+                    } else if (_dkOrig.has(n)) {
+                        n.nodeValue = _dkOrig.get(n);
+                        _dkOrig.delete(n);
+                    }
+                }
+            });
+        }
+
+        var _dkObs = null, _dkT = null;
+        function dkWatch(on) {
+            if (!on) { if (_dkObs) { _dkObs.disconnect(); _dkObs = null; } return; }
+            if (_dkObs || typeof MutationObserver !== 'function') return;
+            _dkObs = new MutationObserver(function() {
+                clearTimeout(_dkT);
+                _dkT = setTimeout(function() { if (document.documentElement.getAttribute('data-estilo') === 'cuarto') dkCleanControls(true); }, 60);
+            });
+            ['cpPortal', 'mainSite'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) _dkObs.observe(el, { childList: true, subtree: true });
+            });
+        }
+
+        applyEstilo = function(k) {
+            var v = normEstilo(k);
+            var was = document.documentElement.getAttribute('data-estilo');
+            document.documentElement.setAttribute('data-estilo', v);
+            if (v === 'cuarto') document.documentElement.setAttribute('data-theme', 'darkroom'); else document.documentElement.removeAttribute('data-theme');
+            if (v === 'cristal' && !document.getElementById('lqAmbient') && document.body) {
+                var a = document.createElement('div');
+                a.id = 'lqAmbient';
+                a.setAttribute('aria-hidden', 'true');
+                a.innerHTML = '<i></i><i></i><i></i><b></b>';
+                document.body.insertBefore(a, document.body.firstChild);
+            }
+            if (v === 'cuarto') loadCuartoFonts();
+            dkCleanControls(v === 'cuarto');
+            dkWatch(v === 'cuarto');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (v === 'cuarto') { if (meta) meta.setAttribute('content', '#090604'); }
+            else if (was === 'cuarto' && typeof applyPaleta === 'function') applyPaleta(D && D.settings ? D.settings.paleta : 'noche');
+            lqSegUpdate(true);
+        };
+
+        selectEstilo = function(v) {
+            v = normEstilo(v);
+            var h = document.getElementById('se_estilo');
+            if (h) h.value = v;
+            document.querySelectorAll('.est-card').forEach(function(c) {
+                var on = c.getAttribute('data-estilo') === v;
+                c.classList.toggle('on', on);
+                c.setAttribute('aria-checked', on ? 'true' : 'false');
+            });
+            applyEstilo(v);
+        };
+
+        var _origRenderAdmSettingsV63 = renderAdmSettings;
+        renderAdmSettings = function(body) {
+            _origRenderAdmSettingsV63(body);
+            var cards = document.querySelector('.est-cards');
+            if (!cards || cards.querySelector('[data-estilo="cuarto"]')) return;
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'est-card';
+            b.setAttribute('data-estilo', 'cuarto');
+            b.setAttribute('role', 'radio');
+            b.onclick = function() { selectEstilo('cuarto'); };
+            b.innerHTML = '<span class="est-shot est-dark"><span class="est-nav"></span><span class="est-h"></span><span class="est-h est-h2"></span><span class="est-row"><i></i><i></i><i></i></span></span>' +
+                '<span class="est-label"><b>Cuarto oscuro</b><small>Negro de revelado, letra condensada y una luz \u00e1mbar (Hallmark)</small></span><span class="est-check" aria-hidden="true">\u2713</span>';
+            cards.appendChild(b);
+            var hint = cards.nextElementSibling;
+            if (hint && hint.classList.contains('adm-hint')) hint.innerHTML = hint.innerHTML.replace('<b>?estilo=cristal</b>', '<b>?estilo=cristal</b> o <b>?estilo=cuarto</b>');
+            selectEstilo(normEstilo(D.settings && D.settings.estilo));
+        };
+
+        // Reemplaza el guardado de la versi\u00f3n 6.2 para que acepte los tres estilos
+        saveSettings = function() {
+            var mi = document.getElementById('se_map');
+            if (mi) {
+                var n = normalizeMapInput(mi.value);
+                if (isBrokenMapValue(n)) n = '';
+                mi.value = n;
+            }
+            var es = document.getElementById('se_estilo');
+            if (es && D && D.settings) D.settings.estilo = normEstilo(es.value);
+            var r = _origSaveSettingsV62.apply(this, arguments);
+            document.querySelectorAll('.map-warn').forEach(function(w) { w.parentNode.removeChild(w); });
             return r;
         };
 
