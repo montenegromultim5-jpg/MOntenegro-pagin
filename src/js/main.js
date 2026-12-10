@@ -15,6 +15,9 @@ import * as pwa from './core/pwa.js';
 import { ic } from './core/icons.js';
 import { renderSite, wireSite, closeMenu } from './site/site.js';
 
+// La pagina anterior guardaba en cada celular una copia completa de los datos (puede pesar megas); ya no se usa
+try { localStorage.removeItem('fvm_data'); } catch (e) { /* sin acceso */ }
+
 const V = document.documentElement.getAttribute('data-v') || 'dev';
 const MN = window.MN = { util, ui, media, data, fs, pwa, ic, V, mods: {} };
 

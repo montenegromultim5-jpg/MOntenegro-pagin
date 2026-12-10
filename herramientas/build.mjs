@@ -1,21 +1,27 @@
-// Compila la pagina nueva: src/ -> nuevo/
+// Compila la pagina: src/ -> raiz del repositorio (pagina principal) o nuevo/ (version de prueba)
 // Uso (dentro de la carpeta herramientas):
 //   npm install
-//   node build.mjs                      para probar en .../MOntenegro-pagin/nuevo/
-//   node build.mjs --base=https://montenegromultim5-jpg.github.io/MOntenegro-pagin/   para la raiz
-//   node build.mjs --dev                sin minificar (para revisar el codigo)
+//   node build.mjs            pagina principal: deja los archivos en la raiz del repositorio
+//                             y convierte nuevo/ en un reenvio a la pagina principal
+//   node build.mjs --prueba   version de prueba en nuevo/ (Google no la indexa)
+//   node build.mjs --dev      sin minificar (para revisar el codigo)
+//   --base=https://.../       otra direccion para el sitio (por ejemplo, un dominio propio)
 import * as esbuild from 'esbuild';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync, statSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, statSync, rmSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..');
 const SRC = join(REPO, 'src');
-const OUT = join(REPO, 'nuevo');
+const OUT = join(HERE, 'salida'); // se arma aqui y al final se copia a su lugar
 const dev = process.argv.includes('--dev');
-const BASE = (process.argv.find((a) => a.startsWith('--base=')) || '--base=https://montenegromultim5-jpg.github.io/MOntenegro-pagin/nuevo/').slice(7);
+const prueba = process.argv.includes('--prueba');
+const argBase = process.argv.find((a) => a.startsWith('--base='));
+const SITE = argBase ? argBase.slice(7).replace(/\/?$/, '/') : 'https://montenegromultim5-jpg.github.io/MOntenegro-pagin/';
+const BASE = prueba ? SITE + 'nuevo/' : SITE;
+const ROBOTS = prueba ? '<meta name="robots" content="noindex">\n' : '';
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'icons'), { recursive: true });
@@ -53,10 +59,11 @@ const h = createHash('sha1');
 for (const f of files) h.update(readFileSync(join(OUT, f)));
 h.update(readFileSync(join(SRC, 'index.html')));
 h.update(readFileSync(join(SRC, 'sw.js')));
+h.update(BASE + ROBOTS);
 for (const f of readdirSync(join(SRC, 'fonts')).sort()) h.update(readFileSync(join(SRC, 'fonts', f)));
 const V = h.digest('hex').slice(0, 10);
 
-let html = readFileSync(join(SRC, 'index.html'), 'utf8').replaceAll('{{V}}', V).replaceAll('{{BASE}}', BASE);
+let html = readFileSync(join(SRC, 'index.html'), 'utf8').replaceAll('{{V}}', V).replaceAll('{{BASE}}', BASE).replaceAll('{{CANON}}', SITE).replaceAll('{{ROBOTS}}', ROBOTS);
 writeFileSync(join(OUT, 'index.html'), htmlAscii(html));
 let sw = readFileSync(join(SRC, 'sw.js'), 'utf8').replaceAll('{{V}}', V);
 if (!dev) sw = (await esbuild.transform(sw, { minify: true, charset: 'ascii', target: 'es2019' })).code;
@@ -66,7 +73,23 @@ writeFileSync(join(OUT, 'sw.js'), sw);
 let bad = [];
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(js|css|html|webmanifest|svg|txt)$/.test(f)) { const t = readFileSync(p); for (let i = 0; i < t.length; i++) if (t[i] > 127) { bad.push(p + ' byte ' + i); break; } } } };
 walk(OUT);
+walk(join(SRC, 'redireccion-nuevo'));
 if (bad.length) { console.error('NO ASCII:', bad.join('\n')); process.exit(1); }
 
 const sizes = readdirSync(OUT).filter((f) => !statSync(join(OUT, f)).isDirectory()).map((f) => f + ' ' + (statSync(join(OUT, f)).size / 1024).toFixed(1) + 'KB');
-console.log('version', V, '\n' + sizes.join('\n'));
+
+// Copiar a su lugar
+if (prueba) {
+  rmSync(join(REPO, 'nuevo'), { recursive: true, force: true });
+  cpSync(OUT, join(REPO, 'nuevo'), { recursive: true });
+} else {
+  for (const f of readdirSync(OUT)) {
+    const dst = join(REPO, f);
+    if (statSync(join(OUT, f)).isDirectory()) rmSync(dst, { recursive: true, force: true });
+    cpSync(join(OUT, f), dst, { recursive: true });
+  }
+  // La antigua version de prueba (/nuevo/) solo reenvia a la pagina principal
+  rmSync(join(REPO, 'nuevo'), { recursive: true, force: true });
+  cpSync(join(SRC, 'redireccion-nuevo'), join(REPO, 'nuevo'), { recursive: true });
+}
+console.log('version', V, prueba ? '(prueba en nuevo/)' : '(pagina principal en la raiz)', BASE, '\n' + sizes.join('\n'));

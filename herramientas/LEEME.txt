@@ -1,19 +1,19 @@
-Compilador de la pagina nueva (Foto y Video Montenegro)
+Compilador de la pagina (Foto y Video Montenegro)
 
-El codigo fuente esta en la carpeta src/ y la pagina lista para publicar en nuevo/.
-Solo hace falta volver a compilar si se cambia algo en src/.
+El codigo fuente esta en la carpeta src/. La pagina publicada son los archivos de la raiz
+del repositorio (index.html, app.js, app.css, ..., icons/, fonts/). Solo hace falta volver
+a compilar si se cambia algo en src/.
 
 Requisitos: Node.js 18 o mas nuevo.
 
   cd herramientas
   npm install
-  node build.mjs
+  node build.mjs            pagina principal: deja los archivos en la raiz del repositorio
+                            y nuevo/ queda como reenvio a la pagina principal
+  node build.mjs --prueba   version de prueba en nuevo/ para revisar cambios grandes antes
+                            de publicarlos (Google no la indexa)
 
-Para publicar en la raiz del sitio (en lugar de /nuevo/), compilar con:
-
-  node build.mjs --base=https://montenegromultim5-jpg.github.io/MOntenegro-pagin/
-
-y copiar el contenido de nuevo/ a la raiz del repositorio.
+Antes de copiar, se arma todo en herramientas/salida/ (no se sube a GitHub).
 
 Todos los archivos generados son ASCII puro (los acentos van como entidades HTML o
 escapes \u), para que no se danen al subirlos desde la pagina de GitHub.
