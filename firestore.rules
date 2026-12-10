@@ -1,9 +1,10 @@
 rules_version = '2';
 
-// Reglas de seguridad para Foto y Video Montenegro.
-// Cópialas en Firebase Console → Firestore Database → Reglas → Publicar.
-// IMPORTANTE: reemplaza TU_UID_DE_ADMIN por el UID de tu usuario
-// (Firebase Console → Authentication → Usuarios → columna "UID de usuario").
+// Reglas de seguridad para Foto y Video Montenegro (pagina anterior y pagina nueva).
+// Copialas en Firebase Console > Firestore Database > Reglas > Publicar.
+// IMPORTANTE: reemplaza TU_UID_DE_ADMIN por el UID de tu usuario. Es el mismo valor
+// que ya tienes en tus reglas actuales (o en Firebase Console > Authentication > Usuarios,
+// columna "UID de usuario"; el panel nuevo tambien te lo muestra si le falta permiso).
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -13,12 +14,11 @@ service cloud.firestore {
     }
 
     match /web_data/{docId} {
-
-      // Lectura pública SOLO documento por documento (nunca listar la colección):
-      //  - fvm_data: contenido público de la página (paquetes, portafolio, ajustes)
-      //  - fvm_client_<codigo>, fvm_pb_<codigo>, fvm_live_<codigo>: la galería de un cliente,
-      //    que solo se puede abrir si se conoce su código
-      //  - fvm_owner_devices: dispositivos del dueño (para no contar sus visitas)
+      // Lectura publica SOLO documento por documento (nunca listar la coleccion):
+      //  - fvm_data: contenido publico de la pagina (paquetes, portafolio, ajustes)
+      //  - fvm_client_<codigo>, fvm_pb_<codigo>, fvm_live_<codigo>: la galeria de un cliente,
+      //    que solo se puede abrir si se conoce su codigo
+      //  - fvm_owner_devices: dispositivos del dueno (para no contar sus visitas)
       allow get: if docId == 'fvm_data'
                  || docId == 'fvm_owner_devices'
                  || docId.matches('fvm_client_.+')
@@ -26,19 +26,59 @@ service cloud.firestore {
                  || docId.matches('fvm_live_.+')
                  || isAdmin();
 
-      // Solo el administrador puede ver la lista de documentos (y el índice fvm_admin_index)
+      // Solo el administrador puede ver la lista de documentos (y el indice fvm_admin_index)
       allow list: if isAdmin();
 
-      // Los clientes solo pueden guardar sus favoritas y visitas, y solo en galerías que existen
+      // Los clientes solo pueden guardar sus favoritas y visitas, y solo en galerias que existen
       allow create, update: if docId.matches('fvm_live_.+')
         && exists(/databases/$(database)/documents/web_data/$(docId.replace('^fvm_live_', 'fvm_client_')))
         && request.resource.data.keys().hasOnly(['favorites', 'favUpdatedAt', 'visitStats']);
 
-      // Todo lo demás (crear, editar, borrar) solo el administrador
+      // Todo lo demas (crear, editar, borrar) solo el administrador
       allow write: if isAdmin();
     }
 
-    // Cualquier otra colección queda cerrada
+    // Invitaciones digitales: se abren con su enlace; solo el administrador las lista y edita
+    match /invitaciones/{id} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    // Invitados con enlace personal (nombre, pases y mesa)
+    match /invitados/{id} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    // Albumes de fotos de invitados (codigo QR)
+    match /eventos/{id} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    // Confirmaciones de asistencia: cualquiera puede responder una invitacion publicada
+    // que tenga la confirmacion activa; solo el administrador las ve, cambia o borra.
+    function rsvpAbierta(inv) {
+      let d = get(/databases/$(database)/documents/invitaciones/$(inv)).data;
+      return d.get('publicada', true) != false && d.get('rsvp', {}).get('activo', false) == true;
+    }
+    function rsvpValida(r) {
+      return r.keys().hasOnly(['inv', 'invitado', 'nombre', 'asistira', 'personas', 'mensaje', 'creado'])
+        && r.keys().hasAll(['inv', 'nombre', 'asistira'])
+        && r.inv is string && r.inv.matches('[a-z0-9-]{1,80}')
+        && r.nombre is string && r.nombre.size() > 0 && r.nombre.size() <= 120
+        && r.asistira is bool
+        && (!('invitado' in r) || (r.invitado is string && r.invitado.matches('[A-Za-z0-9_-]{0,60}')))
+        && (!('personas' in r) || (r.personas is int && r.personas >= 0 && r.personas <= 30))
+        && (!('mensaje' in r) || (r.mensaje is string && r.mensaje.size() <= 600))
+        && (!('creado' in r) || r.creado is int);
+    }
+    match /rsvp/{rid} {
+      allow create: if rsvpValida(request.resource.data) && rsvpAbierta(request.resource.data.inv);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Cualquier otra coleccion queda cerrada
     match /{document=**} {
       allow read, write: if false;
     }

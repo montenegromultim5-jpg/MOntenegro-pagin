@@ -1,0 +1,72 @@
+// Compila la pagina nueva: src/ -> nuevo/
+// Uso (dentro de la carpeta herramientas):
+//   npm install
+//   node build.mjs                      para probar en .../MOntenegro-pagin/nuevo/
+//   node build.mjs --base=https://montenegromultim5-jpg.github.io/MOntenegro-pagin/   para la raiz
+//   node build.mjs --dev                sin minificar (para revisar el codigo)
+import * as esbuild from 'esbuild';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync, statSync, rmSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO = join(HERE, '..');
+const SRC = join(REPO, 'src');
+const OUT = join(REPO, 'nuevo');
+const dev = process.argv.includes('--dev');
+const BASE = (process.argv.find((a) => a.startsWith('--base=')) || '--base=https://montenegromultim5-jpg.github.io/MOntenegro-pagin/nuevo/').slice(7);
+
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(join(OUT, 'icons'), { recursive: true });
+
+const common = { bundle: true, minify: !dev, sourcemap: false, charset: 'ascii', target: ['es2019', 'safari13'], legalComments: 'none', logLevel: 'warning' };
+
+const jsEntries = {
+  'app.js': 'js/main.js',
+  'portal.js': 'js/portal/index.js',
+  'invite.js': 'js/invite/index.js',
+  'eventos.js': 'js/upload/index.js',
+  'admin.js': 'js/admin/index.js',
+  'qr.js': 'js/qr/index.js'
+};
+for (const [out, src] of Object.entries(jsEntries)) {
+  await esbuild.build({ ...common, entryPoints: [join(SRC, src)], outfile: join(OUT, out), format: 'iife', nodePaths: [join(HERE, 'node_modules')], loader: { '.gs': 'text' } });
+}
+const cssEntries = { 'app.css': 'css/app.css', 'invite.css': 'css/invite.css', 'eventos.css': 'css/eventos.css', 'admin.css': 'css/admin.css' };
+for (const [out, src] of Object.entries(cssEntries)) {
+  await esbuild.build({ ...common, entryPoints: [join(SRC, src)], outfile: join(OUT, out), external: ['icons/*', 'fonts/*'] });
+}
+
+// Iconos y manifiesto
+for (const f of readdirSync(join(SRC, 'icons'))) copyFileSync(join(SRC, 'icons', f), join(OUT, 'icons', f));
+mkdirSync(join(OUT, 'fonts'), { recursive: true });
+for (const f of readdirSync(join(SRC, 'fonts'))) copyFileSync(join(SRC, 'fonts', f), join(OUT, 'fonts', f));
+const jsonAscii = (t) => t.replace(/[^\x00-\x7f]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+writeFileSync(join(OUT, 'manifest.webmanifest'), jsonAscii(JSON.stringify(JSON.parse(readFileSync(join(SRC, 'manifest.webmanifest'), 'utf8')), null, 1)));
+const htmlAscii = (t) => t.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, b, c) => a + jsonAscii(b) + c)
+  .replace(/[^\x00-\x7f]/g, (c) => '&#x' + c.codePointAt(0).toString(16) + ';');
+
+// Version: huella de todos los archivos generados
+const files = ['app.js', 'portal.js', 'invite.js', 'eventos.js', 'admin.js', 'qr.js', 'app.css', 'invite.css', 'eventos.css', 'admin.css', 'manifest.webmanifest'];
+const h = createHash('sha1');
+for (const f of files) h.update(readFileSync(join(OUT, f)));
+h.update(readFileSync(join(SRC, 'index.html')));
+h.update(readFileSync(join(SRC, 'sw.js')));
+for (const f of readdirSync(join(SRC, 'fonts')).sort()) h.update(readFileSync(join(SRC, 'fonts', f)));
+const V = h.digest('hex').slice(0, 10);
+
+let html = readFileSync(join(SRC, 'index.html'), 'utf8').replaceAll('{{V}}', V).replaceAll('{{BASE}}', BASE);
+writeFileSync(join(OUT, 'index.html'), htmlAscii(html));
+let sw = readFileSync(join(SRC, 'sw.js'), 'utf8').replaceAll('{{V}}', V);
+if (!dev) sw = (await esbuild.transform(sw, { minify: true, charset: 'ascii', target: 'es2019' })).code;
+writeFileSync(join(OUT, 'sw.js'), sw);
+
+// Todo en ASCII puro (la subida por la web de GitHub del dueno rompe los acentos)
+let bad = [];
+const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.(js|css|html|webmanifest|svg|txt)$/.test(f)) { const t = readFileSync(p); for (let i = 0; i < t.length; i++) if (t[i] > 127) { bad.push(p + ' byte ' + i); break; } } } };
+walk(OUT);
+if (bad.length) { console.error('NO ASCII:', bad.join('\n')); process.exit(1); }
+
+const sizes = readdirSync(OUT).filter((f) => !statSync(join(OUT, f)).isDirectory()).map((f) => f + ' ' + (statSync(join(OUT, f)).size / 1024).toFixed(1) + 'KB');
+console.log('version', V, '\n' + sizes.join('\n'));
