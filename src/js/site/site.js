@@ -280,6 +280,10 @@ export function wireSite(openGallery) {
     burger.onclick = () => { const open = !document.documentElement.classList.contains('menu-open'); document.documentElement.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); };
     $$('a', links).forEach((a) => { a.addEventListener('click', closeMenu); });
   }
+  // Boton flotante de WhatsApp: aparece al pasar los botones de la portada (asi no los tapa en celular)
+  const fab = $('.wa-float'), ctas = $('.hero-ctas');
+  if (fab && ctas && 'IntersectionObserver' in window) new IntersectionObserver((es) => { fab.classList.toggle('away', es[es.length - 1].isIntersecting); }).observe(ctas);
+  else if (fab) fab.classList.remove('away');
   // Menu que se compacta al bajar
   const nav = $('#nav');
   let ticking = false;
