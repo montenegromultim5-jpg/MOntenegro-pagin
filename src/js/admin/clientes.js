@@ -309,7 +309,8 @@ async function edit(A, code) {
     const d = U.read(form);
     if (!d.name) { toast('Escribe el nombre del cliente.'); f('name').focus(); return; }
     const newCode = isNew ? cleanCode(d.code).replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') : code;
-    if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(newCode)) { toast('El código debe tener al menos 3 letras o números.'); f('code').focus(); return; }
+    // Solo se revisa al crear: las galerias que ya existen conservan su codigo tal cual (aunque traiga n, acentos o _)
+    if (isNew && !/^[a-z0-9][a-z0-9-]{2,60}$/.test(newCode)) { toast('El código debe tener al menos 3 letras o números.'); f('code').focus(); return; }
     if (!(await C.checkTel(U, f('tel'), isNew))) return;
     U.busy(btn, true);
     try {
