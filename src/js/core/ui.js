@@ -62,7 +62,7 @@ export function lightbox(items, start, opts) {
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
   lb.setAttribute('aria-label', opts.label || 'Visor de fotos');
-  const acts = (opts.actions || []).map((a, k) => '<button type="button" class="lb-act icon-btn" data-k="' + k + '" aria-label="' + esc(a.label) + '">' + ic(a.icon) + '</button>').join('');
+  const acts = (opts.actions || []).map((a, k) => '<button type="button" class="lb-act icon-btn' + (a.cls ? ' ' + a.cls : '') + '" data-k="' + k + '" aria-label="' + esc(a.label) + '">' + ic(a.icon) + '</button>').join('');
   lb.innerHTML = '<div class="lb-top"><span class="lb-count" aria-live="polite"></span><div class="lb-acts">' + acts +
     '<button type="button" class="lb-close icon-btn" aria-label="Cerrar">' + ic('x') + '</button></div></div>' +
     '<button type="button" class="lb-nav lb-prev icon-btn" aria-label="Anterior">' + ic('left') + '</button>' +

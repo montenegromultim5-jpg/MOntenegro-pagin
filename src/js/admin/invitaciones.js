@@ -1,4 +1,5 @@
 // Panel: invitaciones digitales, invitados con enlace personal y confirmaciones.
+import * as C from './contactos.js';
 const MN = window.MN;
 const { $, $$, esc, toast, slugify, randomId, pageUrl, waShare, waLink, copyText, fmtShort, fmtDate, plural, store } = MN.util;
 const { imgUrl, folderId } = MN.media;
@@ -9,6 +10,12 @@ const PLANTILLAS = [['champana', 'Champán', '#f7f1e8', '#8f6d3d'], ['noche', 'N
 const TITULOS = ['¡Nos casamos!', 'Mis XV años', 'Mi bautizo', 'Mi primera comunión', 'Mi presentación', 'Mi graduación', '¡Celebremos!'];
 const invLink = (id, gid) => pageUrl('inv=' + encodeURIComponent(id) + (gid ? '&i=' + encodeURIComponent(gid) : ''));
 const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
+// WhatsApp del cliente; si no se guardo, el de los anfitriones que ya trae la invitacion
+const telInv = (id, v) => C.telOf('invitaciones', id) || MN.util.digits(v && v.rsvp && v.rsvp.whatsapp);
+function clientText(v, id) {
+  return 'Hola' + (v.nombres ? ' ' + v.nombres : '') + ', su invitación digital ya está lista ✨\n' + invLink(id) +
+    '\n\nCompártanla con sus invitados por WhatsApp o redes sociales. Si quieren enlaces con el nombre de cada invitado, avísennos.';
+}
 // "www.tienda.com" -> "https://www.tienda.com"; lo que no sea una direccion web se descarta
 function fixUrl(u) {
   u = String(u || '').trim();
@@ -20,7 +27,7 @@ export async function invitaciones(A) {
   A.loading();
   let invs, rs;
   try {
-    [invs, rs] = await Promise.all([A.api.list('invitaciones', ['nombres', 'titulo', 'fecha', 'plantilla', 'publicada', 'portada', 'fotos', 'creado']), A.api.list('rsvp', ['inv', 'asistira', 'personas', 'invitado', 'nombre', 'creado']).catch(() => [])]);
+    [invs, rs] = await Promise.all([A.api.list('invitaciones', ['nombres', 'titulo', 'fecha', 'plantilla', 'publicada', 'portada', 'fotos', 'creado', 'rsvp.whatsapp']), A.api.list('rsvp', ['inv', 'asistira', 'personas', 'invitado', 'nombre', 'creado']).catch(() => []), C.load(A, true)]);
   } catch (e) { A.fail(e); return; }
   invs.sort((a, b) => (b.creado || 0) - (a.creado || 0));
   const counts = {};
@@ -29,14 +36,14 @@ export async function invitaciones(A) {
     '<button type="button" class="btn btn-jewel" data-new>' + ic('plus') + 'Nueva invitación</button></div>' +
     '<div class="cl-grid">' + (invs.length ? invs.map((v) => {
       const c = counts[v._id], tpl = PLANTILLAS.find((p) => p[0] === v.plantilla) || PLANTILLAS[0];
-      const cover = v.portada || (v.fotos && v.fotos[0]) || '';
+      const cover = v.portada || (v.fotos && v.fotos[0]) || '', tel = telInv(v._id, v);
       return '<article class="cl-card glass"><button type="button" class="cl-open" data-edit="' + esc(v._id) + '">' +
         '<span class="cl-cover" style="' + (cover ? 'background-image:url(&quot;' + esc(imgUrl(cover, 300)) + '&quot;)' : 'background:' + tpl[2] + ';color:' + tpl[3]) + '">' + (cover ? '' : ic('mail')) + '</span>' +
         '<span class="cl-info"><b>' + esc(v.nombres || v._id) + '</b><span>' + esc([v.titulo, v.fecha ? fmtShort(v.fecha) : ''].filter(Boolean).join(' · ')) + '</span>' +
         '<span class="muted small">' + (c ? c.si + ' confirmados (' + plural(c.p, 'persona', 'personas') + ')' + (c.no ? ' · ' + c.no + ' no van' : '') : 'Sin confirmaciones') + '</span></span>' +
         '<span class="pill ' + (v.publicada === false ? 'off' : 'ok') + '">' + (v.publicada === false ? 'Borrador' : 'Publicada') + '</span></button>' +
         '<div class="cl-acts"><a class="icon-btn" href="' + esc(invLink(v._id)) + '&amp;vista=1" target="_blank" rel="noopener" aria-label="Ver invitación">' + ic('eye') + '</a>' +
-        '<a class="icon-btn" href="' + esc(waShare('Te comparto nuestra invitación: ' + invLink(v._id))) + '" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">' + ic('whatsapp') + '</a></div></article>';
+        '<a class="icon-btn" href="' + esc(tel ? waLink(tel, clientText(v, v._id)) : waShare('Te comparto nuestra invitación: ' + invLink(v._id))) + '" target="_blank" rel="noopener" aria-label="' + (tel ? 'Enviar a su WhatsApp' : 'Compartir por WhatsApp') + '">' + ic('whatsapp') + '</a></div></article>';
     }).join('') : '<p class="adm-empty muted">Aún no hay invitaciones. Crea la primera: tarda unos minutos.</p>') + '</div>';
   $('[data-new]', A.main).onclick = () => edit(A, null);
   $$('[data-edit]', A.main).forEach((b) => { b.onclick = () => edit(A, b.dataset.edit); });
@@ -55,6 +62,7 @@ async function edit(A, id) {
   try {
     if (id) { v = await A.api.get('invitaciones/' + id); if (!v) { toast('No se encontró.'); invitaciones(A); return; } }
     eventos = await A.api.list('eventos', ['titulo', 'fecha']).catch(() => []);
+    await C.load(A);
   } catch (e) { A.fail(e); return; }
   const isNew = !v;
   v = v || { plantilla: 'champana', titulo: TITULOS[0], sobre: true, publicada: true, rsvp: { activo: true, maxPersonas: 4 }, lugares: [{ tipo: 'Ceremonia' }, { tipo: 'Recepción' }] };
@@ -68,6 +76,7 @@ async function edit(A, id) {
       U.row(U.check('sobre', 'Abrir con sobre animado', v.sobre !== false) + U.check('publicada', 'Publicada (visible con el enlace)', v.publicada !== false)), { icon: 'sparkle' }) +
     U.card('Datos principales', U.row(U.text('titulo', 'Encabezado', v.titulo, { list: 'invTitulos', ph: '¡Nos casamos!' }) + U.text('nombres', 'Nombres', v.nombres, { req: true, ph: 'Ana & Luis' })) +
       '<datalist id="invTitulos">' + TITULOS.map((t) => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
+      C.telField(U, isNew ? '' : telInv(id, v), 'su invitación') +
       U.row(U.text('fecha', 'Fecha', v.fecha, { type: 'date', half: true }) + U.text('hora', 'Hora', v.hora, { type: 'time', half: true })) +
       U.area('frase', 'Frase o mensaje', v.frase, { rows: 2, ph: 'Hay momentos que se esperan toda la vida...' }) +
       U.row(U.area('padres', 'Padres (uno por línea)', v.padres, { rows: 2 }) + U.area('padrinos', 'Padrinos (uno por línea)', v.padrinos, { rows: 2 })) +
@@ -124,6 +133,7 @@ async function edit(A, id) {
       for (const g of gs) await A.api.del('invitados/' + g._id);
       for (const r of rs) await A.api.del('rsvp/' + r._id);
       await A.api.del('invitaciones/' + id);
+      await C.saveTel(A, 'invitaciones', id, '').catch(() => {});
       toast('Invitación eliminada.'); invitaciones(A);
     } catch (er) { toast(U.errMsg(er), 5000); }
   };
@@ -133,6 +143,8 @@ async function edit(A, id) {
     const d = U.read(form);
     d.plantilla = (form.querySelector('input[name="plantilla"]:checked') || {}).value || 'champana';
     if (!d.nombres) { toast('Escribe los nombres.'); f('nombres').focus(); return; }
+    // Si ya puso el WhatsApp de los anfitriones, ese sirve para enviarle la invitacion
+    if (!(await C.checkTel(U, f('tel'), isNew && !MN.util.digits(d.rsvpWa)))) return;
     let newId = id;
     if (isNew) {
       newId = slugify(d.id || '') || (slugify(d.nombres).slice(0, 28).replace(/-+$/, '') + '-' + randomId(4));
@@ -151,8 +163,10 @@ async function edit(A, id) {
         hashtag: d.hashtag, eventoFotos: d.eventoFotos, mensajeWa: d.mensajeWa, creado: v.creado || Date.now(), actualizado: Date.now()
       });
       await A.api.set('invitaciones/' + newId, out);
+      let telErr = null;
+      try { await C.saveTel(A, 'invitaciones', newId, d.tel); } catch (er) { telErr = er; }
       U.busy(btn, false);
-      A.setDirty(false); toast('Invitación guardada.');
+      A.setDirty(false); toast(telErr ? 'La invitación se guardó, pero no su WhatsApp: ' + U.errMsg(telErr) : 'Invitación guardada.', telErr ? 6000 : 3200);
       if (isNew) { await edit(A, newId); shareInv(A, newId, out); } else v = out;
     } catch (er) { U.busy(btn, false); toast(U.errMsg(er), 5000); }
   };
@@ -160,10 +174,12 @@ async function edit(A, id) {
 }
 
 async function shareInv(A, id, v) {
-  const link = invLink(id);
+  const link = invLink(id), tel = telInv(id, v);
   const m = openModal({ title: 'Compartir invitación', html: '<p class="muted">Enlace general (para redes o grupos). Para enlaces con el nombre de cada invitado usa la sección Invitados.</p>' +
     '<div class="share-link"><code>' + esc(link) + '</code></div><div class="qr-box"></div>' +
-    '<div class="modal-actions"><button type="button" class="btn btn-clear" data-copy>' + ic('copy') + 'Copiar</button><a class="btn btn-jewel" target="_blank" rel="noopener" href="' + esc(waShare((v.titulo ? v.titulo + ' ' : '') + (v.nombres || '') + '\n' + link)) + '">' + ic('whatsapp') + 'WhatsApp</a></div>' });
+    '<div class="modal-actions"><button type="button" class="btn btn-clear" data-copy>' + ic('copy') + 'Copiar</button>' +
+    '<a class="btn ' + (tel ? 'btn-ghost' : 'btn-jewel') + '" target="_blank" rel="noopener" href="' + esc(waShare((v.titulo ? v.titulo + ' ' : '') + (v.nombres || '') + '\n' + link)) + '">' + ic('whatsapp') + (tel ? 'Compartir' : 'WhatsApp') + '</a>' +
+    (tel ? '<a class="btn btn-jewel" target="_blank" rel="noopener" href="' + esc(waLink(tel, clientText(v, id))) + '">' + ic('whatsapp') + 'Enviar al cliente</a>' : '') + '</div>' });
   $('[data-copy]', m.body).onclick = async () => { toast((await copyText(link)) ? 'Enlace copiado.' : 'No se pudo copiar.'); };
   try { const qr = await MN.loadQr(); $('.qr-box', m.body).innerHTML = qr(link, { label: 'QR de la invitación' }); } catch (e) {}
 }

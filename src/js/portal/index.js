@@ -2,8 +2,9 @@
 import { renderGallery, closeGallery, visiblePhotos } from './gallery.js';
 import { renderBook, closeBook } from './book.js';
 import { renderVideos, playIntro } from './videos.js';
+import { renderSelection, closeSelection, selConfig, selSummary } from './seleccion.js';
 const MN = window.MN;
-const { $, $$, esc, toast, fmtDate, fmtShort, waLink, shareLink, pageUrl, plural, isStandalone, params } = MN.util;
+const { $, $$, esc, toast, fmtDate, fmtShort, waLink, shareLink, pageUrl, plural, isStandalone, params, store } = MN.util;
 const { imgUrl, clientVideos, videoThumb } = MN.media;
 const { setBg, openModal, lightbox } = MN.ui;
 const { loadClient, recordVisit, cleanCode, S } = MN.data;
@@ -12,7 +13,8 @@ const { getDoc } = MN.fs;
 const ic = MN.ic;
 
 let P = null; // { code, c }
-const SCREENS = { galeria: 1, fotolibro: 1, video: 1, invitados: 1 };
+const SCREENS = { galeria: 1, fotolibro: 1, video: 1, invitados: 1, seleccion: 1 };
+const AVISO_DIAS = 15; // el aviso de vencimiento aparece solo cuando faltan estos dias (o antes, si lo activas en el panel)
 
 function settings() { return (S.site && S.site.settings) || {}; }
 function waNum() { return settings().waNumber || '527296990786'; }
@@ -37,6 +39,7 @@ export async function open(view, rawCode, v) {
   }
   shell(view, P);
   show(screen, false);
+  maybeNotice();
 }
 
 function fail(view, msg, retry) {
@@ -94,7 +97,7 @@ function exitPortal() {
   if (isStandalone() && myGalleries().length) { history.pushState({}, '', '?app=1'); window.dispatchEvent(new PopStateEvent('popstate')); }
   else MN.goHome();
 }
-function cleanup() { closeGallery(); closeBook(); }
+function cleanup() { closeGallery(); closeBook(); closeSelection(); }
 
 function show(screen, scroll) {
   cleanup();
@@ -108,6 +111,9 @@ function show(screen, scroll) {
   const state = status(c);
   if (state.hidden) { renderHidden(root, c); return; }
   if (screen && state.expired) screen = '';
+  const sel = selConfig(c);
+  if (screen === 'galeria' && sel && sel.only) screen = 'seleccion';
+  if (screen === 'seleccion' && sel && c.hasPhotos) { renderSelection(root, ctx()); return; }
   if (screen === 'galeria' && c.hasPhotos) { renderGallery(root, ctx()); return; }
   if (screen === 'fotolibro' && c.hasPhotobook) { renderBook(root, c); return; }
   if (screen === 'video' && c.hasVideo) { renderVideos(root, c, +(params().get('n') || 0), false, scroll === true); return; }
@@ -116,18 +122,65 @@ function show(screen, scroll) {
 }
 
 function ctx() {
-  return { code: P.code, c: P.c, meta: metaOf(P.c), apiKey: (settings().driveApiKey || '').trim(), share: sharePortal };
+  const sel = selConfig(P.c);
+  return {
+    code: P.code, c: P.c, meta: metaOf(P.c), apiKey: (settings().driveApiKey || '').trim(), share: sharePortal, waNum: waNum(),
+    selOn: !!(sel && !sel.only), goSel: () => go('seleccion'), noticeLine: noticeLine(P.c, status(P.c))
+  };
 }
 function sharePortal() {
   shareLink({ title: P.c.name || 'Galería', text: 'Mira las fotos de ' + (P.c.name || 'nuestro evento') + ' en Foto y Video Montenegro', url: pageUrl('c=' + encodeURIComponent(P.code)) });
 }
 
+// days: para la barra; left: dias de calendario que faltan; notice: mostrar el aviso de "por vencer"
 function status(c) {
-  const out = { hidden: !!c.isHidden, expired: false, days: null };
-  if (c.expireAt) { const d = c.expireAt - Date.now(); out.expired = d < 0; out.days = Math.ceil(d / 86400000); }
+  const out = { hidden: !!c.isHidden, expired: false, days: null, left: null, notice: false };
+  if (c.expireAt) {
+    const d = c.expireAt - Date.now(); out.expired = d < 0; out.days = Math.ceil(d / 86400000);
+    const a = new Date(); a.setHours(0, 0, 0, 0);
+    const b = new Date(c.expireAt); b.setHours(0, 0, 0, 0);
+    out.left = Math.round((b - a) / 86400000);
+  }
+  const mode = c.expireNotice || 'auto';
+  out.notice = !out.expired && mode !== 'off' && (mode === 'on' || (out.left !== null && out.left <= AVISO_DIAS));
   return out;
 }
-function extendLink() { return waLink(waNum(), 'Hola, me gustaría extender el tiempo de mi galería.\n*Evento:* ' + (P.c.name || '') + (P.c.event ? ' (' + P.c.event + ')' : '') + '\n*Código:* ' + P.code); }
+function galleryLine() { return '\n*Galería:* ' + (P.c.name || '') + (P.c.event ? ' (' + P.c.event + ')' : '') + '\n*Código:* ' + P.code; }
+function extendLink() { return waLink(waNum(), 'Hola, me gustaría extender el tiempo de mi galería.' + galleryLine()); }
+function costsLink() { return waLink(waNum(), 'Hola, quisiera conocer los costos para mantener activa mi galería.' + galleryLine()); }
+
+// ---------- Aviso de galeria por vencer ----------
+function leftText(st) { return st.left <= 0 ? 'vence hoy' : (st.left === 1 ? 'vence mañana' : 'quedan ' + st.left + ' días'); }
+function noticeInner(c, st) {
+  const sel = selConfig(c);
+  const tip = c.expireAt && !(sel && sel.only) ? ' Te recomendamos descargar tus fotos antes de esa fecha.' : '';
+  return (c.expireAt ? '<p class="cp-notice-when">' + ic('clock') + '<span><b>' + esc(leftText(st).replace(/^./, (x) => x.toUpperCase())) + '</b> &middot; disponible hasta el ' + esc(fmtDate(c.expireAt)) + '</span></p>' : '') +
+    '<p>Comunícate con nuestro equipo para pedir más tiempo o conocer los costos para mantener tu galería activa.' + tip + '</p>' +
+    '<div class="cp-notice-acts"><a class="btn btn-jewel btn-sm" target="_blank" rel="noopener" href="' + esc(extendLink()) + '">' + ic('whatsapp') + 'Pedir más tiempo</a>' +
+    '<a class="btn btn-clear btn-sm" target="_blank" rel="noopener" href="' + esc(costsLink()) + '">Consultar costos</a></div>';
+}
+function noticeBox(c, st) {
+  return '<div class="cp-notice glass" role="status"><span class="dg-ic">' + ic('bell') + '</span><div class="cp-notice-txt"><h2>Tu galería está por vencer</h2>' + noticeInner(c, st) + '</div></div>';
+}
+function noticeLine(c, st) {
+  if (!st.notice) return '';
+  const t = st.left === null ? 'está por vencer' : (st.left <= 1 ? leftText(st) : 'vence en ' + st.left + ' días');
+  return '<p class="gx-notice">' + ic('bell') + '<span>Tu galería ' + esc(t) + '.</span><a target="_blank" rel="noopener" href="' + esc(extendLink()) + '">Pedir más tiempo</a></p>';
+}
+// Ventana con el aviso: una vez al dia en cada telefono
+function maybeNotice() {
+  if (!P) return;
+  const st = status(P.c);
+  if (!st.notice || st.hidden) return;
+  const k = 'mn_aviso_' + P.code, today = new Date().toDateString();
+  if (store.get(k, '') === today) return;
+  const code = P.code;
+  setTimeout(() => {
+    if (!P || P.code !== code || document.querySelector('.modal, .lb, .cin')) return;
+    store.set(k, today);
+    openModal({ title: 'Tu galería está por vencer', className: 'cp-notice-modal', html: noticeInner(P.c, status(P.c)) });
+  }, 1200);
+}
 
 function statusStrip(c, st) {
   if (!c.expireAt) return '';
@@ -159,11 +212,23 @@ function items(c) {
   const pb = c.photobook || {};
   const pbFilled = c.hasPhotobook && ((pb.cover ? 1 : 0) + (pb.spreads || []).filter(Boolean).length) > 0;
   const vids = clientVideos(c);
-  if (photos.length) out.push({ k: 'galeria', icon: 'image', title: 'Galería de fotos', sub: plural(photos.length, 'fotografía', 'fotografías') + ' en alta resolución', img: imgUrl(photos[0], 900), btn: 'Abrir galería' });
+  const sel = selConfig(c);
+  if (sel && photos.length) {
+    const s = selSummary(P.code, c);
+    out.push({ k: 'seleccion', icon: 'print', title: sel.closed ? 'Tu selección para imprimir' : 'Elige tus fotos para imprimir', sub: selSub(sel, s), img: s.cover ? imgUrl(s.cover, 900) : '', btn: sel.closed ? 'Ver selección' : (s.n ? 'Seguir eligiendo' : 'Elegir fotos') });
+  }
+  if (photos.length && !(sel && sel.only)) out.push({ k: 'galeria', icon: 'image', title: 'Galería de fotos', sub: plural(photos.length, 'fotografía', 'fotografías') + ' en alta resolución', img: imgUrl(photos[0], 900), btn: 'Abrir galería' });
   if (pbFilled) out.push({ k: 'fotolibro', icon: 'book', title: 'Fotolibro', sub: 'Hojéalo como si lo tuvieras en las manos', img: imgUrl(pb.cover || pb.spreads.filter(Boolean)[0], 900), btn: 'Ver fotolibro' });
   if (vids.length) out.push({ k: 'video', icon: 'film', title: vids.length > 1 ? 'Videos' : vids[0].title, sub: vids.length > 1 ? plural(vids.length, 'video', 'videos') : 'Tu película', img: videoThumb(vids[0].raw, true), btn: 'Reproducir' });
   if (c.eventoId) out.push({ k: 'invitados', icon: 'camera', title: 'Fotos de tus invitados', sub: 'Lo que tus invitados compartieron con el código QR', img: '', btn: 'Ver fotos' });
   return out;
+}
+
+function selSub(sel, s) {
+  if (sel.closed) return s.n ? plural(s.n, 'foto elegida', 'fotos elegidas') + ' · selección cerrada' : 'Selección cerrada';
+  if (s.sent && !s.changed) return 'Ya nos la enviaste · ' + plural(s.n, 'foto', 'fotos');
+  if (s.n) return s.n + (s.max ? ' de ' + s.max : '') + (s.n === 1 && !s.max ? ' elegida' : ' elegidas') + ' · falta enviarla';
+  return s.max ? 'Elige ' + s.max + ' fotos y envíanos tu selección' : 'Marca las que quieres impresas y envíanos tu selección';
 }
 
 function renderWelcome(root, c, st) {
@@ -173,7 +238,7 @@ function renderWelcome(root, c, st) {
       '<h1>' + esc(c.name || '') + '</h1><p class="cpw-meta">' + esc(metaOf(c)) + '</p>' +
       (list.length && !st.expired ? '<button type="button" class="btn btn-clear cpw-go">Ver mi material ' + ic('arrowDown') + '</button>' : '') +
     '</div></section>' +
-    '<section class="wrap cp-sec" id="cpCards">' + statusStrip(c, st) +
+    '<section class="wrap cp-sec" id="cpCards">' + (st.notice ? noticeBox(c, st) : statusStrip(c, st)) +
       (st.expired ? expiredBox() : (list.length ? '<div class="cp-cards">' + list.map((it) =>
         '<button type="button" class="cp-card glass" data-go="' + it.k + '"><span class="cp-card-img"' + (it.img ? ' style="background-image:url(&quot;' + esc(it.img) + '&quot;)"' : '') + '>' + (it.img ? '' : '<span class="cp-card-ph">' + ic(it.icon) + '</span>') + '</span>' +
         '<span class="cp-card-txt"><b>' + esc(it.title) + '</b><small>' + esc(it.sub) + '</small><span class="btn btn-jewel btn-sm">' + ic(it.icon) + esc(it.btn) + '</span></span></button>').join('') + '</div>'
@@ -202,6 +267,8 @@ function renderCine(root, c, st) {
   const photos = c.hasPhotos ? visiblePhotos(c) : [];
   const pb = c.photobook || {};
   const pbFilled = c.hasPhotobook && ((pb.cover ? 1 : 0) + (pb.spreads || []).filter(Boolean).length) > 0;
+  const sel = photos.length ? selConfig(c) : null;
+  const photosGo = sel && sel.only ? 'seleccion' : 'galeria';
   const year = c.eventDate && /^\d{4}/.test(c.eventDate) ? c.eventDate.slice(0, 4) : '';
   const meta = [year, vids.length ? plural(vids.length, 'video', 'videos') : '', photos.length ? photos.length + ' fotos' : '', pbFilled ? 'Fotolibro' : ''].filter(Boolean);
   let h = '<section class="cine"><div class="cine-bg"></div><div class="cine-shade"></div><div class="cine-in wrap">' +
@@ -210,17 +277,21 @@ function renderCine(root, c, st) {
     '<p class="cine-desc">' + esc(c.cineDesc || ((c.event ? c.event + '. ' : '') + 'Gracias por dejarnos contar su historia.')) + '</p>' +
     (st.expired ? '' : '<div class="cine-btns">' +
       (vids.length ? '<button type="button" class="btn cine-play" data-play>' + ic('play') + 'Reproducir</button>' : '') +
-      (photos.length ? '<button type="button" class="btn btn-clear" data-go="galeria">' + ic('image') + 'Ver las fotos</button>' : '') +
+      (photos.length ? '<button type="button" class="btn btn-clear" data-go="' + photosGo + '">' + (sel && sel.only ? ic('print') + 'Elegir fotos' : ic('image') + 'Ver las fotos') + '</button>' : '') +
       (pbFilled ? '<button type="button" class="btn btn-clear" data-go="fotolibro">' + ic('book') + 'Fotolibro</button>' : '') +
       '<button type="button" class="icon-btn" data-share aria-label="Compartir">' + ic('share') + '</button></div>') +
-    '</div></section><section class="wrap cp-sec">' + statusStrip(c, st);
+    '</div></section><section class="wrap cp-sec">' + (st.notice ? noticeBox(c, st) : statusStrip(c, st));
   if (st.expired) h += expiredBox();
   else {
+    if (sel) {
+      const s = selSummary(P.code, c);
+      h += '<div class="cine-row"><h2>Fotos para imprimir <small>' + esc(selSub(sel, s)) + '</small></h2><div class="cine-track"><button type="button" class="cine-card wide" data-go="seleccion"><span class="cine-thumb"' + (s.cover ? ' style="background-image:url(&quot;' + esc(imgUrl(s.cover, 900)) + '&quot;)"' : '') + '><span class="vx-play">' + ic('print') + '</span></span><span class="cine-cap">' + (sel.closed ? 'Ver mi selección' : 'Elegir mis fotos') + '</span></button></div></div>';
+    }
     if (vids.length) h += '<div class="cine-row"><h2>La película <small>' + plural(vids.length, 'video', 'videos') + '</small></h2><div class="cine-track">' + vids.map((v, i) =>
       '<button type="button" class="cine-card wide" data-vid="' + i + '"><span class="cine-thumb" style="background-image:url(&quot;' + esc(videoThumb(v.raw, false)) + '&quot;)"><span class="vx-play">' + ic('play') + '</span>' + (v.isTrailer ? '<span class="chip vx-badge">Tráiler</span>' : '') + '</span><span class="cine-cap">' + (i + 1) + '. ' + esc(v.title) + '</span></button>').join('') + '</div></div>';
     if (photos.length) h += '<div class="cine-row"><h2>Fotos <small>' + photos.length + ' fotografías</small></h2><div class="cine-track">' + photos.slice(0, 12).map((p) =>
-      '<button type="button" class="cine-card" data-go="galeria" aria-label="Ver fotos"><span class="cine-thumb" style="background-image:url(&quot;' + esc(imgUrl(p, 600)) + '&quot;)"></span></button>').join('') +
-      '<button type="button" class="cine-card more" data-go="galeria"><span class="cine-thumb"><span>Ver todas<br><b>' + photos.length + '</b></span></span></button></div></div>';
+      '<button type="button" class="cine-card" data-go="' + photosGo + '" aria-label="Ver fotos"><span class="cine-thumb" style="background-image:url(&quot;' + esc(imgUrl(p, 600)) + '&quot;)"></span></button>').join('') +
+      '<button type="button" class="cine-card more" data-go="' + photosGo + '"><span class="cine-thumb"><span>Ver todas<br><b>' + photos.length + '</b></span></span></button></div></div>';
     if (pbFilled) h += '<div class="cine-row"><h2>Fotolibro <small>Interactivo 3D</small></h2><div class="cine-track"><button type="button" class="cine-card wide" data-go="fotolibro"><span class="cine-thumb" style="background-image:url(&quot;' + esc(imgUrl(pb.cover || pb.spreads.filter(Boolean)[0], 900)) + '&quot;)"><span class="vx-play">' + ic('book') + '</span></span><span class="cine-cap">Abrir fotolibro</span></button></div></div>';
     if (c.eventoId) h += '<div class="cine-row"><h2>Fotos de tus invitados</h2><div class="cine-track"><button type="button" class="cine-card wide" data-go="invitados"><span class="cine-thumb guest"><span class="vx-play">' + ic('camera') + '</span></span><span class="cine-cap">Ver lo que compartieron</span></button></div></div>';
   }

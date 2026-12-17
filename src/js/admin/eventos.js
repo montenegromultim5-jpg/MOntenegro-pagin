@@ -1,6 +1,7 @@
 // Panel: albumes con codigo QR para que los invitados suban sus fotos.
+import * as C from './contactos.js';
 const MN = window.MN;
-const { $, $$, esc, toast, slugify, randomId, pageUrl, copyText, fmtShort, fmtDate, plural } = MN.util;
+const { $, $$, esc, toast, slugify, randomId, pageUrl, copyText, fmtShort, fmtDate, plural, waLink } = MN.util;
 const { imgUrl } = MN.media;
 const { openModal } = MN.ui;
 const ic = MN.ic;
@@ -10,11 +11,15 @@ function links(id, k) {
   return { subir: q('subir'), album: q('album'), proyector: q('proyector') };
 }
 const newKey = () => randomId(8).toUpperCase();
+function clientText(v, L) {
+  return 'Hola, ya está listo el álbum para las fotos de sus invitados' + (v.titulo ? ' (' + v.titulo + ')' : '') + ' ✨\n\n' +
+    'Con este enlace (el mismo del código QR) sus invitados suben sus fotos:\n' + L.subir + '\n\nY aquí pueden ver todas las fotos:\n' + L.album;
+}
 
 export async function eventos(A) {
   A.loading();
   let evs;
-  try { evs = await A.api.list('eventos'); } catch (e) { A.fail(e); return; }
+  try { [evs] = await Promise.all([A.api.list('eventos'), C.load(A, true)]); } catch (e) { A.fail(e); return; }
   evs.sort((a, b) => (b.creado || 0) - (a.creado || 0));
   const url = (A.settings().subidasUrl || '').trim();
   A.main.innerHTML = '<div class="adm-head"><div><h2>Fotos con QR</h2><p class="muted">Tus invitados escanean un código y suben sus fotos a tu Google Drive.</p></div>' +
@@ -25,7 +30,8 @@ export async function eventos(A) {
       '<span class="cl-info"><b>' + esc(v.titulo || v._id) + '</b><span>' + esc(v.fecha ? fmtDate(v.fecha) : '') + '</span></span>' +
       '<span class="pill ' + (v.activo === false ? 'off' : 'ok') + '">' + (v.activo === false ? 'Cerrado' : 'Recibiendo fotos') + '</span></button>' +
       '<div class="cl-acts"><a class="icon-btn" target="_blank" rel="noopener" href="' + esc(links(v._id, v.clave).album) + '" aria-label="Ver álbum">' + ic('grid') + '</a>' +
-      '<a class="icon-btn" target="_blank" rel="noopener" href="' + esc(links(v._id, v.clave).proyector) + '" aria-label="Proyector">' + ic('expand') + '</a></div></article>').join('')
+      '<a class="icon-btn" target="_blank" rel="noopener" href="' + esc(links(v._id, v.clave).proyector) + '" aria-label="Proyector">' + ic('expand') + '</a>' +
+      (C.telOf('eventos', v._id) ? '<a class="icon-btn" target="_blank" rel="noopener" href="' + esc(waLink(C.telOf('eventos', v._id), clientText(v, links(v._id, v.clave)))) + '" aria-label="Enviar a su WhatsApp">' + ic('whatsapp') + '</a>' : '') + '</div></article>').join('')
       : '<p class="adm-empty muted">Crea un álbum para cada evento y pon el código QR en las mesas.</p>') + '</div>';
   $('[data-new]', A.main).onclick = () => edit(A, null);
   $$('[data-edit]', A.main).forEach((b) => { b.onclick = () => edit(A, b.dataset.edit); });
@@ -35,13 +41,14 @@ export async function eventos(A) {
 async function edit(A, id) {
   A.loading();
   let v = null;
-  try { if (id) v = await A.api.get('eventos/' + id); } catch (e) { A.fail(e); return; }
+  try { if (id) v = await A.api.get('eventos/' + id); await C.load(A); } catch (e) { A.fail(e); return; }
   const isNew = !v;
   v = v || { activo: true, mostrarGaleria: true, maxVideoMB: 300, clave: newKey(), mensaje: '' };
   const U = A.U;
   A.main.innerHTML = '<div class="adm-head"><div><button type="button" class="adm-back" data-back>' + ic('left') + 'Fotos con QR</button><h2>' + (isNew ? 'Nuevo álbum' : esc(v.titulo || id)) + '</h2></div></div>' +
     '<form class="adm-form" novalidate>' +
     U.card('Datos del álbum', U.row(U.text('titulo', 'Nombre del evento', v.titulo, { req: true, ph: 'Boda de Ana y Luis' }) + U.text('fecha', 'Fecha', v.fecha, { type: 'date', half: true })) +
+      C.telField(U, isNew ? '' : C.telOf('eventos', id), 'su álbum y el código QR') +
       U.area('mensaje', 'Mensaje para los invitados', v.mensaje, { rows: 2, ph: 'Comparte las fotos que tomes hoy.' }) +
       U.text('portada', 'Foto de portada (opcional)', v.portada, { ph: 'Enlace de Google Drive o de imagen' }) +
       U.check('activo', 'Recibiendo fotos', v.activo !== false, 'Desactívalo cuando termine el evento.') +
@@ -56,19 +63,24 @@ async function edit(A, id) {
     e.preventDefault();
     const d = U.read(form);
     if (!d.titulo) { toast('Escribe el nombre del evento.'); return; }
+    if (!(await C.checkTel(U, form.elements.tel, isNew))) return;
     const newId = id || (slugify(d.titulo).slice(0, 30).replace(/-+$/, '') || 'evento') + '-' + randomId(4);
     const btn = $('[data-save]', form); U.busy(btn, true);
     try {
       const out = Object.assign({}, v, { titulo: d.titulo, fecha: d.fecha, mensaje: d.mensaje, portada: d.portada, activo: d.activo, mostrarGaleria: d.mostrarGaleria, maxVideoMB: Math.max(10, Math.min(2000, d.maxVideoMB || 300)), creado: v.creado || Date.now() });
       await A.api.set('eventos/' + newId, out);
-      U.busy(btn, false); A.setDirty(false); toast('Álbum guardado.');
-      if (isNew) edit(A, newId); else v = out;
+      let telErr = null;
+      const telAntes = C.telOf('eventos', newId);
+      try { await C.saveTel(A, 'eventos', newId, d.tel); } catch (er) { telErr = er; }
+      U.busy(btn, false); A.setDirty(false); toast(telErr ? 'El álbum se guardó, pero no su WhatsApp: ' + U.errMsg(telErr) : 'Álbum guardado.', telErr ? 6000 : 3200);
+      if (isNew) edit(A, newId);
+      else { v = out; if (telAntes !== C.telOf('eventos', id)) linksCard(A, id, v, $('.ev-links', form)); }
     } catch (er) { U.busy(btn, false); toast(U.errMsg(er), 5000); }
   };
   const db = $('[data-del]', form);
   if (db) db.onclick = async () => {
     if (!(await U.confirmBox('Eliminar álbum', 'El código QR dejará de funcionar. Las fotos que ya subieron se quedan en tu Google Drive.', 'Eliminar', true))) return;
-    try { await A.api.del('eventos/' + id); toast('Álbum eliminado.'); eventos(A); } catch (er) { toast(U.errMsg(er), 5000); }
+    try { await A.api.del('eventos/' + id); await C.saveTel(A, 'eventos', id, '').catch(() => {}); toast('Álbum eliminado.'); eventos(A); } catch (er) { toast(U.errMsg(er), 5000); }
   };
   if (!isNew) { linksCard(A, id, v, $('.ev-links', form)); moderation(A, id, v, $('.ev-mod', form)); }
 }
@@ -79,7 +91,8 @@ async function linksCard(A, id, v, box) {
   box.innerHTML = U.card('Código QR y enlaces', '<div class="qr-wrap"><div class="qr-box"></div><div class="qr-side">' +
     [['subir', 'Para subir fotos (el del QR)', L.subir], ['album', 'Álbum para ver las fotos', L.album], ['proyector', 'Pantalla en vivo (proyector o TV)', L.proyector]].map((x) =>
       '<div class="lk"><p class="lbl">' + x[1] + '</p><div class="lk-row"><code>' + esc(x[2]) + '</code><button type="button" class="icon-btn" data-copy="' + esc(x[2]) + '" aria-label="Copiar">' + ic('copy') + '</button><a class="icon-btn" target="_blank" rel="noopener" href="' + esc(x[2]) + '" aria-label="Abrir">' + ic('external') + '</a></div></div>').join('') +
-    '<div class="af-acts"><button type="button" class="btn btn-jewel btn-sm" data-print>' + ic('download') + 'Imprimir tarjetas para mesas</button><button type="button" class="btn btn-clear btn-sm" data-png>' + ic('image') + 'Descargar QR</button>' +
+    '<div class="af-acts">' + (C.telOf('eventos', id) ? '<a class="btn btn-jewel btn-sm" target="_blank" rel="noopener" href="' + esc(waLink(C.telOf('eventos', id), clientText(v, L))) + '">' + ic('whatsapp') + 'Enviar al cliente</a>' : '') +
+    '<button type="button" class="btn btn-jewel btn-sm" data-print>' + ic('download') + 'Imprimir tarjetas para mesas</button><button type="button" class="btn btn-clear btn-sm" data-png>' + ic('image') + 'Descargar QR</button>' +
     '<button type="button" class="btn btn-ghost btn-sm" data-rekey>' + ic('refresh') + 'Cambiar clave</button></div></div></div>', { icon: 'qr' });
   $$('[data-copy]', box).forEach((b) => { b.onclick = async () => { toast((await copyText(b.dataset.copy)) ? 'Enlace copiado.' : 'No se pudo copiar.'); }; });
   let svg = '';

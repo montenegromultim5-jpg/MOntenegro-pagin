@@ -34,8 +34,9 @@ export function renderGallery(root, ctx) {
   const cover = c.galleryCover || (all[0] ? imgUrl(all[0], 2000) : '');
   root.innerHTML =
     '<section class="gx-hero"><div class="gx-bg"></div><div class="gx-shade"></div><div class="gx-in wrap">' +
-      '<h1>' + esc(c.name || '') + '</h1><p class="gx-meta">' + esc(ctx.meta) + ' &middot; ' + plural(all.length, 'fotografía', 'fotografías') + '</p>' +
+      '<h1>' + esc(c.name || '') + '</h1><p class="gx-meta">' + esc(ctx.meta) + ' &middot; ' + plural(all.length, 'fotografía', 'fotografías') + '</p>' + (ctx.noticeLine || '') +
       '<div class="gx-acts"><button type="button" class="btn btn-jewel" data-dl>' + ic('download') + 'Descargar</button>' +
+      (ctx.selOn ? '<button type="button" class="btn btn-clear" data-sel>' + ic('print') + 'Elegir para imprimir</button>' : '') +
       '<button type="button" class="btn btn-clear" data-share>' + ic('share') + 'Compartir</button></div>' +
     '</div></section>' +
     '<div class="gx-bar"><div class="gx-bar-in wrap">' +
@@ -57,6 +58,7 @@ export function renderGallery(root, ctx) {
   };
   $('[data-dl]', root).onclick = () => openDownloads();
   $('[data-share]', root).onclick = () => ctx.share();
+  const sel = $('[data-sel]', root); if (sel) sel.onclick = () => ctx.goSel();
   // Favoritas en vivo: al volver a la pagina se leen las de la nube (otro telefono pudo marcarlas)
   document.addEventListener('visibilitychange', onVisibleAgain);
 }
@@ -100,7 +102,7 @@ function draw(root, reset) {
   G.shown += next.length;
   $$('.gx-item:not([data-w])', grid).forEach((it) => {
     it.dataset.w = '1';
-    $('.gx-open', it).onclick = () => openViewer(root, +it.dataset.k);
+    $('.gx-open', it).onclick = () => openViewer(root, +it.dataset.i);
     $('.gx-heart', it).onclick = (e) => { e.stopPropagation(); toggleFav(root, +it.dataset.i); };
   });
   const more = $('.gx-more', root);
@@ -118,12 +120,12 @@ function toggleFav(root, i) {
   if (G.onlyFavs && !G.favs.has(i) && it) it.remove();
 }
 
-function openViewer(root, k) {
+function openViewer(root, i) {
   const list = current();
-  lightbox(list.map((p) => ({ src: imgUrl(p, 2200), alt: p.name || '' })), k, {
+  lightbox(list.map((p) => ({ src: imgUrl(p, 2200), alt: p.name || '' })), Math.max(0, list.findIndex((p) => p.i === i)), {
     label: 'Fotos de ' + (G.c.name || ''),
     actions: [
-      { icon: 'heart', label: 'Favorita', active: (n) => G.favs.has(list[n].i), onClick: (n) => toggleFav(root, list[n].i) },
+      { icon: 'heart', cls: 'fill', label: 'Favorita', active: (n) => G.favs.has(list[n].i), onClick: (n) => toggleFav(root, list[n].i) },
       { icon: 'download', label: 'Descargar foto', onClick: (n) => downloadOne(list[n], G.ctx.apiKey) }
     ]
   });

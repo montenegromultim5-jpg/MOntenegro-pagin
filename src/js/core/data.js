@@ -98,8 +98,9 @@ export async function loadClient(rawCode, opts) {
   if (pb && pb.photobook) { c.photobook = pb.photobook; delete c.hasExternalPB; }
   if (!opts || !opts.skipLive) {
     try {
-      const live = await getDoc('web_data/fvm_live_' + safeDocKey(real), ['favorites']);
+      const live = await getDoc('web_data/fvm_live_' + safeDocKey(real), ['favorites'].concat(c.printSelection && c.printSelection.enabled ? SEL_FIELDS : []));
       if (live && Array.isArray(live.favorites)) c.favorites = live.favorites;
+      if (live && Array.isArray(live.printSel)) c.printSel = { ids: live.printSel, at: live.printSelAt || 0, sent: live.printSentAt || 0 };
     } catch (e) {}
   }
   const out = { code: real, c };
@@ -114,6 +115,20 @@ export async function refreshFavorites(code) {
 
 export function saveFavorites(code, favs) {
   return patchDoc('web_data/fvm_live_' + safeDocKey(code), { favorites: favs, favUpdatedAt: Date.now() }).catch(() => null);
+}
+
+// ---------- Seleccion de fotos para imprimir ----------
+// Se guarda junto a las favoritas (fvm_live_<codigo>); cada foto se identifica por su archivo de Drive
+const SEL_FIELDS = ['printSel', 'printSelAt', 'printSentAt'];
+export async function refreshSelection(code) {
+  const live = await getDoc('web_data/fvm_live_' + safeDocKey(code), SEL_FIELDS);
+  return live && Array.isArray(live.printSel) ? { ids: live.printSel, at: live.printSelAt || 0, sent: live.printSentAt || 0 } : null;
+}
+// Falla (y la pagina conserva la copia del telefono) si las reglas de Firebase aun no permiten guardarla
+export function saveSelection(code, ids, at, sentAt) {
+  const data = { printSel: ids, printSelAt: at };
+  if (sentAt) data.printSentAt = sentAt;
+  return patchDoc('web_data/fvm_live_' + safeDocKey(code), data);
 }
 
 // ---------- Visitas (mismo registro que la pagina anterior) ----------
