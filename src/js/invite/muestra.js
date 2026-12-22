@@ -142,10 +142,10 @@ let web = null;
 async function fotosDe(m) {
   try {
     const S = MN.data.S.site;
-    if (!web) web = S || await Promise.race([MN.fs.getDoc('web_data/fvm_data', ['portfolio', 'settings.muestraFotos', 'settings.waNumber']), new Promise((ok) => setTimeout(() => ok(null), 3500))]);
+    if (!web) web = S || await Promise.race([MN.fs.getDoc('web_data/fvm_data', ['portfolio', 'settings.muestraFotos', 'settings.muestraPortafolio', 'settings.waNumber']), new Promise((ok) => setTimeout(() => ok(null), 3500))]);
   } catch (e) { web = null; }
-  const w = web || {}, eleg = ((w.settings || {}).muestraFotos || {})[m.id];
-  const reales = (Array.isArray(eleg) && eleg.length ? eleg : (w.portfolio || []).filter((x) => x && x.src && x.type !== 'video' && m.port.test(x.label || '')).map((x) => x.src)).slice(0, 8);
+  const st = (web && web.settings) || {}, eleg = (st.muestraFotos || {})[m.id], port = st.muestraPortafolio === false ? [] : (web && web.portfolio) || [];
+  const reales = Array.isArray(eleg) && eleg.length ? eleg.slice(0, 12) : port.filter((x) => x && x.src && x.type !== 'video' && m.port.test(x.label || '')).map((x) => x.src).slice(0, 8);
   const dib = [1, 2, 3, 4, 5].map((n) => 'arte/foto-' + m.diseno + '-' + n + '.webp');
   return reales.length >= 4 ? reales : reales.concat(dib.slice(0, 5 - reales.length));
 }

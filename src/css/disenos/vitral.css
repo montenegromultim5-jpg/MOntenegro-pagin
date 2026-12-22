@@ -3,17 +3,17 @@
 [data-inv="vitral"] {
   --paper: #f7f2e6; --paper2: #ece4d1; --card: #fdfaf2; --ink: #2b2546; --muted: rgba(43, 37, 70, .82);
   --acc: #8c1a2c; --acc-soft: #c9a25a; --solid: #8c1a2c; --solid-ink: #fff; --line: rgba(43, 37, 70, .22);
-  --plomo: #2a2a31; --noche: #161d47; --noche2: #0d1130; --oro: #f1c25a; --v1: #b3202f; --v2: #1d47a8; --v3: #2f7d4f; --v4: #d98a1f;
+  --plomo: #2a2a31; --noche: #161d47; --noche2: #0d1130; --oro: #f1c25a; --v1: #b3202f; --v1n: 179, 32, 47; --v2: #1d47a8; --v3: #2f7d4f; --v4: #d98a1f;
   --ventana: url(arte/vitral-ventana-luz.webp); --franja: url(arte/vitral-franja-luz.webp); --marco: url(arte/vitral-marco-luz.webp);
 }
 [data-inv="vitral"][data-color="azul"] {
   --paper: #f3f5f1; --paper2: #dfe7ea; --card: #fcfdfb; --ink: #1c2b4d; --muted: rgba(28, 43, 77, .84); --acc: #1f4f9f; --acc-soft: #d0a752; --solid: #1f4f9f; --line: rgba(28, 43, 77, .22);
-  --noche: #14306a; --noche2: #0b1c42; --v1: #1f55a8; --v2: #2c7fa8; --v3: #2f8088; --v4: #c98a22;
+  --noche: #14306a; --noche2: #0b1c42; --v1: #1f55a8; --v1n: 31, 85, 168; --v2: #2c7fa8; --v3: #2f8088; --v4: #c98a22;
   --ventana: url(arte/vitral-ventana-azul.webp); --franja: url(arte/vitral-franja-azul.webp); --marco: url(arte/vitral-marco-azul.webp);
 }
 [data-inv="vitral"][data-color="rosa"] {
   --paper: #fbf4ef; --paper2: #f4e2e0; --card: #fffbf8; --ink: #47253f; --muted: rgba(71, 37, 63, .84); --acc: #a8335c; --acc-soft: #d8a868; --solid: #a8335c; --line: rgba(71, 37, 63, .22);
-  --noche: #5a2350; --noche2: #34122f; --v1: #c5486f; --v2: #8b4a8f; --v3: #6f8f56; --v4: #dc8f43;
+  --noche: #5a2350; --noche2: #34122f; --v1: #c5486f; --v1n: 197, 72, 111; --v2: #8b4a8f; --v3: #6f8f56; --v4: #dc8f43;
   --ventana: url(arte/vitral-ventana-rosa.webp); --franja: url(arte/vitral-franja-rosa.webp); --marco: url(arte/vitral-marco-rosa.webp);
 }
 .d-vitral { --t: 'Grenze Gotisch', var(--fd); background: var(--fibra) 0 0 / 260px, var(--paper); background-blend-mode: multiply; }
@@ -94,7 +94,7 @@
 .d-vitral .pase { padding: 26px 18px 24px; }
 .d-vitral .pase-n { font-size: clamp(2.2rem, 9.6vw, 3.1rem); line-height: 1.02; }
 .d-vitral .fam h3 { color: var(--acc); }
-.d-vitral .s-fotos, .d-vitral .s-rsvp { margin-top: 24px; color: #fff; background: var(--franja) 50% 0 / auto 40px repeat-x, var(--franja) 50% 100% / auto 40px repeat-x, radial-gradient(90% 60% at 80% 20%, rgba(255, 255, 255, .1), transparent), radial-gradient(70% 50% at 12% 74%, color-mix(in srgb, var(--v1) 42%, transparent), transparent), linear-gradient(180deg, var(--noche), var(--noche2)); }
+.d-vitral .s-fotos, .d-vitral .s-rsvp { margin-top: 24px; color: #fff; background: var(--franja) 50% 0 / auto 40px repeat-x, var(--franja) 50% 100% / auto 40px repeat-x, radial-gradient(90% 60% at 80% 20%, rgba(255, 255, 255, .1), transparent), radial-gradient(70% 50% at 12% 74%, rgba(var(--v1n), .42), transparent), linear-gradient(180deg, var(--noche), var(--noche2)); }
 .d-vitral .s-fotos .isec-in { padding: 82px 0 74px; }
 .d-vitral .s-fotos .tit { color: var(--oro); }
 .d-vitral .s-fotos .cz-ctl button, .d-vitral .s-fotos .cz-n { color: #fff; }

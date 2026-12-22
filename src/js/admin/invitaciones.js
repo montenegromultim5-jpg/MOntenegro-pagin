@@ -1,14 +1,20 @@
 // Panel: invitaciones digitales, invitados con enlace personal y confirmaciones.
 import * as C from './contactos.js';
+import { gestor } from './fotos.js';
+import { DISENOS, CARRUSELES, MAX_FOTOS, disenoDe, colorDe } from '../invite/catalogo.js';
 const MN = window.MN;
 const { $, $$, esc, toast, slugify, randomId, pageUrl, waShare, waLink, copyText, fmtShort, fmtDate, plural, store } = MN.util;
-const { imgUrl, folderId } = MN.media;
+const { imgUrl } = MN.media;
 const { openModal } = MN.ui;
 const ic = MN.ic;
 
+// Disenos anteriores: las invitaciones que ya los usan se siguen viendo igual
 const PLANTILLAS = [['champana', 'Champán', '#f7f1e8', '#8f6d3d'], ['noche', 'Noche', '#0e1320', '#d9bb82'], ['jardin', 'Jardín', '#f3f4ee', '#56704b'], ['rosa', 'Rosa', '#fbf1ef', '#9a5860'], ['lavanda', 'Lavanda', '#f6f3f9', '#7a5f99'], ['cielo', 'Cielo', '#f2f6f9', '#48698c']];
 const ADORNOS = [['hojas', 'Hojas (laurel)'], ['flores', 'Flores'], ['estrellas', 'Estrellas'], ['perlas', 'Perlas']];
 const TITULOS = ['¡Nos casamos!', 'Mis XV años', 'Mi bautizo', 'Mi primera comunión', 'Mi presentación', 'Baby shower', 'Mi graduación', 'Nuestro aniversario', '¡Celebremos!'];
+const MUESTRA_DE = { botanica: 'muestra', gala: 'muestra-xv', talavera: 'muestra-bautizo', vitral: 'muestra-comunion', nubes: 'muestra-babyshower', fiesta: 'muestra-cumple', deco: 'muestra-graduacion', album: 'muestra-aniversario' };
+// Diseno que se propone segun el encabezado de una invitacion nueva
+const PROPUESTA = [[/aniversario|bodas de|renovaci/i, 'album'], [/cas(amos|ar)|boda/i, 'botanica'], [/\bxv\b|quince|\b15\b/i, 'gala'], [/bautiz|presentaci/i, 'talavera'], [/comuni|confirmaci/i, 'vitral'], [/baby|beb|nacimiento/i, 'nubes'], [/gradu/i, 'deco'], [/cumpl|celebr|fiesta|\b\d{1,2}\b/i, 'fiesta']];
 const MUESTRAS_URL = pageUrl('inv=muestras');
 const invLink = (id, gid) => pageUrl('inv=' + encodeURIComponent(id) + (gid ? '&i=' + encodeURIComponent(gid) : ''));
 const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
@@ -29,7 +35,7 @@ export async function invitaciones(A) {
   A.loading();
   let invs, rs;
   try {
-    [invs, rs] = await Promise.all([A.api.list('invitaciones', ['nombres', 'titulo', 'fecha', 'plantilla', 'publicada', 'portada', 'fotos', 'creado', 'rsvp.whatsapp']), A.api.list('rsvp', ['inv', 'asistira', 'personas', 'invitado', 'nombre', 'creado']).catch(() => []), C.load(A, true)]);
+    [invs, rs] = await Promise.all([A.api.list('invitaciones', ['nombres', 'titulo', 'fecha', 'plantilla', 'publicada', 'portada', 'sinPortada', 'fotos', 'creado', 'rsvp.whatsapp']), A.api.list('rsvp', ['inv', 'asistira', 'personas', 'invitado', 'nombre', 'creado']).catch(() => []), C.load(A, true)]);
   } catch (e) { A.fail(e); return; }
   invs.sort((a, b) => (b.creado || 0) - (a.creado || 0));
   const counts = {};
@@ -40,9 +46,9 @@ export async function invitaciones(A) {
     '<button type="button" class="btn btn-jewel" data-new>' + ic('plus') + 'Nueva invitación</button></div></div>' +
     '<div class="cl-grid">' + (invs.length ? invs.map((v) => {
       const c = counts[v._id], tpl = PLANTILLAS.find((p) => p[0] === v.plantilla) || PLANTILLAS[0];
-      const cover = v.portada || (v.fotos && v.fotos[0]) || '', tel = telInv(v._id, v);
+      const nd = disenoDe(v.plantilla), foto = v.sinPortada ? '' : v.portada || (v.fotos && v.fotos[0]) || '', cover = foto ? imgUrl(foto, 300) : nd ? 'arte/mini-' + nd.id + '.webp' : '', tel = telInv(v._id, v);
       return '<article class="cl-card glass"><button type="button" class="cl-open" data-edit="' + esc(v._id) + '">' +
-        '<span class="cl-cover" style="' + (cover ? 'background-image:url(&quot;' + esc(imgUrl(cover, 300)) + '&quot;)' : 'background:' + tpl[2] + ';color:' + tpl[3]) + '">' + (cover ? '' : ic('mail')) + '</span>' +
+        '<span class="cl-cover" style="' + (cover ? 'background-image:url(&quot;' + esc(cover) + '&quot;)' : 'background:' + tpl[2] + ';color:' + tpl[3]) + '">' + (cover ? '' : ic('mail')) + '</span>' +
         '<span class="cl-info"><b>' + esc(v.nombres || v._id) + '</b><span>' + esc([v.titulo, v.fecha ? fmtShort(v.fecha) : ''].filter(Boolean).join(' · ')) + '</span>' +
         '<span class="muted small">' + (c ? c.si + ' confirmados (' + plural(c.p, 'persona', 'personas') + ')' + (c.no ? ' · ' + c.no + ' no van' : '') : 'Sin confirmaciones') + '</span></span>' +
         '<span class="pill ' + (v.publicada === false ? 'off' : 'ok') + '">' + (v.publicada === false ? 'Borrador' : 'Publicada') + '</span></button>' +
@@ -69,16 +75,19 @@ async function edit(A, id) {
     await C.load(A);
   } catch (e) { A.fail(e); return; }
   const isNew = !v;
-  v = v || { plantilla: 'champana', titulo: TITULOS[0], sobre: true, publicada: true, rsvp: { activo: true, maxPersonas: 4 }, lugares: [{ tipo: 'Ceremonia' }, { tipo: 'Recepción' }] };
+  v = v || { plantilla: 'botanica', titulo: TITULOS[0], sobre: true, publicada: true, rsvp: { activo: true, maxPersonas: 4 }, lugares: [{ tipo: 'Ceremonia' }, { tipo: 'Recepción' }] };
   const U = A.U, S = A.settings();
   const rg = v.regalos || {}, bk = rg.banco || {}, rv = v.rsvp || {};
   A.main.innerHTML = '<div class="adm-head"><div><button type="button" class="adm-back" data-back>' + ic('left') + 'Invitaciones</button><h2>' + (isNew ? 'Nueva invitación' : esc(v.nombres || id)) + '</h2></div>' +
     (isNew ? '' : '<div class="adm-head-acts"><a class="btn btn-clear btn-sm" target="_blank" rel="noopener" href="' + esc(invLink(id)) + '&amp;vista=1">' + ic('eye') + 'Vista previa</a><button type="button" class="btn btn-clear btn-sm" data-share>' + ic('share') + 'Compartir</button></div>') + '</div>' +
     '<form class="adm-form" novalidate>' +
-    U.card('Diseño', '<div class="tpl-pick" role="radiogroup" aria-label="Plantilla">' + PLANTILLAS.map((p) => '<label><input type="radio" name="plantilla" value="' + p[0] + '"' + ((v.plantilla || 'champana') === p[0] ? ' checked' : '') + '>' +
-      '<span class="tpl" style="background:' + p[2] + ';color:' + p[3] + '"><i>Aa</i><b>' + p[1] + '</b></span></label>').join('') + '</div>' +
-      U.select('adorno', 'Adorno de la portada', v.adorno || 'hojas', ADORNOS, { hint: 'Se dibuja alrededor de los nombres cuando la invitación no tiene foto de portada.' }) +
-      U.row(U.check('sobre', 'Abrir con sobre animado', v.sobre !== false) + U.check('publicada', 'Publicada (visible con el enlace)', v.publicada !== false)), { icon: 'sparkle' }) +
+    U.card('Diseño', '<div class="dis-pick" role="radiogroup" aria-label="Diseño">' + DISENOS.map((d) => '<label><input type="radio" name="plantilla" value="' + d.id + '"' + (v.plantilla === d.id ? ' checked' : '') + '>' +
+        '<span class="dis"><img alt="" loading="lazy" decoding="async" width="480" height="960" src="arte/mini-' + d.id + '.webp"><b>' + esc(d.nombre) + '</b><small>' + esc(d.para) + '</small></span></label>').join('') + '</div>' +
+      '<div data-nuevo><div class="dis-op"></div>' + U.text('sello', 'Iniciales o número del sello (opcional)', v.sello, { max: 6, ph: 'Se pone solo: M&E, XV, 50...', hint: 'Aparece en el sello, el medallón o el timbre, según el diseño.' }) + '</div>' +
+      '<details class="dis-cl"' + (disenoDe(v.plantilla) ? '' : ' open') + '><summary>Diseños clásicos</summary><div class="tpl-pick" role="radiogroup" aria-label="Diseños clásicos">' + PLANTILLAS.map((p) => '<label><input type="radio" name="plantilla" value="' + p[0] + '"' + (!disenoDe(v.plantilla) && (v.plantilla || 'champana') === p[0] ? ' checked' : '') + '>' +
+        '<span class="tpl" style="background:' + p[2] + ';color:' + p[3] + '"><i>Aa</i><b>' + p[1] + '</b></span></label>').join('') + '</div></details>' +
+      '<div data-clasico>' + U.select('adorno', 'Adorno de la portada', v.adorno || 'hojas', ADORNOS, { hint: 'Se dibuja alrededor de los nombres cuando la invitación no tiene foto de portada.' }) + '</div>' +
+      U.row(U.check('sobre', 'Abrir con animación (sobre, cortina, puertas...)', v.sobre !== false) + U.check('publicada', 'Publicada (visible con el enlace)', v.publicada !== false)), { icon: 'sparkle' }) +
     U.card('Datos principales', U.row(U.text('titulo', 'Encabezado', v.titulo, { list: 'invTitulos', ph: '¡Nos casamos!' }) + U.text('nombres', 'Nombres', v.nombres, { req: true, ph: 'Ana & Luis' })) +
       '<datalist id="invTitulos">' + TITULOS.map((t) => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
       C.telField(U, isNew ? '' : telInv(id, v), 'su invitación') +
@@ -87,11 +96,9 @@ async function edit(A, id) {
       U.row(U.area('padres', 'Padres (uno por línea)', v.padres, { rows: 2 }) + U.area('padrinos', 'Padrinos (uno por línea)', v.padrinos, { rows: 2 })) +
       U.row(U.text('padresTitulo', 'Título de los padres (opcional)', v.padresTitulo, { half: true, ph: 'Con la bendición de' }) + U.text('padrinosTitulo', 'Título de los padrinos (opcional)', v.padrinosTitulo, { half: true, ph: 'Nuestros padrinos o Mis padrinos' })) +
       (isNew ? U.text('id', 'Enlace de la invitación', '', { ph: 'se crea solo con los nombres', hint: 'Solo minúsculas, números y guiones.' }) : ''), { icon: 'edit' }) +
-    U.card('Fotos y música', U.text('portada', 'Foto de portada', v.portada, { ph: 'Enlace de Google Drive o de imagen', hint: 'Si la dejas vacía se usa la primera foto de la galería.' }) +
-      U.area('fotos', 'Galería (una foto por línea, hasta 12)', (v.fotos || []).join('\n'), { rows: 3 }) +
-      '<div class="af-row">' + U.text('fotosFolder', 'O importar de una carpeta de Drive', '', { ph: 'https://drive.google.com/drive/folders/...' }) + '<div class="af af-btn"><button type="button" class="btn btn-clear btn-sm" data-import>' + ic('download') + 'Importar</button></div></div>' +
-      '<div class="pb-strip inv-strip"></div>' +
-      U.text('musica', 'Música de fondo', v.musica, { ph: 'Enlace de Google Drive de un MP3', hint: 'Sube la canción (MP3) a Drive, compártela con cualquier persona con el enlace y pégala aquí.' }), { icon: 'music' }) +
+    U.card('Fotos', '<div class="fg"></div>' +
+      U.row(U.select('carrusel', 'Cómo se ven las fotos', v.carrusel || '', CARRUSELES) + U.text('fotosTitulo', 'Título de las fotos (opcional)', v.fotosTitulo, { ph: 'Nuestra historia' })), { icon: 'image' }) +
+    U.card('Música', U.text('musica', 'Música de fondo', v.musica, { ph: 'Enlace de Google Drive de un MP3', hint: 'Sube la canción (MP3) a Drive, compártela con cualquier persona con el enlace y pégala aquí.' }), { icon: 'music' }) +
     U.card('Lugares e itinerario', U.repeater('lugares', v.lugares || [], [['tipo', 'Tipo (Ceremonia, Recepción)'], ['hora', 'Hora', 'time'], ['nombre', 'Nombre del lugar'], ['direccion', 'Dirección'], ['mapa', 'Enlace de Google Maps (opcional)']], { label: 'Lugares', add: 'Agregar lugar' }) +
       U.repeater('itinerario', v.itinerario || [], [['hora', 'Hora', 'time'], ['texto', 'Actividad']], { label: 'Itinerario (opcional)', add: 'Agregar actividad' }), { icon: 'pin' }) +
     U.card('Vestimenta y regalos', U.row(U.text('vestimenta', 'Código de vestimenta', v.vestimenta, { ph: 'Formal, Etiqueta, Casual...' }) + U.text('vestimentaNota', 'Nota', v.vestimentaNota, { ph: 'Reservamos el blanco para la novia' })) +
@@ -112,19 +119,29 @@ async function edit(A, id) {
   const f = (n) => form.elements[n];
   U.wireRepeaters(form);
   $('[data-back]', A.main).onclick = () => invitaciones(A);
-  // Fotos
-  const paintFotos = () => { $('.inv-strip', form).innerHTML = lines(f('fotos').value).slice(0, 12).map((src) => '<figure><img loading="lazy" alt="" src="' + esc(imgUrl(src, 300)) + '"></figure>').join(''); };
-  f('fotos').addEventListener('input', MN.util.debounce(paintFotos, 400)); paintFotos();
-  $('[data-import]', form).onclick = async (e) => {
-    const btn = e.currentTarget;
-    const fid = folderId(f('fotosFolder').value), key = (S.driveApiKey || '').trim();
-    if (!fid) { toast('Pega el enlace de la carpeta.'); return; }
-    if (!key) { toast('Falta la clave de Google Drive en Ajustes.'); return; }
-    U.busy(btn, true, 'Leyendo…');
-    try { const imgs = await A.api.driveImages(fid, key); f('fotos').value = imgs.slice(0, 12).join('\n'); paintFotos(); toast(imgs.length ? 'Listo: ' + plural(Math.min(12, imgs.length), 'foto', 'fotos') + '.' : 'La carpeta no tiene fotos.'); }
-    catch (er) { toast('No se pudo abrir la carpeta. Revisa que esté compartida.', 4500); }
-    U.busy(btn, false);
+  // Diseno: colores que tiene y opciones que le tocan
+  let color = v.color || '', elegido = !isNew;
+  const plantilla = () => (form.querySelector('input[name="plantilla"]:checked') || {}).value || 'champana';
+  const muestraUrl = (d, c) => pageUrl('inv=' + MUESTRA_DE[d.id] + '&p=' + c);
+  const pintaDiseno = () => {
+    const d = disenoDe(plantilla());
+    $('[data-nuevo]', form).hidden = !d; $('[data-clasico]', form).hidden = !!d;
+    if (!d) return;
+    const c = colorDe(d, color)[0];
+    $('.dis-op', form).innerHTML = '<p class="lbl">Color</p><div class="col-pick" role="radiogroup" aria-label="Color">' + d.colores.map((x) => '<label><input type="radio" name="color" value="' + x[0] + '"' + (x[0] === c ? ' checked' : '') + '><span><i style="background:linear-gradient(135deg,' + x[2] + ' 50%,' + x[3] + ' 50%)"></i>' + esc(x[1]) + '</span></label>').join('') + '</div>' +
+      '<p class="af-hint">' + esc(d.nota) + '. <a href="' + esc(muestraUrl(d, c)) + '" target="_blank" rel="noopener">Ver la muestra</a></p>';
   };
+  $$('input[name="plantilla"]', form).forEach((r) => { r.addEventListener('change', () => { elegido = true; color = ''; pintaDiseno(); }); });
+  $('.dis-op', form).addEventListener('change', (e) => { if (e.target.name !== 'color') return; color = e.target.value; $('.dis-op a', form).href = muestraUrl(disenoDe(plantilla()), color); });
+  pintaDiseno();
+  const propone = () => {
+    if (elegido) return;
+    const x = PROPUESTA.find((q) => q[0].test(f('titulo').value)), r = x && form.querySelector('input[name="plantilla"][value="' + x[1] + '"]');
+    if (r && !r.checked) { r.checked = true; color = ''; pintaDiseno(); }
+  };
+  f('titulo').addEventListener('input', propone); f('titulo').addEventListener('change', propone);
+  // Fotos
+  const G = gestor(A, $('.fg', form), { fotos: v.fotos, portada: v.portada, sinPortada: v.sinPortada, max: MAX_FOTOS, conPortada: true });
   // Colores
   const paintColors = () => { $('.swatch-prev', form).innerHTML = f('colores').value.split(',').map((c) => c.trim()).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)).map((c) => '<span style="background:' + c + '"></span>').join(''); };
   f('colores').addEventListener('input', paintColors); paintColors();
@@ -147,7 +164,7 @@ async function edit(A, id) {
   form.onsubmit = async (e) => {
     e.preventDefault();
     const d = U.read(form);
-    d.plantilla = (form.querySelector('input[name="plantilla"]:checked') || {}).value || 'champana';
+    d.plantilla = plantilla();
     if (!d.nombres) { toast('Escribe los nombres.'); f('nombres').focus(); return; }
     // Si ya puso el WhatsApp de los anfitriones, ese sirve para enviarle la invitacion
     if (!(await C.checkTel(U, f('tel'), isNew && !MN.util.digits(d.rsvpWa)))) return;
@@ -161,8 +178,8 @@ async function edit(A, id) {
     try {
       if (isNew && (await A.api.exists('invitaciones/' + newId))) { U.busy(btn, false); toast('Ese enlace ya existe. Elige otro.'); return; }
       const out = Object.assign({}, v, {
-        plantilla: d.plantilla, sobre: d.sobre, publicada: d.publicada, titulo: d.titulo, nombres: d.nombres, fecha: d.fecha, hora: d.hora, frase: d.frase,
-        adorno: d.adorno, padres: d.padres, padrinos: d.padrinos, padresTitulo: d.padresTitulo, padrinosTitulo: d.padrinosTitulo, portada: d.portada, fotos: lines(d.fotos).slice(0, 12), musica: d.musica,
+        plantilla: d.plantilla, color: disenoDe(d.plantilla) ? d.color || '' : '', carrusel: d.carrusel, sello: d.sello, fotosTitulo: d.fotosTitulo, sinPortada: G.sin, sobre: d.sobre, publicada: d.publicada, titulo: d.titulo, nombres: d.nombres, fecha: d.fecha, hora: d.hora, frase: d.frase,
+        adorno: d.adorno, padres: d.padres, padrinos: d.padrinos, padresTitulo: d.padresTitulo, padrinosTitulo: d.padrinosTitulo, portada: G.portada, fotos: G.fotos.slice(0, MAX_FOTOS), musica: d.musica,
         lugares: U.readRepeater(form, 'lugares').map((l) => Object.assign(l, { mapa: fixUrl(l.mapa) })), itinerario: U.readRepeater(form, 'itinerario'),
         vestimenta: d.vestimenta, vestimentaNota: d.vestimentaNota, colores: d.colores.split(',').map((c) => c.trim()).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)).slice(0, 6),
         regalos: { texto: d.rgTexto, enlaces: U.readRepeater(form, 'enlaces').map((x) => Object.assign(x, { url: fixUrl(x.url) })).filter((x) => x.url), banco: { titular: d.bkTitular, banco: d.bkBanco, clabe: d.bkClabe.replace(/\s/g, ''), cuenta: d.bkCuenta } },

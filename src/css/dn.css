@@ -140,7 +140,7 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 .env-n.opening .env-hint { animation: none; opacity: 0; transition: opacity .25s; }
 
 /* Barras flotantes sobre disenos oscuros */
-html[data-inv="deco"]:not([data-color="marfil"]) .mdock, html[data-inv="deco"]:not([data-color="marfil"]) .demo-bar, html[data-inv="fiesta"][data-color="noche"] .mdock, html[data-inv="fiesta"][data-color="noche"] .demo-bar { background: color-mix(in srgb, var(--paper) 90%, transparent); }
+html[data-inv="deco"]:not([data-color="marfil"]) .mdock, html[data-inv="deco"]:not([data-color="marfil"]) .demo-bar, html[data-inv="fiesta"][data-color="noche"] .mdock, html[data-inv="fiesta"][data-color="noche"] .demo-bar { background: var(--paper); }
 html[data-inv="fiesta"] .demo-bar, html[data-inv="fiesta"] .mdock { background: rgba(255, 246, 228, .95); }
 
 /* Aparicion: sin movimiento en telefonos que lo piden */

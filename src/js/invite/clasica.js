@@ -28,7 +28,7 @@ export function cuerpoClasico(carrusel) {
   const { I, G } = E, d = fechaDeInv(I);
   // Una pareja habla en plural (nuestros padrinos); una sola persona en singular (mis padrinos)
   const plural = /&|\+|\sy\s/i.test(I.nombres || '');
-  let h = '<header class="inv-hero"><div class="inv-hero-img"></div><div class="inv-hero-shade"></div>' + (I.portada || (I.fotos || []).filter(Boolean).length ? '' : '<svg class="inv-orn rv" data-adorno="' + adorno() + '" aria-hidden="true" focusable="false"></svg>') + '<div class="inv-hero-in">' +
+  let h = '<header class="inv-hero"><div class="inv-hero-img"></div><div class="inv-hero-shade"></div>' + (!I.sinPortada && (I.portada || (I.fotos || []).filter(Boolean).length) ? '' : '<svg class="inv-orn rv" data-adorno="' + adorno() + '" aria-hidden="true" focusable="false"></svg>') + '<div class="inv-hero-in">' +
     (I.titulo ? '<p class="inv-kicker rv">' + esc(I.titulo) + '</p>' : '') +
     '<h1 class="script rv">' + namesHtml(I.nombres) + '</h1>' +
     (d ? '<p class="inv-date rv">' + esc(cap(fmtDate(d, true))) + (I.hora ? '<br><span>' + esc(fmtTime(I.hora)) + '</span>' : '') + '</p>' : '') +
@@ -72,7 +72,7 @@ export function bancoHtml(banco) {
     (banco.cuenta ? '<p><span>Cuenta o tarjeta</span><b>' + esc(banco.cuenta) + '</b><button type="button" class="ibtn ghost sm" data-copy="' + esc(banco.cuenta) + '">' + ic('copy') + 'Copiar</button></p>' : '') + '</div>';
 }
 export function portadaClasica(view, fotos) {
-  const portada = E.I.portada || fotos[0] || '';
+  const portada = E.I.sinPortada ? '' : E.I.portada || fotos[0] || '';
   setBg($('.inv-hero-img', view), portada ? imgUrl(portada, 2000) : '');
   if (portada) return;
   $('.inv-hero', view).classList.add('no-img');

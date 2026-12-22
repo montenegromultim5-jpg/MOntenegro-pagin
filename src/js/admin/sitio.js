@@ -1,5 +1,6 @@
 // Panel: paquetes, portafolio con testimonios, y ajustes de la pagina.
 import CODE_GS from '../../apps-script/Code.gs';
+import { gestor } from './fotos.js';
 
 const MN = window.MN;
 const { $, $$, esc, toast, randomId, pageUrl, baseUrl, copyText, waShare, digits, store, plural, compressImage, blobToDataUrl, debounce } = MN.util;
@@ -323,7 +324,9 @@ export async function ajustes(A) {
       '<div class="af-acts"><button type="button" class="btn btn-ghost btn-sm" data-map>' + ic('pin') + 'Ver vista previa</button></div><div class="map-prev"></div>', { icon: 'pin' }) +
     U.card('Google Drive', U.text('driveApiKey', 'Clave de API de Google Drive', s.driveApiKey, { hint: 'Sirve para traer fotos desde carpetas de Drive: galerías, portafolio, fotolibros e invitaciones.' }), { icon: 'link' }) +
     U.card('Fotos de invitados (código QR)', subidasHtml(U, s), { icon: 'qr', id: 'subidas' }) +
-    U.card('Invitación de ejemplo', '<div class="demo-inv">' + U.select('demoInvitacion', 'Mostrar en tu página como ejemplo', s.demoInvitacion, DEMO_OPTS.concat(s.demoInvitacion && !DEMO_OPTS.some((o) => o[0] === s.demoInvitacion) ? [[s.demoInvitacion, s.demoInvitacion]] : []), { hint: 'Es lo que abre el botón de ejemplos en tu página. Las muestras incluidas usan nombres inventados y en cada una se puede cambiar el diseño.' }) + '</div>', { icon: 'mail' }) +
+    U.card('Invitación de ejemplo', '<div class="demo-inv">' + U.select('demoInvitacion', 'Mostrar en tu página como ejemplo', s.demoInvitacion, DEMO_OPTS.concat(s.demoInvitacion && !DEMO_OPTS.some((o) => o[0] === s.demoInvitacion) ? [[s.demoInvitacion, s.demoInvitacion]] : []), { hint: 'Es lo que abre el botón de ejemplos en tu página. Las muestras incluidas usan nombres inventados y en cada una se puede cambiar el color.' }) + '</div>' +
+      U.check('muestraPortafolio', 'Usar fotos de mi portafolio en las muestras', s.muestraPortafolio !== false, 'Se toman las que tienen la etiqueta del evento (boda, XV, bautizo...). Donde falten sale un dibujo que dice “Aquí va tu foto”.') +
+      '<div class="mf" data-nodirty>' + U.select('mfCual', 'Elegir a mano las fotos de una muestra', '', [['', 'Ninguna']].concat(DEMO_OPTS.filter((o) => /^muestra/.test(o[0])))) + '<div class="fg"></div></div>', { icon: 'mail' }) +
     '<div class="adm-save"><button type="submit" class="btn btn-jewel" data-save>' + ic('check') + 'Guardar ajustes</button></div></form>' +
     '<div class="adm-more">' +
     U.card('Este dispositivo', '<p class="muted">Las visitas desde este ' + esc(deviceLabel()) + ' no deben contarse en las estadísticas de tus clientes.</p>' +
@@ -348,6 +351,12 @@ export async function ajustes(A) {
     $('.map-prev', form).innerHTML = '<iframe title="Vista previa del mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="' + esc(mapEmbedFor(f('mapRawInput').value, f('address').value.trim())) + '"></iframe>';
   };
   wireSubidas(A, form);
+  // Fotos elegidas a mano para cada muestra
+  const mf = Object.assign({}, s.muestraFotos || {});
+  f('mfCual').onchange = () => {
+    const id = f('mfCual').value, vieja = $('.mf .fg', form), caja = vieja.cloneNode(false); vieja.replaceWith(caja);
+    if (id) gestor(A, caja, { fotos: mf[id], max: 12, titulo: 'Fotos de esta muestra', alCambiar: (g) => { if (g.fotos.length) mf[id] = g.fotos; else delete mf[id]; } });
+  };
   // Invitaciones para el ejemplo
   A.api.list('invitaciones', ['nombres', 'titulo']).then((invs) => {
     const sel = f('demoInvitacion'), cur = sel.value;
@@ -366,6 +375,7 @@ export async function ajustes(A) {
       let wa = digits(d.waNumber); if (wa.length === 10) wa = '52' + wa;
       next.waNumber = wa;
       next.mapEmbed = mapEmbedFor(d.mapRawInput, d.address);
+      next.muestraFotos = mf; delete next.mfCual;
       await A.saveSite({ settings: next });
       A.setDirty(false); f('waNumber').value = wa;
       toast('Ajustes guardados. Tu página ya muestra los cambios.', 4000);
