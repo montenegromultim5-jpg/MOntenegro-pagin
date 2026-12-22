@@ -50,7 +50,7 @@ export function fechaPartes(I) {
 // Fecha en tres columnas: sabado | 17 | 5:00 p.m.  /  abril 2027
 export function fechaTres(I) {
   const f = fechaPartes(I); if (!f) return '';
-  return '<p class="f3 rv"><span class="f3-m">' + cap(f.mes) + '</span><span class="f3-s">' + cap(f.semana) + '</span><b class="f3-d">' + f.dia + '</b><span class="f3-h">' + esc(f.hora || String(f.anio)) + '</span><span class="f3-a">' + f.anio + '</span></p>';
+  return '<p class="f3 rv"><span class="f3-m">' + cap(f.mes) + '</span><span class="f3-s">' + cap(f.semana) + '</span><b class="f3-d">' + f.dia + '</b><span class="f3-h">' + esc(f.hora || String(f.anio)) + '</span>' + (f.hora ? '<span class="f3-a">' + f.anio + '</span>' : '') + '</p>';
 }
 // Hoja del mes con el dia del evento marcado (la semana empieza en lunes)
 export function calendario(I) {

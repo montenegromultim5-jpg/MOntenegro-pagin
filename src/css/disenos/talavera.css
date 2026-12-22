@@ -115,3 +115,4 @@
 }
 /* La fecha cabe dentro del arco en telefonos angostos */
 @media (max-width: 374px) { .d-talavera .sin-foto .f3 { grid-template-columns: minmax(70px, 1fr) auto minmax(70px, 1fr); column-gap: 9px; font-size: .92rem; } }
+@media (max-width: 374px) { .d-talavera .cal-g b::before { width: 48px; height: 48px; margin: -24px 0 0 -24px; } }

@@ -25,7 +25,7 @@ export default {
     if (n === 'fotos' || n === 'rsvp') return '';
     return '<span class="sep gl-sep rv" aria-hidden="true">' + (k % 2 ? mariposa('50%', '50%', '46px', 0, 0.9, 'p0') : '<b></b>') + '</span>';
   },
-  pie() { return '<div class="gl-fondo"></div>' + mariposa('14%', '14%', '76px', -20, 0.9, 'p1') + mariposa('78%', '5%', '54px', 20, 0.7, 'p2'); },
+  pie() { return '<div class="gl-fondo"></div>' + mariposa('11%', '6%', '66px', -20, 0.9, 'p1') + mariposa('80%', '4%', '50px', 20, 0.7, 'p2'); },
   // Las mariposas salen volando, cada una por su lado
   alAbrir(env) {
     $$('.mp', env).forEach((m, i) => {

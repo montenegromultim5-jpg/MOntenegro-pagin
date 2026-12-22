@@ -119,7 +119,7 @@ html.inv-demo .d-fiesta .ph-in { padding-top: calc(150px + var(--safe-t)); }
 .d-fiesta .s-itinerario { color: #1f1020; background: var(--fb2); }
 .d-fiesta .s-itinerario .isec-in { padding: 26px 0 46px; }
 .d-fiesta .s-itinerario .tit { color: #1f1020; }
-.d-fiesta .prog li { min-height: 58px; grid-template-columns: 1fr 58px 1fr; }
+.d-fiesta .prog li { min-height: 58px; padding-block: 7px; grid-template-columns: 1fr 58px 1fr; }
 .d-fiesta .prog i { width: 26px; height: 26px; margin: 0; background: #c0155a; }
 .d-fiesta .prog b { font: 400 1.22rem/1 'MN Losa', var(--fb); color: #1f1020; } .d-fiesta .prog span { font: 400 1.62rem/1 'Bahiana', var(--fb); letter-spacing: .03em; text-transform: uppercase; color: #1f1020; }
 .d-fiesta .tonos span { width: 52px; height: 52px; border: 3px solid #1f1020; border-radius: 0; box-shadow: 4px 4px 0 #1f1020; }
@@ -139,3 +139,4 @@ html.inv-demo .d-fiesta .ph-in { padding-top: calc(150px + var(--safe-t)); }
   .d-fiesta .ph-in, html.inv-demo .d-fiesta .ph-in { padding-top: calc(72px + var(--safe-t)); padding-bottom: 16px; }
   .fp-cartel { padding: 14px 26px 14px 14px; } .fp-foto, .fp-arte { height: 60vh; } .fp-edad { right: -18px; bottom: -12px; width: 88px; height: 88px; } .fp-edad b { font-size: 2.1rem; }
 }
+@media (max-width: 374px) { .fp-fecha { font-size: 1.42rem; } .fp-fecha > * { padding-inline: 7px; } }

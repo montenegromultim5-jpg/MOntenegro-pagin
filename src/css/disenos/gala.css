@@ -155,3 +155,4 @@ html[data-inv="gala"] select.ifield option { background: var(--paper); color: va
 .d-gala .dn-pie > :not(.gl-fondo):not(.mp) { position: relative; z-index: 2; }
 .d-gala .pie-n { font-size: clamp(3.4rem, 16vw, 5.6rem); line-height: 1; padding: .1em .24em .16em; }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .con-foto .p3 { display: none; } }
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .d-gala .con-foto .mp.p2 { --y: 27% !important; } }

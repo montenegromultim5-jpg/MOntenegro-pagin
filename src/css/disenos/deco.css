@@ -121,3 +121,4 @@
   .dc-marq { padding: 17px; } .dc-caja { padding: 10px 14px 12px; }
   .d-deco .ph-n { font-size: min(7.6vw, 15vh); } .d-deco .f3 { margin-top: 14px; } .d-deco .f3-d { font-size: 2.4rem; }
 }
+@media (max-width: 374px) { .d-deco .s-rsvp .ibtn.solid { font-size: .74rem; } }

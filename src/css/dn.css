@@ -74,7 +74,7 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 .pase { max-width: 440px; margin: 0 auto; }
 .dn .pase-k { font-size: .95rem; }
 .dn .pase-n { margin: 4px auto 10px; font: 400 clamp(1.7rem, 7.4vw, 2.5rem)/1.2 var(--t); color: var(--acc); text-wrap: balance; }
-.dn .pase-d { display: flex; justify-content: center; gap: 22px; font-size: 1rem; }
+.dn .pase-d { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; font-size: 1rem; } .dn .pase-d span { white-space: nowrap; }
 .pase-d b { font: 500 1.35rem/1 var(--fd); color: var(--ink); font-feature-settings: 'lnum' 1; }
 
 /* Calendario y cuenta regresiva */
@@ -157,3 +157,8 @@ html[data-inv="fiesta"] .demo-bar, html[data-inv="fiesta"] .mdock { background: 
 
 /* Aparicion: sin movimiento en telefonos que lo piden */
 @media (prefers-reduced-motion: reduce) { .ph-baja .ic, .env-n .env-hint { animation: none; } }
+/* Telefonos angostos: botones de la confirmacion en un renglon */
+@media (max-width: 374px) {
+  .dn .rs-yn { gap: 7px; } .dn .rs-yn span { gap: 5px; padding: .5rem .3rem; font-size: .82rem; white-space: nowrap; } .dn .rs-yn .ic { width: 15px; height: 15px; }
+  .dn .s-rsvp .ibtn.solid { padding-inline: 8px; letter-spacing: .03em; white-space: nowrap; }
+}

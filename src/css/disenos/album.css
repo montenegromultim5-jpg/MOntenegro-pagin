@@ -104,7 +104,7 @@
 .d-album .lugar h3 { font: 400 1.28rem/1.7 'Homemade Apple', cursive; padding: 0 8px; } .d-album .lugar-h { font: 400 1.1rem/1.4 var(--maq); }
 .d-album .prog { max-width: 430px; padding: 62px 18px 18px; background: linear-gradient(180deg, transparent 50px, rgba(190, 60, 50, .6) 50px 51.5px, transparent 51.5px), repeating-linear-gradient(180deg, transparent 0 57px, rgba(70, 110, 160, .28) 57px 58px) 0 62px, #fffdf6; box-shadow: 0 2px 3px rgba(50, 30, 10, .32), 0 18px 28px -16px rgba(50, 30, 10, .58); transform: rotate(.7deg); }
 .d-album .prog::before { content: 'Programa'; position: absolute; left: 20px; top: 16px; font: 400 1.05rem/1.6 var(--maq); color: #35261a; }
-.d-album .prog li { min-height: 58px; grid-template-columns: auto 26px 1fr; } .d-album .prog i { width: 5px; height: 5px; background: #35261a; }
+.d-album .prog li { min-height: 58px; padding-block: 6px; grid-template-columns: auto 26px 1fr; } .d-album .prog i { width: 5px; height: 5px; background: #35261a; }
 .d-album .prog b { min-width: 92px; font: 400 1.02rem/1.2 var(--maq); color: #842032; } .d-album .prog span { font: 400 1rem/1.7 'Homemade Apple', cursive; color: #26324f; }
 .d-album .frase, .d-album .fam p, .d-album .lugar h3, .d-album .prog span, .d-album .grande { word-spacing: .14em; } .d-album .lugar h3 { word-spacing: .34em; }
 .d-album .grande { font: 400 1.36rem/1.7 'Homemade Apple', cursive; } .d-album .tag { font: 400 1.1rem/1.6 var(--maq); }
