@@ -1,0 +1,135 @@
+/* Papel picado: cartel de feria con letras de madera. */
+@font-face { font-family: 'MN Losa'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/mn-losa.woff2) format('woff2'); }
+@font-face { font-family: 'Bahiana'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/bahiana.woff2) format('woff2'); }
+[data-inv="fiesta"] {
+  --paper: #fff4df; --paper2: #ffe6bd; --card: #fffaf0; --ink: #2a1626; --muted: rgba(42, 22, 38, .82); --acc: #c9175f; --acc-soft: #f0a63a; --solid: #c9175f; --solid-ink: #fff; --line: rgba(42, 22, 38, .28);
+  --c1: #e5267e; --c2: #f47a1f; --c3: #f8bd1c; --c4: #3f9e45; --c5: #12a3a8; --c6: #2459b5; --c7: #7b3aa3; --c8: #d7282f;
+  --muro: #e02a78; --muro2: #b8135c; --rayo: rgba(255, 214, 120, .2); --tinta: #1f1020; --rodillo: linear-gradient(178deg, #f7a81b 12%, #ee4f2b 46%, #d3156a 82%);
+  --fb1: #0f9499; --fb2: #f8bd1c; --fb3: #c9175f; --fb3b: #9d0f49;
+}
+[data-inv="fiesta"][data-color="noche"] { --paper: #1f1846; --paper2: #2b2160; --card: #2c2262; --ink: #fff3da; --muted: rgba(255, 243, 218, .84); --acc: #ffc53d; --acc-soft: #ff5fa2; --solid: #ff4f97; --solid-ink: #240a1c; --line: rgba(255, 243, 218, .3);
+  --muro: #2a1d6b; --muro2: #130d38; --rayo: rgba(255, 95, 162, .18); --rodillo: linear-gradient(178deg, #17b3b8 8%, #7b3aa3 50%, #e5267e 90%); --fb1: #5b2a94; --fb2: #ffc53d; --fb3: #b8135c; --fb3b: #7d0b48; --c6: #3f86ff; --c7: #a95ce0; }
+[data-inv="fiesta"][data-color="atardecer"] { --paper: #fff1e0; --paper2: #ffdcb8; --acc: #c23a14; --acc-soft: #f2a03a; --solid: #c23a14;
+  --c1: #f26a1b; --c2: #e3357a; --c3: #fbb91e; --c4: #d8402b; --c5: #f58f3a; --c6: #a42a6d; --c7: #ef5a4a; --c8: #8e2f7c; --muro: #f27a1d; --muro2: #cf3a3a; --rayo: rgba(255, 236, 160, .26); --rodillo: linear-gradient(178deg, #fbb91e 8%, #f0641e 48%, #b3246a 90%); --fb1: #a42a6d; --fb2: #fbb91e; --fb3: #d1451c; --fb3b: #a02a24; }
+.d-fiesta { --t: 'MN Losa', var(--fb); --gasta: url(arte/fiesta-tinta.webp) 0 0 / 420px; background: var(--fibra) 0 0 / 260px, var(--paper); background-blend-mode: multiply; }
+[data-color="noche"] .d-fiesta { background-blend-mode: soft-light; }
+
+/* Papel picado: la silueta sale de la mascara y el color de cada hoja */
+.fp-tira { position: relative; display: flex; width: 100%; transform-origin: 50% 0; }
+.fp-tira::before { content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: 1; height: 3px; background: #fff5de; box-shadow: 0 1px 1px rgba(0, 0, 0, .3); }
+.fp-tira i { flex: 1 0 0; aspect-ratio: 300 / 230; background: linear-gradient(96deg, rgba(255, 255, 255, .2), transparent 24%, rgba(0, 0, 0, .1) 49%, rgba(255, 255, 255, .12) 51%, transparent 78%, rgba(0, 0, 0, .1)), var(--c); -webkit-mask: var(--m) 0 0 / 100% 100%; mask: var(--m) 0 0 / 100% 100%; }
+.fp-tira .p1 { --m: url(arte/fiesta-picado-1.webp); } .fp-tira .p2 { --m: url(arte/fiesta-picado-2.webp); } .fp-tira .p3 { --m: url(arte/fiesta-picado-3.webp); } .fp-tira .p4 { --m: url(arte/fiesta-picado-4.webp); }
+.fp-tira .c1 { --c: var(--c1); } .fp-tira .c2 { --c: var(--c2); } .fp-tira .c3 { --c: var(--c3); } .fp-tira .c4 { --c: var(--c4); } .fp-tira .c5 { --c: var(--c5); } .fp-tira .c6 { --c: var(--c6); } .fp-tira .c7 { --c: var(--c7); } .fp-tira .c8 { --c: var(--c8); }
+@keyframes ondea { from { transform: perspective(600px) rotateX(-15deg) skewX(-1.2deg); } to { transform: perspective(600px) rotateX(13deg) skewX(1.2deg); } }
+
+/* Apertura: cortina de papel picado */
+.env-fiesta { background: none; overflow: hidden; }
+.env-fiesta.gone { opacity: 1; visibility: visible; }
+.fp-fondo { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 46%, var(--muro), var(--muro2)); transition: transform 1s cubic-bezier(.6, .02, .4, 1) .5s; }
+.fp-cortina { position: absolute; inset: 0; }
+.fp-fila { position: absolute; left: -7%; right: -7%; top: calc(var(--k) * var(--a) * .62 - 10px); filter: drop-shadow(0 7px 5px rgba(30, 6, 30, .38)); transition: transform 1.05s cubic-bezier(.6, .02, .5, 1) calc(var(--r) * 42ms); }
+.fp-fila .fp-tira { animation: ondea 3.6s ease-in-out calc(var(--k) * -.7s) infinite alternate; }
+.env-fiesta.opening .fp-fondo { transform: translateY(-104%); }
+.env-fiesta.opening .fp-fila { transform: translateY(-125vh) rotate(2deg); } .env-fiesta.opening .fp-fila:nth-child(even) { transform: translateY(-125vh) rotate(-3deg); }
+.env-fiesta .fp-boleto { position: absolute; left: 50%; top: 50%; z-index: 40; width: min(86vw, 430px); transform: translate(-50%, -50%) rotate(-2deg); transition: transform .5s cubic-bezier(.5, -.3, .8, .5), opacity .3s .2s; }
+.env-fiesta.opening .fp-boleto { transform: translate(-50%, -50%) rotate(5deg) scale(.6); opacity: 0; }
+.env-n .fp-boleto > .fp-bo { display: grid; justify-items: center; gap: 2px; padding: 26px 26px 24px; text-align: center; color: #1f1020; background: var(--fibra) 0 0 / 260px, #fff1d3; background-blend-mode: multiply; box-shadow: inset 0 0 0 8px #fff1d3, inset 0 0 0 11px #1f1020, inset 0 0 0 14px #fff1d3, inset 0 0 0 15px #1f1020, 0 26px 44px -8px rgba(20, 4, 20, .72); }
+.fp-bo em { margin: 6px 0 4px; padding: 5px 16px 3px; font: 400 1.62rem/1 'Bahiana', var(--fb); letter-spacing: .04em; text-transform: uppercase; color: #fff1d3; background: #1f1020; }
+.fp-bo b { max-width: 100%; font: 400 clamp(2.3rem, 11vw, 3.5rem)/1.04 'MN Losa', var(--fb); text-transform: uppercase; overflow-wrap: anywhere; color: transparent; background: var(--rodillo); -webkit-background-clip: text; background-clip: text; }
+.fp-bo b.inv { font-size: clamp(1.6rem, 7.4vw, 2.5rem); }
+.fp-bo small { margin: 10px 0 4px; font: 600 .74rem/1 var(--fb); letter-spacing: .2em; text-transform: uppercase; animation: hint 2.2s ease-in-out infinite; }
+.env-fiesta .env-box:focus { outline: none; } .env-fiesta.tecl .env-box:focus-visible { outline: 4px solid #fff; outline-offset: 5px; }
+
+/* Portada: cartel */
+.d-fiesta .ph { background: radial-gradient(95% 62% at 50% 44%, var(--muro), var(--muro2)); }
+.fp-rayos { position: absolute; left: 50%; top: 44%; width: 200vmax; height: 200vmax; margin: -100vmax 0 0 -100vmax; background: repeating-conic-gradient(from 3deg, var(--rayo) 0 7.5deg, transparent 7.5deg 15deg); animation: gira 140s linear infinite; }
+.d-fiesta .ph > .fp-tira { position: absolute; left: -2%; right: -2%; z-index: 4; width: auto; filter: drop-shadow(0 6px 4px rgba(40, 6, 30, .34)); animation: ondea 4.2s ease-in-out infinite alternate; }
+.d-fiesta .ph > .t1 { top: 0; z-index: 5; } .d-fiesta .ph > .t2 { top: 62px; animation-delay: -2s; }
+.d-fiesta .ph-in { max-width: none; padding: calc(116px + var(--safe-t)) 16px 34px; }
+html.inv-demo .d-fiesta .ph-in { padding-top: calc(150px + var(--safe-t)); }
+.fp-cartel { position: relative; width: min(100%, 420px, 54vh); padding: 15px 15px 17px; color: #1f1020; background: var(--fibra) 0 0 / 260px, #fff1d3; background-blend-mode: multiply; box-shadow: inset 0 0 0 5px #fff1d3, inset 0 0 0 7px #1f1020, 0 30px 46px -14px rgba(30, 4, 24, .72), 0 3px 6px rgba(30, 4, 24, .4); transform: rotate(-1.3deg); }
+.fp-foto { position: relative; height: min(80vw, 39vh); height: min(80vw, 39svh); border: 4px solid #1f1020; background: #1f1020; }
+.fp-edad { position: absolute; right: -20px; bottom: -34px; z-index: 2; display: grid; place-items: center; width: 116px; height: 116px; background: var(--c3); clip-path: polygon(50% 0, 58% 12%, 70% 4%, 74% 18%, 88% 14%, 87% 28%, 100% 32%, 92% 44%, 100% 56%, 88% 62%, 92% 76%, 78% 77%, 76% 91%, 63% 86%, 55% 99%, 45% 88%, 33% 97%, 28% 84%, 14% 87%, 15% 73%, 2% 69%, 10% 57%, 0 46%, 12% 38%, 6% 25%, 20% 24%, 21% 10%, 35% 14%); animation: late 2.6s ease-in-out infinite alternate; }
+@keyframes late { from { transform: rotate(-9deg) scale(.96); } to { transform: rotate(5deg) scale(1.05); } }
+.fp-edad b { font: 400 2.9rem/1 'MN Losa', var(--fb); color: #1f1020; }
+.fp-arte { position: relative; display: grid; place-items: center; height: min(84vw, 40vh); height: min(84vw, 40svh); overflow: hidden; background: repeating-conic-gradient(from 4deg at 50% 60%, var(--c3) 0 9deg, var(--c2) 9deg 18deg); border: 4px solid #1f1020; }
+.fp-num { grid-area: 1 / 1; font: 400 min(56vw, 30vh)/.8 'MN Losa', var(--fb); letter-spacing: -.03em; color: #fff1d3; text-shadow: 3px 3px 0 #1f1020, 6px 6px 0 #1f1020, -2px -2px 0 #1f1020, 2px -2px 0 #1f1020, -2px 2px 0 #1f1020; }
+.fp-pin { grid-area: 1 / 1; height: 104%; width: auto; filter: drop-shadow(0 12px 12px rgba(40, 6, 30, .5)); transform-origin: 50% -30%; animation: mece 4.4s ease-in-out infinite alternate; }
+.fp-pin.chica { position: absolute; right: -8%; top: -16%; height: 66%; }
+.d-fiesta .ph-k { z-index: 1; margin: -13px 0 0; padding: 6px 16px 3px; max-width: 74%; justify-self: start; text-align: left; font: 400 1.62rem/1 'Bahiana', var(--fb); letter-spacing: .035em; text-transform: uppercase; color: #fff1d3; background: #1f1020; }
+.d-fiesta .sin-foto .ph-k { justify-self: center; text-align: center; max-width: 96%; }
+.d-fiesta .ph-tx { position: relative; }
+.d-fiesta .ph-n { padding: 10px 0 4px; font: 400 min(23vw, 13vh, 112px)/.96 'MN Losa', var(--fb); text-transform: uppercase; color: var(--c1); -webkit-mask: var(--gasta); mask: var(--gasta); }
+.d-fiesta .ph-n .nm, .d-fiesta .ph-n .nm-y { color: transparent; background: var(--rodillo); -webkit-background-clip: text; background-clip: text; }
+.d-fiesta .ph-n .nm-y { font-size: .46em; }
+.fp-fecha { display: flex; justify-content: center; align-items: stretch; width: 100%; margin: 8px 0 0; font: 400 1.6rem/1 'Bahiana', var(--fb); letter-spacing: .03em; text-transform: uppercase; }
+.fp-fecha > * { display: grid; place-items: center; padding: 9px 11px 6px; white-space: nowrap; }
+.fp-fecha > span { flex: 1; box-shadow: inset 0 3px 0 #1f1020, inset 0 -3px 0 #1f1020; }
+.fp-fecha > b { display: block; font-weight: 400; color: #fff1d3; background: #1f1020; } .fp-fecha i { font-style: normal; font-size: .74em; }
+.d-fiesta .ph-baja { color: #fff1d3; bottom: 0; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .d-fiesta .ph-in, .d-fiesta .con-foto .ph-in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-inline: 5vw; }
+  .fp-cartel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 34px; width: min(86vw, 1060px); padding: 24px 34px 24px 24px; }
+  .fp-foto, .fp-arte { width: min(38vw, 58vh); height: min(47vw, 62vh); }
+  .fp-num { font-size: min(27vw, 42vh); } .fp-pin.chica { height: 54%; }
+  .d-fiesta .ph-n { font-size: min(12vw, 24vh, 176px); }
+  .d-fiesta .ph-k, .d-fiesta .sin-foto .ph-k { margin: 0; justify-self: center; text-align: center; max-width: 100%; font-size: 2.2rem; }
+  .fp-fecha { font-size: 2rem; }
+  .fp-edad { width: 150px; height: 150px; right: -40px; } .fp-edad b { font-size: 3.7rem; }
+}
+@media (max-height: 640px) and (max-width: 899px) { .fp-cartel { width: min(100%, 330px); } .fp-foto, .fp-arte { height: 29vh; } .d-fiesta .ph > .t2 { top: 50px; } .fp-edad { width: 92px; height: 92px; bottom: -26px; } .fp-edad b { font-size: 2.2rem; } }
+
+/* Secciones */
+.fp-regla { display: flex; align-items: center; justify-content: center; width: min(100% - 60px, 400px); height: 40px; border: 0; }
+.fp-regla::before, .fp-regla::after { content: ''; flex: 1; height: 9px; border-top: 5px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.fp-regla i, .d-fiesta .prog i { width: 34px; height: 34px; margin: 0 12px; border-radius: 0; background: var(--acc); clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 79% 92%, 50% 71%, 21% 92%, 31% 57%, 2% 35%, 38% 35%); }
+.d-fiesta .tit { font-size: clamp(2rem, 9.6vw, 3.4rem); line-height: 1; text-transform: uppercase; }
+.d-fiesta .frase { max-width: 17em; font: 400 clamp(1.9rem, 8.2vw, 2.8rem)/1.1 'Bahiana', var(--fb); letter-spacing: .02em; text-transform: uppercase; }
+.d-fiesta .cd-k, .d-fiesta .fam h3 { font: 400 1.6rem/1 'Bahiana', var(--fb); letter-spacing: .05em; text-transform: uppercase; }
+.d-fiesta .fam p, .d-fiesta .lugar-h, .d-fiesta .grande { font-family: var(--fb); font-weight: 600; font-size: 1.24rem; }
+.d-fiesta .cal { max-width: 340px; padding-bottom: 16px; color: #1f1020; background: #fffaf0; border: 4px solid #1f1020; box-shadow: 9px 9px 0 var(--c5); }
+.d-fiesta .cal-m { position: relative; max-width: none; margin: 0 0 12px; padding: 22px 8px 10px; font-size: 1.7rem; text-transform: uppercase; color: #fff1d3; background: var(--c1); border-bottom: 4px solid #1f1020; }
+.d-fiesta .cal-m::before { content: ''; position: absolute; left: 24%; right: 24%; top: -13px; height: 26px; background: radial-gradient(circle at 5px 20px, #1f1020 4.5px, transparent 5px), radial-gradient(circle at calc(100% - 5px) 20px, #1f1020 4.5px, transparent 5px), linear-gradient(#8f8f96, #55555d) 2px 0 / 6px 20px no-repeat, linear-gradient(#8f8f96, #55555d) calc(100% - 2px) 0 / 6px 20px no-repeat; }
+.d-fiesta .cal-g { padding: 0 14px; font: 700 1rem/1 var(--fb); } .d-fiesta .cal-g u { color: #b0124f; } .d-fiesta .cal-g i { color: #3c2a38; }
+.d-fiesta .cal-g b { font: 400 1.2rem/1 'MN Losa', var(--fb); color: #1f1020; }
+.d-fiesta .cal-g b::before { width: 56px; height: 50px; margin: -26px 0 0 -28px; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 50' fill='none' stroke='%23d7282f' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M40 6C24 0 5 9 4 25c-1 14 13 21 26 20 13-1 23-9 22-22C51 10 36 3 20 7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.d-fiesta .cd { gap: 9px; }
+.d-fiesta .cd div { padding: 14px 2px 10px; color: #fff; background: var(--c1); border: 3px solid #1f1020; box-shadow: 4px 4px 0 #1f1020; }
+.d-fiesta .cd div:nth-child(2) { background: var(--c6); } .d-fiesta .cd div:nth-child(3) { background: #0d7f84; } .d-fiesta .cd div:nth-child(4) { background: var(--c7); }
+[data-color="noche"] .d-fiesta .cd div { color: #1f1020; } [data-color="noche"] .d-fiesta .cd div:nth-child(1) { background: #ff6fae; } [data-color="noche"] .d-fiesta .cd div:nth-child(2) { background: #ffc53d; } [data-color="noche"] .d-fiesta .cd div:nth-child(3) { background: #3fd0d4; } [data-color="noche"] .d-fiesta .cd div:nth-child(4) { background: #c893f2; }
+.d-fiesta .cd b { font: 400 clamp(1.8rem, 8.4vw, 2.7rem)/1 'MN Losa', var(--fb); color: inherit; } .d-fiesta .cd span { color: inherit; }
+.d-fiesta .falta .ibtn, .d-fiesta .ibtn { border-width: 3px; border-radius: 0; font-weight: 700; }
+.d-fiesta .pase, .d-fiesta .bank { padding: 26px 22px; background: var(--card); border: 4px solid var(--ink); box-shadow: 9px 9px 0 var(--c2); }
+.d-fiesta .dn-main > .s-fotos, .d-fiesta .dn-main > .s-rsvp, .d-fiesta .dn-main > .s-itinerario { margin-top: 20px; padding-top: 92px; overflow: hidden; }
+.d-fiesta .fp-tira.cuelga { position: absolute; left: -2%; right: -2%; top: 0; width: auto; filter: drop-shadow(0 6px 4px rgba(20, 4, 20, .3)); }
+.d-fiesta .s-fotos { color: #fff; background: var(--fb1); }
+.d-fiesta .s-fotos .isec-in { padding: 24px 0 50px; }
+.d-fiesta .s-fotos .tit { color: #fff1d3; } .d-fiesta .s-fotos .cz-ctl button, .d-fiesta .s-fotos .cz-n { color: #fff; } .d-fiesta .s-fotos .cz-ctl button:hover { background: rgba(255, 255, 255, .18); }
+/* Lugares como cartas de loteria */
+.d-fiesta .lugares { counter-reset: carta; gap: 34px; }
+.d-fiesta .lugar { position: relative; counter-increment: carta; width: min(100%, 330px); margin: 0 auto; padding: 14px 14px 22px; color: #1f1020; background: #fffaf0; border: 3px solid #1f1020; border-radius: 14px; box-shadow: 0 18px 28px -16px rgba(30, 6, 26, .7); }
+.d-fiesta .lugar::before { content: counter(carta); position: absolute; left: 24px; top: 20px; z-index: 1; font: 400 1.7rem/1 'MN Losa', var(--fb); }
+.d-fiesta .lugar-il { width: 100%; margin: 0; height: 190px; color: #1f1020; background: var(--c3); border: 3px solid #1f1020; }
+.d-fiesta .lugar:nth-child(2) .lugar-il { background: #55c4c6; } .d-fiesta .lugar:nth-child(3) .lugar-il { background: #f58fb8; }
+.d-fiesta .lugar .il { width: 138px; height: 138px; stroke-width: 2.4; }
+.d-fiesta .lugar-t { width: 100%; max-width: none; margin-bottom: 12px; padding: 9px 4px 7px; font: 400 1.36rem/1 'MN Losa', var(--fb); letter-spacing: 0; text-transform: uppercase; color: #1f1020; border: solid #1f1020; border-width: 0 3px 3px; }
+.d-fiesta .lugar h3 { font: 700 1.34rem/1.2 var(--fb); color: #1f1020; } .d-fiesta .lugar-h { color: #a31049; } .d-fiesta .lugar-d { color: #4c3646; }
+.d-fiesta .lugar .ibtn { color: #1f1020; border-color: #1f1020; } .d-fiesta .lugar .ibtn:hover { color: #fff1d3; background: #1f1020; }
+.d-fiesta .s-itinerario { color: #1f1020; background: var(--fb2); }
+.d-fiesta .s-itinerario .isec-in { padding: 26px 0 46px; }
+.d-fiesta .s-itinerario .tit { color: #1f1020; }
+.d-fiesta .prog li { min-height: 58px; grid-template-columns: 1fr 58px 1fr; }
+.d-fiesta .prog i { width: 26px; height: 26px; margin: 0; background: #c0155a; }
+.d-fiesta .prog b { font: 400 1.22rem/1 'MN Losa', var(--fb); color: #1f1020; } .d-fiesta .prog span { font: 400 1.62rem/1 'Bahiana', var(--fb); letter-spacing: .03em; text-transform: uppercase; color: #1f1020; }
+.d-fiesta .tonos span { width: 52px; height: 52px; border: 3px solid #1f1020; border-radius: 0; box-shadow: 4px 4px 0 #1f1020; }
+.d-fiesta .tag { font: 400 1.9rem/1 'Bahiana', var(--fb); letter-spacing: .03em; }
+.d-fiesta .s-rsvp { margin-bottom: 0; background: linear-gradient(180deg, var(--fb3), var(--fb3b)); padding-bottom: 60px; }
+.d-fiesta .s-rsvp .isec-in { width: min(100% - 32px, 560px); margin-top: 26px; padding: 32px 26px 34px; color: #1f1020; background: radial-gradient(circle at 0 50%, transparent 13px, #fff1d3 13.5px) 0 0 / 51% 34px, radial-gradient(circle at 100% 50%, transparent 13px, #fff1d3 13.5px) 100% 0 / 51% 34px; background-repeat: repeat-y; filter: drop-shadow(0 20px 22px rgba(30, 4, 24, .5)); }
+.d-fiesta .s-rsvp .tit { color: #a31049; } .d-fiesta .s-rsvp .ilbl, .d-fiesta .s-rsvp > .isec-in > p { color: #1f1020; }
+.d-fiesta .s-rsvp .ifield, .d-fiesta .s-rsvp .rs-yn span { border: 2.5px solid #1f1020; border-radius: 0; background-color: #fff; color: #1f1020; }
+.d-fiesta .s-rsvp .rs-yn input:checked + span, .d-fiesta .s-rsvp .ibtn.solid { background: #c0155a; border-color: #1f1020; color: #fff; }
+.d-fiesta .s-rsvp .rsvp-done { background: transparent; color: #1f1020; border: 0; }
+.d-fiesta .dn-pie { padding-top: 34px; }
+.fp-pie { width: min(58vw, 250px); height: auto; } .fp-pie.in { transform-origin: 50% -20%; animation: mece 4.4s ease-in-out infinite alternate; }
+.d-fiesta .pie-n { text-transform: uppercase; font-size: clamp(2.1rem, 10vw, 3.4rem); } .d-fiesta .pie-f { font: 400 1.7rem/1 'Bahiana', var(--fb); }
+@media (prefers-reduced-motion: reduce) { .fp-tira, .fp-fila .fp-tira, .d-fiesta .ph > .fp-tira, .fp-rayos, .fp-edad, .fp-pin, .fp-pie.in { animation: none; } }

@@ -63,7 +63,7 @@ export function wireRsvp(view) {
 }
 
 // Confeti ligero al confirmar
-function confetti() {
+export function confetti() {
   const c = document.createElement('canvas'); c.className = 'confetti'; c.setAttribute('aria-hidden', 'true');
   document.body.appendChild(c);
   const x = c.getContext('2d'); const W = c.width = innerWidth, H = c.height = innerHeight;

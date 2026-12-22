@@ -91,10 +91,6 @@ def bandera(tipo, w=300, h=230):
 
 def hojas(out):
     w, h = 300, 230
-    for t in range(4):
-        s, q = bandera(t, w, h)
-        for c, col in CHINA.items():
-            pass
     # una tira con los cuatro dibujos en blanco y negro: el color lo pone la pagina con mascara
     k = 2
     for t in range(4):
@@ -107,7 +103,70 @@ def hojas(out):
         guarda(im, os.path.join(out, 'fiesta-picado-%d.webp' % (t + 1)), quality=60, alpha_quality=90)
 
 
+def tinta(ruta, n=420):
+    """Mascara de tinta gastada: letra de madera impresa a mano (se repite sin costura)."""
+    r = np.random.default_rng(3)
+    f = lambda s: (lambda g: (g - g.mean()) / g.std())(ndi.gaussian_filter(r.normal(size=(n, n)), s, mode='wrap'))
+    grande, medio, fino = f(26), f(3.2), f(.8)
+    veta = f((1.0, 26))
+    a = 1.0 - .55 * np.clip((fino * .8 + medio * .5 + grande * .7 - 2.05) * 2.2, 0, 1)
+    a -= .75 * np.clip((medio + grande * .55 - 2.45) * 2.4, 0, 1)
+    a -= .34 * np.clip((veta + fino * .35 - 1.95) * 2, 0, 1)
+    a = np.clip(a, 0, 1)
+    guarda(Image.fromarray((np.dstack([np.zeros((n, n, 3)), a]) * 255).astype(np.uint8), 'RGBA'), ruta, quality=40, alpha_quality=60)
+
+
+def fleco(p0, p1, q0, q1, n):
+    """Tira de papel crepe: lado liso p0-p1 y lado con flecos q0-q1."""
+    p0, p1, q0, q1 = map(np.asarray, (p0, p1, q0, q1))
+    pts = [tuple(p0), tuple(p1)]
+    for i in range(n, 0, -1):
+        b, m, a = i / n, (i - .5) / n, (i - 1) / n
+        f = lambda t, k: tuple((p0 + (p1 - p0) * t) * (1 - k) + (q0 + (q1 - q0) * t) * k)
+        pts += [f(b - .12 / n, .55), f(m, 1.0), f(a + .12 / n, .55)]
+    return P(*[(float(x), float(y)) for x, y in pts])
+
+
+def pinata(ruta):
+    n = 640
+    G = Papel(n, n, 6, 1.4, sombra='#3a1230')
+    r = np.random.default_rng(12)
+    cx, cy, R = 320, 330, 104
+    co = [CHINA[k] for k in ('rosa', 'amarillo', 'turquesa', 'naranja', 'morado', 'verde')]
+    pu = 7
+    for k in range(pu):
+        a = -90 + k * 360 / pu + 4
+        tip = np.array(pol(cx, cy, 236, a)); u = (tip - (cx, cy)) / 236; nn = np.array([-u[1], u[0]])
+        for j in range(9):                               # borla en la punta
+            d = a + (j - 4) * 7 + r.normal(0, 3); L = 46 + 26 * r.random()
+            t = np.array(pol(*tip, L, d)); mm = (tip + t) / 2 + nn * r.normal(0, 7)
+            l = skia.Path(); l.moveTo(*map(float, tip)); l.quadTo(*map(float, mm), *map(float, t))
+            G.capa(l, co[(k + j) % 6], 1.6, .22, trazo=5.2)
+        filas = 7
+        for j in range(filas):                           # del pico hacia la bola
+            t0, t1 = j / filas, (j + 1.0) / filas
+            d0, d1 = 240 - t0 * 150, 240 - t1 * 150      # distancia al centro
+            w0, w1 = 4 + t0 * 50, 4 + t1 * 50
+            c_ = np.array([cx, cy], float)
+            lisa = c_ + u * d1; fle = c_ + u * (d0 + 9)
+            G.capa(fleco(lisa - nn * w1, lisa + nn * w1, fle - nn * (w0 + 3), fle + nn * (w0 + 3), 4 + j), co[(k * 2 + j) % 6], 3, .30, canto=.6)
+    bola = G.mascara(circulos([(cx, cy, R)]))
+    G.sombra(bola, 12, .42)
+    yy, xx = np.mgrid[0:G.H, 0:G.W].astype(np.float32) / G.k
+    x, y = (xx - cx) / R, (yy - cy) / R
+    z = np.sqrt(np.clip(1 - x * x - y * y, 0, 1))
+    vol = (.72 + .42 * np.clip(-x * .42 - y * .58 + z * .70, 0, 1)).astype(np.float32)
+    G._pon(bola, np.broadcast_to(rgb(co[0]), G.C.shape).astype(np.float32))
+    for j in range(10, -1, -1):                          # de abajo hacia arriba
+        y0 = cy - R + j * R * 2 / 11
+        f = fleco((cx - R, y0 - 3), (cx + R, y0 - 3), (cx - R, y0 + 34), (cx + R, y0 + 34), 17)
+        G.capa(G.mascara(f) * bola, co[(j * 5 + 1) % 6], 3, .30, canto=.6, sobre=bola, tono=vol)
+    G.guarda(ruta, 78, 80, (520, 520))
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     hojas(out)
+    tinta(os.path.join(out, 'fiesta-tinta.webp'))
+    pinata(os.path.join(out, 'fiesta-pinata.webp'))
