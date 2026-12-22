@@ -41,7 +41,7 @@ for (const [out, src] of Object.entries(jsEntries)) {
 }
 const cssEntries = { 'app.css': 'css/app.css', 'invite.css': 'css/invite.css', 'eventos.css': 'css/eventos.css', 'admin.css': 'css/admin.css' };
 for (const [out, src] of Object.entries(cssEntries)) {
-  await esbuild.build({ ...common, entryPoints: [join(SRC, src)], outfile: join(OUT, out), external: ['icons/*', 'fonts/*'] });
+  await esbuild.build({ ...common, entryPoints: [join(SRC, src)], outfile: join(OUT, out), external: ['icons/*', 'fonts/*', 'arte/*'] });
 }
 
 // Iconos y manifiesto
@@ -51,6 +51,9 @@ for (const f of readdirSync(join(SRC, 'fonts'))) copyFileSync(join(SRC, 'fonts',
 // Musica de la invitacion de muestra
 mkdirSync(join(OUT, 'muestra'), { recursive: true });
 for (const f of readdirSync(join(SRC, 'muestra'))) copyFileSync(join(SRC, 'muestra', f), join(OUT, 'muestra', f));
+// Dibujos de los disenos de invitacion (se generan con herramientas/arte)
+mkdirSync(join(OUT, 'arte'), { recursive: true });
+for (const f of readdirSync(join(SRC, 'arte'))) copyFileSync(join(SRC, 'arte', f), join(OUT, 'arte', f));
 const jsonAscii = (t) => t.replace(/[^\x00-\x7f]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 writeFileSync(join(OUT, 'manifest.webmanifest'), jsonAscii(JSON.stringify(JSON.parse(readFileSync(join(SRC, 'manifest.webmanifest'), 'utf8')), null, 1)));
 const htmlAscii = (t) => t.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, b, c) => a + jsonAscii(b) + c)
@@ -64,6 +67,7 @@ h.update(readFileSync(join(SRC, 'index.html')));
 h.update(readFileSync(join(SRC, 'sw.js')));
 h.update(BASE + ROBOTS);
 for (const f of readdirSync(join(SRC, 'fonts')).sort()) h.update(readFileSync(join(SRC, 'fonts', f)));
+for (const f of readdirSync(join(SRC, 'arte')).sort()) h.update(f).update(readFileSync(join(SRC, 'arte', f)));
 const V = h.digest('hex').slice(0, 10);
 
 let html = readFileSync(join(SRC, 'index.html'), 'utf8').replaceAll('{{V}}', V).replaceAll('{{BASE}}', BASE).replaceAll('{{CANON}}', SITE).replaceAll('{{ROBOTS}}', ROBOTS);

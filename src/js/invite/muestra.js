@@ -1,19 +1,20 @@
 // Invitaciones de muestra incluidas en la pagina. No usan la nube: los nombres y datos son inventados
 // y la fecha siempre queda unos meses adelante para que la cuenta regresiva funcione.
-// ?inv=muestras abre la pagina con todas; ?inv=<id> una muestra; &p=<diseno> y &i=familia la cambian.
+// ?inv=muestras abre la pagina con todas; ?inv=<id> una muestra; &p=<color> y &i=familia la cambian.
+import { disenoDe, colorDe } from './catalogo.js';
+const MN = window.MN;
 export const GALERIA_ID = 'muestras';
-export const DISENO_NOMBRE = { champana: 'Champaña', noche: 'Noche', jardin: 'Jardín', rosa: 'Rosa', lavanda: 'Lavanda', cielo: 'Cielo' };
 
 const MAPA = 'https://www.google.com/maps/search/?api=1&query=Capulhuac%20de%20Mirafuentes';
 const LUGAR = 'Capulhuac de Mirafuentes, Edo. Méx.';
 const PARROQUIA = { nombre: 'Parroquia de San Bartolomé Apóstol', direccion: 'Centro, ' + LUGAR, mapa: '' };
 
-// Cada muestra: tipo (para la lista), disenos (el primero es el normal), adorno, musica, dias/dia/hora de la fecha,
-// lineas (nombres en la tarjeta), invitado de ejemplo y los datos de la invitacion.
+// Cada muestra: tipo (para la lista), diseno (ver catalogo.js), musica, dias/dia/hora de la fecha,
+// fotos (que fotos del portafolio le quedan), invitado de ejemplo y los datos de la invitacion.
 export const MUESTRAS = [
   {
-    id: 'muestra', tipo: 'Boda', wa: 'boda', disenos: ['champana', 'noche', 'jardin', 'rosa'], adorno: 'hojas', musica: 'cancion.mp3',
-    dias: 110, dia: 6, hora: '17:00', lineas: ['Mariana', '& Emiliano'], invitado: { nombre: 'Familia Hernández López', pases: 4, mesa: '7' },
+    id: 'muestra', tipo: 'Boda', wa: 'boda', diseno: 'botanica', port: /boda/i, musica: 'cancion.mp3',
+    dias: 110, dia: 6, hora: '17:00', invitado: { nombre: 'Familia Hernández López', pases: 4, mesa: '7' },
     datos: {
       titulo: '¡Nos casamos!', nombres: 'Mariana & Emiliano',
       frase: 'Desde que nos conocimos supimos que este día llegaría.\nNos encantaría que lo vivieras con nosotros.',
@@ -26,8 +27,8 @@ export const MUESTRAS = [
     }
   },
   {
-    id: 'muestra-xv', tipo: 'XV años', wa: 'XV años', disenos: ['lavanda', 'rosa', 'noche', 'champana'], adorno: 'flores', musica: 'vals.mp3',
-    dias: 80, dia: 6, hora: '18:00', lineas: ['Valentina'], invitado: { nombre: 'Familia Ramírez Ortega', pases: 3, mesa: '12' },
+    id: 'muestra-xv', tipo: 'XV años', wa: 'XV años', diseno: 'gala', port: /xv|quince/i, musica: 'vals.mp3',
+    dias: 80, dia: 6, hora: '18:00', invitado: { nombre: 'Familia Ramírez Ortega', pases: 3, mesa: '12' },
     datos: {
       titulo: 'Mis XV años', nombres: 'Valentina', sello: 'XV',
       frase: 'Hay momentos que se esperan toda la vida.\nQuiero compartir contigo la noche en que cumplo quince años.',
@@ -40,8 +41,8 @@ export const MUESTRAS = [
     }
   },
   {
-    id: 'muestra-bautizo', tipo: 'Bautizo', wa: 'bautizo', disenos: ['cielo', 'jardin', 'champana', 'lavanda'], adorno: 'estrellas', musica: 'cuna.mp3',
-    dias: 45, dia: 6, hora: '12:00', lineas: ['Santiago'], invitado: { nombre: 'Familia Vázquez Reyes', pases: 4, mesa: '3' },
+    id: 'muestra-bautizo', tipo: 'Bautizo', wa: 'bautizo', diseno: 'talavera', port: /bauti/i, musica: 'cuna.mp3',
+    dias: 45, dia: 6, hora: '12:00', invitado: { nombre: 'Familia Vázquez Reyes', pases: 4, mesa: '3' },
     datos: {
       titulo: 'Mi bautizo', nombres: 'Santiago', sello: 'S',
       frase: 'Con la bendición de Dios y el amor de mi familia\nrecibiré el sacramento del bautismo. ¡Acompáñame!',
@@ -54,8 +55,8 @@ export const MUESTRAS = [
     }
   },
   {
-    id: 'muestra-comunion', tipo: 'Primera Comunión', wa: 'primera comunión', disenos: ['jardin', 'champana', 'cielo', 'rosa'], adorno: 'perlas', musica: 'cancion.mp3',
-    dias: 60, dia: 6, hora: '11:00', lineas: ['Daniela'], invitado: { nombre: 'Familia Gil Moreno', pases: 2, mesa: '5' },
+    id: 'muestra-comunion', tipo: 'Primera Comunión', wa: 'primera comunión', diseno: 'vitral', port: /comuni/i, musica: 'cancion.mp3',
+    dias: 60, dia: 6, hora: '11:00', invitado: { nombre: 'Familia Gil Moreno', pases: 2, mesa: '5' },
     datos: {
       titulo: 'Mi Primera Comunión', nombres: 'Daniela', sello: 'D',
       frase: 'Recibiré a Jesús por primera vez en mi corazón.\nMe hará muy feliz que me acompañes a dar gracias.',
@@ -68,8 +69,8 @@ export const MUESTRAS = [
     }
   },
   {
-    id: 'muestra-babyshower', tipo: 'Baby shower', wa: 'baby shower', disenos: ['rosa', 'cielo', 'lavanda', 'jardin'], adorno: 'flores', musica: 'cuna.mp3',
-    dias: 30, dia: 6, hora: '16:00', lineas: ['Emma'], invitado: { nombre: 'Familia Morales Cruz', pases: 2 },
+    id: 'muestra-babyshower', tipo: 'Baby shower', wa: 'baby shower', diseno: 'nubes', port: /baby|embaraz|maternidad/i, musica: 'cuna.mp3',
+    dias: 30, dia: 6, hora: '16:00', invitado: { nombre: 'Familia Morales Cruz', pases: 2 },
     datos: {
       titulo: 'Baby shower', nombres: 'Emma', sello: 'E',
       frase: 'Muy pronto llegará a llenar nuestra casa de alegría.\nVen a celebrar con nosotros la dulce espera.',
@@ -82,8 +83,8 @@ export const MUESTRAS = [
     }
   },
   {
-    id: 'muestra-cumple', tipo: 'Cumpleaños', wa: 'cumpleaños', disenos: ['noche', 'champana', 'jardin', 'rosa'], adorno: 'estrellas', musica: 'fiesta.mp3',
-    dias: 25, dia: 6, hora: '15:00', lineas: ['Ernesto'], invitado: { nombre: 'Familia Domínguez', pases: 4, mesa: '2' },
+    id: 'muestra-cumple', tipo: 'Cumpleaños', wa: 'cumpleaños', diseno: 'fiesta', port: /cumple/i, musica: 'fiesta.mp3',
+    dias: 25, dia: 6, hora: '15:00', invitado: { nombre: 'Familia Domínguez', pases: 4, mesa: '2' },
     datos: {
       titulo: '¡Celebremos mis 50!', nombres: 'Ernesto', sello: '50',
       frase: 'Medio siglo de vida, de amigos y de buenas historias.\nQuiero celebrarlo contigo como se debe.',
@@ -94,8 +95,8 @@ export const MUESTRAS = [
     }
   },
   {
-    id: 'muestra-graduacion', tipo: 'Graduación', wa: 'graduación', disenos: ['noche', 'champana', 'cielo', 'jardin'], adorno: 'hojas', musica: 'fiesta.mp3',
-    dias: 70, dia: 5, hora: '17:00', lineas: ['Alejandro'], invitado: { nombre: 'Familia Castañeda Ruiz', pases: 3, mesa: '9' },
+    id: 'muestra-graduacion', tipo: 'Graduación', wa: 'graduación', diseno: 'deco', port: /gradua/i, musica: 'fiesta.mp3',
+    dias: 70, dia: 5, hora: '17:00', invitado: { nombre: 'Familia Castañeda Ruiz', pases: 3, mesa: '9' },
     datos: {
       titulo: '¡Me gradúo!', nombres: 'Alejandro', sello: 'A',
       frase: 'Después de años de esfuerzo, por fin llegó el día.\nGracias por ser parte del camino; me encantaría celebrarlo contigo.',
@@ -107,8 +108,8 @@ export const MUESTRAS = [
     }
   },
   {
-    id: 'muestra-aniversario', tipo: 'Aniversario', wa: 'aniversario', disenos: ['champana', 'noche', 'rosa', 'jardin'], adorno: 'perlas', musica: 'vals.mp3',
-    dias: 90, dia: 6, hora: '13:00', lineas: ['Carmen', '& José'], invitado: { nombre: 'Familia Salinas Martínez', pases: 4, mesa: '4' },
+    id: 'muestra-aniversario', tipo: 'Aniversario', wa: 'aniversario', diseno: 'album', port: /aniversario/i, musica: 'vals.mp3',
+    dias: 90, dia: 6, hora: '13:00', invitado: { nombre: 'Familia Salinas Martínez', pases: 4, mesa: '4' },
     datos: {
       titulo: 'Nuestras bodas de oro', nombres: 'Carmen & José',
       frase: 'Cincuenta años después, seguimos eligiéndonos cada día.\nQueremos celebrarlo con quienes han sido parte de nuestra historia.',
@@ -135,14 +136,28 @@ export function fechaDe(m) {
   return d;
 }
 
+// Fotos: las que el estudio eligio para esa muestra (Ajustes del panel) o las de su portafolio con ese tipo de evento.
+// Si no alcanzan, se completan con dibujos que dicen "Aqui va tu foto".
+let web = null;
+async function fotosDe(m) {
+  try {
+    const S = MN.data.S.site;
+    if (!web) web = S || await Promise.race([MN.fs.getDoc('web_data/fvm_data', ['portfolio', 'settings.muestraFotos', 'settings.waNumber']), new Promise((ok) => setTimeout(() => ok(null), 3500))]);
+  } catch (e) { web = null; }
+  const w = web || {}, eleg = ((w.settings || {}).muestraFotos || {})[m.id];
+  const reales = (Array.isArray(eleg) && eleg.length ? eleg : (w.portfolio || []).filter((x) => x && x.src && x.type !== 'video' && m.port.test(x.label || '')).map((x) => x.src)).slice(0, 8);
+  const dib = [1, 2, 3, 4, 5].map((n) => 'arte/foto-' + m.diseno + '-' + n + '.webp');
+  return reales.length >= 4 ? reales : reales.concat(dib.slice(0, 5 - reales.length));
+}
+
 // Datos completos de la invitacion de muestra (y del invitado de ejemplo si se pide)
-export function muestra(id, gid, diseno) {
+export async function muestra(id, gid, color) {
   const m = muestraDe(id);
   if (!m) return null;
-  const d = fechaDe(m), D = m.datos;
+  const d = fechaDe(m), D = m.datos, dis = disenoDe(m.diseno);
   const inv = Object.assign({}, D, {
-    plantilla: m.disenos.indexOf(diseno) !== -1 ? diseno : m.disenos[0], adorno: m.adorno, fecha: ymd(d), hora: m.hora, publicada: true, sobre: true,
-    lugares: D.lugares || [], itinerario: (D.itinerario || []).map((x) => ({ hora: x[0], texto: x[1] })), fotos: [],
+    plantilla: m.diseno, color: colorDe(dis, color)[0], carrusel: '', fecha: ymd(d), hora: m.hora, publicada: true, sobre: true,
+    lugares: D.lugares || [], itinerario: (D.itinerario || []).map((x) => ({ hora: x[0], texto: x[1] })), fotos: await fotosDe(m),
     regalos: D.regalos ? { texto: D.regalos.texto, enlaces: [], banco: Object.assign({ titular: '', banco: '', clabe: '', cuenta: '' }, D.regalos.banco || {}) } : null,
     eventoFotos: id, rsvp: { activo: true, limite: ymd(new Date(d.getTime() - 14 * 86400000)), maxPersonas: D.maxPersonas || 4, whatsapp: '' },
     musica: 'muestra/' + m.musica

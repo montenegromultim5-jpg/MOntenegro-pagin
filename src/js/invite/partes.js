@@ -1,0 +1,108 @@
+// Piezas que comparten los disenos nuevos: datos, textos e ilustraciones de linea.
+const MN = window.MN;
+const { esc, fmtTime, parseDate } = MN.util;
+
+export const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+export const lineas = (t) => String(t || '').split('\n').map((s) => s.trim()).filter(Boolean);
+export const dos = (n) => ('0' + n).slice(-2);
+export function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+export const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+export function iniciales(n) {
+  const w = String(n || '').split(/\s*[&+]\s*|\s+y\s+/i).map((x) => x.trim()).filter(Boolean);
+  return w.slice(0, 2).map((x) => x.charAt(0).toUpperCase()).join(w.length > 1 ? '&' : '');
+}
+// Iniciales o numero del sello: el que se escribio, "XV" en quince anos, el numero del titulo o las iniciales
+export function selloDe(I) {
+  if (I.sello) return String(I.sello).trim();
+  const t = I.titulo || '';
+  if (/\bxv\b|quince/i.test(t)) return 'XV';
+  const n = /\b(\d{1,3})\b/.exec(t);
+  return n ? n[1] : iniciales(I.nombres);
+}
+// "Mariana & Emiliano" -> ['Mariana', '&', 'Emiliano']; una sola persona -> ['Valentina']
+export function partesNombre(n) {
+  n = String(n || '').trim();
+  const m = /^(.+?)\s+(&|\+|y)\s+(.+)$/i.exec(n);
+  return m ? [m[1].trim(), m[2] === '+' ? '&' : m[2], m[3].trim()] : [n];
+}
+export const esPareja = (n) => /&|\+|\sy\s/i.test(n || '');
+// Nombre en renglones. Los nombres largos de una sola persona se parten en dos.
+export function renglones(n, max) {
+  const p = partesNombre(n);
+  if (p.length > 1) return p;
+  const w = p[0].split(/\s+/);
+  if (p[0].length <= (max || 13) || w.length < 2) return p;
+  let best = 1, dif = 1e9;
+  for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < dif) { dif = d; best = i; } }
+  return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
+}
+export function nombresHtml(n, max) {
+  const r = renglones(n, max);
+  return r.map((x) => (/^(&|y)$/i.test(x) ? '<span class="nm-y">' + esc(x) + '</span>' : '<span class="nm">' + esc(x) + '</span>')).join(' ');
+}
+export function fechaDeInv(I) { return parseDate((I.fecha || '') + (I.hora ? 'T' + I.hora : '')); }
+export function fechaPartes(I) {
+  const d = fechaDeInv(I); if (!d) return null;
+  return { d, semana: DIAS[d.getDay()], dia: d.getDate(), mes: MESES[d.getMonth()], anio: d.getFullYear(), hora: I.hora ? fmtTime(I.hora) : '', num: dos(d.getDate()) + '.' + dos(d.getMonth() + 1) + '.' + d.getFullYear() };
+}
+// Fecha en tres columnas: sabado | 17 | 5:00 p.m.  /  abril 2027
+export function fechaTres(I) {
+  const f = fechaPartes(I); if (!f) return '';
+  return '<p class="f3 rv"><span class="f3-m">' + cap(f.mes) + '</span><span class="f3-s">' + cap(f.semana) + '</span><b class="f3-d">' + f.dia + '</b><span class="f3-h">' + esc(f.hora || String(f.anio)) + '</span><span class="f3-a">' + f.anio + '</span></p>';
+}
+// Hoja del mes con el dia del evento marcado (la semana empieza en lunes)
+export function calendario(I) {
+  const f = fechaPartes(I); if (!f) return '';
+  const y = f.d.getFullYear(), m = f.d.getMonth(), n = new Date(y, m + 1, 0).getDate(), ini = (new Date(y, m, 1).getDay() + 6) % 7;
+  let h = '';
+  for (let i = 0; i < ini; i++) h += '<i></i>';
+  for (let k = 1; k <= n; k++) h += k === f.dia ? '<b>' + k + '</b>' : '<i>' + k + '</i>';
+  return '<div class="cal rv" role="img" aria-label="' + esc(cap(f.semana) + ' ' + f.dia + ' de ' + f.mes + ' de ' + f.anio) + '"><p class="cal-m">' + cap(f.mes) + ' <span>' + f.anio + '</span></p><div class="cal-g">' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((x) => '<u>' + x + '</u>').join('') + h + '</div></div>';
+}
+
+// ---------- Ilustraciones de linea (96 x 96) ----------
+const IL = {
+  iglesia: '<path d="M48 6v14M42 11h12M36 32c0-7 5-12 12-12s12 5 12 12M33 32h30v14H33zM40 32v14M56 32v14"/><path d="M45 38h6v8h-6zM24 86V56l24-12 24 12v30M12 86V66l12-6M84 86V66l-12-6M8 86h80"/><path d="M41 86V74a7 7 0 0 1 14 0v12M48 67v19"/><circle cx="48" cy="58" r="4.5"/><path d="M30 66v8M66 66v8M17 74v6M79 74v6"/>',
+  copas: '<path d="M22 18l22-5 3 17c1.4 8-3 14-9.5 15.5S24 42 22.6 35zM24.5 30l22-5M39 45l5 27M35 74l18-4M76 18L54 13M54 13l-3 17c-1.4 8 3 14 9.5 15.5"/><path d="M76 18l-3 17c-1.2 7-6 11.5-12.5 10.5M73.5 30l-19-4M59.5 45.5l-5 26.5M45 70l19 4"/><circle cx="33" cy="33" r="1.2"/><circle cx="38" cy="36" r="1.2"/><circle cx="62" cy="35" r="1.2"/><circle cx="66" cy="32" r="1.2"/><path d="M48 4v-0M42 7l2 2M56 6l-2 3M30 9l1 3M67 9l-1 3"/>',
+  jardin: '<path d="M10 86h76M18 86V44c0-13 8-22 18-22s18 9 18 22v42M54 86V50c0-9 5-16 12-16s12 7 12 16v36"/><path d="M24 86V46c0-10 5-17 12-17s12 7 12 17v40M60 86V52c0-6 2.5-11 6-11s6 5 6 11v34"/><path d="M36 22c-3-6-9-8-14-6 2 5 7 8 14 6zM36 22c1-7 6-11 12-10-1 6-5 10-12 10zM66 34c-1-6 3-10 9-10 0 5-3 9-9 10z"/><path d="M12 60c4 1 6 4 6 8-4 0-6-3-6-8zM84 62c-4 1-6 4-6 8 4 0 6-3 6-8z"/><path d="M30 62h12M36 56v12"/>',
+  auditorio: '<path d="M10 38L48 16l38 22zM16 38v6h64v-6M22 44v32M34 44v32M48 44v32M62 44v32M74 44v32M16 76h64v5H16zM10 81h76v5H10z"/><circle cx="48" cy="30" r="4"/>',
+  pastel: '<path d="M18 84h60M22 84V62c0-3 2-5 5-5h42c3 0 5 2 5 5v22M30 57V42c0-3 2-5 5-5h26c3 0 5 2 5 5v15M41 37V27M48 37V25M55 37V27"/><path d="M22 66c4 5 9 5 13 0 4 5 9 5 13 0 4 5 9 5 13 0 4 5 9 5 13 0M30 46c3 4 6 4 9 0 3 4 6 4 9 0 3 4 6 4 9 0 3 4 6 4 9 0"/><path d="M41 23c-2-2.5-1-5 0-7 1 2 2 4.5 0 7zM48 21c-2-2.5-1-5 0-7 1 2 2 4.5 0 7zM55 23c-2-2.5-1-5 0-7 1 2 2 4.5 0 7z"/>',
+  gala: '<path d="M30 12l5 7 5-7M30 12l-2 12 5 6-13 46c8 5 22 5 30 0L37 30l5-6-2-12"/><path d="M33 30h4M24 62c6 3 16 3 22 0M35 34v10"/><path d="M62 14h10l10 8v28l-5 1v33H57V51l-5-1V22zM62 14l5 14 5-14M67 28v56M67 34l-6-4v8zM67 34l6-4v8z"/><path d="M72 44h5"/>',
+  regalo: '<path d="M16 40h64v12H16zM21 52v32h54V52M43 40v44M53 40v44"/><path d="M48 40c-6-14-22-18-24-9-1.5 7 12 9 24 9zM48 40c6-14 22-18 24-9 1.5 7-12 9-24 9z"/><path d="M48 40c-3 6-8 10-13 12M48 40c3 6 8 10 13 12"/>',
+  sobre: '<path d="M12 28h72v46H12zM12 28l36 26 36-26M12 74l27-25M84 74L57 49"/><path d="M48 24c-4-6-12-3-10 3 1.5 4 6 7 10 9 4-2 8.5-5 10-9 2-6-6-9-10-3z" fill="var(--il,none)"/>',
+  camara: '<path d="M14 32h16l6-10h24l6 10h16v44H14z"/><circle cx="48" cy="53" r="15"/><circle cx="48" cy="53" r="9"/><path d="M72 40h4M22 26h8"/>',
+  birrete: '<path d="M48 22L8 40l40 18 40-18zM24 48v18c0 6 11 12 24 12s24-6 24-12V48"/><path d="M48 40c12 2 24 5 30 8v18M74 66h8l1 14H73z"/>',
+  globo: '<path d="M48 8c17 0 28 12 28 27 0 14-12 24-20 32H40C32 59 20 49 20 35 20 20 31 8 48 8zM48 8c-9 6-13 16-13 27s5 24 9 32M48 8c9 6 13 16 13 27s-5 24-9 32M42 67l1 8M54 67l-1 8M41 75h14v11H41zM41 80h14"/>',
+  anillos: '<circle cx="36" cy="56" r="20"/><circle cx="60" cy="56" r="20"/><circle cx="36" cy="56" r="15.5"/><circle cx="60" cy="56" r="15.5"/><path d="M29 36l-5-8 6-7h12l6 7-5 8M24 28h24M30 21l6 15 6-15"/>'
+};
+export function ilustra(n, cls) {
+  return '<svg class="il' + (cls ? ' ' + cls : '') + '" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (IL[n] || IL.sobre) + '</svg>';
+}
+export function ilustraLugar(l) {
+  const t = (l.tipo || ''), todo = t + ' ' + (l.nombre || '');
+  if (/misa|iglesia|parroquia|capilla|templo|religios|bautiz|bendici|catedral/i.test(t)) return 'iglesia';
+  if (/gradua|auditorio|escuela|universidad|colegio|c.vic/i.test(todo)) return 'auditorio';
+  if (/jard.n|quinta|hacienda|rancho|terraza|campo|bosque/i.test(l.nombre || '')) return 'jardin';
+  if (/parroquia|iglesia|capilla|templo|catedral/i.test(l.nombre || '')) return 'iglesia';
+  if (/pastel|merienda|celebraci|cumple/i.test(t)) return 'pastel';
+  return 'copas';
+}
+// Achica los nombres que no caben a lo ancho (se repite al cargar la letra y al girar el telefono)
+export function ajusta(view) {
+  MN.util.$$('[data-fit]', view).forEach((el) => {
+    el.style.fontSize = '';
+    const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), av = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    let w = 0;
+    MN.util.$$('.nm', el).forEach((n) => { w = Math.max(w, n.offsetWidth); });
+    if (av > 0 && w > av) el.style.fontSize = (fs * av / w).toFixed(2) + 'px';
+  });
+}
+// Foto de portada dentro del marco de cada diseno
+export function fotoPortada(url, cls) {
+  return '<img class="ph-foto' + (cls ? ' ' + cls : '') + '" alt="" decoding="async" src="' + esc(MN.media.imgUrl(url, 1400)) + '">';
+}
+export const h1 = (I, max) => '<h1 class="ph-n rv" data-fit>' + nombresHtml(I.nombres, max) + '</h1>';
+export const kicker = (I) => (I.titulo ? '<p class="ph-k rv">' + esc(I.titulo) + '</p>' : '');
+export const arte = (f, cls, extra) => '<img class="' + cls + '" alt="" decoding="async" src="arte/' + f + '.webp"' + (extra || '') + '>';
