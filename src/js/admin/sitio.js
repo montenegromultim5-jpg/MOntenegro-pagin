@@ -8,6 +8,7 @@ const { safeDocKey, deviceId, deviceLabel } = MN.data;
 const { openModal } = MN.ui;
 const ic = MN.ic;
 
+const DEMO_OPTS = [['', 'Muestra incluida (Mariana & Emiliano)'], ['ninguna', 'No mostrar el botón']];
 const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
 const head = (title, sub, acts) => '<div class="adm-head"><div><h2>' + title + '</h2>' + (sub ? '<p class="muted">' + sub + '</p>' : '') + '</div>' + (acts ? '<div class="adm-head-acts">' + acts + '</div>' : '') + '</div>';
 function saveFile(blob, name) {
@@ -320,7 +321,7 @@ export async function ajustes(A) {
       '<div class="af-acts"><button type="button" class="btn btn-ghost btn-sm" data-map>' + ic('pin') + 'Ver vista previa</button></div><div class="map-prev"></div>', { icon: 'pin' }) +
     U.card('Google Drive', U.text('driveApiKey', 'Clave de API de Google Drive', s.driveApiKey, { hint: 'Sirve para traer fotos desde carpetas de Drive: galerías, portafolio, fotolibros e invitaciones.' }), { icon: 'link' }) +
     U.card('Fotos de invitados (código QR)', subidasHtml(U, s), { icon: 'qr', id: 'subidas' }) +
-    U.card('Invitación de ejemplo', '<div class="demo-inv">' + U.select('demoInvitacion', 'Mostrar en tu página como ejemplo', s.demoInvitacion, [['', 'Ninguna']].concat(s.demoInvitacion ? [[s.demoInvitacion, s.demoInvitacion]] : []), { hint: 'Aparece el botón “Ver ejemplo de invitación” en tu página.' }) + '</div>', { icon: 'mail' }) +
+    U.card('Invitación de ejemplo', '<div class="demo-inv">' + U.select('demoInvitacion', 'Mostrar en tu página como ejemplo', s.demoInvitacion, DEMO_OPTS.concat(s.demoInvitacion && s.demoInvitacion !== 'ninguna' ? [[s.demoInvitacion, s.demoInvitacion]] : []), { hint: 'Es lo que abre el botón “Ver un ejemplo” en tu página. La muestra incluida usa nombres inventados y deja elegir entre los 4 diseños.' }) + '</div>', { icon: 'mail' }) +
     '<div class="adm-save"><button type="submit" class="btn btn-jewel" data-save>' + ic('check') + 'Guardar ajustes</button></div></form>' +
     '<div class="adm-more">' +
     U.card('Este dispositivo', '<p class="muted">Las visitas desde este ' + esc(deviceLabel()) + ' no deben contarse en las estadísticas de tus clientes.</p>' +
@@ -348,8 +349,8 @@ export async function ajustes(A) {
   // Invitaciones para el ejemplo
   A.api.list('invitaciones', ['nombres', 'titulo']).then((invs) => {
     const sel = f('demoInvitacion'), cur = sel.value;
-    sel.innerHTML = '<option value="">Ninguna</option>' + invs.map((v) => '<option value="' + esc(v._id) + '"' + (v._id === cur ? ' selected' : '') + '>' + esc((v.nombres || v._id) + (v.titulo ? ' · ' + v.titulo : '')) + '</option>').join('');
-    if (cur && !invs.some((v) => v._id === cur)) sel.insertAdjacentHTML('beforeend', '<option value="' + esc(cur) + '" selected>' + esc(cur) + ' (ya no existe)</option>');
+    sel.innerHTML = DEMO_OPTS.map((o) => '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + invs.map((v) => '<option value="' + esc(v._id) + '"' + (v._id === cur ? ' selected' : '') + '>' + esc((v.nombres || v._id) + (v.titulo ? ' · ' + v.titulo : '')) + '</option>').join('');
+    if (cur && cur !== 'ninguna' && !invs.some((v) => v._id === cur)) sel.insertAdjacentHTML('beforeend', '<option value="' + esc(cur) + '" selected>' + esc(cur) + ' (ya no existe)</option>');
   }).catch(() => {});
   form.onsubmit = async (e) => {
     e.preventDefault();

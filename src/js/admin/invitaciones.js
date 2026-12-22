@@ -149,6 +149,7 @@ async function edit(A, id) {
     if (isNew) {
       newId = slugify(d.id || '') || (slugify(d.nombres).slice(0, 28).replace(/-+$/, '') + '-' + randomId(4));
       if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(newId)) { toast('El enlace debe tener al menos 3 letras o números.'); return; }
+      if (newId === 'muestra') { toast('Ese enlace está reservado para la invitación de muestra. Elige otro.'); return; }
     }
     const btn = $('[data-save]', form); U.busy(btn, true);
     try {

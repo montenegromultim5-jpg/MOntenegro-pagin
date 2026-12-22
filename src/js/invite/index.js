@@ -1,20 +1,25 @@
 // Invitacion digital interactiva: sobre, musica, cuenta regresiva, lugares, itinerario,
 // vestimenta, galeria, regalos, fotos de invitados (QR) y confirmacion de asistencia.
 const MN = window.MN;
-const { $, $$, esc, toast, fmtDate, fmtTime, parseDate, waLink, copyText, shareLink, pageUrl, store, reducedMotion, onVisible } = MN.util;
+const { $, $$, esc, toast, fmtDate, fmtTime, parseDate, waLink, copyText, shareLink, pageUrl, store, reducedMotion, onVisible, debounce } = MN.util;
 const { imgUrl, driveId } = MN.media;
 const { lightbox, setBg } = MN.ui;
 const { getDoc, addDoc } = MN.fs;
 const ic = MN.ic;
+import { muestra, MUESTRA_ID, DISENOS } from './muestra.js';
 
 const PLANTILLAS = ['champana', 'noche', 'jardin', 'rosa'];
 const THEME = { champana: '#f7f1e8', noche: '#0e1320', jardin: '#f3f4ee', rosa: '#fbf1ef' };
-let I = null, G = null, ID = '', GID = '', audio = null, timer = null;
+let I = null, G = null, ID = '', GID = '', audio = null, timer = null, DEMO = false, demoDone = null;
 
 export async function open(view, id, gid) {
   ID = String(id || '').trim(); GID = String(gid || '').trim();
   document.documentElement.classList.add('inv-mode');
   view.innerHTML = '<div class="inv-loading"><span class="lb-spin"></span></div>';
+  // Muestra incluida: no se busca en la nube
+  DEMO = ID === MUESTRA_ID; demoDone = null;
+  document.documentElement.classList.toggle('inv-demo', DEMO);
+  if (DEMO) { const m = muestra(GID, new URLSearchParams(location.search).get('p')); I = m.inv; G = m.guest; render(view); return; }
   try {
     const [inv, guest] = await Promise.all([getDoc('invitaciones/' + ID), GID ? getDoc('invitados/' + GID).catch(() => null) : Promise.resolve(null)]);
     if (!inv || inv.publicada === false && !new URLSearchParams(location.search).get('vista')) { view.innerHTML = msg('Invitación no disponible', 'Revisa el enlace que te enviaron o pregunta a los anfitriones.'); return; }
@@ -28,7 +33,7 @@ function plantilla() { return PLANTILLAS.indexOf(I.plantilla) !== -1 ? I.plantil
 function eventDate() { return parseDate((I.fecha || '') + (I.hora ? 'T' + I.hora : '')); }
 function lines(t) { return String(t || '').split('\n').map((s) => s.trim()).filter(Boolean); }
 
-function render(view) {
+function render(view, skipEnv) {
   const p = plantilla();
   const d = eventDate();
   document.title = (I.nombres || 'Invitación') + ' | Invitación';
@@ -36,14 +41,14 @@ function render(view) {
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', THEME[p]);
   const seal = I.sello || initials(I.nombres);
   let h = '<div class="inv" data-plantilla="' + p + '">';
-  if (I.sobre !== false && !new URLSearchParams(location.search).get('vista')) {
+  if (I.sobre !== false && !skipEnv && !new URLSearchParams(location.search).get('vista')) {
     h += '<div class="env" role="dialog" aria-label="Abrir invitación"><div class="env-in">' +
       (G ? '<p class="env-to">Para: <b>' + esc(G.nombre) + '</b></p>' : '<p class="env-to">' + esc(I.titulo || 'Estás invitado') + '</p>') +
       '<button type="button" class="env-box" aria-label="Abrir la invitación"><span class="env-back"></span><span class="env-card"><span class="script">' + esc(I.nombres || '') + '</span></span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal"><span>' + esc(seal) + '</span></span></button>' +
       '<p class="env-hint">Toca el sobre para abrir</p></div></div>';
   }
   // Portada
-  h += '<header class="inv-hero"><div class="inv-hero-img"></div><div class="inv-hero-shade"></div><div class="inv-hero-in">' +
+  h += '<header class="inv-hero"><div class="inv-hero-img"></div><div class="inv-hero-shade"></div>' + (I.portada || (I.fotos || []).filter(Boolean).length ? '' : '<svg class="inv-orn rv" aria-hidden="true" focusable="false"></svg>') + '<div class="inv-hero-in">' +
     (I.titulo ? '<p class="inv-kicker rv">' + esc(I.titulo) + '</p>' : '') +
     '<h1 class="script rv">' + esc(I.nombres || '') + '</h1>' +
     (d ? '<p class="inv-date rv">' + esc(cap(fmtDate(d, true))) + (I.hora ? '<br><span>' + esc(fmtTime(I.hora)) + '</span>' : '') + '</p>' : '') +
@@ -80,7 +85,9 @@ function render(view) {
   else if (I.hashtag) h += sec('<p class="inv-k rv">Comparte en redes con</p><p class="inv-tag rv">' + esc(I.hashtag) + '</p>', 'tag');
   if (I.rsvp && I.rsvp.activo) h += sec(rsvpHtml(), 'rsvp');
   h += '</main><footer class="inv-foot">' + (!G ? '<button type="button" class="ibtn ghost" data-share>' + ic('share') + 'Compartir invitación</button>' : '') +
+    (DEMO ? '<p><a href="' + esc(demoUrl(G ? '' : 'familia', I.plantilla)) + '">' + (G ? 'Ver la invitación general (sin nombre de invitado)' : 'Ver cómo llega con el nombre de un invitado') + '</a></p>' : '') +
     '<p>Invitación digital por <a href="./?sitio=1">Foto y Video Montenegro</a></p></footer>';
+  if (DEMO) h += demoBar();
   if (I.musica) h += '<button type="button" class="music" aria-label="Música" aria-pressed="false">' + ic('music') + '</button>';
   h += '</div>';
   view.innerHTML = h;
@@ -88,6 +95,98 @@ function render(view) {
   setBg($('.inv-hero-img', view), portada ? imgUrl(portada, 2000) : '');
   if (!portada) $('.inv-hero', view).classList.add('no-img');
   wire(view, fotos);
+  if (!portada) ornWatch(view);
+  if (audio && !audio.paused) musicState(true);
+}
+
+// ---------- Muestra ----------
+function demoUrl(gid, p) { return '?inv=' + MUESTRA_ID + (gid ? '&i=' + gid : '') + (p && p !== 'champana' ? '&p=' + p : ''); }
+function waStudio() { const S = MN.data.S.site; return (S && S.settings && S.settings.waNumber) || MN.data.DEFAULT_SETTINGS.waNumber; }
+function demoBar() {
+  const t = 'Hola, vi la invitación de muestra en su página y me gustaría una invitación digital para mi evento.';
+  return '<div class="demo-bar" role="region" aria-label="Invitación de muestra"><span class="demo-k">Muestra</span>' +
+    '<span class="demo-dis" role="radiogroup" aria-label="Diseños">' + DISENOS.map((x) => '<button type="button" role="radio" aria-checked="' + (x[0] === I.plantilla) + '" class="demo-d d-' + x[0] + '" data-dis="' + x[0] + '" aria-label="Diseño ' + esc(x[1]) + '" title="' + esc(x[1]) + '"></button>').join('') + '</span>' +
+    '<a class="demo-go" target="_blank" rel="noopener" data-wa href="' + esc(waLink(waStudio(), t)) + '">' + ic('whatsapp') + 'Quiero la mía</a></div>';
+}
+function wireDemo(view) {
+  $$('[data-dis]', view).forEach((b) => {
+    b.onclick = () => {
+      if (b.dataset.dis === I.plantilla) return;
+      I.plantilla = b.dataset.dis;
+      history.replaceState(null, '', demoUrl(GID, I.plantilla));
+      const y = window.scrollY; render(view, true); window.scrollTo(0, y);
+      const nb = $('[data-dis="' + I.plantilla + '"]', view); if (nb) nb.focus({ preventScroll: true });
+    };
+  });
+  // Numero del estudio: el guardado en la pagina (si no esta en memoria, se pide)
+  if (!MN.data.S.site) getDoc('web_data/fvm_data', ['settings.waNumber']).then((d) => { const n = d && d.settings && d.settings.waNumber; const a = $('[data-wa]', view); if (n && a) a.href = waLink(n, new URL(a.href).searchParams.get('text') || ''); }).catch(() => {});
+}
+// Adorno para la portada sin foto: corona de hojas que rodea los nombres. Se mide el texto real
+// (nombres, fecha, flecha) y se dibuja un ovalo a su medida, asi queda bien en cualquier pantalla.
+let ornView = null, ornKey = '', ornBound = false;
+const ornRedraw = debounce(() => { if (ornView) wreath(ornView); }, 150);
+function ornWatch(view) {
+  ornView = view; ornKey = ''; wreath(view);
+  if (ornBound) return;
+  ornBound = true;
+  window.addEventListener('resize', ornRedraw);
+  const F = document.fonts;
+  if (F) { if (F.load) F.load('1em "Great Vibes"').then(ornRedraw, () => {}); if (F.addEventListener) F.addEventListener('loadingdone', ornRedraw); }
+}
+function wreath(view) {
+  const hero = $('.inv-hero.no-img', view), svg = hero && $('.inv-orn', hero), box = hero && $('.inv-hero-in', hero);
+  if (!svg || !box) return;
+  const H = hero.getBoundingClientRect(), W = Math.round(H.width), HH = Math.round(H.height);
+  if (!W || !HH) return;
+  // Cajas del texto sin contar el desplazamiento de la animacion de entrada
+  const rows = [], rg = document.createRange();
+  const add = (r, el) => {
+    if (!r.width || !r.height) return;
+    const rv = el.closest('.rv'); let dy = 0;
+    if (rv && window.DOMMatrixReadOnly) { try { dy = new DOMMatrixReadOnly(getComputedStyle(rv).transform).f || 0; } catch (e) { dy = 0; } }
+    rows.push([r.left - H.left, r.right - H.left, r.top - H.top - dy, r.bottom - H.top - dy]);
+  };
+  const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.nodeValue.trim()) continue; rg.selectNodeContents(n); Array.prototype.forEach.call(rg.getClientRects(), (r) => add(r, n.parentElement)); }
+  $$('.inv-scroll', box).forEach((el) => add(el.getBoundingClientRect(), el));
+  if (!rows.length) return;
+  const key = W + 'x' + HH + ':' + rows.map((q) => q.map(Math.round).join(',')).join(';');
+  if (key === ornKey) return;
+  ornKey = key;
+  const cx = W / 2, top = Math.min(...rows.map((q) => q[2])), bot = Math.max(...rows.map((q) => q[3])), cy = (top + bot) / 2;
+  // Ovalo mas chico que deja todo el texto adentro (con margen para las hojas)
+  const fit = (s) => {
+    const pad = 14 * s + 10;
+    const pts = rows.map((q) => [Math.max(Math.abs(q[0] - cx), Math.abs(q[1] - cx)) + pad, Math.max(Math.abs(q[2] - cy), Math.abs(q[3] - cy)) + pad]);
+    const maxY = Math.max(...pts.map((q) => q[1])), rxMax = W / 2 - 12 * s - 4, ryMax = Math.max(maxY + 4, Math.min(cy, HH - cy) - 8);
+    let best = null;
+    for (let ry = maxY + 4; ry <= maxY + 700; ry += 3) {
+      let rx = 0;
+      pts.forEach((q) => { rx = Math.max(rx, q[0] / Math.sqrt(1 - (q[1] / ry) * (q[1] / ry))); });
+      const sc = (Math.max(0, rx - rxMax) + Math.max(0, ry - ryMax)) * 1e6 + rx * ry;
+      if (!best || sc < best[2]) best = [Math.min(rx, rxMax), ry, sc];
+    }
+    return best;
+  };
+  let s = 1, e = fit(s);
+  s = Math.max(0.75, Math.min(1.7, Math.min(e[0], e[1]) / 170)); e = fit(s);
+  const rx = e[0], ry = e[1], f = (v) => v.toFixed(1);
+  const leaf = 'M0 0C5-5.5 15-6 22 0C15 6 5 5.5 0 0Z';
+  let g = '';
+  const at = (deg) => { const t = deg * Math.PI / 180; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t), Math.atan2(ry * Math.cos(t), -rx * Math.sin(t)) * 180 / Math.PI]; };
+  const branch = (a0, a1, side) => {
+    const n = 12, p0 = at(a0), p1 = at(a1);
+    g += '<path d="M' + f(p0[0]) + ' ' + f(p0[1]) + 'A' + f(rx) + ' ' + f(ry) + ' 0 0 ' + (side > 0 ? 1 : 0) + ' ' + f(p1[0]) + ' ' + f(p1[1]) + '" fill="none" stroke-width="' + (1.1 * s).toFixed(2) + '"/>';
+    for (let i = 1; i <= n; i++) {
+      const q = at(a0 + (a1 - a0) * i / n), tang = q[2] + (side > 0 ? 0 : 180), sc = ((1.15 - (i - 1) / n * 0.55) * s).toFixed(2);
+      [-1, 1].forEach((o) => { g += '<path d="' + leaf + '" transform="translate(' + f(q[0]) + ' ' + f(q[1]) + ') rotate(' + f(tang + o * 38 * side) + ') scale(' + sc + ')"/>'; });
+    }
+    g += '<circle cx="' + f(p1[0]) + '" cy="' + f(p1[1]) + '" r="' + (2.6 * s).toFixed(1) + '"/>';
+  };
+  branch(98, 232, 1); branch(82, -52, -1);
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + HH);
+  svg.style.transformOrigin = f(cx) + 'px ' + f(cy) + 'px';
+  svg.innerHTML = '<g fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width=".9" stroke-linejoin="round">' + g + '</g>';
 }
 
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -121,7 +220,7 @@ function rsvpHtml() {
   const r = I.rsvp || {};
   const lim = r.limite ? parseDate(r.limite) : null;
   const closed = lim && Date.now() > lim.getTime() + 86400000;
-  const done = store.get(rsvpKey(), null);
+  const done = DEMO ? demoDone : store.get(rsvpKey(), null);
   let h = '<h2 class="script rv">Confirma tu asistencia</h2>';
   if (lim) h += '<p class="rv">' + (closed ? 'La confirmación cerró el ' : 'Por favor confírmanos antes del ') + esc(fmtDate(lim)) + '.</p>';
   if (closed) return h;
@@ -143,13 +242,15 @@ async function sendRsvp(form, view) {
   const data = { inv: ID, invitado: GID || '', nombre, asistira, personas: asistira ? Math.min(20, +f.get('personas') || 1) : 0, mensaje: String(f.get('mensaje') || '').trim().slice(0, 500), creado: Date.now() };
   const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Enviando…';
   try {
-    await addDoc('rsvp', data);
-    store.set(rsvpKey(), { asistira, at: Date.now() });
+    if (DEMO) await new Promise((ok) => setTimeout(ok, 500)); else await addDoc('rsvp', data);
+    // En la muestra la respuesta no se guarda: al volver a entrar se puede probar otra vez
+    if (DEMO) demoDone = { asistira }; else store.set(rsvpKey(), { asistira, at: Date.now() });
     const box = form.closest('.isec');
     box.innerHTML = rsvpHtml();
     $$('.rv', box).forEach((n) => n.classList.add('in'));
     wireRsvp(view);
     if (asistira && !reducedMotion()) confetti();
+    if (DEMO) box.insertAdjacentHTML('beforeend', '<p class="rv in demo-note">Así de fácil confirman tus invitados. En tu invitación, cada respuesta te llega al momento con nombre, personas y mensaje.</p>');
     const wa = I.rsvp && I.rsvp.whatsapp;
     if (wa) {
       const t = (asistira ? 'Confirmo mi asistencia' : 'Lamento no poder asistir') + ' a ' + (I.titulo ? I.titulo.replace(/[!\u00a1]/g, '') + ' de ' : '') + (I.nombres || '') + '. ' + nombre + (asistira ? ' (' + data.personas + (data.personas === 1 ? ' persona' : ' personas') + ')' : '') + (data.mensaje ? '\n' + data.mensaje : '');
@@ -167,7 +268,7 @@ function wireRsvp(view) {
     $$('input[name="asistira"]', form).forEach((r) => { r.onchange = () => { $('.rs-n', form).hidden = form.asistira.value === 'no'; }; });
   }
   const redo = $('[data-redo]', view);
-  if (redo) redo.onclick = () => { store.del(rsvpKey()); const box = redo.closest('.isec'); box.innerHTML = rsvpHtml(); $$('.rv', box).forEach((n) => n.classList.add('in')); wireRsvp(view); };
+  if (redo) redo.onclick = () => { if (DEMO) demoDone = null; else store.del(rsvpKey()); const box = redo.closest('.isec'); box.innerHTML = rsvpHtml(); $$('.rv', box).forEach((n) => n.classList.add('in')); wireRsvp(view); };
 }
 
 // ---------- Interaccion ----------
@@ -199,9 +300,11 @@ function wire(view, fotos) {
   $$('[data-ph]', view).forEach((b) => { b.onclick = () => lightbox(fotos.map((f) => ({ src: imgUrl(f, 2000) })), +b.dataset.ph, { label: 'Fotos' }); });
   const share = $('[data-share]', view); if (share) share.onclick = () => shareLink({ title: I.nombres || 'Invitación', text: (I.titulo ? I.titulo + ' ' : '') + (I.nombres || ''), url: pageUrl('inv=' + encodeURIComponent(ID)) });
   const up = $('[data-upload]', view);
-  if (up) getDoc('eventos/' + I.eventoFotos).then((ev) => { if (ev && ev.clave) up.href = '?subir=' + encodeURIComponent(I.eventoFotos) + '&k=' + encodeURIComponent(ev.clave); else up.closest('.isec').hidden = true; }).catch(() => {});
+  if (up && DEMO) up.onclick = (e) => { e.preventDefault(); toast('En tu invitación, este botón abre el álbum para que tus invitados suban sus fotos y videos del evento.', 5200); };
+  else if (up) getDoc('eventos/' + I.eventoFotos).then((ev) => { if (ev && ev.clave) up.href = '?subir=' + encodeURIComponent(I.eventoFotos) + '&k=' + encodeURIComponent(ev.clave); else up.closest('.isec').hidden = true; }).catch(() => {});
   const mb = $('.music', view); if (mb) mb.onclick = () => startMusic(false);
   wireRsvp(view);
+  if (DEMO) wireDemo(view);
 }
 function revealHero(view) { $$('.inv-hero .rv', view).forEach((n, i) => setTimeout(() => n.classList.add('in'), 150 * i)); }
 
@@ -225,12 +328,12 @@ function musicSrc(u) {
 }
 function startMusic(fromOpen) {
   if (!I.musica) return;
-  const b = document.querySelector('.music');
   if (!audio) { audio = new Audio(musicSrc(I.musica)); audio.loop = true; audio.preload = 'auto'; }
-  const set = (on) => { if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.innerHTML = ic(on ? 'music' : 'musicOff'); } };
-  if (!fromOpen && !audio.paused) { audio.pause(); set(false); return; }
-  audio.play().then(() => set(true)).catch(() => set(false));
+  if (!fromOpen && !audio.paused) { audio.pause(); musicState(false); return; }
+  audio.play().then(() => musicState(true)).catch(() => musicState(false));
 }
+
+function musicState(on) { const b = document.querySelector('.music'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.innerHTML = ic(on ? 'music' : 'musicOff'); } }
 
 // Confeti ligero al confirmar
 function confetti() {

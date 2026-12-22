@@ -48,6 +48,9 @@ for (const [out, src] of Object.entries(cssEntries)) {
 for (const f of readdirSync(join(SRC, 'icons'))) copyFileSync(join(SRC, 'icons', f), join(OUT, 'icons', f));
 mkdirSync(join(OUT, 'fonts'), { recursive: true });
 for (const f of readdirSync(join(SRC, 'fonts'))) copyFileSync(join(SRC, 'fonts', f), join(OUT, 'fonts', f));
+// Musica de la invitacion de muestra
+mkdirSync(join(OUT, 'muestra'), { recursive: true });
+for (const f of readdirSync(join(SRC, 'muestra'))) copyFileSync(join(SRC, 'muestra', f), join(OUT, 'muestra', f));
 const jsonAscii = (t) => t.replace(/[^\x00-\x7f]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 writeFileSync(join(OUT, 'manifest.webmanifest'), jsonAscii(JSON.stringify(JSON.parse(readFileSync(join(SRC, 'manifest.webmanifest'), 'utf8')), null, 1)));
 const htmlAscii = (t) => t.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, b, c) => a + jsonAscii(b) + c)

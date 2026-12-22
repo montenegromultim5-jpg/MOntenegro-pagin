@@ -248,7 +248,8 @@ function renderTestimonials(list) {
 // ---------- Invitaciones y fotos con QR (servicios nuevos) ----------
 function renderDigital(s) {
   const demo = $('#demoInvite');
-  if (demo) { demo.hidden = !s.demoInvitacion; if (s.demoInvitacion) demo.href = '?inv=' + encodeURIComponent(s.demoInvitacion); }
+  // Sin eleccion se muestra la invitacion de muestra incluida; 'ninguna' oculta el boton
+  if (demo) { const id = s.demoInvitacion || 'muestra'; demo.hidden = id === 'ninguna'; demo.href = '?inv=' + encodeURIComponent(id); }
   $$('[data-quote]').forEach((a) => { a.href = waLink(s.waNumber, quoteMsg(a.dataset.quote)); });
 }
 

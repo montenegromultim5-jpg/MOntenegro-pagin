@@ -45,6 +45,8 @@ self.addEventListener('fetch', function (e) {
   // Archivos propios (versionados): de la memoria, y si no estan, de la red
   if (url.origin === location.origin) {
     if (/\/sw\.js$/.test(url.pathname)) return;
+    // Audio y video piden partes del archivo: esas van directo a la red
+    if (req.headers.has('range')) return;
     e.respondWith(caches.match(req).then(function (hit) {
       return hit || fetch(req).then(function (res) {
         if (res && res.ok) { var copy = res.clone(); caches.open(STATIC).then(function (c) { c.put(req, copy); }); }
