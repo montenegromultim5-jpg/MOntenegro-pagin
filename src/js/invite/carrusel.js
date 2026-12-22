@@ -38,11 +38,12 @@ export function montarCarrusel(el, fotos) {
   const cargar = (k) => {
     const f = figs[k], im = f && $('img[data-src]', f);
     if (!im) return;
+    const u = im.dataset.src; let fallas = 0;
     im.onload = () => { f.classList.add('lista'); f.classList.toggle('ancha', im.naturalWidth > im.naturalHeight * 1.08); };
-    im.onerror = () => quitar(f);
-    im.src = im.dataset.src; im.removeAttribute('data-src');
+    im.onerror = () => { if (fallas++ < 2) setTimeout(() => { if (f.isConnected) im.src = u; }, fallas > 1 ? 2600 : 800); else quitar(f); };
+    im.src = u; im.removeAttribute('data-src');
   };
-  // Una foto que ya no existe (se borro de Drive) se quita del carrusel
+  // Una foto que ya no existe (se borro de Drive) se quita del carrusel, despues de pedirla tres veces
   let quitar = (f) => { f.remove(); figs = figs.filter((x) => x !== f); if (!figs.length) { const s = el.closest('.isec'); if (s) s.hidden = true; } else pon(Math.min(i, figs.length - 1)); };
   let pon = () => {};
 
@@ -191,7 +192,9 @@ export function montarCarrusel(el, fotos) {
   // ---- Controles, teclado y paso automatico (se detiene en cuanto la persona toca el carrusel) ----
   let auto = 0, sigue = !reducedMotion(), visible = false;
   const para = () => { clearInterval(auto); auto = 0; };
-  const arranca = () => { para(); if (sigue && visible && figs.length > 1) auto = setInterval(() => { if (!document.hidden && !document.querySelector('.lb')) avanza(1); }, 4200); };
+  const arranca = () => { para(); if (sigue && visible && figs.length > 1) auto = setInterval(() => { if (!document.hidden && !document.querySelector('.lb') && siguienteLista()) avanza(1); }, 4200); };
+  // Con internet lento no pasa solo a una foto que todavia no llega
+  const siguienteLista = () => { const f = figs[(i + 1) % figs.length]; return !!f && f.classList.contains('lista'); };
   const avanza = (d) => {
     const n = figs.length, k = i + d;
     if (tipo === 'album' && (k < 0 || k >= n)) { pon(k < 0 ? n - 1 : 0); return; }

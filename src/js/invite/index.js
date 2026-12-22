@@ -22,7 +22,18 @@ const { getDoc } = MN.fs;
 const ic = MN.ic;
 let vista = null;
 
+// Una ilustracion o la foto de portada que no bajo a la primera se pide otra vez (el carrusel cuida las suyas)
+function insiste(view) {
+  if (view._insiste) return; view._insiste = true;
+  view.addEventListener('error', (e) => {
+    const im = e.target; if (!im || im.tagName !== 'IMG' || im.closest('.cz')) return;
+    const n = +(im.dataset.fallas || 0), u = im.getAttribute('src'); if (n > 1 || !u) return;
+    im.dataset.fallas = n + 1; setTimeout(() => { if (im.isConnected) im.src = u; }, n ? 2600 : 800);
+  }, true);
+}
+
 export async function open(view, id, gid) {
+  insiste(view);
   E.ID = String(id || '').trim(); E.GID = String(gid || '').trim();
   document.documentElement.classList.add('inv-mode');
   view.innerHTML = '<div class="inv-loading"><span class="lb-spin"></span></div>';

@@ -104,25 +104,25 @@ export async function shareLink(data) {
   return ok;
 }
 
+// Con mala señal un archivo puede fallar una vez: se pide de nuevo antes de darse por vencido
 const loaded = {};
-export function loadScript(src) {
-  if (loaded[src]) return loaded[src];
-  loaded[src] = new Promise((ok, fail) => {
-    const s = document.createElement('script'); s.src = src; s.async = true;
-    s.onload = () => ok(); s.onerror = () => { delete loaded[src]; fail(new Error('No se pudo cargar ' + src)); };
-    document.head.appendChild(s);
+function carga(url, crea) {
+  if (loaded[url]) return loaded[url];
+  const pide = (quedan) => new Promise((ok, fail) => {
+    const e = crea();
+    e.onload = () => ok();
+    e.onerror = () => {
+      e.remove();
+      if (quedan) setTimeout(() => { pide(quedan - 1).then(ok, fail); }, quedan > 1 ? 500 : 1800);
+      else fail(new Error('No se pudo cargar ' + url));
+    };
+    document.head.appendChild(e);
   });
-  return loaded[src];
+  loaded[url] = pide(2).catch((x) => { delete loaded[url]; throw x; });
+  return loaded[url];
 }
-export function loadCss(href) {
-  if (loaded[href]) return loaded[href];
-  loaded[href] = new Promise((ok) => {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href;
-    l.onload = () => ok(); l.onerror = () => ok();
-    document.head.appendChild(l);
-  });
-  return loaded[href];
-}
+export function loadScript(src) { return carga(src, () => { const s = document.createElement('script'); s.src = src; s.async = true; return s; }); }
+export function loadCss(href) { return carga(href, () => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; return l; }); }
 
 export function onVisible(node, cb, margin) {
   if (!node) return;
