@@ -75,7 +75,12 @@
 }
 @media (max-height: 640px) and (max-aspect-ratio: 1/1) { .d-botanica .con-foto .bt-arco { width: min(38vw, 22vh); margin-bottom: 8px; } .d-botanica .f3 { font-size: .96rem; } .d-botanica .f3-d { font-size: 2.5rem; } }
 
-@media (max-width: 899px) { .d-botanica .ph-baja { background: var(--paper); border-radius: 50%; width: 34px; height: 34px; margin-left: -17px; } }
+/* En telefono la flecha va grabada en un sello chico de lacre, sobre el ramo */
+@media (max-width: 899px) {
+  .d-botanica .ph-baja { width: 46px; height: 46px; margin-left: -23px; color: rgba(70, 14, 10, .7); background: url(arte/lacre-salvia.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(40, 20, 15, .35)); }
+  .d-botanica .ph-baja .ic { width: 20px; height: 20px; stroke-width: 2; animation: none; filter: drop-shadow(0 1px 0 rgba(255, 235, 225, .5)); }
+  [data-color="terracota"] .d-botanica .ph-baja { background-image: url(arte/lacre-terracota.webp); } [data-color="azul"] .d-botanica .ph-baja { background-image: url(arte/lacre-azul.webp); } [data-color="vino"] .d-botanica .ph-baja { background-image: url(arte/lacre-vino.webp); }
+}
 
 /* Secciones */
 .d-botanica .isec-in { padding: 46px 0; }
@@ -120,3 +125,4 @@
   .d-botanica .ph-k { margin-bottom: 0; } .d-botanica .f3 { margin-top: 4px; } .d-botanica .f3-d { font-size: 2.4rem; }
   html.inv-demo .d-botanica .ph-in { padding-top: calc(68px + var(--safe-t)); padding-bottom: 14px; }
 }
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .d-botanica .sin-foto .bt-b { width: 66%; } }
