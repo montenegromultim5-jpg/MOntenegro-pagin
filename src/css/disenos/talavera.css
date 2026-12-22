@@ -59,12 +59,12 @@
 .d-talavera .sin-foto .ph-n { font-size: clamp(2.6rem, min(15vw, 9.5vh), 5.6rem); }
 .tv-paloma { opacity: 0; transform: translate(56px, -46px) rotate(9deg); transition: opacity .9s .35s, transform 1.7s .35s cubic-bezier(.2, .7, .2, 1); }
 .abierta .tv-paloma { opacity: 1; transform: none; }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
   .con-foto .tv-arco { width: min(36vw, 56vh); margin: 0 6vw 0 0; }
   .d-talavera .ph-n { font-size: min(9.5vw, 19vh); }
   .tv-zoclo { height: 58px; } .d-talavera .ph { padding-bottom: 58px; } .d-talavera .ph-baja { bottom: 66px; }
 }
-@media (max-height: 640px) and (max-width: 899px) { .con-foto .tv-arco { width: min(48vw, 31vh); } .d-talavera .f3-d { font-size: 2.4rem; } .d-talavera .ph-k { font-size: 1.1rem; } }
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .con-foto .tv-arco { width: min(48vw, 31vh); } .d-talavera .f3-d { font-size: 2.4rem; } .d-talavera .ph-k { font-size: 1.1rem; } }
 
 /* Secciones */
 .tv-cenefa { width: 100%; height: 42px; background: var(--cenefa) 50% 0 / auto 100% repeat-x; box-shadow: 0 5px 9px -4px rgba(50, 40, 20, .35), 0 -5px 9px -4px rgba(50, 40, 20, .22); }
@@ -107,3 +107,8 @@
 .tv-pie { width: min(46vw, 210px); height: auto; }
 .d-talavera .pie-n { font-size: clamp(2.6rem, 12vw, 4rem); }
 .d-talavera .pie-f { font-family: 'MN Rosal', var(--fd); }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .d-talavera .sin-foto .ph-in { align-self: center; padding-bottom: 54px; }
+  .sin-foto .tv-arco { width: min(80vw, 640px); height: auto; margin: 0; } .sin-foto .tv-marco { display: none; }
+  .sin-foto .tv-in { position: static; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; } .sin-foto .tv-paloma { grid-row: 1 / span 3; width: 58vh; margin: 0; }
+}

@@ -71,13 +71,13 @@
 .d-deco .f3 { --linea: #c79a48; margin-top: 22px; font: 400 1.04rem/1.3 'MN Compas', var(--fb); letter-spacing: .05em; }
 .d-deco .f3-d { font: 400 3.4rem/1 'MN Marquesina', var(--fd); }
 .d-deco .f3-d, .d-deco .tit, .d-deco .pie-n, .d-deco .cal-m, .d-deco .pase-n { color: transparent; background: var(--oro); -webkit-background-clip: text; background-clip: text; }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
   .con-foto .dc-marco { width: min(33vw, 58vh); margin: 0; }
   .dc-marq { max-width: 620px; padding: 22px; } .dc-caja { padding: 20px 20px 22px; }
   .d-deco .ph-n { font-size: min(8vw, 17vh, 124px); } .d-deco .ph-k { font-size: 1.2rem; }
   .sin-foto .dc-sol { height: 38vh; }
 }
-@media (max-height: 640px) and (max-width: 899px) { .dc-marco { width: min(46vw, 29vh); } .d-deco .f3-d { font-size: 2.5rem; } .d-deco .f3 { margin-top: 14px; } }
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .dc-marco { width: min(46vw, 29vh); } .d-deco .f3-d { font-size: 2.5rem; } .d-deco .f3 { margin-top: 14px; } }
 
 /* Secciones */
 .dc-sep { width: min(84%, 380px); height: auto; }

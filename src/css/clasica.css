@@ -285,27 +285,3 @@ html.inv-demo .inv-hero { padding-top: calc(64px + var(--safe-t)); }
 @media (max-width: 350px) { .demo-bar { gap: 6px; } .demo-dis { gap: 5px; } .demo-d { width: 25px; height: 25px; } .demo-go { padding: 0 12px; } .demo-go .ic { display: none; } }
 
 /* Pagina de muestras (?inv=muestras) */
-.gal { padding-top: calc(26px + var(--safe-t)); }
-.gal-head { max-width: 660px; margin: 0 auto; padding: 22px 22px 4px; text-align: center; }
-.gal-head .inv-kicker { color: var(--muted); }
-.gal-head h1 { margin: .05em 0 .25em; font-size: clamp(3.1rem, 13vw, 4.8rem); color: var(--acc); }
-.gal-sub { max-width: 540px; margin: 0 auto; color: var(--muted); font-size: 1rem; }
-.gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; max-width: 1120px; margin: 30px auto 0; padding: 0 16px; }
-@media (min-width: 700px) { .gal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 24px; padding: 0 28px; } }
-@media (min-width: 1040px) { .gal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.gcard { display: grid; justify-items: center; gap: 10px; color: var(--ink); text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.gcard-art {
-  display: block; width: 100%; border-radius: 14px; overflow: hidden; color: var(--acc-soft);
-  background: radial-gradient(90% 55% at 50% 0%, var(--paper2), transparent 75%) var(--paper);
-  box-shadow: inset 0 0 0 1px var(--line), 0 20px 36px -24px rgba(40, 28, 16, .55); transition: transform .5s var(--spring), box-shadow .5s ease;
-}
-.gcard:hover .gcard-art, .gcard:focus-visible .gcard-art { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--line), 0 28px 44px -24px rgba(40, 28, 16, .6); }
-.gcard:active .gcard-art { transform: scale(.97); }
-.gcard svg { display: block; width: 100%; height: auto; }
-.gcard svg > g { fill-opacity: .22; }
-.gcard .gk { fill: var(--muted); font-family: var(--fb); font-weight: 600; letter-spacing: .2em; text-anchor: middle; }
-.gcard .gn { fill: var(--acc); font-family: var(--script); text-anchor: middle; }
-.gcard .gd { fill: var(--ink); font-family: var(--fd); letter-spacing: .14em; text-anchor: middle; }
-.gcard-t { font: 500 1.24rem/1.2 var(--fd); }
-.gal-foot { padding-top: 56px; }
-.gal-cta { max-width: 420px; font: italic 400 1.3rem/1.4 var(--fd); color: var(--ink); }

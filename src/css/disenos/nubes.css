@@ -63,14 +63,14 @@
 .nb-ban span:nth-of-type(3n + 2) b { background: #fff; color: var(--acc); } .nb-ban span:nth-of-type(3n) b { background: var(--oro); color: #4a3006; }
 .d-nubes .f3 { margin-top: 24px; font-family: var(--fb); font-size: .94rem; font-weight: 500; --linea: var(--n3); }
 .d-nubes .f3-d { font: 600 3.1rem/1 'DynaPuff', var(--fb); }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
   .con-foto .nb-aro { width: min(44vw, 66vh); }
   .d-nubes .nb-ban { --w: min(92px, calc(40vw / var(--n)), 14vh); }
   .sin-foto .nb-ban { --w: min(84px, calc(60vw / var(--n)), 11vh); }
   .f1 { left: -60px; top: 58%; } .f2 { right: -70px; top: 12%; bottom: auto; }
   .nb-borde { height: 130px; background-size: 840px 140px; }
 }
-@media (max-height: 640px) and (max-width: 899px) { .nb-aro { width: min(66vw, 38vh); } .d-nubes .f3-d { font-size: 2.4rem; } .d-nubes .f3 { margin-top: 14px; } .d-nubes .ph-in { padding-bottom: 84px; } .nb-borde { height: 76px; background-size: 500px 84px; } .nb-luna { width: 62px; } }
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .nb-aro { width: min(66vw, 38vh); } .d-nubes .f3-d { font-size: 2.4rem; } .d-nubes .f3 { margin-top: 14px; } .d-nubes .ph-in { padding-bottom: 84px; } .nb-borde { height: 76px; background-size: 500px 84px; } .nb-luna { width: 62px; } }
 
 /* Secciones */
 .nb-sep { position: relative; width: min(100%, 420px); height: 132px; } .nb-sep .nb-luna { width: 62px; } .nb-sep .nb-est { width: 36px; }

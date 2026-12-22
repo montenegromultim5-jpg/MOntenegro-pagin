@@ -30,10 +30,19 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 .ph-baja .ic { width: 22px; height: 22px; animation: bob 2.4s ease-in-out infinite; }
 
 /* Computadora: la foto a un lado y el texto al otro */
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
   .con-foto .ph-in { max-width: 1180px; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 80px); padding-inline: clamp(40px, 7vw, 110px); }
 }
 .ph-tx { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; min-width: 0; }
+
+/* Telefono acostado: todo cabe en la altura de la pantalla */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .ph-in, html.inv-demo .ph-in { padding-top: calc(16px + var(--safe-t)); padding-bottom: calc(16px + var(--safe-b)); }
+  html.inv-demo .ph-in { padding-top: calc(58px + var(--safe-t)); }
+  .con-foto .ph-in { gap: 26px; padding-inline: calc(24px + var(--safe-l, 0px)) calc(24px + var(--safe-r, 0px)); }
+  .ph-baja { display: none; }
+  .ph .f3 { margin-top: 10px; }
+}
 
 /* Fecha: mes / dia de la semana, numero y hora / ano */
 .f3 { display: inline-grid; grid-template: 'm m m' auto 's d h' auto 'a a a' auto / minmax(92px, 1fr) auto minmax(92px, 1fr); align-items: center; column-gap: 16px; margin: 22px 0 0; font: 500 1.02rem/1.3 var(--fd); font-feature-settings: 'lnum' 1; color: var(--ink); }

@@ -67,7 +67,7 @@ html.inv-demo .d-fiesta .ph-in { padding-top: calc(150px + var(--safe-t)); }
 .fp-fecha > span { flex: 1; box-shadow: inset 0 3px 0 #1f1020, inset 0 -3px 0 #1f1020; }
 .fp-fecha > b { display: block; font-weight: 400; color: #fff1d3; background: #1f1020; } .fp-fecha i { font-style: normal; font-size: .74em; }
 .d-fiesta .ph-baja { color: #fff1d3; bottom: 0; }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
   .d-fiesta .ph-in, .d-fiesta .con-foto .ph-in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-inline: 5vw; }
   .fp-cartel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 34px; width: min(86vw, 1060px); padding: 24px 34px 24px 24px; }
   .fp-foto, .fp-arte { width: min(38vw, 58vh); height: min(47vw, 62vh); }
@@ -77,7 +77,7 @@ html.inv-demo .d-fiesta .ph-in { padding-top: calc(150px + var(--safe-t)); }
   .fp-fecha { font-size: 2rem; }
   .fp-edad { width: 150px; height: 150px; right: -40px; } .fp-edad b { font-size: 3.7rem; }
 }
-@media (max-height: 640px) and (max-width: 899px) { .fp-cartel { width: min(100%, 330px); } .fp-foto, .fp-arte { height: 29vh; } .d-fiesta .ph > .t2 { top: 50px; } .fp-edad { width: 92px; height: 92px; bottom: -26px; } .fp-edad b { font-size: 2.2rem; } }
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .fp-cartel { width: min(100%, 330px); } .fp-foto, .fp-arte { height: 29vh; } .d-fiesta .ph > .t2 { top: 50px; } .fp-edad { width: 92px; height: 92px; bottom: -26px; } .fp-edad b { font-size: 2.2rem; } }
 
 /* Secciones */
 .fp-regla { display: flex; align-items: center; justify-content: center; width: min(100% - 60px, 400px); height: 40px; border: 0; }
@@ -133,3 +133,8 @@ html.inv-demo .d-fiesta .ph-in { padding-top: calc(150px + var(--safe-t)); }
 .fp-pie { width: min(58vw, 250px); height: auto; } .fp-pie.in { transform-origin: 50% -20%; animation: mece 4.4s ease-in-out infinite alternate; }
 .d-fiesta .pie-n { text-transform: uppercase; font-size: clamp(2.1rem, 10vw, 3.4rem); } .d-fiesta .pie-f { font: 400 1.7rem/1 'Bahiana', var(--fb); }
 @media (prefers-reduced-motion: reduce) { .fp-tira, .fp-fila .fp-tira, .d-fiesta .ph > .fp-tira, .fp-rayos, .fp-edad, .fp-pin, .fp-pie.in { animation: none; } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .d-fiesta .ph > .t2 { display: none; }
+  .d-fiesta .ph-in, html.inv-demo .d-fiesta .ph-in { padding-top: calc(72px + var(--safe-t)); padding-bottom: 16px; }
+  .fp-cartel { padding: 14px 26px 14px 14px; } .fp-foto, .fp-arte { height: 60vh; } .fp-edad { right: -18px; bottom: -12px; width: 88px; height: 88px; } .fp-edad b { font-size: 2.1rem; }
+}

@@ -41,11 +41,12 @@ export function wireDemo(view, cambia) {
 export function galeria(view, theme) {
   E.I = null; E.G = null; E.D = null; clearInterval(E.timer);
   document.title = 'Invitaciones digitales de muestra | Foto y Video Montenegro';
-  theme('vitrina', '', '#f4f1ea');
+  theme('vitrina', '', '#efe9df');
   const t = 'Hola, vi las invitaciones digitales de muestra en su página y me gustaría una para mi evento.';
-  view.innerHTML = '<div class="inv gal"><header class="gal-head"><p class="inv-kicker">Invitaciones digitales</p><h1>Elige tu evento</h1>' +
-    '<p class="gal-sub">Toca una muestra para abrirla completa. Los nombres y datos son de ejemplo.</p></header>' +
-    '<main class="gal-grid">' + MUESTRAS.map((m) => { const d = disenoDe(m.diseno); return '<a class="gcard" href="?inv=' + m.id + '" aria-label="Ver la muestra de ' + esc(m.tipo) + '"><span class="gcard-art"><img alt="" loading="lazy" decoding="async" width="400" height="620" src="arte/mini-' + m.diseno + '.webp"></span><span class="gcard-t">' + esc(m.tipo) + '</span><span class="gcard-n">Diseño ' + esc(d.nombre) + '</span></a>'; }).join('') + '</main>' +
+  view.innerHTML = '<div class="inv gal"><header class="gal-head"><h1>Elige tu evento</h1>' +
+    '<p class="gal-sub">Cada invitación tiene su propio diseño, su música y un carrusel para tus fotos. Toca una para abrirla. Los nombres y datos son de ejemplo.</p></header>' +
+    '<main class="gal-grid">' + MUESTRAS.map((m) => { const d = disenoDe(m.diseno); return '<a class="gcard" href="?inv=' + m.id + '" aria-label="Ver la muestra de ' + esc(m.tipo) + '"><span class="gcard-art"><img alt="" loading="lazy" decoding="async" width="480" height="960" src="arte/mini-' + m.diseno + '.webp"></span>' +
+      '<span class="gcard-t">' + esc(m.tipo) + '</span><span class="gcard-n">' + esc(d.nota) + '</span><span class="gcard-c" aria-hidden="true">' + d.colores.map((c) => '<i style="background:linear-gradient(135deg,' + c[2] + ' 50%,' + c[3] + ' 50%)"></i>').join('') + '</span></a>'; }).join('') + '</main>' +
     '<footer class="inv-foot gal-foot"><p class="gal-cta">¿Te gustó alguna? Hacemos la tuya con tus nombres, fotos, música y colores.</p>' + waBtn('ibtn solid', t, 'Quiero la mía') +
     '<p>Invitación digital por <a href="./?sitio=1">Foto y Video Montenegro</a></p></footer></div>';
   waFix(view);

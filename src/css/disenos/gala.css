@@ -90,7 +90,7 @@ html[data-inv="gala"] select.ifield option { background: var(--paper); color: va
 .d-gala .f3 { margin-top: 12px; font: 500 1rem/1.3 'Bodoni Moda', var(--fd); }
 .d-gala .f3-d { font: 500 3.1rem/1 'Bodoni Moda', var(--fd); }
 .d-gala .f3-s, .d-gala .f3-h { border-color: var(--acc-soft); }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
   .gl-foto { left: 0; right: 46%; height: 100%; -webkit-mask: linear-gradient(90deg, #000 58%, transparent); mask: linear-gradient(90deg, #000 58%, transparent); }
   .con-foto .gl-fondo { background: linear-gradient(180deg, transparent 62%, rgb(var(--velo))), var(--saten) 50% 30% / cover; }
   .d-gala .ph.con-foto { align-items: center; }
@@ -143,3 +143,4 @@ html[data-inv="gala"] select.ifield option { background: var(--paper); color: va
 .d-gala .dn-pie .gl-fondo { background: linear-gradient(180deg, var(--paper), rgba(var(--velo), .3) 46%, rgba(var(--velo), .2)), var(--saten) 50% 80% / cover; }
 .d-gala .dn-pie > :not(.gl-fondo):not(.mp) { position: relative; z-index: 2; }
 .d-gala .pie-n { font-size: clamp(3.4rem, 16vw, 5.6rem); line-height: 1; padding: .1em .24em .16em; }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .con-foto .p3 { display: none; } }
