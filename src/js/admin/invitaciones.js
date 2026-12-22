@@ -6,8 +6,10 @@ const { imgUrl, folderId } = MN.media;
 const { openModal } = MN.ui;
 const ic = MN.ic;
 
-const PLANTILLAS = [['champana', 'Champán', '#f7f1e8', '#8f6d3d'], ['noche', 'Noche', '#0e1320', '#d9bb82'], ['jardin', 'Jardín', '#f3f4ee', '#56704b'], ['rosa', 'Rosa', '#fbf1ef', '#9a5860']];
-const TITULOS = ['¡Nos casamos!', 'Mis XV años', 'Mi bautizo', 'Mi primera comunión', 'Mi presentación', 'Mi graduación', '¡Celebremos!'];
+const PLANTILLAS = [['champana', 'Champán', '#f7f1e8', '#8f6d3d'], ['noche', 'Noche', '#0e1320', '#d9bb82'], ['jardin', 'Jardín', '#f3f4ee', '#56704b'], ['rosa', 'Rosa', '#fbf1ef', '#9a5860'], ['lavanda', 'Lavanda', '#f6f3f9', '#7a5f99'], ['cielo', 'Cielo', '#f2f6f9', '#48698c']];
+const ADORNOS = [['hojas', 'Hojas (laurel)'], ['flores', 'Flores'], ['estrellas', 'Estrellas'], ['perlas', 'Perlas']];
+const TITULOS = ['¡Nos casamos!', 'Mis XV años', 'Mi bautizo', 'Mi primera comunión', 'Mi presentación', 'Baby shower', 'Mi graduación', 'Nuestro aniversario', '¡Celebremos!'];
+const MUESTRAS_URL = pageUrl('inv=muestras');
 const invLink = (id, gid) => pageUrl('inv=' + encodeURIComponent(id) + (gid ? '&i=' + encodeURIComponent(gid) : ''));
 const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
 // WhatsApp del cliente; si no se guardo, el de los anfitriones que ya trae la invitacion
@@ -33,7 +35,9 @@ export async function invitaciones(A) {
   const counts = {};
   latest(rs).forEach((r) => { const c = counts[r.inv] = counts[r.inv] || { si: 0, p: 0, no: 0 }; if (r.asistira) { c.si++; c.p += r.personas || 1; } else c.no++; });
   A.main.innerHTML = '<div class="adm-head"><div><h2>Invitaciones</h2><p class="muted">Invitaciones digitales con música, mapa, regalos y confirmación.</p></div>' +
-    '<button type="button" class="btn btn-jewel" data-new>' + ic('plus') + 'Nueva invitación</button></div>' +
+    '<div class="adm-head-acts"><a class="btn btn-clear" href="' + esc(MUESTRAS_URL) + '" target="_blank" rel="noopener">' + ic('eye') + 'Ver muestras</a>' +
+    '<a class="btn btn-clear" href="' + esc(waShare('Te comparto nuestras invitaciones digitales de muestra (boda, XV años, bautizo y más). Toca una para verla completa: ' + MUESTRAS_URL)) + '" target="_blank" rel="noopener">' + ic('whatsapp') + 'Enviar muestras</a>' +
+    '<button type="button" class="btn btn-jewel" data-new>' + ic('plus') + 'Nueva invitación</button></div></div>' +
     '<div class="cl-grid">' + (invs.length ? invs.map((v) => {
       const c = counts[v._id], tpl = PLANTILLAS.find((p) => p[0] === v.plantilla) || PLANTILLAS[0];
       const cover = v.portada || (v.fotos && v.fotos[0]) || '', tel = telInv(v._id, v);
@@ -73,6 +77,7 @@ async function edit(A, id) {
     '<form class="adm-form" novalidate>' +
     U.card('Diseño', '<div class="tpl-pick" role="radiogroup" aria-label="Plantilla">' + PLANTILLAS.map((p) => '<label><input type="radio" name="plantilla" value="' + p[0] + '"' + ((v.plantilla || 'champana') === p[0] ? ' checked' : '') + '>' +
       '<span class="tpl" style="background:' + p[2] + ';color:' + p[3] + '"><i>Aa</i><b>' + p[1] + '</b></span></label>').join('') + '</div>' +
+      U.select('adorno', 'Adorno de la portada', v.adorno || 'hojas', ADORNOS, { hint: 'Se dibuja alrededor de los nombres cuando la invitación no tiene foto de portada.' }) +
       U.row(U.check('sobre', 'Abrir con sobre animado', v.sobre !== false) + U.check('publicada', 'Publicada (visible con el enlace)', v.publicada !== false)), { icon: 'sparkle' }) +
     U.card('Datos principales', U.row(U.text('titulo', 'Encabezado', v.titulo, { list: 'invTitulos', ph: '¡Nos casamos!' }) + U.text('nombres', 'Nombres', v.nombres, { req: true, ph: 'Ana & Luis' })) +
       '<datalist id="invTitulos">' + TITULOS.map((t) => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
@@ -80,6 +85,7 @@ async function edit(A, id) {
       U.row(U.text('fecha', 'Fecha', v.fecha, { type: 'date', half: true }) + U.text('hora', 'Hora', v.hora, { type: 'time', half: true })) +
       U.area('frase', 'Frase o mensaje', v.frase, { rows: 2, ph: 'Hay momentos que se esperan toda la vida...' }) +
       U.row(U.area('padres', 'Padres (uno por línea)', v.padres, { rows: 2 }) + U.area('padrinos', 'Padrinos (uno por línea)', v.padrinos, { rows: 2 })) +
+      U.row(U.text('padresTitulo', 'Título de los padres (opcional)', v.padresTitulo, { half: true, ph: 'Con la bendición de' }) + U.text('padrinosTitulo', 'Título de los padrinos (opcional)', v.padrinosTitulo, { half: true, ph: 'Nuestros padrinos o Mis padrinos' })) +
       (isNew ? U.text('id', 'Enlace de la invitación', '', { ph: 'se crea solo con los nombres', hint: 'Solo minúsculas, números y guiones.' }) : ''), { icon: 'edit' }) +
     U.card('Fotos y música', U.text('portada', 'Foto de portada', v.portada, { ph: 'Enlace de Google Drive o de imagen', hint: 'Si la dejas vacía se usa la primera foto de la galería.' }) +
       U.area('fotos', 'Galería (una foto por línea, hasta 12)', (v.fotos || []).join('\n'), { rows: 3 }) +
@@ -149,14 +155,14 @@ async function edit(A, id) {
     if (isNew) {
       newId = slugify(d.id || '') || (slugify(d.nombres).slice(0, 28).replace(/-+$/, '') + '-' + randomId(4));
       if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(newId)) { toast('El enlace debe tener al menos 3 letras o números.'); return; }
-      if (newId === 'muestra') { toast('Ese enlace está reservado para la invitación de muestra. Elige otro.'); return; }
+      if (/^muestra/.test(newId)) { toast('Los enlaces que empiezan con “muestra” están reservados para las invitaciones de muestra. Elige otro.'); return; }
     }
     const btn = $('[data-save]', form); U.busy(btn, true);
     try {
       if (isNew && (await A.api.exists('invitaciones/' + newId))) { U.busy(btn, false); toast('Ese enlace ya existe. Elige otro.'); return; }
       const out = Object.assign({}, v, {
         plantilla: d.plantilla, sobre: d.sobre, publicada: d.publicada, titulo: d.titulo, nombres: d.nombres, fecha: d.fecha, hora: d.hora, frase: d.frase,
-        padres: d.padres, padrinos: d.padrinos, portada: d.portada, fotos: lines(d.fotos).slice(0, 12), musica: d.musica,
+        adorno: d.adorno, padres: d.padres, padrinos: d.padrinos, padresTitulo: d.padresTitulo, padrinosTitulo: d.padrinosTitulo, portada: d.portada, fotos: lines(d.fotos).slice(0, 12), musica: d.musica,
         lugares: U.readRepeater(form, 'lugares').map((l) => Object.assign(l, { mapa: fixUrl(l.mapa) })), itinerario: U.readRepeater(form, 'itinerario'),
         vestimenta: d.vestimenta, vestimentaNota: d.vestimentaNota, colores: d.colores.split(',').map((c) => c.trim()).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)).slice(0, 6),
         regalos: { texto: d.rgTexto, enlaces: U.readRepeater(form, 'enlaces').map((x) => Object.assign(x, { url: fixUrl(x.url) })).filter((x) => x.url), banco: { titular: d.bkTitular, banco: d.bkBanco, clabe: d.bkClabe.replace(/\s/g, ''), cuenta: d.bkCuenta } },

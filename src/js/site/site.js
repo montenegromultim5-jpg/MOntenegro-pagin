@@ -248,8 +248,12 @@ function renderTestimonials(list) {
 // ---------- Invitaciones y fotos con QR (servicios nuevos) ----------
 function renderDigital(s) {
   const demo = $('#demoInvite');
-  // Sin eleccion se muestra la invitacion de muestra incluida; 'ninguna' oculta el boton
-  if (demo) { const id = s.demoInvitacion || 'muestra'; demo.hidden = id === 'ninguna'; demo.href = '?inv=' + encodeURIComponent(id); }
+  // Sin eleccion abre la pagina con todas las muestras; 'ninguna' oculta el boton
+  if (demo) {
+    const id = s.demoInvitacion || 'muestras';
+    demo.hidden = id === 'ninguna'; demo.href = '?inv=' + encodeURIComponent(id);
+    demo.textContent = id === 'muestras' ? 'Ver ejemplos' : 'Ver un ejemplo';
+  }
   $$('[data-quote]').forEach((a) => { a.href = waLink(s.waNumber, quoteMsg(a.dataset.quote)); });
 }
 

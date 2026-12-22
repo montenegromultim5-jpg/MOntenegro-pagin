@@ -31,6 +31,8 @@ const P = {
   qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5V20M20 14v1.5"/>',
   music: '<path d="M9 18V6.5l10-2V16"/><circle cx="6.8" cy="18" r="2.2"/><circle cx="16.8" cy="16" r="2.2"/>',
   musicOff: '<path d="M9 18V6.5l10-2V16"/><circle cx="6.8" cy="18" r="2.2"/><circle cx="16.8" cy="16" r="2.2"/><path d="M3.5 3.5l17 17"/>',
+  volume: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/>',
+  volumeOff: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
   gift: '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3.5 9h17v-2.5h-17zM12 6.5V20M12 6.5C10.5 4 7 3.5 7 5.5s3.2 1 5 1zM12 6.5c1.5-2.5 5-3 5-1s-3.2 1-5 1z"/>',
   dress: '<path d="M9 3.5l3 3 3-3M9 3.5L7.5 8.5l2.5 2-4.5 9.5h13L14 10.5l2.5-2L15 3.5"/>',
   users: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M15.5 14.6c2.6-.2 4.4 1.4 5 4"/>',
@@ -55,6 +57,7 @@ const P = {
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
   church: '<path d="M12 3v4M10 5h4M6 21V11l6-4 6 4v10M10 21v-4.5a2 2 0 0 1 4 0V21M3.5 21h17"/>',
   glass: '<path d="M8 3.5h8l-.6 6a3.4 3.4 0 0 1-6.8 0zM12 13v7M8.5 20.5h7"/>',
+  grad: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.6c0 1.3 2.5 2.8 5.5 2.8s5.5-1.5 5.5-2.8v-4.6M21.5 9.5v5"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/>',
   wifiOff: '<path d="M3.5 3.5l17 17M8.5 16a5 5 0 0 1 5.6-.8M5 12.3a10 10 0 0 1 4-2.2M19 12.3a10 10 0 0 0-5-2.6M2 8.8a15 15 0 0 1 3.4-2.1M22 8.8A15 15 0 0 0 11 5.1"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>'

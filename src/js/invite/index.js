@@ -1,25 +1,30 @@
 // Invitacion digital interactiva: sobre, musica, cuenta regresiva, lugares, itinerario,
 // vestimenta, galeria, regalos, fotos de invitados (QR) y confirmacion de asistencia.
+// ?inv=muestras abre la pagina con las invitaciones de muestra incluidas.
 const MN = window.MN;
-const { $, $$, esc, toast, fmtDate, fmtTime, parseDate, waLink, copyText, shareLink, pageUrl, store, reducedMotion, onVisible, debounce } = MN.util;
+const { $, $$, esc, toast, fmtDate, fmtTime, parseDate, waLink, copyText, shareLink, pageUrl, store, reducedMotion, debounce } = MN.util;
 const { imgUrl, driveId } = MN.media;
 const { lightbox, setBg } = MN.ui;
 const { getDoc, addDoc } = MN.fs;
 const ic = MN.ic;
-import { muestra, MUESTRA_ID, DISENOS } from './muestra.js';
+import { muestra, muestraDe, fechaDe, MUESTRAS, GALERIA_ID, DISENO_NOMBRE } from './muestra.js';
+import { ornamento } from './adorno.js';
 
-const PLANTILLAS = ['champana', 'noche', 'jardin', 'rosa'];
-const THEME = { champana: '#f7f1e8', noche: '#0e1320', jardin: '#f3f4ee', rosa: '#fbf1ef' };
-let I = null, G = null, ID = '', GID = '', audio = null, timer = null, DEMO = false, demoDone = null;
+const PLANTILLAS = ['champana', 'noche', 'jardin', 'rosa', 'lavanda', 'cielo'];
+const THEME = { champana: '#f7f1e8', noche: '#0e1320', jardin: '#f3f4ee', rosa: '#fbf1ef', lavanda: '#f6f3f9', cielo: '#f2f6f9' };
+const ADORNOS = ['hojas', 'flores', 'estrellas', 'perlas'];
+// DEMO: la muestra abierta (datos de muestra.js) o null si es una invitacion real
+let I = null, G = null, ID = '', GID = '', audio = null, timer = null, DEMO = null, demoDone = null;
 
 export async function open(view, id, gid) {
   ID = String(id || '').trim(); GID = String(gid || '').trim();
   document.documentElement.classList.add('inv-mode');
   view.innerHTML = '<div class="inv-loading"><span class="lb-spin"></span></div>';
-  // Muestra incluida: no se busca en la nube
-  DEMO = ID === MUESTRA_ID; demoDone = null;
-  document.documentElement.classList.toggle('inv-demo', DEMO);
-  if (DEMO) { const m = muestra(GID, new URLSearchParams(location.search).get('p')); I = m.inv; G = m.guest; render(view); return; }
+  // Muestras incluidas: no se buscan en la nube
+  DEMO = muestraDe(ID); demoDone = null;
+  document.documentElement.classList.toggle('inv-demo', !!DEMO);
+  if (ID === GALERIA_ID) { galeria(view); return; }
+  if (DEMO) { const m = muestra(ID, GID, new URLSearchParams(location.search).get('p')); I = m.inv; G = m.guest; render(view); return; }
   try {
     const [inv, guest] = await Promise.all([getDoc('invitaciones/' + ID), GID ? getDoc('invitados/' + GID).catch(() => null) : Promise.resolve(null)]);
     if (!inv || inv.publicada === false && !new URLSearchParams(location.search).get('vista')) { view.innerHTML = msg('Invitación no disponible', 'Revisa el enlace que te enviaron o pregunta a los anfitriones.'); return; }
@@ -30,6 +35,8 @@ export async function open(view, id, gid) {
 
 function msg(t, p) { return '<div class="inv-msg"><h1>' + esc(t) + '</h1><p>' + esc(p) + '</p></div>'; }
 function plantilla() { return PLANTILLAS.indexOf(I.plantilla) !== -1 ? I.plantilla : 'champana'; }
+function adorno() { return ADORNOS.indexOf(I.adorno) !== -1 ? I.adorno : 'hojas'; }
+function theme(p) { document.documentElement.setAttribute('data-inv', p); const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', THEME[p]); }
 function eventDate() { return parseDate((I.fecha || '') + (I.hora ? 'T' + I.hora : '')); }
 function lines(t) { return String(t || '').split('\n').map((s) => s.trim()).filter(Boolean); }
 
@@ -37,9 +44,10 @@ function render(view, skipEnv) {
   const p = plantilla();
   const d = eventDate();
   document.title = (I.nombres || 'Invitación') + ' | Invitación';
-  document.documentElement.setAttribute('data-inv', p);
-  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', THEME[p]);
+  theme(p);
   const seal = I.sello || initials(I.nombres);
+  // Una pareja habla en plural (nuestros padrinos); una sola persona en singular (mis padrinos)
+  const plural = /&|\+|\sy\s/i.test(I.nombres || '');
   let h = '<div class="inv" data-plantilla="' + p + '">';
   if (I.sobre !== false && !skipEnv && !new URLSearchParams(location.search).get('vista')) {
     h += '<div class="env" role="dialog" aria-label="Abrir invitación"><div class="env-in">' +
@@ -48,9 +56,9 @@ function render(view, skipEnv) {
       '<p class="env-hint">Toca el sobre para abrir</p></div></div>';
   }
   // Portada
-  h += '<header class="inv-hero"><div class="inv-hero-img"></div><div class="inv-hero-shade"></div>' + (I.portada || (I.fotos || []).filter(Boolean).length ? '' : '<svg class="inv-orn rv" aria-hidden="true" focusable="false"></svg>') + '<div class="inv-hero-in">' +
+  h += '<header class="inv-hero"><div class="inv-hero-img"></div><div class="inv-hero-shade"></div>' + (I.portada || (I.fotos || []).filter(Boolean).length ? '' : '<svg class="inv-orn rv" data-adorno="' + adorno() + '" aria-hidden="true" focusable="false"></svg>') + '<div class="inv-hero-in">' +
     (I.titulo ? '<p class="inv-kicker rv">' + esc(I.titulo) + '</p>' : '') +
-    '<h1 class="script rv">' + esc(I.nombres || '') + '</h1>' +
+    '<h1 class="script rv">' + namesHtml(I.nombres) + '</h1>' +
     (d ? '<p class="inv-date rv">' + esc(cap(fmtDate(d, true))) + (I.hora ? '<br><span>' + esc(fmtTime(I.hora)) + '</span>' : '') + '</p>' : '') +
     '<span class="inv-scroll" aria-hidden="true">' + ic('arrowDown') + '</span></div></header><main class="inv-main">';
   if (I.frase) h += sec('<p class="inv-quote rv">' + esc(I.frase).replace(/\n/g, '<br>') + '</p>', 'quote');
@@ -59,10 +67,10 @@ function render(view, skipEnv) {
   if (d) h += sec('<p class="inv-k rv">Faltan</p><div class="cd rv" aria-live="off"><div><b data-cd="d">0</b><span>días</span></div><div><b data-cd="h">0</b><span>horas</span></div><div><b data-cd="m">0</b><span>min</span></div><div><b data-cd="s">0</b><span>seg</span></div></div><p class="cd-msg rv" hidden></p>' +
     '<div class="inv-btns rv"><a class="ibtn" target="_blank" rel="noopener" href="' + esc(gcalLink(d)) + '">' + ic('calendar') + 'Agregar a Google Calendar</a><button type="button" class="ibtn ghost" data-ics>' + ic('download') + 'Calendario del teléfono</button></div>', 'countdown');
   const padres = lines(I.padres), padrinos = lines(I.padrinos);
-  if (padres.length || padrinos.length) h += sec((padres.length ? '<div class="rv"><h3>Con la bendición de</h3>' + padres.map((x) => '<p>' + esc(x) + '</p>').join('') + '</div>' : '') +
-    (padrinos.length ? '<div class="rv"><h3>Nuestros padrinos</h3>' + padrinos.map((x) => '<p>' + esc(x) + '</p>').join('') + '</div>' : ''), 'family');
+  if (padres.length || padrinos.length) h += sec((padres.length ? '<div class="rv"><h3>' + esc(I.padresTitulo || 'Con la bendición de') + '</h3>' + padres.map((x) => '<p>' + esc(x) + '</p>').join('') + '</div>' : '') +
+    (padrinos.length ? '<div class="rv"><h3>' + esc(I.padrinosTitulo || (plural ? 'Nuestros padrinos' : 'Mis padrinos')) + '</h3>' + padrinos.map((x) => '<p>' + esc(x) + '</p>').join('') + '</div>' : ''), 'family');
   const lugares = (Array.isArray(I.lugares) ? I.lugares : []).filter((l) => l && (l.nombre || l.direccion));
-  if (lugares.length) h += sec('<h2 class="script rv">¿Dónde?</h2><div class="places">' + lugares.map((l) => '<article class="place rv"><span class="place-ic">' + ic(/recep|fiesta|sal.n|banquete/i.test(l.tipo || '') ? 'glass' : 'church') + '</span>' +
+  if (lugares.length) h += sec('<h2 class="script rv">¿Dónde?</h2><div class="places">' + lugares.map((l) => '<article class="place rv"><span class="place-ic">' + ic(placeIcon(l)) + '</span>' +
     '<h3>' + esc(l.tipo || 'Lugar') + '</h3>' + (l.hora ? '<p class="place-t">' + esc(fmtTime(l.hora)) + '</p>' : '') + '<p class="place-n">' + esc(l.nombre || '') + '</p>' + (l.direccion ? '<p class="place-a">' + esc(l.direccion) + '</p>' : '') +
     '<a class="ibtn" target="_blank" rel="noopener" href="' + esc(mapLink(l)) + '">' + ic('pin') + 'Cómo llegar</a></article>').join('') + '</div>', 'places');
   const it = (Array.isArray(I.itinerario) ? I.itinerario : []).filter((x) => x && x.texto);
@@ -72,7 +80,7 @@ function render(view, skipEnv) {
     ((I.colores || []).length ? '<div class="swatches rv">' + I.colores.filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)).map((c) => '<span style="background:' + c + '"></span>').join('') + '</div>' : ''), 'dress');
   const fotos = (Array.isArray(I.fotos) ? I.fotos : []).filter(Boolean);
   const nf = Math.min(12, fotos.length);
-  if (nf) h += sec('<h2 class="script rv">Nuestra historia</h2><div class="inv-gal' + (nf % 2 ? ' m-span' : '') + (nf % 3 === 2 ? ' d-span2' : nf % 3 === 1 ? ' d-span3' : '') + '">' + fotos.slice(0, 12).map((f, i) => '<button type="button" class="rv" data-ph="' + i + '" aria-label="Ver foto ' + (i + 1) + '"><img loading="lazy" alt="" src="' + esc(imgUrl(f, 700)) + '"></button>').join('') + '</div><p class="inv-credit rv">Fotografía: Foto y Video Montenegro</p>', 'gallery');
+  if (nf) h += sec('<h2 class="script rv">' + (plural ? 'Nuestra historia' : 'Galería') + '</h2><div class="inv-gal' + (nf % 2 ? ' m-span' : '') + (nf % 3 === 2 ? ' d-span2' : nf % 3 === 1 ? ' d-span3' : '') + '">' + fotos.slice(0, 12).map((f, i) => '<button type="button" class="rv" data-ph="' + i + '" aria-label="Ver foto ' + (i + 1) + '"><img loading="lazy" alt="" src="' + esc(imgUrl(f, 700)) + '"></button>').join('') + '</div><p class="inv-credit rv">Fotografía: Foto y Video Montenegro</p>', 'gallery');
   const rg = I.regalos || {};
   const enl = (rg.enlaces || []).filter((x) => x && safeUrl(x.url));
   const banco = rg.banco || {};
@@ -85,10 +93,10 @@ function render(view, skipEnv) {
   else if (I.hashtag) h += sec('<p class="inv-k rv">Comparte en redes con</p><p class="inv-tag rv">' + esc(I.hashtag) + '</p>', 'tag');
   if (I.rsvp && I.rsvp.activo) h += sec(rsvpHtml(), 'rsvp');
   h += '</main><footer class="inv-foot">' + (!G ? '<button type="button" class="ibtn ghost" data-share>' + ic('share') + 'Compartir invitación</button>' : '') +
-    (DEMO ? '<p><a href="' + esc(demoUrl(G ? '' : 'familia', I.plantilla)) + '">' + (G ? 'Ver la invitación general (sin nombre de invitado)' : 'Ver cómo llega con el nombre de un invitado') + '</a></p>' : '') +
+    (DEMO ? '<p class="demo-links"><a href="' + esc(demoUrl(G ? '' : 'familia', I.plantilla)) + '">' + (G ? 'Ver la invitación general (sin nombre de invitado)' : 'Ver cómo llega con el nombre de un invitado') + '</a><a href="?inv=' + GALERIA_ID + '">Ver más muestras</a></p>' : '') +
     '<p>Invitación digital por <a href="./?sitio=1">Foto y Video Montenegro</a></p></footer>';
   if (DEMO) h += demoBar();
-  if (I.musica) h += '<button type="button" class="music" aria-label="Música" aria-pressed="false">' + ic('music') + '</button>';
+  h += musicDock();
   h += '</div>';
   view.innerHTML = h;
   const portada = I.portada || fotos[0] || '';
@@ -99,14 +107,23 @@ function render(view, skipEnv) {
   if (audio && !audio.paused) musicState(true);
 }
 
-// ---------- Muestra ----------
-function demoUrl(gid, p) { return '?inv=' + MUESTRA_ID + (gid ? '&i=' + gid : '') + (p && p !== 'champana' ? '&p=' + p : ''); }
+// ---------- Muestras ----------
+function demoUrl(gid, p) { return '?inv=' + ID + (gid ? '&i=' + gid : '') + (p && p !== DEMO.disenos[0] ? '&p=' + p : ''); }
 function waStudio() { const S = MN.data.S.site; return (S && S.settings && S.settings.waNumber) || MN.data.DEFAULT_SETTINGS.waNumber; }
+function waBtn(cls, t, label) { return '<a class="' + cls + '" target="_blank" rel="noopener" data-wa href="' + esc(waLink(waStudio(), t)) + '">' + ic('whatsapp') + label + '</a>'; }
+// Numero del estudio: el guardado en la pagina (si no esta en memoria, se pide)
+function waFix(view) {
+  if (MN.data.S.site) return;
+  getDoc('web_data/fvm_data', ['settings.waNumber']).then((d) => {
+    const n = d && d.settings && d.settings.waNumber;
+    if (n) $$('[data-wa]', view).forEach((a) => { a.href = waLink(n, new URL(a.href).searchParams.get('text') || ''); });
+  }).catch(() => {});
+}
 function demoBar() {
-  const t = 'Hola, vi la invitación de muestra en su página y me gustaría una invitación digital para mi evento.';
-  return '<div class="demo-bar" role="region" aria-label="Invitación de muestra"><span class="demo-k">Muestra</span>' +
-    '<span class="demo-dis" role="radiogroup" aria-label="Diseños">' + DISENOS.map((x) => '<button type="button" role="radio" aria-checked="' + (x[0] === I.plantilla) + '" class="demo-d d-' + x[0] + '" data-dis="' + x[0] + '" aria-label="Diseño ' + esc(x[1]) + '" title="' + esc(x[1]) + '"></button>').join('') + '</span>' +
-    '<a class="demo-go" target="_blank" rel="noopener" data-wa href="' + esc(waLink(waStudio(), t)) + '">' + ic('whatsapp') + 'Quiero la mía</a></div>';
+  const t = 'Hola, vi la invitación de muestra de ' + DEMO.wa + ' en su página y me gustaría una invitación digital para mi evento.';
+  return '<div class="demo-bar" role="region" aria-label="Invitación de muestra"><a class="demo-back" href="?inv=' + GALERIA_ID + '" title="Ver todas las muestras" aria-label="Ver todas las muestras">' + ic('grid') + '<span>Muestras</span></a>' +
+    '<span class="demo-dis" role="radiogroup" aria-label="Diseños">' + DEMO.disenos.map((x) => '<button type="button" role="radio" aria-checked="' + (x === I.plantilla) + '" class="demo-d d-' + x + '" data-dis="' + x + '" aria-label="Diseño ' + esc(DISENO_NOMBRE[x]) + '" title="' + esc(DISENO_NOMBRE[x]) + '"></button>').join('') + '</span>' +
+    waBtn('demo-go', t, 'Quiero la mía') + '</div>';
 }
 function wireDemo(view) {
   $$('[data-dis]', view).forEach((b) => {
@@ -118,10 +135,42 @@ function wireDemo(view) {
       const nb = $('[data-dis="' + I.plantilla + '"]', view); if (nb) nb.focus({ preventScroll: true });
     };
   });
-  // Numero del estudio: el guardado en la pagina (si no esta en memoria, se pide)
-  if (!MN.data.S.site) getDoc('web_data/fvm_data', ['settings.waNumber']).then((d) => { const n = d && d.settings && d.settings.waNumber; const a = $('[data-wa]', view); if (n && a) a.href = waLink(n, new URL(a.href).searchParams.get('text') || ''); }).catch(() => {});
+  waFix(view);
 }
-// Adorno para la portada sin foto: corona de hojas que rodea los nombres. Se mide el texto real
+// Pagina con todas las muestras: una tarjeta por evento con su diseno, adorno y nombres
+function galeria(view) {
+  I = null; G = null; clearInterval(timer);
+  document.title = 'Invitaciones digitales de muestra | Foto y Video Montenegro';
+  theme('champana');
+  const t = 'Hola, vi las invitaciones digitales de muestra en su página y me gustaría una para mi evento.';
+  view.innerHTML = '<div class="inv gal"><header class="gal-head"><p class="inv-kicker">Invitaciones digitales</p><h1 class="script">Elige tu evento</h1>' +
+    '<p class="gal-sub">Toca una muestra para verla completa: se abre como un sobre, con música, cuenta regresiva, ubicación y confirmación de asistencia. Los nombres y datos son de ejemplo.</p></header>' +
+    '<main class="gal-grid">' + MUESTRAS.map(tarjeta).join('') + '</main>' +
+    '<footer class="inv-foot gal-foot"><p class="gal-cta">¿Te gustó alguna? Hacemos la tuya con tus nombres, fotos, música y colores.</p>' + waBtn('ibtn solid', t, 'Quiero la mía') +
+    '<p>Invitación digital por <a href="./?sitio=1">Foto y Video Montenegro</a></p></footer></div>';
+  fitCards(view);
+  const F = document.fonts; if (F && F.load) F.load('1em "Great Vibes"').then(() => fitCards(view), () => {});
+  waFix(view);
+}
+function tarjeta(m) {
+  const d = fechaDe(m), L = m.lineas, y = L.length > 1 ? [140, 200, 248, 288] : [158, 226, 268];
+  let t = '<text class="gk" x="150" y="' + y[0] + '" font-size="13" data-fs="13" data-max="178">' + esc(m.datos.titulo.toUpperCase()) + '</text>';
+  L.forEach((s, i) => { t += '<text class="gn" x="150" y="' + y[i + 1] + '" font-size="54" data-fs="54" data-max="192">' + esc(s) + '</text>'; });
+  t += '<text class="gd" x="150" y="' + y[y.length - 1] + '" font-size="15">' + pad(d.getDate()) + ' · ' + pad(d.getMonth() + 1) + ' · ' + d.getFullYear() + '</text>';
+  return '<a class="gcard" href="?inv=' + m.id + '" aria-label="Ver la muestra de ' + esc(m.tipo) + '"><span class="gcard-art" data-inv="' + m.disenos[0] + '"><svg viewBox="0 0 300 400" aria-hidden="true" focusable="false">' +
+    ornamento(m.adorno, 150, 205, 114, 152, 0.8) + t + '</svg></span><span class="gcard-t">' + esc(m.tipo) + '</span></a>';
+}
+// Achica el texto que no cabe dentro del adorno (se repite cuando carga la letra manuscrita)
+function fitCards(view) {
+  $$('.gcard text[data-max]', view).forEach((t) => {
+    if (!t.getComputedTextLength) return;
+    const fs = +t.getAttribute('data-fs'), max = +t.getAttribute('data-max');
+    t.setAttribute('font-size', fs);
+    const w = t.getComputedTextLength();
+    if (w > max) t.setAttribute('font-size', (fs * max / w).toFixed(1));
+  });
+}
+// Adorno para la portada sin foto: corona (hojas, flores, estrellas o perlas) que rodea los nombres. Se mide el texto real
 // (nombres, fecha, flecha) y se dibuja un ovalo a su medida, asi queda bien en cualquier pantalla.
 let ornView = null, ornKey = '', ornBound = false;
 const ornRedraw = debounce(() => { if (ornView) wreath(ornView); }, 150);
@@ -144,53 +193,64 @@ function wreath(view) {
     if (!r.width || !r.height) return;
     const rv = el.closest('.rv'); let dy = 0;
     if (rv && window.DOMMatrixReadOnly) { try { dy = new DOMMatrixReadOnly(getComputedStyle(rv).transform).f || 0; } catch (e) { dy = 0; } }
-    rows.push([r.left - H.left, r.right - H.left, r.top - H.top - dy, r.bottom - H.top - dy]);
+    rows.push([r.left - H.left, r.right - H.left, r.top - H.top - dy, r.bottom - H.top - dy, !!el.closest('.inv-kicker')]);
   };
   const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.nodeValue.trim()) continue; rg.selectNodeContents(n); Array.prototype.forEach.call(rg.getClientRects(), (r) => add(r, n.parentElement)); }
   $$('.inv-scroll', box).forEach((el) => add(el.getBoundingClientRect(), el));
   if (!rows.length) return;
-  const key = W + 'x' + HH + ':' + rows.map((q) => q.map(Math.round).join(',')).join(';');
+  const key = W + 'x' + HH + ':' + rows.map((q) => q.slice(0, 4).map(Math.round).join(',')).join(';');
   if (key === ornKey) return;
   ornKey = key;
-  const cx = W / 2, top = Math.min(...rows.map((q) => q[2])), bot = Math.max(...rows.map((q) => q[3])), cy = (top + bot) / 2;
-  // Ovalo mas chico que deja todo el texto adentro (con margen para las hojas)
-  const fit = (s) => {
+  const cx = W / 2;
+  // Espacio libre: debajo de la barra de la muestra y arriba del boton de musica
+  const topLim = (parseFloat(getComputedStyle(hero).paddingTop) || 0) + 4, botLim = HH - ($('.mdock', view) ? 72 : 8);
+  const mid = (rs) => (Math.min(...rs.map((q) => q[2])) + Math.max(...rs.map((q) => q[3]))) / 2;
+  // Ovalo mas chico que deja el texto adentro (con margen para el adorno)
+  const fit = (s, rs, cy) => {
     const pad = 14 * s + 10;
-    const pts = rows.map((q) => [Math.max(Math.abs(q[0] - cx), Math.abs(q[1] - cx)) + pad, Math.max(Math.abs(q[2] - cy), Math.abs(q[3] - cy)) + pad]);
-    const maxY = Math.max(...pts.map((q) => q[1])), rxMax = W / 2 - 12 * s - 4, ryMax = Math.max(maxY + 4, Math.min(cy, HH - cy) - 8);
+    const pts = rs.map((q) => [Math.max(Math.abs(q[0] - cx), Math.abs(q[1] - cx)) + pad, Math.max(Math.abs(q[2] - cy), Math.abs(q[3] - cy)) + pad]);
+    const maxY = Math.max(...pts.map((q) => q[1])), rxMax = W / 2 - 12 * s - 4, ryMax = Math.max(maxY + 4, Math.min(cy - topLim, botLim - cy) - 4);
     let best = null;
     for (let ry = maxY + 4; ry <= maxY + 700; ry += 3) {
       let rx = 0;
       pts.forEach((q) => { rx = Math.max(rx, q[0] / Math.sqrt(1 - (q[1] / ry) * (q[1] / ry))); });
       const sc = (Math.max(0, rx - rxMax) + Math.max(0, ry - ryMax)) * 1e6 + rx * ry;
-      if (!best || sc < best[2]) best = [Math.min(rx, rxMax), ry, sc];
+      if (!best || sc < best[2]) best = [Math.min(rx, rxMax), ry, sc, cy];
     }
     return best;
   };
-  let s = 1, e = fit(s);
-  s = Math.max(0.75, Math.min(1.7, Math.min(e[0], e[1]) / 170)); e = fit(s);
-  const rx = e[0], ry = e[1], f = (v) => v.toFixed(1);
-  const leaf = 'M0 0C5-5.5 15-6 22 0C15 6 5 5.5 0 0Z';
-  let g = '';
-  const at = (deg) => { const t = deg * Math.PI / 180; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t), Math.atan2(ry * Math.cos(t), -rx * Math.sin(t)) * 180 / Math.PI]; };
-  const branch = (a0, a1, side) => {
-    const n = 12, p0 = at(a0), p1 = at(a1);
-    g += '<path d="M' + f(p0[0]) + ' ' + f(p0[1]) + 'A' + f(rx) + ' ' + f(ry) + ' 0 0 ' + (side > 0 ? 1 : 0) + ' ' + f(p1[0]) + ' ' + f(p1[1]) + '" fill="none" stroke-width="' + (1.1 * s).toFixed(2) + '"/>';
-    for (let i = 1; i <= n; i++) {
-      const q = at(a0 + (a1 - a0) * i / n), tang = q[2] + (side > 0 ? 0 : 180), sc = ((1.15 - (i - 1) / n * 0.55) * s).toFixed(2);
-      [-1, 1].forEach((o) => { g += '<path d="' + leaf + '" transform="translate(' + f(q[0]) + ' ' + f(q[1]) + ') rotate(' + f(tang + o * 38 * side) + ') scale(' + sc + ')"/>'; });
-    }
-    g += '<circle cx="' + f(p1[0]) + '" cy="' + f(p1[1]) + '" r="' + (2.6 * s).toFixed(1) + '"/>';
+  // Primero con todo adentro. Si no cabe (encabezado largo en pantalla angosta), el encabezado queda
+  // arriba y la corona se abre mas (puntas mas bajas) para no tocarlo. Ultimo dato: altura de las puntas.
+  const kr = rows.filter((q) => q[4]), rest = rows.filter((q) => !q[4]);
+  const solve = (s) => {
+    const e = fit(s, rows, mid(rows));
+    if (e[2] < 6e6 || !kr.length || !rest.length) return e.concat(52);
+    const e2 = fit(s, rest, mid(rest)), kb = Math.max(...kr.map((q) => q[3]));
+    const top = Math.asin(Math.max(-1, Math.min(1, (e2[3] - kb - 16 * s - 4) / e2[1]))) * 180 / Math.PI;
+    return e2[2] < e[2] ? e2.concat(Math.max(14, Math.min(52, top))) : e.concat(52);
   };
-  branch(98, 232, 1); branch(82, -52, -1);
+  let s = 1, e = solve(s);
+  s = Math.max(0.75, Math.min(1.7, Math.min(e[0], e[1]) / 170)); e = solve(s);
+  const rx = e[0], ry = e[1], cy = e[3];
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + HH);
-  svg.style.transformOrigin = f(cx) + 'px ' + f(cy) + 'px';
-  svg.innerHTML = '<g fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width=".9" stroke-linejoin="round">' + g + '</g>';
+  svg.style.transformOrigin = cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px';
+  svg.innerHTML = ornamento(adorno(), cx, cy, rx, ry, s, e[4]);
 }
 
+// "Ana & Luis": en pantallas angostas la segunda parte va abajo (como en las invitaciones impresas)
+function namesHtml(n) {
+  n = String(n || '').trim();
+  const m = /^(.+?)(\s+(?:&|\+|y)\s+.+)$/i.exec(n);
+  return m ? esc(m[1]) + '<span class="nl2">' + esc(m[2]) + '</span>' : esc(n);
+}
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
-function initials(n) { const w = String(n || '').split(/\s*(?:&|y|\+)\s*/i).map((x) => x.trim()).filter(Boolean); return w.slice(0, 2).map((x) => x.charAt(0).toUpperCase()).join(w.length > 1 ? '&' : ''); }
+function initials(n) { const w = String(n || '').split(/\s*[&+]\s*|\s+y\s+/i).map((x) => x.trim()).filter(Boolean); return w.slice(0, 2).map((x) => x.charAt(0).toUpperCase()).join(w.length > 1 ? '&' : ''); }
+function placeIcon(l) {
+  if (/recep|fiesta|sal.n|banquete|comida|cena|celebra|brindis|convivio/i.test(l.tipo || '')) return 'glass';
+  if (/gradua|auditorio|escuela|universidad|colegio/i.test((l.tipo || '') + ' ' + (l.nombre || ''))) return 'grad';
+  return 'church';
+}
 function sec(inner, cls) { return '<section class="isec s-' + cls + '">' + inner + '</section>'; }
 function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
 function mapLink(l) {
@@ -302,7 +362,7 @@ function wire(view, fotos) {
   const up = $('[data-upload]', view);
   if (up && DEMO) up.onclick = (e) => { e.preventDefault(); toast('En tu invitación, este botón abre el álbum para que tus invitados suban sus fotos y videos del evento.', 5200); };
   else if (up) getDoc('eventos/' + I.eventoFotos).then((ev) => { if (ev && ev.clave) up.href = '?subir=' + encodeURIComponent(I.eventoFotos) + '&k=' + encodeURIComponent(ev.clave); else up.closest('.isec').hidden = true; }).catch(() => {});
-  const mb = $('.music', view); if (mb) mb.onclick = () => startMusic(false);
+  wireMusic(view);
   wireRsvp(view);
   if (DEMO) wireDemo(view);
 }
@@ -322,18 +382,85 @@ function tick(view, d) {
   for (const k in v) { const n = box.querySelector('[data-cd="' + k + '"]'); if (n && n.textContent !== String(v[k])) n.textContent = v[k]; }
 }
 
+// ---------- Musica ----------
+// Boton para pausar y, donde el navegador lo permite, volumen. En iPhone el volumen solo se cambia
+// con los botones del telefono (Safari no deja cambiarlo desde la pagina), asi que ahi solo hay pausa.
+const VOL_KEY = 'mn_vol', HINT_KEY = 'mn_mhint';
+let volOk = null, fadeRaf = 0, resumeOnShow = false, musicBound = false;
+function canVol() {
+  if (volOk === null) { try { const a = new Audio(); a.volume = 0.5; volOk = Math.abs(a.volume - 0.5) < 0.01; } catch (e) { volOk = false; } }
+  return volOk;
+}
+function savedVol() { const v = Number(store.get(VOL_KEY, 50)); return isFinite(v) ? Math.max(0, Math.min(100, v)) / 100 : 0.5; }
 function musicSrc(u) {
   const id = /drive\.google\.com/.test(u) ? driveId(u) : null;
   return id ? 'https://drive.google.com/uc?export=download&id=' + id : u;
 }
-function startMusic(fromOpen) {
-  if (!I.musica) return;
-  if (!audio) { audio = new Audio(musicSrc(I.musica)); audio.loop = true; audio.preload = 'auto'; }
-  if (!fromOpen && !audio.paused) { audio.pause(); musicState(false); return; }
-  audio.play().then(() => musicState(true)).catch(() => musicState(false));
+function musicDock() {
+  if (!I.musica) return '';
+  const v = savedVol();
+  return '<div class="mdock" role="group" aria-label="Música">' +
+    (canVol() ? '<span class="mvol" hidden><input type="range" min="0" max="100" step="5" value="' + Math.round(v * 100) + '" aria-label="Volumen de la música"></span>' +
+      '<button type="button" class="mvol-b" aria-label="Volumen" aria-expanded="false">' + ic(v ? 'volume' : 'volumeOff') + '</button>' : '') +
+    '<button type="button" class="music" aria-label="Reproducir música">' + ic('music') + '</button></div>';
 }
-
-function musicState(on) { const b = document.querySelector('.music'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.innerHTML = ic(on ? 'music' : 'musicOff'); } }
+function startMusic(fromOpen, fadeMs) {
+  if (!I || !I.musica) return;
+  if (!audio) { audio = new Audio(musicSrc(I.musica)); audio.loop = true; audio.preload = 'auto'; }
+  if (!fromOpen && !audio.paused) { cancelAnimationFrame(fadeRaf); audio.pause(); resumeOnShow = false; musicState(false); return; }
+  // Entra suave hasta el volumen elegido
+  if (canVol()) { cancelAnimationFrame(fadeRaf); audio.volume = 0; }
+  audio.play().then(() => { musicState(true); fadeTo(savedVol(), fadeMs || (fromOpen ? 2500 : 700)); hint(); }).catch(() => musicState(false));
+}
+function fadeTo(v, ms) {
+  if (!canVol() || !audio) return;
+  cancelAnimationFrame(fadeRaf);
+  const a0 = audio.volume, t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / ms)); audio.volume = a0 + (v - a0) * k; if (k < 1) fadeRaf = requestAnimationFrame(step); };
+  fadeRaf = requestAnimationFrame(step);
+}
+function setVol(v) {
+  store.set(VOL_KEY, Math.round(v * 100));
+  cancelAnimationFrame(fadeRaf);
+  if (audio) audio.volume = v;
+  const b = document.querySelector('.mvol-b'); if (b) b.innerHTML = ic(v ? 'volume' : 'volumeOff');
+}
+function volPanel(on) {
+  const box = document.querySelector('.mvol'), b = document.querySelector('.mvol-b');
+  if (!box || !b || box.hidden === !on) return;
+  box.hidden = !on; b.setAttribute('aria-expanded', on); box.parentNode.classList.toggle('open', on);
+}
+function wireMusic(view) {
+  const mb = $('.music', view); if (mb) mb.onclick = () => startMusic(false);
+  const vb = $('.mvol-b', view), r = $('.mvol input', view);
+  if (vb && r) { vb.onclick = () => { volPanel(r.parentNode.hidden); if (!r.parentNode.hidden) r.focus(); }; r.oninput = () => setVol(+r.value / 100); }
+  if (musicBound) return;
+  musicBound = true;
+  document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('.mdock')) volPanel(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') volPanel(false); });
+  // Se pausa al salir de la pagina (por ejemplo al cambiar a WhatsApp) y sigue al regresar
+  document.addEventListener('visibilitychange', () => {
+    if (!audio) return;
+    if (document.hidden) { if (!audio.paused) { cancelAnimationFrame(fadeRaf); audio.pause(); resumeOnShow = true; musicState(false); } }
+    else if (resumeOnShow) { resumeOnShow = false; startMusic(true, 900); }
+  });
+}
+function musicState(on) {
+  const b = document.querySelector('.music'); if (!b) return;
+  b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Pausar música' : 'Reproducir música');
+  b.innerHTML = ic(on ? 'pause' : 'music');
+}
+// Aviso de una sola vez junto al boton
+function hint() {
+  const d = document.querySelector('.mdock');
+  if (!d || store.get(HINT_KEY, 0)) return;
+  store.set(HINT_KEY, 1);
+  const t = document.createElement('p'); t.className = 'mhint'; t.setAttribute('role', 'status');
+  t.textContent = canVol() ? 'Aquí puedes pausar la música o bajarle el volumen.' : 'Toca aquí para pausar la música.';
+  d.appendChild(t);
+  setTimeout(() => t.classList.add('in'), 1800);
+  setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 600); }, 8500);
+}
 
 // Confeti ligero al confirmar
 function confetti() {
