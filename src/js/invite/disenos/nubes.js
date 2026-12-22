@@ -1,5 +1,5 @@
 // Baby shower "Nubes": papel recortado. Las nubes se abren, el globo sube y queda el cielo con la foto.
-import { h1, kicker, fechaTres, fotoPortada, arte } from '../partes.js';
+import { h1, kicker, fechaTres, fotoPortada, arte, paraQuien } from '../partes.js';
 const { esc } = window.MN.util;
 
 const cuelga = (x, l, que, k) => '<span class="nb-hilo" style="--x:' + x + ';--l:' + l + ';--k:' + k + '">' + que + '</span>';
@@ -21,7 +21,7 @@ export default {
     return '<span class="nb-cielo"></span>' + cuelga('9%', '13vh', arte('nubes-luna-' + color, 'nb-luna'), 0) + cuelga('78%', '9vh', estrella, 1) + cuelga('92%', '21vh', estrella, 2) + cuelga('58%', '4vh', estrella, 3) +
       arte('nubes-a-' + color, 'nb-n nb-i n1') + arte('nubes-b-' + color, 'nb-n nb-d n2') + arte('nubes-globo-' + color, 'nb-globo') + arte('nubes-b-' + color, 'nb-n nb-i n3') + arte('nubes-a-' + color, 'nb-n nb-d n4') +
       '<button type="button" class="env-box nb-mar" aria-label="Abrir la invitación"><span class="nb-tx">' +
-      (G ? '<em>Para</em><b class="inv">' + esc(G.nombre) + '</b>' : '<em>' + esc(I.titulo || 'Estás invitado') + '</em><b>' + esc(I.nombres || '') + '</b>') + '<small>Toca para abrir</small></span></button>';
+      '<em>' + (G ? 'Para' : esc(I.titulo || 'Estás invitado')) + '</em>' + paraQuien(I, G) + '<small>Toca para abrir</small></span></button>';
   },
   portada({ I, portada, color }) {
     return cuelga('5%', '11vh', arte('nubes-luna-' + color, 'nb-luna'), 0) + cuelga('84%', '14vh', estrella, 1) + cuelga('95%', '26vh', estrella, 2) +

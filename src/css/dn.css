@@ -11,7 +11,7 @@
 }
 .dn { --t: var(--fd); }
 .dn .isec { position: relative; padding: 0; }
-.dn .isec + .isec::before { content: none; }
+.dn .isec + .isec::before { content: none; width: auto; margin: 0; -webkit-mask: none; mask: none; }
 .isec-in { position: relative; width: min(100% - 44px, 720px); margin-inline: auto; padding: 50px 0; }
 .dn :where(.isec) p { max-width: 44ch; margin: 0 auto; }
 .dn .inv-main { padding: 0; }
@@ -52,12 +52,21 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 .f3-d { grid-area: d; font: 400 3.3rem/1 var(--fd); color: var(--acc); font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
 .f3-a { grid-area: a; margin-top: 6px; letter-spacing: .2em; font-size: .94em; font-variant-numeric: lining-nums; }
 
+/* Nombres de la apertura: solo se parten entre palabras */
+.env-n b .nm { white-space: nowrap; } .env-n b.n-gst { text-wrap: balance; }
+
+/* Datos del banco */
+.dn .bank { padding: 10px 22px; }
+.dn .bank b { font-size: .95rem; letter-spacing: -.01em; word-break: normal; overflow-wrap: anywhere; }
+.dn .bank .ibtn { padding: 0 11px; letter-spacing: .06em; }
+
 /* Titulos y textos */
 .dn .tit { margin: 0 0 22px; font: 400 clamp(1.9rem, 7.6vw, 2.9rem)/1.14 var(--t); color: var(--acc); text-wrap: balance; }
 .dn .frase { max-width: 27em; font: italic 400 clamp(1.3rem, 4.8vw, 1.75rem)/1.5 var(--fd); color: var(--ink); text-wrap: balance; }
+.dn .frase .ln { display: block; }
 .dn .grande { margin-bottom: 8px; font: 500 1.65rem/1.3 var(--fd); color: var(--ink); }
 .dn .cd-k { margin: 0 auto 8px; font: 600 .76rem/1.4 var(--fb); letter-spacing: .26em; text-transform: uppercase; color: var(--acc); }
-.dn .tag { margin-top: 18px; font: italic 500 1.4rem/1.3 var(--fd); color: var(--acc); overflow-wrap: anywhere; }
+.dn .tag { margin-top: 18px; font: italic 500 1.4rem/1.3 var(--fd); color: var(--acc); overflow-wrap: anywhere; text-wrap: balance; }
 .il { display: block; width: 84px; height: 84px; }
 .sec-il { display: grid; place-items: center; margin: 0 auto 14px; color: var(--acc); }
 
@@ -86,7 +95,8 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 /* Familia */
 .fam { display: grid; gap: 34px; }
 .fam h3 { margin: 0 0 10px; font: 600 .76rem/1.4 var(--fb); letter-spacing: .22em; text-transform: uppercase; color: var(--acc); }
-.dn .fam p { font: 400 1.4rem/1.4 var(--fd); color: var(--ink); }
+.dn .fam p { font: 400 1.4rem/1.25 var(--fd); color: var(--ink); text-wrap: balance; }
+.dn .fam p + p { margin-top: .42em; }
 @media (min-width: 700px) { .fam:has(.fam-b + .fam-b) { grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; } }
 
 /* Lugares */
@@ -114,6 +124,7 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 
 /* Vestimenta */
 .tonos { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.tonos i { flex-basis: 100%; height: 0; } @media (min-width: 600px) { .tonos i { display: none; } }
 .tonos span { width: 46px; height: 46px; border-radius: 50%; background: var(--t); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
 
 /* Fotos */
@@ -125,7 +136,8 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 .dn .rsvp-form { margin-top: 18px; }
 .dn-pie { position: relative; overflow: hidden; gap: 14px; padding-top: 60px; }
 .dn .pie-n { font: 400 clamp(1.9rem, 8vw, 2.8rem)/1.1 var(--t); color: var(--acc); }
-.pie-n .nm, .pie-n .nm-y { display: inline; }
+.dn .pie-n { text-wrap: balance; }
+.pie-n .nm, .pie-n .nm-y { display: inline; white-space: nowrap; }
 .dn .pie-f { font: 500 1.05rem/1 var(--fd); letter-spacing: .2em; color: var(--ink); font-feature-settings: 'lnum' 1; }
 .dn .firma { margin-top: 6px; }
 .dn-pie .inv-credit { margin: 0; }

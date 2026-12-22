@@ -1,5 +1,5 @@
 // Bautizo "Talavera": pared de azulejos que se voltean, arco pintado y paloma con ramita de olivo.
-import { h1, kicker, fechaTres, fotoPortada, arte } from '../partes.js';
+import { h1, kicker, fechaTres, fotoPortada, arte, paraQuien } from '../partes.js';
 const { esc } = window.MN.util;
 
 export default {
@@ -14,7 +14,7 @@ export default {
     }
     return '<div class="az" style="grid-template-columns:repeat(' + c + ',1fr);--m:' + (W / c).toFixed(2) + 'px">' + t + '</div>' +
       '<button type="button" class="env-box tv-placa" aria-label="Abrir la invitación"><span class="tv-pl">' + arte('talavera-flor-' + color, 'e1') + arte('talavera-flor-' + color, 'e2') + arte('talavera-flor-' + color, 'e3') + arte('talavera-flor-' + color, 'e4') +
-      (G ? '<em>Para</em><b class="inv">' + esc(G.nombre) + '</b>' : '<em>' + esc(I.titulo || 'Estás invitado') + '</em><b>' + esc(I.nombres || '') + '</b>') + '<small>Toca para abrir</small></span></button>';
+      '<em>' + (G ? 'Para' : esc(I.titulo || 'Estás invitado')) + '</em>' + paraQuien(I, G, 4) + '<small>Toca para abrir</small></span></button>';
   },
   portada({ I, portada, color }) {
     const paloma = arte('talavera-paloma-' + color, 'tv-paloma');

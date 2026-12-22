@@ -159,9 +159,11 @@ export function montarCarrusel(el, fotos) {
     ['touchend', 'touchcancel'].forEach((ev) => pista.addEventListener(ev, (e) => { tocando = e.touches.length > 0; reposo(); }, { passive: true }));
     const desliza = (x, ms) => {
       cancelAnimationFrame(tw); tw = 0; const a = pista.scrollLeft, t0 = performance.now(); x = lim(x, 0, pista.scrollWidth - pista.clientWidth);
-      if (reducedMotion() || Math.abs(x - a) < 2) { pista.scrollLeft = x; pista.classList.remove('suelto'); return; }
+      // Al llegar se actualiza la foto actual en el acto: en telefonos lentos el aviso de "scroll" llega despues
+      const llego = () => { tw = 0; pista.classList.remove('suelto'); marca(); pinta(); };
+      if (reducedMotion() || Math.abs(x - a) < 2) { pista.scrollLeft = x; llego(); return; }
       pista.classList.add('suelto');
-      const f = (t) => { const p = lim((t - t0) / ms, 0, 1); pista.scrollLeft = a + (x - a) * (1 - Math.pow(1 - p, 3)); if (p < 1) tw = requestAnimationFrame(f); else { tw = 0; pista.classList.remove('suelto'); } };
+      const f = (t) => { const p = lim((t - t0) / ms, 0, 1); pista.scrollLeft = a + (x - a) * (1 - Math.pow(1 - p, 3)); if (p < 1) tw = requestAnimationFrame(f); else llego(); };
       tw = requestAnimationFrame(f);
     };
     pon = (k) => { medir(); pista.scrollLeft = llega(k); cambia(k); recentra(); pide(); };

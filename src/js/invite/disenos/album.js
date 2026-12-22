@@ -1,8 +1,8 @@
 // Aniversario "Album": album de piel con estampado dorado; adentro, fotos pegadas, flor prensada, sello y letra a mano.
-import { h1, fechaPartes, fotoPortada, arte, cap, iniciales, nombresHtml } from '../partes.js';
+import { h1, fechaPartes, fotoPortada, arte, cap, iniciales, nombresHtml, paraQuien } from '../partes.js';
 const { esc } = window.MN.util;
 
-const esquinas = '<i class="es a"></i><i class="es b"></i><i class="es c"></i><i class="es d"></i>';
+const esquinas = '<i class="al-esq a"></i><i class="al-esq b"></i><i class="al-esq c"></i><i class="al-esq d"></i>';
 const cinta = (cls) => '<span class="al-cinta ' + (cls || '') + '" aria-hidden="true"></span>';
 
 // Matasellos con la fecha del evento
@@ -20,7 +20,7 @@ export default {
   fuentes: ['MN Antigua', 'Homemade Apple', 'Courier Prime'],
   apertura({ I, G }) {
     return '<div class="al-libro"><div class="al-tapa"><span class="al-lomo"></span><span class="al-marco"></span><button type="button" class="env-box al-tit" aria-label="Abrir la invitación"><span class="al-tx"><em>' + esc(G ? 'Para' : I.titulo || 'Nuestra historia') + '</em>' +
-      (G ? '<b class="inv">' + esc(G.nombre) + '</b>' : '<b data-fit>' + nombresHtml(I.nombres, 10) + '</b>') + '<i></i></span></button><p class="env-hint">Toca para abrir</p></div><span class="al-guarda"></span></div>';
+      (G ? paraQuien(I, G, 4) : '<b data-fit>' + nombresHtml(I.nombres, 10) + '</b>') + '<i></i></span></button><p class="env-hint">Toca para abrir</p></div><span class="al-guarda"></span></div>';
   },
   portada({ I, portada }) {
     const f = fechaPartes(I), t = I.titulo ? '<p class="ph-k rv"><span>' + esc(I.titulo) + '</span></p>' : '';

@@ -1,5 +1,5 @@
 // Cumpleanos "Papel picado": cartel de feria con letras de madera; el papel picado se levanta y cae confeti.
-import { h1, kicker, fechaPartes, fotoPortada, arte, cap } from '../partes.js';
+import { h1, kicker, fechaPartes, fotoPortada, arte, cap, paraQuien } from '../partes.js';
 import { confetti } from '../rsvp.js';
 const { esc, reducedMotion } = window.MN.util;
 
@@ -20,7 +20,7 @@ export default {
     let t = '';
     for (let k = 0; k < f; k++) t += '<span class="fp-fila" style="--k:' + k + ';--r:' + (f - k) + ';--a:' + a.toFixed(0) + 'px;z-index:' + (f - k) + '"><span class="fp-tira">' + hojas(n, k) + '</span></span>';
     return '<span class="fp-fondo"></span><span class="fp-cortina" aria-hidden="true">' + t + '</span><button type="button" class="env-box fp-boleto" aria-label="Abrir la invitación"><span class="fp-bo"><em>' +
-      (G ? 'Invitación para' : '¡Estás invitado!') + '</em><b' + (G ? ' class="inv"' : '') + '>' + esc(G ? G.nombre : I.nombres || '') + '</b><small>Toca para abrir</small></span></button>';
+      (G ? 'Invitación para' : '¡Estás invitado!') + '</em>' + paraQuien(I, G, 4) + '<small>Toca para abrir</small></span></button>';
   },
   portada({ I, portada }) {
     const n = edad(I);

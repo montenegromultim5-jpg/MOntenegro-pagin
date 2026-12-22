@@ -1,5 +1,5 @@
 // XV anos "Gala": cortina de saten que se abre, letras doradas y mariposas que aletean.
-import { h1, kicker, fechaTres, fotoPortada } from '../partes.js';
+import { h1, kicker, fechaTres, fotoPortada, paraQuien, nombresHtml } from '../partes.js';
 const { $, $$, esc } = window.MN.util;
 
 // x, y: posicion; s: tamano; r: giro; t: segundos por aleteo; clase extra
@@ -10,9 +10,9 @@ export default {
   fuentes: ['Imperial Script', 'Bodoni Moda'],
   apertura({ I, G, sello }) {
     return '<div class="tl-l tl-i"></div><div class="tl-l tl-d"></div>' +
-      '<div class="gl-c"><p class="gl-para">' + (G ? '<span>Para</span><b>' + esc(G.nombre) + '</b>' : '<span>' + esc(I.titulo || 'Estás invitado') + '</span>') + '</p>' +
-      '<button type="button" class="env-box gl-med" aria-label="Abrir la invitación"><span class="gl-aro"></span><span class="gl-xv oro' + (sello.length > 2 ? ' largo' : '') + '">' + esc(sello) + '</span></button><p class="gl-nom oro">' + esc(I.nombres || '') + '</p></div>' +
-      mariposa('12%', '23%', '92px', -24, 0.9, 'v1') + mariposa('70%', '30%', '70px', 22, 0.7, 'v2') + mariposa('64%', '66%', '108px', 12, 1.1, 'v3') + mariposa('10%', '68%', '60px', -14, 0.8, 'v4') +
+      '<div class="gl-c"><p class="gl-para">' + (G ? '<span>Para</span>' + paraQuien(I, G, 2) : '<span>' + esc(I.titulo || 'Estás invitado') + '</span>') + '</p>' +
+      '<button type="button" class="env-box gl-med" aria-label="Abrir la invitación"><span class="gl-aro"></span><span class="gl-xv oro' + (sello.length > 2 ? ' largo' : '') + '">' + esc(sello) + '</span></button><p class="gl-nom oro" data-fit>' + nombresHtml(I.nombres, 18) + '</p></div>' +
+      mariposa('8%', '7%', '92px', -24, 0.9, 'v1') + mariposa('74%', '13%', '70px', 22, 0.7, 'v2') + mariposa('66%', '77%', '108px', 12, 1.1, 'v3') + mariposa('9%', '82%', '60px', -14, 0.8, 'v4') +
       '<p class="env-hint">Toca para abrir</p>';
   },
   portada({ I, portada, sello }) {
@@ -25,7 +25,7 @@ export default {
     if (n === 'fotos' || n === 'rsvp') return '';
     return '<span class="sep gl-sep rv" aria-hidden="true">' + (k % 2 ? mariposa('50%', '50%', '46px', 0, 0.9, 'p0') : '<b></b>') + '</span>';
   },
-  pie() { return '<div class="gl-fondo"></div>' + mariposa('14%', '14%', '76px', -20, 0.9, 'p1') + mariposa('74%', '30%', '54px', 20, 0.7, 'p2'); },
+  pie() { return '<div class="gl-fondo"></div>' + mariposa('14%', '14%', '76px', -20, 0.9, 'p1') + mariposa('78%', '5%', '54px', 20, 0.7, 'p2'); },
   // Las mariposas salen volando, cada una por su lado
   alAbrir(env) {
     $$('.mp', env).forEach((m, i) => {

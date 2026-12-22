@@ -52,9 +52,10 @@ html[data-inv="gala"] select.ifield option { background: var(--paper); color: va
 .env-gala.gone .tl-i { transform: translateX(-104%) scaleX(.5); } .env-gala.gone .tl-d { transform: translateX(104%) scaleX(.5); }
 .env-gala.gone .tl-l { transition: transform 1.3s cubic-bezier(.3, .1, .3, 1); }
 .gl-c { position: absolute; inset: 0; z-index: 4; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 40px 26px 96px; text-align: center; transition: transform .6s cubic-bezier(.4, 0, .8, .4), opacity .42s .1s; }
+.gl-c::before { content: ''; position: absolute; z-index: -1; left: -14%; right: -14%; top: 6%; bottom: 10%; background: radial-gradient(closest-side, rgba(var(--velo), .78), rgba(var(--velo), .5) 55%, rgba(var(--velo), 0)); }
 .env-gala.opening .gl-c { transform: scale(1.5); opacity: 0; }
 .gl-para { display: grid; gap: 4px; margin: 0; color: var(--ink); }
-.gl-para span { font: 500 .8rem/1.5 var(--fb); letter-spacing: .3em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(var(--velo), 1); }
+.gl-para > span { font: 500 .8rem/1.5 var(--fb); letter-spacing: .3em; text-transform: uppercase; text-shadow: 0 1px 10px rgba(var(--velo), 1); }
 .gl-para b { font: 400 clamp(2rem, 8.6vw, 3rem)/1.15 'Imperial Script', cursive; text-wrap: balance; text-shadow: 0 1px 12px rgba(var(--velo), 1); }
 .env-gala .gl-med { position: relative; width: min(62vw, 34vh, 280px); aspect-ratio: 1; border-radius: 50%; animation: none; }
 .env-n .gl-med > .gl-aro { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, .1), transparent 60%), var(--paper); box-shadow: 0 30px 50px -18px rgba(0, 0, 0, .65); }
@@ -62,14 +63,24 @@ html[data-inv="gala"] select.ifield option { background: var(--paper); color: va
 .gl-aro::after { inset: 12px; padding: 1.5px; opacity: .85; }
 .env-n .gl-med > .gl-xv { position: absolute; inset: 0; display: grid; place-items: center; font: 500 min(27vw, 15vh, 124px)/1 'Bodoni Moda', var(--fd); letter-spacing: -.02em; }
 .env-n .gl-med > .gl-xv.largo { font-size: min(15vw, 8vh, 70px); }
-.gl-nom { margin: 0; padding: .1em .5em .14em; max-width: 100%; font: 400 clamp(2.6rem, 12vw, 4rem)/1.1 'Imperial Script', cursive; }
+.gl-nom .nm, .gl-nom .nm-y { white-space: nowrap; }
+.gl-nom { margin: 0; padding: .1em .5em .14em; max-width: 100%; text-wrap: balance; font: 400 clamp(2.6rem, 12vw, 4rem)/1.1 'Imperial Script', cursive; }
 .env-gala .env-hint { color: var(--ink); text-shadow: 0 1px 10px rgba(var(--velo), 1); }
 .env-gala .env-box:focus { outline: none; }
 .env-gala.tecl .env-box:focus-visible { outline: 3px solid var(--acc); outline-offset: 5px; }
 
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .gl-c { gap: 12px; padding: 34px 22px 66px; } .gl-para b { font-size: min(8.6vw, 4.8vh); } .gl-nom { font-size: min(12vw, 6.2vh); } .env-gala .mp { width: 56px; height: 56px; } .env-gala .v3 { left: 78%; top: 82%; } .env-gala .v4 { left: 5%; top: 84%; } }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .gl-c { grid-template-columns: auto minmax(0, 50vw); justify-content: center; align-items: center; column-gap: 6vw; row-gap: 4px; padding: 16px 40px 44px; }
+  .env-gala .gl-med { grid-row: 1 / 3; grid-column: 1; width: 52vh; } .gl-para { grid-column: 2; grid-row: 1; align-self: end; } .gl-nom { grid-column: 2; grid-row: 2; align-self: start; font-size: min(6vw, 13vh); } .gl-para b { font-size: min(4.6vw, 10vh); }
+  .env-n .gl-med > .gl-xv { font-size: 22vh; } .env-n .gl-med > .gl-xv.largo { font-size: 12vh; }
+  .env-gala .mp { width: 58px; height: 58px; } .env-gala .v3 { left: 88%; top: 74%; } .env-gala .v4 { left: 5%; top: 78%; } .env-gala .v2 { left: 90%; } .env-gala .v1 { left: 4%; }
+}
+
 /* Portada */
 .gl-fondo { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(var(--velo), .1), rgba(var(--velo), 0) 40%, rgb(var(--velo)) 100%), var(--saten) 50% 20% / cover; }
 .gl-foto { position: absolute; left: 0; right: 0; top: 0; height: 68%; z-index: 1; -webkit-mask: linear-gradient(180deg, #000 62%, transparent); mask: linear-gradient(180deg, #000 62%, transparent); }
+.gl-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--velo), 0) 38%, rgba(var(--velo), .74) 66%, rgba(var(--velo), .92)); }
 .gl-foto .ph-foto { opacity: 0; transform: scale(1.09); transition: opacity 1s, transform 7s cubic-bezier(.2, .6, .2, 1); }
 .abierta .gl-foto .ph-foto { opacity: 1; transform: none; }
 .con-foto .gl-fondo { background: linear-gradient(180deg, transparent 50%, rgba(var(--velo), .5) 70%, rgb(var(--velo)) 100%), var(--saten) 50% 60% / cover; }
@@ -82,7 +93,7 @@ html[data-inv="gala"] select.ifield option { background: var(--paper); color: va
 .d-gala .ph-n .nm { padding: .1em .22em .16em; margin-block: -.08em; color: transparent; background: var(--oro) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 5px rgba(var(--velo), .8)); }
 .abierta .ph-n .nm, .abierta .gl-num { animation: brillo 3.4s .5s cubic-bezier(.3, .1, .3, 1) both; }
 @keyframes brillo { from { background-position: 100% 0; } to { background-position: 0 0; } }
-.gl-n { position: relative; width: 100%; display: grid; justify-items: center; }
+.gl-n { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .gl-num { grid-area: 1 / 1; align-self: center; font: 500 min(54vw, 38vh)/.86 'Bodoni Moda', var(--fd); letter-spacing: -.05em; padding: 0 .06em; opacity: .5; }
 .inv.rv-on .gl-num.rv.in { opacity: .5; }
 [data-color="rosa"] .inv.rv-on .gl-num.rv.in, [data-color="rosa"] .gl-num { opacity: .26; }

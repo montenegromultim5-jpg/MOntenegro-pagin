@@ -1,5 +1,5 @@
 // Graduacion "Art deco": puertas de elevador en laca y oro, reflectores y marquesina de cine con focos.
-import { h1, kicker, fechaTres, fotoPortada, arte } from '../partes.js';
+import { h1, kicker, fechaTres, fotoPortada, arte, paraQuien, nombresHtml, esPareja } from '../partes.js';
 const { esc } = window.MN.util;
 
 const birrete = (cls) => '<span class="dc-bir ' + (cls || '') + '" aria-hidden="true">' + arte('deco-birrete', 'dc-b') + arte('deco-borla', 'dc-bo') + '</span>';
@@ -9,7 +9,7 @@ export default {
   fuentes: ['MN Marquesina', 'Poiret One', 'MN Compas'],
   apertura({ I, G }) {
     return '<div class="dc-asc" aria-hidden="true"><span class="dc-h dc-i"></span><span class="dc-h dc-d"></span><span class="dc-muro dc-mi"></span><span class="dc-muro dc-md"></span></div>' +
-      '<button type="button" class="env-box dc-med" aria-label="Abrir la invitación"><span class="dc-mt"><em>' + esc(G ? 'Para' : I.titulo || 'Estás invitado') + '</em><b data-fit' + (G ? ' class="inv"' : '') + '><span class="nm">' + (G ? esc(G.nombre) : esc(I.nombres || '')) + '</span></b></span></button><p class="env-hint">Toca para abrir</p>';
+      '<button type="button" class="env-box dc-med" aria-label="Abrir la invitación"><span class="dc-mt"><em>' + esc(G ? 'Para' : I.titulo || 'Estás invitado') + '</em>' + (G ? paraQuien(I, G, 4) : '<b data-fit' + (esPareja(I.nombres) ? ' class="par"' : '') + '>' + nombresHtml(I.nombres, 12) + '</b>') + '</span></button><p class="env-hint">Toca para abrir</p>';
   },
   portada({ I, portada }) {
     return '<span class="dc-luces" aria-hidden="true"><i></i><i></i></span><div class="ph-in">' + (portada

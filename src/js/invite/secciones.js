@@ -12,9 +12,12 @@ const ic = MN.ic;
 
 export const ORDEN = ['frase', 'invitado', 'fecha', 'familia', 'fotos', 'lugares', 'itinerario', 'vestimenta', 'regalos', 'album', 'rsvp'];
 const color = (c) => /^#[0-9a-f]{3,8}$/i.test(c);
+// #MarianaYEmiliano: si no cabe, se parte entre palabras
+const etiqueta = (t) => '<p class="tag rv">' + esc(t).replace(/([a-z\u00e0-\u00ff0-9])(?=[A-Z\u00c0-\u00dd])/g, '$1<wbr>') + '</p>';
+const tonos = (l) => (l.length ? '<div class="tonos rv" aria-hidden="true">' + l.map((c, i) => (l.length > 5 && i === Math.ceil(l.length / 2) ? '<i></i>' : '') + '<span style="--t:' + c + '"></span>').join('') + '</div>' : '');
 
 const P = {
-  frase: ({ I }) => (I.frase ? '<p class="frase rv">' + esc(I.frase).replace(/\n/g, '<br>') + '</p>' : ''),
+  frase: ({ I }) => (I.frase ? '<p class="frase rv">' + esc(I.frase).split('\n').map((l) => (l.trim() ? '<span class="ln">' + l + '</span>' : '<br>')).join('') + '</p>' : ''),
   invitado: ({ G }) => (G ? '<div class="pase rv"><p class="pase-k">Esta invitación es para</p><p class="pase-n">' + esc(G.nombre) + '</p>' +
     (G.pases || G.mesa ? '<p class="pase-d">' + (G.pases ? '<span><b>' + (+G.pases) + '</b> ' + (+G.pases === 1 ? 'lugar reservado' : 'lugares reservados') + '</span>' : '') + (G.mesa ? '<span>Mesa <b>' + esc(G.mesa) + '</b></span>' : '') + '</p>' : '') + '</div>' : ''),
   fecha: ({ I }) => {
@@ -39,14 +42,14 @@ const P = {
     return l.length ? tit('Itinerario') + '<ol class="prog">' + l.map((x) => '<li class="rv"><b>' + esc(fmtTime(x.hora)) + '</b><i aria-hidden="true"></i><span>' + esc(x.texto) + '</span></li>').join('') + '</ol>' : '';
   },
   vestimenta: ({ I }) => (I.vestimenta ? '<span class="sec-il rv">' + ilustra('gala') + '</span>' + tit('Código de vestimenta') + '<p class="grande rv">' + esc(I.vestimenta) + '</p>' + (I.vestimentaNota ? '<p class="rv">' + esc(I.vestimentaNota) + '</p>' : '') +
-    ((I.colores || []).filter(color).length ? '<div class="tonos rv" aria-hidden="true">' + I.colores.filter(color).map((c) => '<span style="--t:' + c + '"></span>').join('') + '</div>' : '') : ''),
+    tonos((I.colores || []).filter(color)) : ''),
   regalos: ({ I }) => {
     const r = I.regalos || {}, e = (r.enlaces || []).filter((x) => x && safeUrl(x.url)), b = r.banco || {};
     return r.texto || e.length || b.clabe || b.cuenta ? '<span class="sec-il rv">' + ilustra('regalo') + '</span>' + tit('Mesa de regalos') + (r.texto ? '<p class="rv">' + esc(r.texto) + '</p>' : '') +
       (e.length ? '<div class="inv-btns rv">' + e.map((x) => '<a class="ibtn" target="_blank" rel="noopener" href="' + esc(safeUrl(x.url)) + '">' + esc(x.nombre || 'Ver mesa de regalos') + '</a>').join('') + '</div>' : '') + bancoHtml(b) : '';
   },
-  album: ({ I }) => (I.eventoFotos ? '<span class="sec-il rv">' + ilustra('camara') + '</span>' + tit('Comparte tus fotos') + '<p class="rv">El día del evento sube aquí las fotos y videos que tomes. Todos los veremos en un mismo álbum.</p><div class="inv-btns rv"><a class="ibtn" data-upload href="#">' + ic('upload') + 'Subir mis fotos</a></div>' + (I.hashtag ? '<p class="tag rv">' + esc(I.hashtag) + '</p>' : '')
-    : I.hashtag ? '<p class="cd-k rv">Comparte en redes con</p><p class="tag rv">' + esc(I.hashtag) + '</p>' : ''),
+  album: ({ I }) => (I.eventoFotos ? '<span class="sec-il rv">' + ilustra('camara') + '</span>' + tit('Comparte tus fotos') + '<p class="rv">El día del evento sube aquí las fotos y videos que tomes. Todos los veremos en un mismo álbum.</p><div class="inv-btns rv"><a class="ibtn" data-upload href="#">' + ic('upload') + 'Subir mis fotos</a></div>' + (I.hashtag ? etiqueta(I.hashtag) : '')
+    : I.hashtag ? '<p class="cd-k rv">Comparte en redes con</p>' + etiqueta(I.hashtag) : ''),
   rsvp: ({ I }) => (I.rsvp && I.rsvp.activo ? rsvpHtml() : '')
 };
 

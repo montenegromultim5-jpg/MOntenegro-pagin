@@ -65,8 +65,8 @@ export function calendario(I) {
 // ---------- Ilustraciones de linea (96 x 96) ----------
 const IL = {
   iglesia: '<path d="M48 6v14M42 11h12M36 32c0-7 5-12 12-12s12 5 12 12M33 32h30v14H33zM40 32v14M56 32v14"/><path d="M45 38h6v8h-6zM24 86V56l24-12 24 12v30M12 86V66l12-6M84 86V66l-12-6M8 86h80"/><path d="M41 86V74a7 7 0 0 1 14 0v12M48 67v19"/><circle cx="48" cy="58" r="4.5"/><path d="M30 66v8M66 66v8M17 74v6M79 74v6"/>',
-  copas: '<path d="M22 18l22-5 3 17c1.4 8-3 14-9.5 15.5S24 42 22.6 35zM24.5 30l22-5M39 45l5 27M35 74l18-4M76 18L54 13M54 13l-3 17c-1.4 8 3 14 9.5 15.5"/><path d="M76 18l-3 17c-1.2 7-6 11.5-12.5 10.5M73.5 30l-19-4M59.5 45.5l-5 26.5M45 70l19 4"/><circle cx="33" cy="33" r="1.2"/><circle cx="38" cy="36" r="1.2"/><circle cx="62" cy="35" r="1.2"/><circle cx="66" cy="32" r="1.2"/><path d="M48 4v-0M42 7l2 2M56 6l-2 3M30 9l1 3M67 9l-1 3"/>',
-  jardin: '<path d="M10 86h76M18 86V44c0-13 8-22 18-22s18 9 18 22v42M54 86V50c0-9 5-16 12-16s12 7 12 16v36"/><path d="M24 86V46c0-10 5-17 12-17s12 7 12 17v40M60 86V52c0-6 2.5-11 6-11s6 5 6 11v34"/><path d="M36 22c-3-6-9-8-14-6 2 5 7 8 14 6zM36 22c1-7 6-11 12-10-1 6-5 10-12 10zM66 34c-1-6 3-10 9-10 0 5-3 9-9 10z"/><path d="M12 60c4 1 6 4 6 8-4 0-6-3-6-8zM84 62c-4 1-6 4-6 8 4 0 6-3 6-8z"/><path d="M30 62h12M36 56v12"/>',
+  copas: '<g transform="translate(29 53) rotate(14)"><path d="M-10.5-31h21l-1.6 17.5C8.2-6.8 4.8-3.5 0-3.5S-8.2-6.8-8.9-13.5zM-9.6-21h19.2M0-3.5V24M-9.5 24h19"/><circle cx="-3" cy="-14" r="1.1"/><circle cx="3" cy="-10.5" r="1.1"/></g><g transform="translate(67 53) rotate(-14)"><path d="M-10.5-31h21l-1.6 17.5C8.2-6.8 4.8-3.5 0-3.5S-8.2-6.8-8.9-13.5zM-9.6-21h19.2M0-3.5V24M-9.5 24h19"/><circle cx="-3" cy="-14" r="1.1"/><circle cx="3" cy="-10.5" r="1.1"/></g><path d="M48 6v7M38 9l3 6M58 9l-3 6"/>',
+  jardin: '<path d="M8 86h80M23 86V54M23 72l8-7M23 66l-7-5"/><path d="M16 61c-7-1-10-6-9-12 1-5 4-7 7-8 0-8 5-13 12-12 6 1 9 5 9 10 5 1 8 5 7 11-1 7-6 11-13 11z"/><path d="M75 86V70"/><path d="M75 72c-7 0-11-6-11-17 0-12 5-24 11-28 6 4 11 16 11 28 0 11-4 17-11 17zM75 46v18M75 56l5-5M75 61l-5-5"/><path d="M35.5 34c9 7 22 8 33 0"/><circle cx="44.5" cy="40.6" r="2.1"/><circle cx="51.3" cy="41.8" r="2.1"/><circle cx="58" cy="41" r="2.1"/><path d="M40 68h22M51 68v18M45 86h12M43 68c1 4 3 6 8 6s7-2 8-6"/>',
   auditorio: '<path d="M10 38L48 16l38 22zM16 38v6h64v-6M22 44v32M34 44v32M48 44v32M62 44v32M74 44v32M16 76h64v5H16zM10 81h76v5H10z"/><circle cx="48" cy="30" r="4"/>',
   pastel: '<path d="M18 84h60M22 84V62c0-3 2-5 5-5h42c3 0 5 2 5 5v22M30 57V42c0-3 2-5 5-5h26c3 0 5 2 5 5v15M41 37V27M48 37V25M55 37V27"/><path d="M22 66c4 5 9 5 13 0 4 5 9 5 13 0 4 5 9 5 13 0 4 5 9 5 13 0M30 46c3 4 6 4 9 0 3 4 6 4 9 0 3 4 6 4 9 0 3 4 6 4 9 0"/><path d="M41 23c-2-2.5-1-5 0-7 1 2 2 4.5 0 7zM48 21c-2-2.5-1-5 0-7 1 2 2 4.5 0 7zM55 23c-2-2.5-1-5 0-7 1 2 2 4.5 0 7z"/>',
   gala: '<path d="M30 12l5 7 5-7M30 12l-2 12 5 6-13 46c8 5 22 5 30 0L37 30l5-6-2-12"/><path d="M33 30h4M24 62c6 3 16 3 22 0M35 34v10"/><path d="M62 14h10l10 8v28l-5 1v33H57V51l-5-1V22zM62 14l5 14 5-14M67 28v56M67 34l-6-4v8zM67 34l6-4v8z"/><path d="M72 44h5"/>',
@@ -90,14 +90,24 @@ export function ilustraLugar(l) {
   return 'copas';
 }
 // Achica los nombres que no caben a lo ancho (se repite al cargar la letra y al girar el telefono)
+const lados = (cs) => parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
 export function ajusta(view) {
   MN.util.$$('[data-fit]', view).forEach((el) => {
     el.style.fontSize = '';
-    const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), av = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    let w = 0;
+    const cs = getComputedStyle(el), pa = el.parentElement, max = +el.dataset.lin || 0;
+    // La caja puede crecer con el nombre: manda el espacio del contenedor
+    const av = Math.min(el.clientWidth, pa.clientWidth - lados(getComputedStyle(pa))) - lados(cs);
+    let w = 0, fs = parseFloat(cs.fontSize);
     MN.util.$$('.nm', el).forEach((n) => { w = Math.max(w, n.offsetWidth); });
-    if (av > 0 && w > av) el.style.fontSize = (fs * av / w).toFixed(2) + 'px';
+    if (av > 0 && w > av) { fs *= av / w; el.style.fontSize = fs.toFixed(2) + 'px'; }
+    // Nombres muy largos: letra mas chica para no pasar de los renglones que caben
+    for (let i = 0; max && i < 6 && el.clientHeight > parseFloat(getComputedStyle(el).lineHeight) * (max + 0.5); i++) { fs *= 0.92; el.style.fontSize = fs.toFixed(2) + 'px'; }
   });
+}
+// Texto grande de la apertura: el nombre del invitado o el de los festejados, sin partir palabras
+export function paraQuien(I, G, max) {
+  const t = String((G ? G.nombre : I.nombres) || '').trim();
+  return '<b' + (G ? ' class="n-gst"' : '') + ' data-fit data-lin="' + (max || 3) + '">' + t.split(/\s+/).map((x) => '<span class="nm">' + esc(x) + '</span>').join(' ') + '</b>';
 }
 // Foto de portada dentro del marco de cada diseno
 export function fotoPortada(url, cls) {

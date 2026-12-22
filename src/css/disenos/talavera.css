@@ -32,7 +32,7 @@
 .tv-pl .e1 { left: 2px; top: 2px; } .tv-pl .e2 { right: 2px; top: 2px; } .tv-pl .e3 { left: 2px; bottom: 2px; } .tv-pl .e4 { right: 2px; bottom: 2px; }
 .tv-pl em { font: 400 1.18rem/1.3 'MN Rosal', var(--fd); color: var(--ink); }
 .tv-pl b { font: 400 clamp(2.5rem, 12.5vw, 3.9rem)/1.05 'MN Rosal', var(--fd); color: var(--acc); text-wrap: balance; }
-.tv-pl b.inv { font-size: clamp(1.7rem, 7.6vw, 2.5rem); line-height: 1.15; }
+.tv-pl b.n-gst { font-size: clamp(1.7rem, 7.6vw, 2.5rem); line-height: 1.15; }
 .tv-pl small { margin-top: 12px; font: 600 .72rem/1 var(--fb); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); animation: hint 2.2s ease-in-out infinite; }
 .env-talavera .env-box:focus { outline: none; }
 .env-talavera.tecl .env-box:focus-visible { outline: 3px solid var(--ocre); outline-offset: 6px; border-radius: 28px; }
@@ -76,6 +76,7 @@
 .d-talavera .cal-m { font-size: 1.8rem; }
 .d-talavera .cal-g b { color: var(--ink); font: 400 1.15rem/1 'MN Rosal', var(--fd); }
 .d-talavera .cal-g b::before { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 0; background: radial-gradient(circle, #fffaf0 0 13px, transparent 13.5px), var(--flor) center / contain no-repeat; }
+.d-talavera .bank { padding: 20px 28px; }
 .d-talavera .cd { gap: 8px; }
 .d-talavera .cd div { padding: 15px 2px 11px; border-radius: 5px; background: var(--vidrio); box-shadow: inset 0 0 0 4px #faf6ea, inset 0 0 0 6px var(--acc), inset 2px 2px 3px 4px #fff, 0 2px 4px rgba(50, 40, 20, .42); }
 .d-talavera .cd b { font: 400 clamp(1.9rem, 8.6vw, 2.7rem)/1 'MN Rosal', var(--fd); color: var(--acc); }

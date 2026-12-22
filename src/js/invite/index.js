@@ -81,7 +81,7 @@ const firma = '<p class="firma">Invitación digital por <a href="./?sitio=1">Fot
 function pieClasico() { return '<footer class="inv-foot">' + compartir() + (E.DEMO ? demoPie() : '') + firma.replace(' class="firma"', '') + '</footer>'; }
 function pie(X) {
   const f = fechaPartes(X.I);
-  return '<footer class="inv-foot dn-pie">' + (X.D.pie ? X.D.pie(X) : '') + '<p class="pie-n rv">' + nombresHtml(X.I.nombres, 99) + '</p>' + (f ? '<p class="pie-f rv">' + f.num + '</p>' : '') +
+  return '<footer class="inv-foot dn-pie">' + (X.D.pie ? X.D.pie(X) : '') + '<p class="pie-n rv" data-fit>' + nombresHtml(X.I.nombres, 18) + '</p>' + (f ? '<p class="pie-f rv">' + f.num + '</p>' : '') +
     (X.fotos.some((u) => !/^arte\//.test(u)) ? '<p class="inv-credit rv">Fotografía: Foto y Video Montenegro</p>' : '') + compartir() + (E.DEMO ? demoPie() : '') + firma + '</footer>';
 }
 

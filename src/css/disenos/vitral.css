@@ -42,8 +42,9 @@
 .vt-ct em { font: 600 .76rem/1.4 var(--fb); letter-spacing: .24em; text-transform: uppercase; color: #4a3b22; }
 .vt-ct b { font: 400 clamp(3.2rem, 17vw, 5.4rem)/.98 'Grenze Gotisch', var(--fd); color: #7c1526; }
 [data-color="azul"] .vt-ct b { color: #1c468f; } [data-color="rosa"] .vt-ct b { color: #962b51; }
-.vt-ct b.inv { font-size: clamp(2.1rem, 9.6vw, 3.3rem); line-height: 1.06; }
+.vt-ct b.n-gst { font-size: clamp(2.1rem, 9.6vw, 3.3rem); line-height: 1.06; }
 .env-vitral.opening .vt-cinta { opacity: 0; transform: scale(1.06); }
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .env-vitral .vt-cinta { top: 24%; } .vt-ct b { font-size: min(11vw, 22vh); } .vt-ct b.n-gst { font-size: min(6.4vw, 12vh); } }
 .env-vitral .env-hint { left: 50%; right: auto; width: max-content; padding: 11px 20px; border-radius: 99px; background: rgba(10, 10, 18, .74); color: #fff6dc; transform: translateX(-50%); }
 .env-vitral .env-box:focus { outline: none; }
 .env-vitral.tecl .env-box:focus-visible > span { outline: 3px solid #fff; outline-offset: -12px; }
@@ -79,6 +80,7 @@
 .vt-joya i, .d-vitral .prog i { display: block; width: 17px; height: 17px; border: 2.5px solid var(--plomo); border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff, transparent 30%), radial-gradient(circle at 60% 70%, rgba(255, 255, 255, .5), transparent 60%), var(--v1); }
 .vt-joya i:nth-of-type(2) { width: 26px; height: 26px; background-color: var(--v2); } .vt-joya i:nth-of-type(3) { background-color: var(--v3); }
 .d-vitral .tit { font-size: clamp(3rem, 12.4vw, 4.4rem); line-height: .98; }
+.d-vitral .bank { padding: 6px 9px; } @media (min-width: 600px) { .d-vitral .bank { padding: 10px 20px; } }
 .d-vitral .cal, .d-vitral .lugar, .d-vitral .pase, .d-vitral .bank { border: 24px solid transparent; border-image: var(--marco) 36 / 24px round; background: var(--card) padding-box; box-shadow: 0 20px 34px -20px rgba(43, 37, 70, .62); }
 .d-vitral .cal { max-width: 350px; padding: 18px 12px 14px; }
 .d-vitral .cal-m { margin-bottom: 8px; font-size: 2.5rem; line-height: 1; }

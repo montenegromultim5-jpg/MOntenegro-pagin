@@ -1,5 +1,5 @@
 // Primera comunion "Vitral": la ventana se ilumina, se abre en dos hojas y deja luz de colores en la pared.
-import { h1, kicker, fechaTres, fotoPortada, arte } from '../partes.js';
+import { h1, kicker, fechaTres, fotoPortada, arte, paraQuien } from '../partes.js';
 const { esc } = window.MN.util;
 
 export default {
@@ -8,7 +8,7 @@ export default {
   apertura({ I, G }) {
     return '<div class="vt-v" aria-hidden="true"><div class="vt-h vt-i"><i></i></div><div class="vt-h vt-d"><i></i></div></div><span class="vt-sol" aria-hidden="true"></span>' +
       '<button type="button" class="env-box vt-cinta" aria-label="Abrir la invitación"><span class="vt-ct">' +
-      (G ? '<em>Para</em><b class="inv">' + esc(G.nombre) + '</b>' : '<em>' + esc(I.titulo || 'Estás invitado') + '</em><b>' + esc(I.nombres || '') + '</b>') + '</span></button><p class="env-hint">Toca para abrir</p>';
+      '<em>' + (G ? 'Para' : esc(I.titulo || 'Estás invitado')) + '</em>' + paraQuien(I, G) + '</span></button><p class="env-hint">Toca para abrir</p>';
   },
   portada({ I, portada, color }) {
     return '<span class="vt-luz" aria-hidden="true">' + arte('vitral-luz-' + color, '') + '</span><div class="ph-in">' + (portada
