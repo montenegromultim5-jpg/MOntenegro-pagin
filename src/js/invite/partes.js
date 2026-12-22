@@ -115,4 +115,12 @@ export function fotoPortada(url, cls) {
 }
 export const h1 = (I, max) => '<h1 class="ph-n rv" data-fit>' + nombresHtml(I.nombres, max) + '</h1>';
 export const kicker = (I) => (I.titulo ? '<p class="ph-k rv">' + esc(I.titulo) + '</p>' : '');
-export const arte = (f, cls, extra) => '<img class="' + cls + '" alt="" decoding="async" src="arte/' + f + '.webp"' + (extra || '') + '>';
+// Medidas de las ilustraciones: el navegador les aparta su lugar y la pagina no brinca mientras cargan
+const MED = {
+  'album-flor': [520, 620], 'botanica-ramita': [900, 240], 'botanica-ramo-a': [900, 785], 'botanica-ramo-b': [900, 736], 'deco-abanico': [420, 104], 'deco-borla': [90, 250], 'fiesta-pinata': [520, 520],
+  'nubes-a': [760, 420], 'nubes-b': [760, 420], 'nubes-globo': [468, 684], 'nubes-luna': [420, 460], 'nubes-estrella': [150, 150], 'talavera-paloma': [520, 436], 'vitral-roseton': [560, 560], 'vitral-luz': [520, 700]
+};
+export const arte = (f, cls, extra) => {
+  const m = MED[f] || MED[f.replace(/-[a-z]+$/, '')];
+  return '<img class="' + cls + '" alt="" decoding="async" src="arte/' + f + '.webp"' + (m ? ' width="' + m[0] + '" height="' + m[1] + '"' : '') + (extra || '') + '>';
+};

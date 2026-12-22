@@ -113,3 +113,5 @@
   .sin-foto .tv-arco { width: min(80vw, 640px); height: auto; margin: 0; } .sin-foto .tv-marco { display: none; }
   .sin-foto .tv-in { position: static; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; } .sin-foto .tv-paloma { grid-row: 1 / span 3; width: 58vh; margin: 0; }
 }
+/* La fecha cabe dentro del arco en telefonos angostos */
+@media (max-width: 374px) { .d-talavera .sin-foto .f3 { grid-template-columns: minmax(70px, 1fr) auto minmax(70px, 1fr); column-gap: 9px; font-size: .92rem; } }

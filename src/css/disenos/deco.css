@@ -114,3 +114,10 @@
 .d-deco .tag { font: 500 1.12rem/1.4 'MN Compas', var(--fb); letter-spacing: .06em; }
 @media (prefers-reduced-motion: reduce) { .dc-luces i, .dc-bo, .dc-marq > i { animation: none; } .dc-luces i { transform: rotate(var(--b)); } }
 @media (min-width: 700px) { .d-deco .lugares.n3 .lugar { padding-bottom: 72px; } }
+/* Telefono acostado: birrete a un lado y marquesina al otro */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .d-deco .sin-foto .ph-in { max-width: 860px; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 34px; }
+  .sin-foto .dc-sol { width: min(28vw, 58vh); height: auto; } .sin-foto .dc-sol .dc-bir { width: 100%; }
+  .dc-marq { padding: 17px; } .dc-caja { padding: 10px 14px 12px; }
+  .d-deco .ph-n { font-size: min(7.6vw, 15vh); } .d-deco .f3 { margin-top: 14px; } .d-deco .f3-d { font-size: 2.4rem; }
+}

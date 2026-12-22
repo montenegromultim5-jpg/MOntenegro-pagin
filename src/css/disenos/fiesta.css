@@ -54,8 +54,8 @@ html.inv-demo .d-fiesta .ph-in { padding-top: calc(150px + var(--safe-t)); }
 .fp-edad b { font: 400 2.9rem/1 'MN Losa', var(--fb); color: #1f1020; }
 .fp-arte { position: relative; display: grid; place-items: center; height: min(84vw, 40vh); height: min(84vw, 40svh); overflow: hidden; background: repeating-conic-gradient(from 4deg at 50% 60%, var(--c3) 0 9deg, var(--c2) 9deg 18deg); border: 4px solid #1f1020; }
 .fp-num { grid-area: 1 / 1; font: 400 min(56vw, 30vh)/.8 'MN Losa', var(--fb); letter-spacing: -.03em; color: #fff1d3; text-shadow: 3px 3px 0 #1f1020, 6px 6px 0 #1f1020, -2px -2px 0 #1f1020, 2px -2px 0 #1f1020, -2px 2px 0 #1f1020; }
-.fp-pin { grid-area: 1 / 1; height: 104%; width: auto; filter: drop-shadow(0 12px 12px rgba(40, 6, 30, .5)); transform-origin: 50% -30%; animation: mece 4.4s ease-in-out infinite alternate; }
-.fp-pin.chica { position: absolute; right: -8%; top: -16%; height: 66%; }
+.fp-pin { grid-area: 1 / 1; width: auto; max-width: none; height: 104%; filter: drop-shadow(0 12px 12px rgba(40, 6, 30, .5)); transform-origin: 50% -30%; animation: mece 4.4s ease-in-out infinite alternate; }
+.fp-pin.chica { position: absolute; right: -8%; top: -16%; height: 66%; max-width: none; }
 .d-fiesta .ph-k { z-index: 1; margin: -13px 0 0; padding: 6px 16px 3px; max-width: 74%; justify-self: start; text-align: left; font: 400 1.62rem/1 'Bahiana', var(--fb); letter-spacing: .035em; text-transform: uppercase; color: #fff1d3; background: #1f1020; }
 .d-fiesta .sin-foto .ph-k { justify-self: center; text-align: center; max-width: 96%; }
 .d-fiesta .ph-tx { position: relative; }

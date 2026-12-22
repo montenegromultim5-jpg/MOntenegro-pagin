@@ -115,3 +115,13 @@
 .nb-pie { width: 132px; height: auto; } .nb-pie.in { animation: flota 4.4s ease-in-out infinite alternate; }
 .d-nubes .pie-n { font-weight: 600; } .d-nubes .pie-f { font-family: var(--fb); }
 @media (prefers-reduced-motion: reduce) { .nb-hilo, .nb-n, .nb-f, .nb-globo, .nb-vuela, .nb-ban b, .nb-solo.in, .nb-pie.in { animation: none; } }
+/* Telefonos chicos y telefono acostado */
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .nb-solo { width: min(58vw, 25vh); } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .d-nubes .ph-in, html.inv-demo .d-nubes .ph-in { padding-bottom: 62px; }
+  .d-nubes .sin-foto .ph-in { max-width: 780px; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 36px; }
+  .nb-solo { width: min(26vw, 40vh); margin: 0; } .con-foto .nb-aro { width: min(38vw, 62vh); }
+  .d-nubes .nb-ban, .sin-foto .nb-ban { --w: min(66px, calc(42vw / var(--n)), 15vh); }
+  .d-nubes .f3 { margin-top: 18px; } .d-nubes .f3-d { font-size: 2.4rem; }
+  .nb-borde { height: 60px; background-size: 420px 66px; } .nb-f.f2 { right: -210px; top: 24%; }
+}

@@ -115,3 +115,8 @@
 .d-botanica .pie-n { font: 400 clamp(2.1rem, 9.6vw, 3.4rem)/1.3 'WindSong', cursive; margin-top: 8px; }
 .d-botanica .pie-f { font-family: 'MN Fina', var(--fd); font-size: 1.15rem; }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .bt-a, .bt-b, .con-foto .bt-b { width: min(25vw, 56vh); } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .d-botanica .con-foto .ph-n { font-size: min(7.4vw, 13.2vh); } .d-botanica .sin-foto .ph-n { font-size: min(9vw, 15.5vh); }
+  .d-botanica .ph-k { margin-bottom: 0; } .d-botanica .f3 { margin-top: 4px; } .d-botanica .f3-d { font-size: 2.4rem; }
+  html.inv-demo .d-botanica .ph-in { padding-top: calc(68px + var(--safe-t)); padding-bottom: 14px; }
+}

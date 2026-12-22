@@ -21,7 +21,7 @@ export default {
   },
   sep(k, n, { color }) {
     if (n === 'fotos' || n === 'rsvp') return '';
-    return k % 2 ? arte('botanica-ramita-' + color, 'sep sep-ramita rv', ' loading="lazy" width="900" height="240"') : '<span class="sep sep-hoja rv" aria-hidden="true"></span>';
+    return k % 2 ? arte('botanica-ramita-' + color, 'sep sep-ramita rv', ' loading="lazy"') : '<span class="sep sep-hoja rv" aria-hidden="true"></span>';
   },
-  pie({ color }) { return arte('botanica-ramo-b-' + color, 'bt-pie', ' loading="lazy"') + arte('botanica-ramita-' + color, 'sep-ramita rv', ' loading="lazy" width="900" height="240"'); }
+  pie({ color }) { return arte('botanica-ramo-b-' + color, 'bt-pie', ' loading="lazy"') + arte('botanica-ramita-' + color, 'sep-ramita rv', ' loading="lazy"'); }
 };
