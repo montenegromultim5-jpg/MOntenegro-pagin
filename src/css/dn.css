@@ -13,7 +13,7 @@
 .dn .isec { position: relative; padding: 0; }
 .dn .isec + .isec::before { content: none; }
 .isec-in { position: relative; width: min(100% - 44px, 720px); margin-inline: auto; padding: 50px 0; }
-.dn .isec p { max-width: 44ch; margin: 0 auto; }
+.dn :where(.isec) p { max-width: 44ch; margin: 0 auto; }
 .dn .inv-main { padding: 0; }
 .sep { display: block; margin-inline: auto; }
 img.sep { height: auto; }
@@ -36,7 +36,7 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 .ph-tx { display: grid; justify-items: center; width: 100%; min-width: 0; }
 
 /* Fecha: mes / dia de la semana, numero y hora / ano */
-.f3 { display: inline-grid; grid-template: 'm m m' auto 's d h' auto 'a a a' auto / minmax(92px, 1fr) auto minmax(92px, 1fr); align-items: center; column-gap: 16px; margin: 22px 0 0; font: 500 1.02rem/1.3 var(--fd); color: var(--ink); }
+.f3 { display: inline-grid; grid-template: 'm m m' auto 's d h' auto 'a a a' auto / minmax(92px, 1fr) auto minmax(92px, 1fr); align-items: center; column-gap: 16px; margin: 22px 0 0; font: 500 1.02rem/1.3 var(--fd); font-feature-settings: 'lnum' 1; color: var(--ink); }
 .f3-m { grid-area: m; margin-bottom: 6px; letter-spacing: .16em; text-transform: uppercase; font-size: .94em; }
 .f3-s, .f3-h { padding: 8px 2px; border-block: 1px solid var(--linea, var(--acc-soft)); white-space: nowrap; }
 .f3-s { grid-area: s; } .f3-h { grid-area: h; }
@@ -48,7 +48,7 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 .dn .frase { max-width: 27em; font: italic 400 clamp(1.3rem, 4.8vw, 1.75rem)/1.5 var(--fd); color: var(--ink); text-wrap: balance; }
 .dn .grande { margin-bottom: 8px; font: 500 1.65rem/1.3 var(--fd); color: var(--ink); }
 .dn .cd-k { margin: 0 auto 8px; font: 600 .76rem/1.4 var(--fb); letter-spacing: .26em; text-transform: uppercase; color: var(--acc); }
-.dn .tag { margin-top: 14px; font: italic 500 1.4rem/1.3 var(--fd); color: var(--acc); overflow-wrap: anywhere; }
+.dn .tag { margin-top: 18px; font: italic 500 1.4rem/1.3 var(--fd); color: var(--acc); overflow-wrap: anywhere; }
 .il { display: block; width: 84px; height: 84px; }
 .sec-il { display: grid; place-items: center; margin: 0 auto 14px; color: var(--acc); }
 
@@ -126,6 +126,9 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 .env-n .env-box { width: auto; aspect-ratio: auto; animation: none; perspective: none; }
 .env-n .env-box > span { position: static; }
 .env-n .env-hint { position: absolute; left: 0; right: 0; bottom: calc(30px + var(--safe-b)); z-index: 9; padding: 0 20px; text-align: center; }
+
+/* El texto y el aviso se van en cuanto se abre */
+.env-n.opening .env-hint { animation: none; opacity: 0; transition: opacity .25s; }
 
 /* Aparicion: sin movimiento en telefonos que lo piden */
 @media (prefers-reduced-motion: reduce) { .ph-baja .ic, .env-n .env-hint { animation: none; } }

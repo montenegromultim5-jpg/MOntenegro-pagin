@@ -52,12 +52,12 @@ const P = {
 
 export function secciones(X) {
   const D = E.D, orden = D.orden || ORDEN;
-  let h = '', k = 0;
+  let h = '', k = 0, antes = '';
   orden.forEach((n) => {
     const t = P[n](X); if (!t) return;
-    const s = k && D.sep ? D.sep(k, n, X) : '';
+    const s = k && D.sep ? D.sep(k, n, X, antes) : '';
     h += '<section class="isec s-' + n + '">' + (s || '') + '<div class="isec-in"' + (n === 'rsvp' ? ' data-rs' : '') + '>' + t + '</div></section>';
-    k++;
+    k++; antes = n;
   });
   return h;
 }

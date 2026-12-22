@@ -1,0 +1,109 @@
+/* Talavera: azulejos pintados a mano. */
+@font-face { font-family: 'MN Rosal'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/mn-rosal.woff2) format('woff2'); }
+[data-inv="talavera"] {
+  --paper: #f8f5ec; --paper2: #ece7d8; --card: #fdfbf4; --ink: #23305a; --muted: rgba(35, 48, 90, .82);
+  --acc: #1f3f94; --acc-soft: #8fa6d8; --solid: #1f3f94; --solid-ink: #fff; --line: rgba(31, 63, 148, .24); --ocre: #dc9a22;
+  --az-a: url(arte/talavera-a-cobalto.webp); --az-b: url(arte/talavera-b-cobalto.webp); --az-c: url(arte/talavera-c-cobalto.webp); --cenefa: url(arte/talavera-cenefa-cobalto.webp); --flor: url(arte/talavera-flor-cobalto.webp); --banda: #1f3f94; --banda2: #17306f;
+}
+[data-inv="talavera"][data-color="verde"] {
+  --paper: #f8f5e9; --paper2: #e9e8d3; --ink: #2f4030; --muted: rgba(47, 64, 48, .84); --acc: #37603d; --acc-soft: #a3bd95; --solid: #37603d; --line: rgba(55, 96, 61, .24); --ocre: #d08a24;
+  --az-a: url(arte/talavera-a-verde.webp); --az-b: url(arte/talavera-b-verde.webp); --az-c: url(arte/talavera-c-verde.webp); --cenefa: url(arte/talavera-cenefa-verde.webp); --flor: url(arte/talavera-flor-verde.webp); --banda: #37603d; --banda2: #28492d;
+}
+[data-inv="talavera"][data-color="rosa"] {
+  --paper: #fbf6f1; --paper2: #f4e4e0; --ink: #55303a; --muted: rgba(85, 48, 58, .84); --acc: #96465a; --acc-soft: #dda9b2; --solid: #96465a; --line: rgba(150, 70, 90, .24); --ocre: #d19a52;
+  --az-a: url(arte/talavera-a-rosa.webp); --az-b: url(arte/talavera-b-rosa.webp); --az-c: url(arte/talavera-c-rosa.webp); --cenefa: url(arte/talavera-cenefa-rosa.webp); --flor: url(arte/talavera-flor-rosa.webp); --banda: #96465a; --banda2: #783447;
+}
+.d-talavera { --t: 'MN Rosal', var(--fd); --vidrio: linear-gradient(140deg, #fff, rgba(255, 255, 255, 0) 46%), #faf6ea; background: var(--fibra) 0 0 / 260px, var(--paper); background-blend-mode: multiply; }
+
+/* Pared de azulejos */
+.env-talavera { background: var(--az-a) 0 0 / 118px; }
+.env-talavera.opening { background: none; }
+.env-talavera.gone { opacity: 1; visibility: visible; }
+.az { position: absolute; inset: 0; display: grid; grid-auto-rows: var(--m); overflow: hidden; perspective: 1100px; }
+.az i { background: var(--az-a) 0 0 / 100% 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.az .az-c { background-image: var(--az-c); }
+.env-talavera.opening .az i { animation: voltea .62s cubic-bezier(.5, .1, .7, .7) var(--d) both; }
+@keyframes voltea { 0% { transform: none; } 96% { opacity: 1; } 100% { transform: rotateY(90deg) scale(.94); opacity: 0; } }
+.env-talavera .tv-placa { position: absolute; left: 50%; top: 50%; z-index: 5; width: min(84vw, 420px); transform: translate(-50%, -50%); transition: transform .5s cubic-bezier(.5, 0, .8, .4), opacity .3s .16s; animation: none; }
+.env-talavera.opening .tv-placa { transform: translate(-50%, -50%) rotateY(70deg) scale(1.1); opacity: 0; }
+.env-n .tv-placa > .tv-pl { position: relative; display: grid; justify-items: center; gap: 6px; padding: 46px 40px 40px; border-radius: 26px; background: var(--vidrio); text-align: center;
+  box-shadow: inset 0 0 0 9px #faf6ea, inset 0 0 0 13px var(--acc), inset 0 0 0 17px #faf6ea, inset 0 0 0 18.5px var(--ocre), inset 3px 3px 5px 9px #fff, 0 3px 4px rgba(40, 30, 10, .5), 0 28px 44px -16px rgba(20, 20, 40, .7); }
+.tv-pl img { position: absolute; width: 58px; height: 58px; }
+.tv-pl .e1 { left: 2px; top: 2px; } .tv-pl .e2 { right: 2px; top: 2px; } .tv-pl .e3 { left: 2px; bottom: 2px; } .tv-pl .e4 { right: 2px; bottom: 2px; }
+.tv-pl em { font: 400 1.18rem/1.3 'MN Rosal', var(--fd); color: var(--ink); }
+.tv-pl b { font: 400 clamp(2.5rem, 12.5vw, 3.9rem)/1.05 'MN Rosal', var(--fd); color: var(--acc); text-wrap: balance; }
+.tv-pl b.inv { font-size: clamp(1.7rem, 7.6vw, 2.5rem); line-height: 1.15; }
+.tv-pl small { margin-top: 12px; font: 600 .72rem/1 var(--fb); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); animation: hint 2.2s ease-in-out infinite; }
+.env-talavera .env-box:focus { outline: none; }
+.env-talavera.tecl .env-box:focus-visible { outline: 3px solid var(--ocre); outline-offset: 6px; border-radius: 28px; }
+
+/* Portada: arco de azulejo */
+.d-talavera .ph { padding-bottom: 46px; }
+.tv-zoclo { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 46px; background: var(--cenefa) 50% 0 / auto 100% repeat-x; box-shadow: 0 -3px 8px -3px rgba(40, 30, 10, .4); }
+.d-talavera .ph-baja { bottom: 54px; }
+.d-talavera .ph-in { padding-bottom: 44px; }
+.tv-arco { position: relative; width: min(64vw, 37vh); width: min(64vw, 37svh); aspect-ratio: 760 / 1060; margin-bottom: 20px; filter: drop-shadow(0 12px 14px rgba(50, 40, 20, .28)); }
+.tv-marco { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.tv-luz { position: absolute; left: 5%; right: 5%; top: 4%; bottom: 0; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--paper2); }
+.con-foto .tv-arco::after { content: ''; position: absolute; left: -3%; right: -3%; bottom: -9px; height: 13px; border-radius: 3px; background: linear-gradient(180deg, #d58155, #b05c33 40%, #8f4524); }
+.tv-paloma { height: auto; }
+.con-foto .tv-paloma { position: absolute; right: -24%; bottom: -8%; width: 62%; }
+.d-talavera .ph-k { margin-bottom: 2px; font: 400 1.32rem/1.3 'MN Rosal', var(--fd); letter-spacing: .02em; text-transform: none; color: var(--ink); }
+.d-talavera .ph-n { font: 400 clamp(3.1rem, min(17.5vw, 10vh), 7rem)/1 'MN Rosal', var(--fd); }
+.d-talavera .f3 { --linea: var(--ocre); margin-top: 14px; font-family: 'MN Rosal', var(--fd); }
+.d-talavera .f3-d { font-family: 'MN Rosal', var(--fd); font-size: 3.1rem; }
+.d-talavera .sin-foto .ph-in { align-self: end; padding-bottom: 0; }
+.sin-foto .tv-arco { width: min(94vw, 62vh); width: min(94vw, 62svh, 640px); height: calc(100vh - 118px); height: calc(100svh - 118px - var(--safe-t)); aspect-ratio: auto; margin: 0 -20px; }
+.sin-foto .tv-in { position: absolute; left: 12%; right: 12%; top: 13%; bottom: 5%; display: grid; align-content: center; justify-items: center; }
+.sin-foto .tv-paloma { width: 78%; margin-bottom: 4%; }
+.d-talavera .sin-foto .ph-n { font-size: clamp(2.6rem, min(15vw, 9.5vh), 5.6rem); }
+.tv-paloma { opacity: 0; transform: translate(56px, -46px) rotate(9deg); transition: opacity .9s .35s, transform 1.7s .35s cubic-bezier(.2, .7, .2, 1); }
+.abierta .tv-paloma { opacity: 1; transform: none; }
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .con-foto .tv-arco { width: min(36vw, 56vh); margin: 0 6vw 0 0; }
+  .d-talavera .ph-n { font-size: min(9.5vw, 19vh); }
+  .tv-zoclo { height: 58px; } .d-talavera .ph { padding-bottom: 58px; } .d-talavera .ph-baja { bottom: 66px; }
+}
+@media (max-height: 640px) and (max-width: 899px) { .con-foto .tv-arco { width: min(48vw, 31vh); } .d-talavera .f3-d { font-size: 2.4rem; } .d-talavera .ph-k { font-size: 1.1rem; } }
+
+/* Secciones */
+.tv-cenefa { width: 100%; height: 42px; background: var(--cenefa) 50% 0 / auto 100% repeat-x; box-shadow: 0 5px 9px -4px rgba(50, 40, 20, .35), 0 -5px 9px -4px rgba(50, 40, 20, .22); }
+.tv-flor { width: 200px; height: 54px; background: var(--flor) center / 54px no-repeat, linear-gradient(90deg, transparent, var(--ocre) 30%, transparent 36%, transparent 64%, var(--ocre) 70%, transparent) 50% 50% / 100% 2px no-repeat; }
+.d-talavera .tit { font-size: clamp(2.3rem, 9.4vw, 3.4rem); line-height: 1.08; }
+.d-talavera .cal { padding: 24px 20px 20px; }
+.d-talavera .cal, .d-talavera .lugar, .d-talavera .pase, .d-talavera .bank { border-radius: 20px; background: var(--vidrio); box-shadow: inset 0 0 0 7px #faf6ea, inset 0 0 0 9.5px var(--acc), inset 0 0 0 13px #faf6ea, inset 0 0 0 14px var(--ocre), 0 2px 3px rgba(50, 40, 20, .3), 0 18px 30px -18px rgba(50, 40, 20, .5); }
+.d-talavera .cal { max-width: 350px; padding: 34px 26px 28px; }
+.d-talavera .cal-m { font-size: 1.8rem; }
+.d-talavera .cal-g b { color: var(--ink); font: 400 1.15rem/1 'MN Rosal', var(--fd); }
+.d-talavera .cal-g b::before { width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 0; background: radial-gradient(circle, #fffaf0 0 13px, transparent 13.5px), var(--flor) center / contain no-repeat; }
+.d-talavera .cd { gap: 8px; }
+.d-talavera .cd div { padding: 15px 2px 11px; border-radius: 5px; background: var(--vidrio); box-shadow: inset 0 0 0 4px #faf6ea, inset 0 0 0 6px var(--acc), inset 2px 2px 3px 4px #fff, 0 2px 4px rgba(50, 40, 20, .42); }
+.d-talavera .cd b { font: 400 clamp(1.9rem, 8.6vw, 2.7rem)/1 'MN Rosal', var(--fd); color: var(--acc); }
+.d-talavera .pase { padding: 38px 30px 34px; }
+.d-talavera .fam h3 { font: 400 1.4rem/1.3 'MN Rosal', var(--fd); letter-spacing: 0; text-transform: none; }
+.d-talavera .s-fotos, .d-talavera .s-rsvp { margin-top: 26px; color: #fff; background: var(--cenefa) 50% 0 / auto 42px repeat-x, var(--cenefa) 50% 100% / auto 42px repeat-x, var(--fibra) 0 0 / 260px, linear-gradient(180deg, var(--banda), var(--banda2)); background-blend-mode: normal, normal, multiply, normal; }
+.d-talavera .s-fotos .isec-in { padding: 84px 0 76px; }
+.d-talavera .s-fotos .tit { color: #fff; }
+.d-talavera .s-fotos .cz-ctl button, .d-talavera .s-fotos .cz-n { color: #fff; }
+.d-talavera .s-fotos .cz-ctl button:hover { background: rgba(255, 255, 255, .16); }
+.d-talavera .cz-3d { --cz-r: 16px; --cz-w: min(66vw, 310px); }
+.d-talavera .cz-3d .cz-m { box-shadow: 0 0 0 9px #faf6ea, 0 0 0 11px var(--ocre), 0 0 0 17px #faf6ea, 0 30px 44px -18px rgba(0, 0, 0, .7); }
+.d-talavera .cz-3d .cz-pista { padding-block: 34px 48px; }
+.d-talavera .lugar { padding: 34px 28px 32px; }
+.d-talavera .lugar h3 { font: 400 1.55rem/1.2 'MN Rosal', var(--fd); }
+.d-talavera .lugar-t { font: 400 1.16rem/1.3 'MN Rosal', var(--fd); letter-spacing: 0; text-transform: none; }
+.d-talavera .prog::before { content: ''; position: absolute; left: 50%; top: 20px; bottom: 20px; width: 3px; margin-left: -1.5px; border-radius: 3px; background: var(--acc-soft); }
+.d-talavera .prog i { position: relative; width: 40px; height: 40px; border-radius: 0; background: var(--flor) center / contain no-repeat; }
+.d-talavera .prog b { font: 400 1.24rem/1.2 'MN Rosal', var(--fd); }
+.d-talavera .grande { font-family: 'MN Rosal', var(--fd); font-weight: 400; }
+.d-talavera .tonos span { width: 54px; height: 54px; border-radius: 8px; box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .7), inset -2px -3px 5px rgba(0, 0, 0, .2), 0 3px 5px rgba(50, 40, 20, .32); }
+.d-talavera .ibtn { border-width: 2px; border-radius: 10px; }
+.d-talavera .s-rsvp { margin-bottom: 0; }
+.d-talavera .s-rsvp .isec-in { width: min(100% - 36px, 600px); padding: 90px 0 86px; }
+.d-talavera .s-rsvp .tit, .d-talavera .s-rsvp .ilbl, .d-talavera .s-rsvp > .isec-in > p { color: #fff; }
+.d-talavera .s-rsvp .ifield, .d-talavera .s-rsvp .rs-yn span, .d-talavera .s-rsvp .rsvp-done { border-radius: 8px; background-color: #faf6ea; color: var(--ink); }
+.d-talavera .s-rsvp .rs-yn input:checked + span, .d-talavera .s-rsvp .ibtn.solid { background: var(--ocre); border-color: var(--ocre); color: #2b1c02; }
+.d-talavera .dn-pie { padding-top: 46px; }
+.tv-pie { width: min(46vw, 210px); height: auto; }
+.d-talavera .pie-n { font-size: clamp(2.6rem, 12vw, 4rem); }
+.d-talavera .pie-f { font-family: 'MN Rosal', var(--fd); }
