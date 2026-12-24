@@ -205,8 +205,6 @@
 
 /* Fotos de invitados (en la galeria del cliente) */
 .gq { padding-block: 100px 30px; }
-.gq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-.gq-item { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 0; padding: 0; border-radius: 12px; cursor: zoom-in; background: rgba(255, 255, 255, .05) center / cover no-repeat; }
 
 /* App: Mis galerias */
 .app-home { padding-top: calc(16px + var(--safe-t)); }

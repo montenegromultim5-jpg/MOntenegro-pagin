@@ -8,8 +8,9 @@
 
 /* Portada */
 .ev-hero { position: relative; display: grid; place-items: end center; min-height: min(52vh, 460px); padding: calc(40px + var(--safe-t)) 20px 46px; overflow: hidden; text-align: center; }
-.ev-bg { position: absolute; inset: 0; background: center / cover no-repeat; transform: scale(1.04); }
-.ev-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--bg-rgb), .2), rgba(var(--bg-rgb), .35) 45%, var(--bg)); }
+/* La foto se desvanece hacia el fondo de la pagina, sin corte */
+.ev-bg { position: absolute; inset: 0; background: 50% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.ev-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--bg-rgb), .2), rgba(var(--bg-rgb), .6) 60%, transparent); }
 .ev.no-cover .ev-hero { min-height: 0; padding-top: calc(64px + var(--safe-t)); }
 .ev.no-cover .ev-shade { display: none; }
 .ev-hin { position: relative; max-width: 760px; }
@@ -18,7 +19,7 @@
 .ev-date { margin: 10px 0 0; color: var(--muted); }
 
 .ev-main { max-width: 640px; padding-bottom: 30px; }
-.ev-album .ev-main { max-width: var(--wrap); }
+.ev-album .ev-main { width: min(100% - 2 * var(--gut), 1640px); max-width: none; }
 .ev-card { padding: 28px 24px 24px; }
 .ev-card h2 { font-size: clamp(2rem, 6vw, 2.6rem); margin-bottom: 8px; }
 .up-cal { margin: 18px 0 0; padding: 0; border: 0; min-width: 0; }
@@ -64,17 +65,18 @@
 /* Album */
 .al-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .al-count { margin: 0; }
-.al-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-@media (min-width: 700px) { .al-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; } }
-.al-it { position: relative; padding: 0; border: 0; aspect-ratio: 1; overflow: hidden; cursor: pointer; border-radius: 6px; background: rgba(255, 255, 255, .05); }
-@media (min-width: 700px) { .al-it { border-radius: 14px; } }
-.al-it img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.al-it:hover img { transform: scale(1.04); }
+/* Renglones parejos: MN.ui.renglones le da a cada celda el tamano de su foto, asi que nada se recorta.
+   El ancho 0 con minimo de 100% evita que las celdas ensanchen a la caja que las mide */
+.al-grid { display: flex; flex-wrap: wrap; gap: 4px; width: 0; min-width: 100%; }
+.al-it { position: relative; flex: none; padding: 0; border: 0; overflow: hidden; cursor: pointer; border-radius: 6px; background: rgba(255, 255, 255, .05); }
+@media (min-width: 700px) { .al-grid { gap: 8px; } .al-it { border-radius: 10px; } }
+.al-it img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter .3s; }
+.al-it:hover img { filter: brightness(1.1); }
 .al-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
 .al-play .ic { width: 42px; height: 42px; padding: 11px; border-radius: 50%; background: rgba(0, 0, 0, .5); }
 .al-by { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: .72rem; font-weight: 600; text-align: left; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .3s; }
 .al-it:hover .al-by, .al-it:focus-visible .al-by { opacity: 1; }
-.al-empty { grid-column: 1 / -1; padding: 40px 0; text-align: center; }
+.al-empty { flex: 1; padding: 40px 0; text-align: center; }
 .al-more { height: 1px; }
 /* Ventana del video: toma la forma del video (--r = ancho entre alto) y casi toda la pantalla */
 .al-vid { --r: .5625; --alto: calc(100vh - 88px); padding: 6px; background: rgba(4, 6, 10, .82); }
@@ -108,19 +110,22 @@
 /* Proyector */
 html.pj-mode, html.pj-mode body { overflow: hidden; background: #000; }
 html.pj-mode #ambient { display: none; }
-.pj { position: fixed; inset: 0; background: #000; color: #fff; }
+/* La foto va entera y con margen (--m). --lado y --pie: lo que ocupa la tarjeta del QR a la derecha, o abajo si la pantalla es vertical */
+.pj { --m: 24px; --lado: 282px; --pie: 24px; --alto: 100vh; position: fixed; inset: 0; background: #000; color: #fff; }
+@supports (height: 100dvh) { .pj { --alto: 100dvh; } }
 .pj.idle { cursor: none; }
 .pj-stage, .pj-slide { position: absolute; inset: 0; }
-.pj-slide { opacity: 0; transition: opacity 1.4s ease; overflow: hidden; }
+.pj-slide { --r: 1.5; display: grid; grid-template: minmax(var(--m), 1fr) auto minmax(var(--pie), 1fr) / minmax(var(--m), 1fr) auto minmax(var(--lado), 1fr); opacity: 0; transition: opacity 1.4s ease; overflow: hidden; }
 .pj-slide.on { opacity: 1; }
 .pj-blur { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(40px) brightness(.45) saturate(1.2); }
-.pj-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pj-slide img { position: relative; grid-area: 2 / 2; display: block; width: min(100vw - var(--lado) - var(--m), (var(--alto) - var(--pie) - var(--m)) * var(--r)); aspect-ratio: var(--r); border-radius: 10px; box-shadow: 0 10px 80px rgba(0, 0, 0, .5); }
 .pj-slide.on img { animation: pjzoom 9s ease-out both; }
-@keyframes pjzoom { from { transform: scale(1.04); } to { transform: scale(1); } }
-.pj-new { position: absolute; left: 32px; bottom: 32px; margin: 0; padding: .7rem 1.2rem; border-radius: 999px; font-size: 1.1rem; font-weight: 600; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; }
+@keyframes pjzoom { from { transform: scale(.965); } to { transform: scale(1); } }
+.pj-col { position: absolute; right: 26px; bottom: 24px; width: 230px; display: grid; gap: 14px; }
+.pj-new { justify-self: center; max-width: 100%; margin: 0; padding: .6rem 1.1rem; border-radius: 22px; font-size: 1.05rem; line-height: 1.35; font-weight: 600; text-align: center; overflow-wrap: anywhere; background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; }
 .pj-new.show { opacity: 1; transform: none; }
 .pj-new.is-new { background: var(--acc); color: var(--acc-ink); }
-.pj-side { position: absolute; right: 28px; bottom: 28px; width: 230px; padding: 18px 18px 16px; text-align: center; border-radius: 26px; }
+.pj-side { padding: 18px 18px 16px; text-align: center; border-radius: 26px; }
 .pj-side h1 { font-size: 1.5rem; margin: 2px 0 4px; }
 .pj-t { margin: 10px 0 0; font-size: .82rem; font-weight: 600; letter-spacing: .04em; }
 .pj-count { margin: 0; font-size: .8rem; color: var(--muted); }
@@ -134,4 +139,19 @@ html.pj-mode #ambient { display: none; }
 .pj:not(.has) .pj-side, .pj:not(.has) .pj-new { display: none; }
 .pj-ctl { position: absolute; top: 18px; right: 18px; display: flex; gap: 8px; transition: opacity .4s; }
 .pj.idle .pj-ctl { opacity: 0; }
-@media (max-width: 700px) { .pj-side { width: 150px; right: 12px; bottom: 12px; padding: 10px; } .pj-side h1, .pj-t { display: none; } .pj-new { left: 12px; bottom: 12px; font-size: .9rem; } }
+@media (orientation: portrait) {
+  .pj { --lado: 24px; --pie: 330px; }
+  .pj-col { left: 26px; width: auto; grid-template-columns: 1fr 230px; align-items: end; }
+  .pj-new { justify-self: start; }
+  .pj-side h1 { display: none; }
+}
+/* Telefono, parado o acostado: tarjeta chica, solo con el codigo */
+@media (max-width: 700px), (max-height: 480px) {
+  .pj { --m: 12px; --lado: 174px; --pie: 12px; }
+  .pj-col { right: 12px; bottom: 12px; width: 150px; gap: 10px; }
+  .pj-side { padding: 10px; border-radius: 20px; } .pj-side h1, .pj-t { display: none; } .pj-new { font-size: .85rem; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .pj { --lado: 12px; --pie: 206px; }
+  .pj-col { left: 12px; width: auto; grid-template-columns: 1fr 150px; }
+}

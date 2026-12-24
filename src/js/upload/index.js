@@ -1,5 +1,6 @@
 // Fotos de invitados con codigo QR: subir (?subir), ver el album (?album) y proyectar en vivo (?proyector).
 // Las fotos se guardan en Google Drive por medio de un Apps Script (ver guia).
+import { renglones, forma } from '../core/renglones.js';
 const MN = window.MN;
 const { $, $$, esc, toast, store, fmtDate, pageUrl, onVisible, blobToBase64, sleep, plural, waLink } = MN.util;
 const { setBg, lightbox, openModal } = MN.ui;
@@ -58,7 +59,8 @@ function heroHtml(ev, kicker) {
     '<span class="lg-icon ev-mono" aria-hidden="true"></span><p class="ev-k">' + esc(kicker) + '</p><h1>' + esc(ev.titulo || 'Álbum del evento') + '</h1>' +
     (ev.fecha ? '<p class="ev-date">' + esc(fmtDate(ev.fecha)) + '</p>' : '') + '</div></header>';
 }
-function paintHero(root, ev) { setBg($('.ev-bg', root), ev.portada ? MN.media.imgUrl(ev.portada, 1600) : ''); if (!ev.portada) root.classList.add('no-cover'); }
+// Sin portada, el encabezado queda compacto
+function paintHero(root, ev) { const u = MN.media.imgUrl(ev.portada, 1600); setBg($('.ev-bg', root), u); if (!u) root.classList.add('no-cover'); }
 const informes = (r) => waLink(r.s.waNumber, 'Hola, vi el álbum de ' + (r.ev.titulo || 'un evento') + ' y me gustaría pedir informes para mi evento.');
 function pie(r) {
   return '<footer class="ev-foot"><a href="./?sitio=1"><span class="lg-text" aria-hidden="true"></span><span class="sr-only">Foto y Video Montenegro</span></a>' +
@@ -443,21 +445,13 @@ export async function album(view, id, k) {
   const root = shell(view, 'ev-album', heroHtml(ev, 'Fotos de los invitados') +
     '<main class="wrap ev-main"><div class="al-bar"><p class="al-count muted"></p>' +
     (ev.activo !== false ? '<a class="btn btn-jewel btn-sm" href="' + esc(L.subir) + '">' + ic('upload') + 'Subir mis fotos</a>' : '') + '</div>' +
-    '<div class="al-grid"></div><div class="al-more" aria-hidden="true"></div></main>' + pie(r));
+    '<div class="al-grid"></div></main>' + pie(r));
   paintHero(root, ev);
   const grid = $('.al-grid', root);
-  let files = [], shown = 0, rato = 0, vistos = 0;
+  let files = [], rato = 0, vistos = 0;
   const seen = new Set();
   const visto = () => { if (++vistos >= 2) setTimeout(() => avisoInformes(root, r), 700); };
-  const cell = (f) => '<button type="button" class="al-it' + (isVideo(f) ? ' vid' : '') + '" data-id="' + esc(f.id) + '" aria-label="' + (isVideo(f) ? 'Ver video' : 'Ver foto') + (f.author ? ' de ' + esc(f.author) : '') + '">' +
-    '<img loading="lazy" decoding="async" alt="" src="' + esc(photoUrl(f.id, 500)) + '" onerror="this.remove()">' + (isVideo(f) ? '<span class="al-play">' + ic('play') + '</span>' : '') +
-    (f.author ? '<span class="al-by">' + esc(f.author) + '</span>' : '') + '</button>';
-  function more() {
-    const next = files.slice(shown, shown + 60);
-    grid.insertAdjacentHTML('beforeend', next.map(cell).join(''));
-    shown += next.length;
-    if (shown < files.length) onVisible($('.al-more', root), more, '600px');
-  }
+  const fotos = rejilla(grid, r.s.driveApiKey, { bajar: true, alCerrar: visto });
   function count() { const v = files.filter(isVideo).length; $('.al-count', root).textContent = files.length ? plural(files.length - v, 'foto', 'fotos') + (v ? ' y ' + plural(v, 'video', 'videos') : '') : ''; }
   async function load(first) {
     let d;
@@ -465,31 +459,52 @@ export async function album(view, id, k) {
     const list = (d && d.ok && d.files) || [];
     if (first) {
       files = list; list.forEach((f) => seen.add(f.id));
-      grid.innerHTML = files.length ? '' : '<p class="al-empty muted">Todavía no hay fotos. ¡Sé el primero en compartir!</p>';
-      more();
+      if (files.length) fotos.pon(files); else grid.innerHTML = '<p class="al-empty muted">Todavía no hay fotos. ¡Sé el primero en compartir!</p>';
     } else {
       const nu = list.filter((f) => !seen.has(f.id));
       if (!nu.length) return;
       nu.forEach((f) => seen.add(f.id));
       const empty = $('.al-empty', grid); if (empty) empty.remove();
-      files = nu.concat(files); shown += nu.length;
-      grid.insertAdjacentHTML('afterbegin', nu.map(cell).join(''));
+      files = nu.concat(files);
+      fotos.agrega(nu);
     }
     count();
+  }
+  await load(true);
+  setInterval(() => { if (document.visibilityState === 'visible') load(false); }, 30000);
+  setInterval(() => { if (files.length && document.visibilityState === 'visible' && ++rato >= 8) avisoInformes(root, r); }, 5000);
+}
+// Fotos y videos completos, en renglones parejos; al tocar uno se abre aqui mismo. La usan el album y el area del cliente
+function rejilla(grid, clave, op) {
+  op = op || {};
+  const acomoda = renglones(grid), fin = document.createElement('div');
+  fin.className = 'al-more'; grid.after(fin);
+  let files = [], shown = 0;
+  // En WebP pesan menos; si el telefono no lo entiende se pide la normal
+  const mini = (f) => photoUrl(f.id, innerWidth < 700 ? 600 : f.w > f.h ? 900 : 640) + '-rw';
+  const cell = (f) => '<button type="button" class="al-it' + (isVideo(f) ? ' vid' : '') + '" data-id="' + esc(f.id) + '" data-r="' + forma(f) + '" aria-label="' + (isVideo(f) ? 'Ver video' : 'Ver foto') + (f.author ? ' de ' + esc(f.author) : '') + '">' +
+    '<img loading="lazy" decoding="async" alt="" src="' + esc(mini(f)) + '" onerror="/-rw$/.test(this.src)?this.src=this.src.slice(0,-3):this.remove()">' + (isVideo(f) ? '<span class="al-play">' + ic('play') + '</span>' : '') +
+    (f.author ? '<span class="al-by">' + esc(f.author) + '</span>' : '') + '</button>';
+  function more() {
+    const next = files.slice(shown, shown + 60);
+    grid.insertAdjacentHTML('beforeend', next.map(cell).join(''));
+    shown += next.length; acomoda();
+    if (shown < files.length) onVisible(fin, more, '600px');
   }
   grid.onclick = (e) => {
     const b = e.target.closest('.al-it'); if (!b) return;
     const f = files.find((x) => x.id === b.dataset.id); if (!f) return;
-    if (isVideo(f)) { verVideo(r.s.driveApiKey, f, $('img', b), visto); return; }
+    if (isVideo(f)) { verVideo(clave, f, $('img', b), op.alCerrar); return; }
     const pics = files.filter((x) => !isVideo(x));
     lightbox(pics.map((p) => ({ src: photoUrl(p.id, 2000), caption: p.author ? 'Foto de ' + p.author : '' })), pics.indexOf(f), {
-      label: 'Fotos de invitados', onClose: visto,
-      actions: [{ icon: 'download', label: 'Descargar', onClick: (i) => saveOriginal(pics[i].id) }]
+      label: 'Fotos de invitados', onClose: op.alCerrar,
+      actions: op.bajar ? [{ icon: 'download', label: 'Descargar', onClick: (i) => saveOriginal(pics[i].id) }] : []
     });
   };
-  await load(true);
-  setInterval(() => { if (document.visibilityState === 'visible') load(false); }, 30000);
-  setInterval(() => { if (files.length && document.visibilityState === 'visible' && ++rato >= 8) avisoInformes(root, r); }, 5000);
+  return {
+    pon(l) { files = l; shown = 0; grid.innerHTML = ''; more(); },
+    agrega(nu) { files = nu.concat(files); shown += nu.length; grid.insertAdjacentHTML('afterbegin', nu.map(cell).join('')); acomoda(); }
+  };
 }
 // Los videos solo se ven dentro de la pagina: sin enlaces a Drive ni descarga (asi lo pidio el estudio).
 // Con la clave de Drive de los ajustes se reproducen directo, con su forma y su luz reales. Si no hay clave, si el telefono no
@@ -539,8 +554,7 @@ export async function projector(view, id, k) {
   const L = links(id, k);
   document.documentElement.classList.add('pj-mode');
   const root = shell(view, 'pj', '<div class="pj-stage"><div class="pj-slide"></div><div class="pj-slide"></div></div>' +
-    '<p class="pj-new" aria-live="polite"></p>' +
-    '<aside class="pj-side glass"><div class="pj-qr"></div><p class="pj-t">Escanea y comparte tus fotos</p><h1>' + esc(ev.titulo || '') + '</h1><p class="pj-count"></p></aside>' +
+    '<div class="pj-col"><p class="pj-new" aria-live="polite"></p><aside class="pj-side glass"><div class="pj-qr"></div><p class="pj-t">Escanea y comparte tus fotos</p><h1>' + esc(ev.titulo || '') + '</h1><p class="pj-count"></p></aside></div>' +
     '<div class="pj-empty"><div class="pj-qr big"></div><h1>' + esc(ev.titulo || 'Comparte tus fotos') + '</h1><p>Escanea el código con la cámara de tu teléfono y sube las fotos que tomes.</p></div>' +
     '<div class="pj-ctl"><button type="button" class="icon-btn" data-fs aria-label="Pantalla completa">' + ic('expand') + '</button><button type="button" class="icon-btn" data-pause aria-label="Pausar">' + ic('pause') + '</button></div>');
   try {
@@ -564,8 +578,10 @@ export async function projector(view, id, k) {
   function show(f, isNew) {
     const url = photoUrl(f.id, 1920);
     const pre = new Image();
-    pre.onload = pre.onerror = () => {
+    // Si una foto no carga se queda la anterior hasta la siguiente vuelta
+    pre.onload = () => {
       const s = slides[front = 1 - front];
+      s.style.setProperty('--r', (pre.naturalWidth / pre.naturalHeight).toFixed(4));
       s.innerHTML = '<div class="pj-blur"></div><img alt="" src="' + esc(url) + '">';
       setBg(s.firstElementChild, photoUrl(f.id, 200));
       s.classList.add('on'); slides[1 - front].classList.remove('on');
@@ -601,4 +617,4 @@ export async function projector(view, id, k) {
   setInterval(refresh, 12000);
 }
 
-MN.mods.eventos = { upload, album, projector, links, verVideo };
+MN.mods.eventos = { upload, album, projector, links, rejilla, verVideo };

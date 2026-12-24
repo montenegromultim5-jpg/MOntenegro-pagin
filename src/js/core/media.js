@@ -20,6 +20,7 @@ export function imgUrl(src, size) {
   if (!src) return '';
   if (typeof src === 'object') { const id = driveId(src); if (id) return 'https://lh3.googleusercontent.com/d/' + id + '=s' + size; src = src.src || ''; }
   if (src.indexOf('data:') === 0 || src.indexOf('blob:') === 0) return src;
+  if (/\/folders\//.test(src)) return '';   // el enlace de una carpeta no es una foto
   const id = (/googleusercontent\.com\/d\//.test(src) || /drive\.google\.com/.test(src)) ? driveId(src) : null;
   if (id) return 'https://lh3.googleusercontent.com/d/' + id + '=s' + size;
   if (/googleusercontent\.com/.test(src) && /=s\d+/.test(src)) return src.replace(/=s\d+(-[a-z0-9-]+)?$/, '=s' + size);

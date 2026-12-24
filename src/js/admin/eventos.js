@@ -1,5 +1,6 @@
 // Panel: albumes con codigo QR para que los invitados suban sus fotos.
 import * as C from './contactos.js';
+import { renglones, forma } from '../core/renglones.js';
 const MN = window.MN;
 const { $, $$, esc, toast, slugify, randomId, pageUrl, copyText, fmtShort, fmtDate, plural, waLink } = MN.util;
 const { imgUrl } = MN.media;
@@ -26,7 +27,7 @@ export async function eventos(A) {
     '<button type="button" class="btn btn-jewel" data-new>' + ic('plus') + 'Nuevo álbum</button></div>' +
     (url ? '' : '<div class="adm-note glass">' + ic('settings') + '<p>Para recibir fotos falta conectar tu Google Drive (una sola vez). <button type="button" class="link-btn" data-goset>Ir a Ajustes</button></p></div>') +
     '<div class="cl-grid">' + (evs.length ? evs.map((v) => '<article class="cl-card glass"><button type="button" class="cl-open" data-edit="' + esc(v._id) + '">' +
-      '<span class="cl-cover"' + (v.portada ? ' style="background-image:url(&quot;' + esc(imgUrl(v.portada, 300)) + '&quot;)"' : '') + '>' + (v.portada ? '' : ic('qr')) + '</span>' +
+      '<span class="cl-cover"' + (imgUrl(v.portada) ? ' style="background-image:url(&quot;' + esc(imgUrl(v.portada, 300)) + '&quot;)"' : '') + '>' + (imgUrl(v.portada) ? '' : ic('qr')) + '</span>' +
       '<span class="cl-info"><b>' + esc(v.titulo || v._id) + '</b><span>' + esc(v.fecha ? fmtDate(v.fecha) : '') + '</span></span>' +
       '<span class="pill ' + (v.activo === false ? 'off' : 'ok') + '">' + (v.activo === false ? 'Cerrado' : 'Recibiendo fotos') + '</span></button>' +
       '<div class="cl-acts"><a class="icon-btn" target="_blank" rel="noopener" href="' + esc(links(v._id, v.clave).album) + '" aria-label="Ver álbum">' + ic('grid') + '</a>' +
@@ -63,6 +64,7 @@ async function edit(A, id) {
     e.preventDefault();
     const d = U.read(form);
     if (!d.titulo) { toast('Escribe el nombre del evento.'); return; }
+    if (/\/folders\//.test(d.portada)) { toast('La portada tiene el enlace de una carpeta. Pega el de una foto o déjala vacía.', 5000); form.elements.portada.focus(); return; }
     if (!(await C.checkTel(U, form.elements.tel, isNew))) return;
     const newId = id || (slugify(d.titulo).slice(0, 30).replace(/-+$/, '') || 'evento') + '-' + randomId(4);
     const btn = $('[data-save]', form); U.busy(btn, true);
@@ -146,8 +148,9 @@ async function moderation(A, id, v, box) {
   const vids = files.filter((f) => /^video/.test(f.mime || '')).length;
   box.innerHTML = U.card('Fotos recibidas', '<p class="muted">' + (files.length ? plural(files.length - vids, 'foto', 'fotos') + (vids ? ' y ' + plural(vids, 'video', 'videos') : '') : 'Todavía no hay fotos.') +
     (info && info.ok && info.folderUrl ? ' · <a target="_blank" rel="noopener" href="' + esc(info.folderUrl) + '">Abrir carpeta en Drive</a>' + (info.privada ? ' (solo tú puedes abrirla)' : '') : '') + '</p>' +
-    '<div class="mod-grid">' + files.slice(0, 200).map((f) => '<figure data-id="' + esc(f.id) + '"><img loading="lazy" alt="" src="' + esc(/^video/.test(f.mime || '') ? 'https://drive.google.com/thumbnail?id=' + f.id + '&sz=w300' : 'https://lh3.googleusercontent.com/d/' + f.id + '=s300') + '">' +
+    '<div class="mod-grid">' + files.slice(0, 200).map((f) => '<figure data-id="' + esc(f.id) + '" data-r="' + forma(f) + '"><img loading="lazy" alt="" src="' + esc('https://lh3.googleusercontent.com/d/' + f.id + '=s480') + '">' +
       (f.author ? '<figcaption>' + esc(f.author) + '</figcaption>' : '') + '<button type="button" class="icon-btn" data-hide aria-label="Quitar del álbum">' + ic('trash') + '</button></figure>').join('') + '</div>', { icon: 'image' });
+  const acomoda = renglones($('.mod-grid', box), innerWidth < 700 ? 1 : .75); acomoda();
   $$('[data-hide]', box).forEach((b) => {
     b.onclick = async () => {
       const fig = b.closest('figure');
@@ -155,7 +158,7 @@ async function moderation(A, id, v, box) {
       try {
         const r = await A.api.script(url, { action: 'hide', event: id, k: v.clave, id: fig.dataset.id, idToken: await A.api.token() });
         if (!r.ok) throw new Error(r.error || 'error');
-        fig.remove(); toast('Foto quitada.');
+        fig.remove(); acomoda(); toast('Foto quitada.');
       } catch (er) { toast('No se pudo quitar: ' + er.message, 5000); }
     };
   });

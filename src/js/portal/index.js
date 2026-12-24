@@ -6,7 +6,7 @@ import { renderSelection, closeSelection, selConfig, selSummary } from './selecc
 const MN = window.MN;
 const { $, $$, esc, toast, fmtDate, fmtShort, waLink, shareLink, pageUrl, plural, isStandalone, params, store } = MN.util;
 const { imgUrl, clientVideos, videoThumb } = MN.media;
-const { setBg, openModal, lightbox } = MN.ui;
+const { setBg, openModal } = MN.ui;
 const { loadClient, recordVisit, cleanCode, S } = MN.data;
 const { rememberGallery, myGalleries, forgetGallery, installButtonHtml, wireInstallButtons } = MN.pwa;
 const { getDoc } = MN.fs;
@@ -311,8 +311,8 @@ function renderCine(root, c, st) {
 
 // ---------- Fotos de los invitados (subidas con QR) ----------
 async function renderGuests(root, c) {
-  root.innerHTML = '<section class="wrap gq"><div class="sec-head"><h1>Fotos de tus invitados</h1><p class="sec-desc">Lo que tus invitados compartieron escaneando el código QR.</p></div><div class="gq-grid"><p class="muted">Cargando fotos…</p></div></section>';
-  const grid = $('.gq-grid', root);
+  root.innerHTML = '<section class="wrap gq"><div class="sec-head"><h1>Fotos de tus invitados</h1><p class="sec-desc">Lo que tus invitados compartieron escaneando el código QR.</p></div><div class="al-grid"><p class="muted">Cargando fotos…</p></div></section>';
+  const grid = $('.al-grid', root);
   try {
     const ev = await getDoc('eventos/' + c.eventoId);
     const url = settings().subidasUrl;
@@ -321,14 +321,8 @@ async function renderGuests(root, c) {
     const d = await r.json();
     const files = (d && d.files) || [];
     if (!files.length) { grid.innerHTML = '<p class="muted">Todavía no hay fotos de invitados.</p>'; return; }
-    const pics = files.filter((f) => !/^video/.test(f.mime || ''));
-    grid.innerHTML = files.map((f, i) => /^video/.test(f.mime || '')
-      ? '<button type="button" class="gq-item vid" data-v="' + i + '" style="background-image:url(&quot;https://lh3.googleusercontent.com/d/' + esc(f.id) + '=s600&quot;)" aria-label="Ver video' + (f.author ? ' de ' + esc(f.author) : '') + '"><span class="vx-play">' + ic('play') + '</span></button>'
-      : '<button type="button" class="gq-item" data-p="' + pics.indexOf(f) + '" style="background-image:url(&quot;https://lh3.googleusercontent.com/d/' + esc(f.id) + '=s600&quot;)" aria-label="Ver foto' + (f.author ? ' de ' + esc(f.author) : '') + '"></button>').join('');
-    $$('[data-p]', grid).forEach((b) => { b.onclick = () => lightbox(pics.map((f) => ({ src: 'https://lh3.googleusercontent.com/d/' + f.id + '=s2000', caption: f.author ? 'Foto de ' + f.author : '' })), +b.dataset.p, { label: 'Fotos de invitados' }); });
-    // Los videos se ven aqui mismo, con el reproductor del album
-    const vids = $$('[data-v]', grid); if (vids.length) MN.load('eventos').catch(() => {});
-    vids.forEach((b) => { b.onclick = () => MN.load('eventos').then((m) => m.verVideo(settings().driveApiKey, files[+b.dataset.v]), () => MN.util.toast('No se pudo abrir el video. Revisa tu conexión.')); });
+    // Las mismas fotos y videos que ven los invitados, con el acomodo y el reproductor del album
+    (await MN.load('eventos')).rejilla(grid, settings().driveApiKey).pon(files);
   } catch (e) { grid.innerHTML = '<p class="muted">No pudimos cargar las fotos de invitados. Inténtalo más tarde.</p>'; }
 }
 

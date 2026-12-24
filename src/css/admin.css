@@ -79,7 +79,7 @@ html.adm-open { overflow: hidden; }
 .pill.info { color: var(--acc-2); background: rgba(var(--acc-rgb), .16); }
 
 /* Formularios */
-.adm-form { display: grid; gap: 16px; }
+.adm-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .adm-card { padding: 22px 22px 20px; border-radius: var(--r-lg); min-width: 0; }
 .adm-card > h3, .pf-top h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: .2rem; font-size: 1.5rem; }
 .adm-card > h3 .ic, .pf-top h3 .ic { width: 22px; height: 22px; color: var(--acc); }
@@ -230,8 +230,8 @@ html.adm-open { overflow: hidden; }
 .lk-row code { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px var(--line); font-size: .8rem; color: var(--acc-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lk-row .icon-btn { width: 40px; height: 40px; }
 .lk-row .icon-btn .ic { width: 18px; height: 18px; }
-.mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-top: 10px; }
-.mod-grid figure { position: relative; margin: 0; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .05); }
+.mod-grid { display: flex; flex-wrap: wrap; gap: 8px; width: 0; min-width: 100%; margin-top: 10px; }
+.mod-grid figure { position: relative; flex: none; margin: 0; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .05); }
 .mod-grid img { width: 100%; height: 100%; object-fit: cover; }
 .mod-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 8px 6px; font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); }
 .mod-grid .icon-btn { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; background: rgba(0, 0, 0, .5); }
@@ -325,7 +325,7 @@ html.adm-open { overflow: hidden; }
   .adm-head { align-items: flex-start; }
   .adm-head > .btn, .adm-head-acts { width: 100%; }
   .adm-head > .btn { justify-content: center; }
-  .qr-wrap { grid-template-columns: 1fr; }
+  .qr-wrap { grid-template-columns: minmax(0, 1fr); }
   .qr-wrap .qr-box svg { margin: 0 auto; }
   .cl-cover { width: 60px; height: 60px; }
   .cl-open { grid-template-columns: 60px minmax(0, 1fr); column-gap: 12px; }
