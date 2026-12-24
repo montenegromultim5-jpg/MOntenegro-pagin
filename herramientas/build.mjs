@@ -39,6 +39,9 @@ const jsEntries = {
 for (const [out, src] of Object.entries(jsEntries)) {
   await esbuild.build({ ...common, entryPoints: [join(SRC, src)], outfile: join(OUT, out), format: 'iife', nodePaths: [join(HERE, 'node_modules')], loader: { '.gs': 'text' } });
 }
+// Compresor de video: solo lo descargan los telefonos que saben usarlo (WebCodecs), por eso va en un formato mas nuevo
+await esbuild.build({ ...common, target: ['es2021', 'safari16', 'chrome94'], entryPoints: [join(SRC, 'js/video/index.js')], outfile: join(OUT, 'video.js'), format: 'iife', nodePaths: [join(HERE, 'node_modules')],
+  banner: { js: '/* Compresor de video. Incluye Mediabunny (c) Vanilagy y colaboradores, licencia MPL-2.0. Codigo fuente: https://github.com/Vanilagy/mediabunny */' } });
 const cssEntries = { 'app.css': 'css/app.css', 'invite.css': 'css/invite.css', 'eventos.css': 'css/eventos.css', 'admin.css': 'css/admin.css' };
 for (const [out, src] of Object.entries(cssEntries)) {
   await esbuild.build({ ...common, entryPoints: [join(SRC, src)], outfile: join(OUT, out), external: ['icons/*', 'fonts/*', 'arte/*'] });
@@ -60,7 +63,7 @@ const htmlAscii = (t) => t.replace(/(<script type="application\/ld\+json">)([\s\
   .replace(/[^\x00-\x7f]/g, (c) => '&#x' + c.codePointAt(0).toString(16) + ';');
 
 // Version: huella de todos los archivos generados
-const files = ['app.js', 'portal.js', 'invite.js', 'eventos.js', 'admin.js', 'qr.js', 'app.css', 'invite.css', 'eventos.css', 'admin.css', 'manifest.webmanifest'];
+const files = ['app.js', 'portal.js', 'invite.js', 'eventos.js', 'video.js', 'admin.js', 'qr.js', 'app.css', 'invite.css', 'eventos.css', 'admin.css', 'manifest.webmanifest'];
 const h = createHash('sha1');
 for (const f of files) h.update(readFileSync(join(OUT, f)));
 h.update(readFileSync(join(SRC, 'index.html')));

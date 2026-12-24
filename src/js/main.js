@@ -21,7 +21,7 @@ try { localStorage.removeItem('fvm_data'); } catch (e) { /* sin acceso */ }
 const V = document.documentElement.getAttribute('data-v') || 'dev';
 const MN = window.MN = { util, ui, media, data, fs, pwa, ic, V, mods: {} };
 
-const FILES = { portal: ['portal.js'], invite: ['invite.js', 'invite.css'], eventos: ['eventos.js', 'eventos.css'], admin: ['admin.js', 'admin.css'], qr: ['qr.js'] };
+const FILES = { portal: ['portal.js'], invite: ['invite.js', 'invite.css'], eventos: ['eventos.js', 'eventos.css'], video: ['video.js'], admin: ['admin.js', 'admin.css'], qr: ['qr.js'] };
 MN.load = function (name) {
   const files = FILES[name];
   return Promise.all(files.map((f) => (/\.css$/.test(f) ? util.loadCss(f + '?v=' + V) : util.loadScript(f + '?v=' + V)))).then(() => MN.mods[name]);
