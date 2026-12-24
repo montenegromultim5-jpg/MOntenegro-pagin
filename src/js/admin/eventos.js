@@ -129,18 +129,23 @@ function downloadPng(svg, name) {
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg width="1200" height="1200" '));
 }
 
+// El enlace de la carpeta solo se entrega al administrador (la version 1 del codigo lo daba sin pedir la sesion)
+async function infoCarpeta(A, url, id, k) {
+  const r = await A.api.script(url, { action: 'info', event: id, k, idToken: await A.api.token() });
+  return r && r.ok ? r : A.api.scriptGet(url, { action: 'info', event: id, k });
+}
 // Fotos recibidas: ver y quitar las que no deban mostrarse
 async function moderation(A, id, v, box) {
   const U = A.U, url = (A.settings().subidasUrl || '').trim();
   if (!url) { box.innerHTML = U.card('Fotos recibidas', '<p class="af-hint">Conecta tu Google Drive en Ajustes para recibir fotos.</p>', { icon: 'image' }); return; }
   box.innerHTML = U.card('Fotos recibidas', '<p class="muted">Cargando…</p>', { icon: 'image' });
   let d, info;
-  try { [d, info] = await Promise.all([A.api.scriptGet(url, { action: 'list', event: id, k: v.clave }), A.api.scriptGet(url, { action: 'info', event: id, k: v.clave }).catch(() => null)]); } catch (e) { d = null; }
+  try { [d, info] = await Promise.all([A.api.scriptGet(url, { action: 'list', event: id, k: v.clave }), infoCarpeta(A, url, id, v.clave).catch(() => null)]); } catch (e) { d = null; }
   if (!d || !d.ok) { box.innerHTML = U.card('Fotos recibidas', '<p class="af-hint">No se pudo consultar Google Drive' + (d && d.error ? ' (' + esc(d.error) + ')' : '') + '. Revisa la conexión en Ajustes.</p>', { icon: 'image' }); return; }
   const files = d.files || [];
   const vids = files.filter((f) => /^video/.test(f.mime || '')).length;
   box.innerHTML = U.card('Fotos recibidas', '<p class="muted">' + (files.length ? plural(files.length - vids, 'foto', 'fotos') + (vids ? ' y ' + plural(vids, 'video', 'videos') : '') : 'Todavía no hay fotos.') +
-    (info && info.ok && info.folderUrl ? ' · <a target="_blank" rel="noopener" href="' + esc(info.folderUrl) + '">Abrir carpeta en Drive</a>' : '') + '</p>' +
+    (info && info.ok && info.folderUrl ? ' · <a target="_blank" rel="noopener" href="' + esc(info.folderUrl) + '">Abrir carpeta en Drive</a>' + (info.privada ? ' (solo tú puedes abrirla)' : '') : '') + '</p>' +
     '<div class="mod-grid">' + files.slice(0, 200).map((f) => '<figure data-id="' + esc(f.id) + '"><img loading="lazy" alt="" src="' + esc(/^video/.test(f.mime || '') ? 'https://drive.google.com/thumbnail?id=' + f.id + '&sz=w300' : 'https://lh3.googleusercontent.com/d/' + f.id + '=s300') + '">' +
       (f.author ? '<figcaption>' + esc(f.author) + '</figcaption>' : '') + '<button type="button" class="icon-btn" data-hide aria-label="Quitar del álbum">' + ic('trash') + '</button></figure>').join('') + '</div>', { icon: 'image' });
   $$('[data-hide]', box).forEach((b) => {

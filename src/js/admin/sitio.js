@@ -398,7 +398,11 @@ export async function ajustes(A) {
 }
 
 function subidasHtml(U, s) {
-  return '<p class="muted">Tus invitados suben fotos y videos a tu Google Drive (15 GB gratis). Se configura una sola vez:</p>' +
+  return '<div class="gs-nueva" hidden><b>Deja las carpetas de Drive solo para ti</b><p>Hay una versión nueva del código. Con ella, nadie más que tú puede abrir las carpetas de tus eventos. Hazlo en una computadora y cuando no haya fiesta:</p>' +
+    '<ol class="adm-steps"><li>Toca <b>Copiar código nuevo</b>.</li><li>Entra a <a href="https://script.google.com/home" target="_blank" rel="noopener">script.google.com</a>, abre tu proyecto, borra todo lo que hay, pega y guarda.</li>' +
+    '<li><b>Implementar › Administrar implementaciones</b>, toca el <b>lápiz</b>, en Versión elige <b>Nueva versión</b> y toca <b>Implementar</b>. La URL no cambia.</li></ol>' +
+    '<button type="button" class="btn btn-jewel btn-sm" data-gscopy>' + ic('copy') + 'Copiar código nuevo</button></div>' +
+    '<p class="muted">Tus invitados suben fotos y videos a tu Google Drive (15 GB gratis). Se configura una sola vez:</p>' +
     '<ol class="adm-steps"><li>Entra a <a href="https://script.google.com/home" target="_blank" rel="noopener">script.google.com</a> con la cuenta de Google donde quieres guardar las fotos y crea un <b>Nuevo proyecto</b>.</li>' +
     '<li>Borra lo que aparece, pega el código (botón de abajo) y guarda.</li>' +
     '<li>A la izquierda, en <b>Servicios</b>, toca <b>+</b> y agrega <b>Drive API</b>.</li>' +
@@ -411,7 +415,11 @@ function subidasHtml(U, s) {
     U.check('avisoInvitados', 'Invitar a los invitados a pedir informes', s.avisoInvitados !== false, 'Una tarjeta pequeña con tu WhatsApp. Sale una sola vez por teléfono, al terminar de subir sus fotos o después de ver el álbum.');
 }
 function wireSubidas(A, form) {
-  $('[data-gscopy]', form).onclick = async () => { toast((await copyText(CODE_GS)) ? 'Código copiado. Pégalo en tu proyecto de Apps Script.' : 'No se pudo copiar. Usa “Descargar Code.gs”.', 4500); };
+  const nueva = +(/VERSION = (\d+)/.exec(CODE_GS) || [])[1];
+  $$('[data-gscopy]', form).forEach((b) => { b.onclick = async () => { toast((await copyText(CODE_GS)) ? 'Código copiado. Pégalo en tu proyecto de Apps Script.' : 'No se pudo copiar. Usa “Descargar Code.gs”.', 4500); }; });
+  // Si el codigo instalado es de una version anterior, se explica como cambiarlo
+  const puesta = String(A.settings().subidasUrl || '').trim();
+  if (puesta) A.api.scriptGet(puesta, { action: 'ping' }).then((r) => { if (r && r.ok && r.version < nueva) $('.gs-nueva', form).hidden = false; }).catch(() => {});
   $('[data-gsdl]', form).onclick = () => saveFile(new Blob([CODE_GS], { type: 'text/plain' }), 'Code.gs');
   $('[data-ping]', form).onclick = async (e) => {
     const url = form.elements.subidasUrl.value.trim(), out = $('.ping-out', form);
@@ -423,6 +431,7 @@ function wireSubidas(A, form) {
       if (!r || !r.ok) throw new Error((r && r.error) || 'respuesta');
       let msg = 'Conectado.';
       if (r.drive === false) msg += ' Falta agregar el servicio “Drive API” (paso 3): sin él no se pueden subir videos.';
+      msg += r.version < nueva ? ' Hay una versión nueva del código: arriba dice cómo ponerla.' : ' Solo tú puedes abrir las carpetas de tus eventos.';
       const st = await A.api.script(url, { action: 'estado', idToken: await A.api.token() }).catch(() => null);
       if (st && st.ok && st.limite) msg += ' Espacio usado en tu Drive: ' + gb(st.usado) + ' de ' + gb(st.limite) + '.';
       out.innerHTML = esc(msg) + (st && st.ok && st.carpeta ? ' <a target="_blank" rel="noopener" href="' + esc(st.carpeta) + '">Abrir carpeta</a>' : '');

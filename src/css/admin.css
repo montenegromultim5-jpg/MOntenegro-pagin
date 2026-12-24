@@ -351,3 +351,7 @@ html.adm-open { overflow: hidden; }
   .pc-qr svg { width: 5.4cm; height: 5.4cm; display: block; }
   .pc ol { margin: .35cm 0 0; padding-left: 1.1em; font-size: 9.5pt; line-height: 1.5; text-align: left; color: #333; }
 }
+.gs-nueva { margin: 12px 0 22px; padding: 16px 16px 18px; border: 1px solid var(--acc); border-radius: 18px; background: rgba(var(--acc-rgb), .08); }
+.gs-nueva[hidden] { display: none; }
+.gs-nueva p { margin: 6px 0 0; font-size: .92rem; color: var(--muted); }
+.gs-nueva .btn { margin-top: 14px; }
