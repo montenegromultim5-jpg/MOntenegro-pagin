@@ -1,7 +1,7 @@
 // Fotos de invitados con codigo QR: subir (?subir), ver el album (?album) y proyectar en vivo (?proyector).
 // Las fotos se guardan en Google Drive por medio de un Apps Script (ver guia).
 const MN = window.MN;
-const { $, $$, esc, toast, store, fmtDate, pageUrl, onVisible, blobToBase64, sleep, plural } = MN.util;
+const { $, $$, esc, toast, store, fmtDate, pageUrl, onVisible, blobToBase64, sleep, plural, waLink } = MN.util;
 const { setBg, lightbox, openModal } = MN.ui;
 const { getDoc } = MN.fs;
 const { loadSettings } = MN.data;
@@ -28,7 +28,6 @@ function api(url) {
   };
 }
 function photoUrl(id, size) { return 'https://lh3.googleusercontent.com/d/' + id + '=s' + (size || 1200); }
-function thumbUrl(f, size) { return isVideo(f) ? 'https://drive.google.com/thumbnail?id=' + f.id + '&sz=w' + (size || 600) : photoUrl(f.id, size || 600); }
 function isVideo(f) { return /^video/.test(f.mime || ''); }
 const FINAL = ['evento', 'cerrado', 'grande', 'leer', 'tipo', 'datos'];
 function setPaleta(s) { if (s && s.paleta) document.documentElement.setAttribute('data-paleta', s.paleta); }
@@ -52,7 +51,7 @@ async function loadEvent(view, id, k) {
   const url = String((s && s.subidasUrl) || '').trim();
   if (!url) { msgBox(view, 'Casi listo', 'El álbum de este evento todavía no está configurado. Inténtalo más tarde.'); return null; }
   document.title = (ev.titulo || 'Álbum') + ' | Fotos de invitados';
-  return { ev, s, url, api: api(url) };
+  return { ev, s, id, url, api: api(url) };
 }
 function heroHtml(ev, kicker) {
   return '<header class="ev-hero"><div class="ev-bg"></div><div class="ev-shade"></div><div class="ev-hin">' +
@@ -60,7 +59,25 @@ function heroHtml(ev, kicker) {
     (ev.fecha ? '<p class="ev-date">' + esc(fmtDate(ev.fecha)) + '</p>' : '') + '</div></header>';
 }
 function paintHero(root, ev) { setBg($('.ev-bg', root), ev.portada ? MN.media.imgUrl(ev.portada, 1600) : ''); if (!ev.portada) root.classList.add('no-cover'); }
-const foot = '<footer class="ev-foot"><a href="./?sitio=1"><span class="lg-text" aria-hidden="true"></span><span class="sr-only">Foto y Video Montenegro</span></a><p>Fotografía y video profesional</p></footer>';
+const informes = (r) => waLink(r.s.waNumber, 'Hola, vi el álbum de ' + (r.ev.titulo || 'un evento') + ' y me gustaría pedir informes para mi evento.');
+function pie(r) {
+  return '<footer class="ev-foot"><a href="./?sitio=1"><span class="lg-text" aria-hidden="true"></span><span class="sr-only">Foto y Video Montenegro</span></a>' +
+    '<p>Fotografía y video profesional' + (r.s.waNumber ? ' · <a target="_blank" rel="noopener" href="' + esc(informes(r)) + '">Pide informes</a>' : '') + '</p></footer>';
+}
+// Aviso discreto para pedir informes: una tarjeta pequena, una sola vez por telefono en cada evento y sin tapar fotos ni videos.
+// Se apaga en el panel: Ajustes > Fotos de invitados
+function avisoInformes(root, r) {
+  const k = 'mn_inf_' + r.id;
+  if (r.s.avisoInvitados === false || !r.s.waNumber || store.get(k, 0) || document.querySelector('.modal, .lb')) return;
+  store.set(k, Date.now());
+  root.insertAdjacentHTML('beforeend', '<aside class="ev-inf glass" aria-label="Foto y Video Montenegro"><span class="lg-icon" aria-hidden="true"></span><div><b>¿Se acerca una fiesta?</b>' +
+    '<p>Foto, video y un álbum como este para tu evento.</p><a target="_blank" rel="noopener" href="' + esc(informes(r)) + '">' + ic('whatsapp') + 'Pedir informes</a></div>' +
+    '<button type="button" class="icon-btn" aria-label="Cerrar">' + ic('x') + '</button></aside>');
+  const n = root.lastElementChild, cierra = () => { n.classList.remove('on'); root.style.paddingBottom = ''; setTimeout(() => n.remove(), 500); };
+  root.style.paddingBottom = n.offsetHeight + 12 + 'px';   // para poder deslizar hasta ver lo que queda debajo
+  $('button', n).onclick = cierra; $('a', n).onclick = () => setTimeout(cierra, 400);
+  requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('on')));
+}
 
 // ---------- Subir fotos ----------
 // Calidad que elige el invitado. "Rapida" va marcada: todo mas ligero, para que pase aunque haya mala senal
@@ -68,7 +85,7 @@ const CALIDAD = {
   rapida: { lado: 1600, q: 0.74, video: { lado: 540, tasa: 1200000 } },
   alta: { lado: 2560, q: 0.86, video: null }
 };
-const VIDEO_GRANDE = { lado: 1080, tasa: 6000000 };          // en "alta", solo si el original pasa del limite
+const VIDEO_GRANDE = { lado: 720, tasa: 4000000 };          // en "alta", solo si el original pasa del limite
 const BLOQUE = 256 * 1024;                                   // Google Drive pide partes multiplos de 256 KB
 const PARTE_INI = 2 * BLOQUE, PARTE_MAX = 16 * BLOQUE;       // empieza con 512 KB y crece hasta 4 MB si la senal es buena
 const PACIENCIA = { red: 15 * 60000, google: 5 * 60000 };    // tiempo sin avanzar antes de marcar el error
@@ -111,7 +128,7 @@ export async function upload(view, id, k) {
     '<section class="up-queue glass" hidden><div class="up-sum" aria-live="polite"><div><b class="up-count"></b><span class="up-sub muted small"></span></div><i class="up-total"><i></i></i></div>' +
     '<p class="up-keep small muted">' + ic('sun') + '<span>Mantén esta pantalla abierta hasta que termine.</span></p><ul class="up-list"></ul></section>' +
     (ev.mostrarGaleria ? '<p class="center"><a class="btn btn-ghost" href="' + esc(L.album) + '">' + ic('grid') + 'Ver el álbum del evento</a></p>' : '') +
-    '</main>' + foot);
+    '</main>' + pie(r));
   paintHero(root, ev);
   const files = $('#upFiles', root), cam = $('#upCam', root), name = $('#upName', root);
   $('[data-pick]', root).onclick = () => { files.click(); if (PUEDE_COMPRIMIR && calidad() === 'rapida') MN.load('video').catch(() => {}); };   // mientras elige, se baja el compresor
@@ -197,6 +214,7 @@ function summary(root) {
   const part = Q.items.reduce((a, x) => a + (x.st === 'ok' ? 1 : x.p || 0), 0);
   $('.up-total i', root).style.width = (total ? Math.round(part / total * 100) : 0) + '%';
   $('.up-keep', root).hidden = !pending;
+  if (!pending && done) setTimeout(() => { if (!Q.active) avisoInformes(root, U); }, 1800);
   const mine = store.get('mn_up_n_' + U.id, 0), m = $('.up-mine', root);
   if (mine) { m.hidden = false; m.querySelector('b').textContent = plural(mine, 'archivo', 'archivos'); }
 }
@@ -425,13 +443,14 @@ export async function album(view, id, k) {
   const root = shell(view, 'ev-album', heroHtml(ev, 'Fotos de los invitados') +
     '<main class="wrap ev-main"><div class="al-bar"><p class="al-count muted"></p>' +
     (ev.activo !== false ? '<a class="btn btn-jewel btn-sm" href="' + esc(L.subir) + '">' + ic('upload') + 'Subir mis fotos</a>' : '') + '</div>' +
-    '<div class="al-grid"></div><div class="al-more" aria-hidden="true"></div></main>' + foot);
+    '<div class="al-grid"></div><div class="al-more" aria-hidden="true"></div></main>' + pie(r));
   paintHero(root, ev);
   const grid = $('.al-grid', root);
-  let files = [], shown = 0;
+  let files = [], shown = 0, rato = 0, vistos = 0;
   const seen = new Set();
+  const visto = () => { if (++vistos >= 2) setTimeout(() => avisoInformes(root, r), 700); };
   const cell = (f) => '<button type="button" class="al-it' + (isVideo(f) ? ' vid' : '') + '" data-id="' + esc(f.id) + '" aria-label="' + (isVideo(f) ? 'Ver video' : 'Ver foto') + (f.author ? ' de ' + esc(f.author) : '') + '">' +
-    '<img loading="lazy" decoding="async" alt="" src="' + esc(thumbUrl(f, 500)) + '">' + (isVideo(f) ? '<span class="al-play">' + ic('play') + '</span>' : '') +
+    '<img loading="lazy" decoding="async" alt="" src="' + esc(photoUrl(f.id, 500)) + '" onerror="this.remove()">' + (isVideo(f) ? '<span class="al-play">' + ic('play') + '</span>' : '') +
     (f.author ? '<span class="al-by">' + esc(f.author) + '</span>' : '') + '</button>';
   function more() {
     const next = files.slice(shown, shown + 60);
@@ -461,19 +480,46 @@ export async function album(view, id, k) {
   grid.onclick = (e) => {
     const b = e.target.closest('.al-it'); if (!b) return;
     const f = files.find((x) => x.id === b.dataset.id); if (!f) return;
-    if (isVideo(f)) {
-      openModal({ label: 'Video', wide: true, className: 'al-vid', html: '<div class="al-frame"><iframe src="https://drive.google.com/file/d/' + esc(f.id) + '/preview" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe></div>' +
-        '<p class="modal-actions"><a class="btn btn-clear btn-sm" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&amp;id=' + esc(f.id) + '">' + ic('download') + 'Descargar</a></p>' });
-      return;
-    }
+    if (isVideo(f)) { verVideo(r.s.driveApiKey, f, $('img', b), visto); return; }
     const pics = files.filter((x) => !isVideo(x));
     lightbox(pics.map((p) => ({ src: photoUrl(p.id, 2000), caption: p.author ? 'Foto de ' + p.author : '' })), pics.indexOf(f), {
-      label: 'Fotos de invitados',
+      label: 'Fotos de invitados', onClose: visto,
       actions: [{ icon: 'download', label: 'Descargar', onClick: (i) => saveOriginal(pics[i].id) }]
     });
   };
   await load(true);
   setInterval(() => { if (document.visibilityState === 'visible') load(false); }, 30000);
+  setInterval(() => { if (files.length && document.visibilityState === 'visible' && ++rato >= 8) avisoInformes(root, r); }, 5000);
+}
+// Los videos solo se ven dentro de la pagina: sin enlaces a Drive ni descarga (asi lo pidio el estudio).
+// Con la clave de Drive de los ajustes se reproducen directo, con su forma y su luz reales. Si no hay clave, si el telefono no
+// entiende el formato o si la senal es lenta, se usa aqui mismo la copia ligera de Google, con la salida a Drive cerrada
+function verVideo(clave, f, img, alCerrar) {
+  const id = encodeURIComponent(f.id);
+  let v = null;
+  clave = String(clave || '').trim();
+  const m = openModal({ label: 'Video', className: 'al-vid', html: '<p class="al-de">' + (f.author ? 'Video de ' + esc(f.author) : 'Video') + '</p>' +
+    '<div class="al-frame"><button type="button" class="al-lento" hidden>¿Va lento? Ver versión ligera</button></div>',
+    onClose: () => { apaga(); if (alCerrar) alCerrar(); } });
+  function apaga() { if (v) { v.onerror = v.onloadedmetadata = null; v.pause(); v.removeAttribute('src'); v.load(); v = null; } }
+  const caja = $('.al-frame', m.el), forma = (w, h) => m.el.style.setProperty('--r', (w / h).toFixed(4));
+  if (f.w && f.h) forma(f.w, f.h); else if (img && img.naturalWidth > 1) forma(img.naturalWidth, img.naturalHeight);
+  const ligera = () => {
+    apaga();
+    caja.innerHTML = '<iframe src="https://drive.google.com/file/d/' + id + '/preview" sandbox="allow-scripts allow-same-origin" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe>' +
+      '<span class="al-tapa" aria-hidden="true"></span>';
+  };
+  if (!clave) { ligera(); return; }
+  v = document.createElement('video');
+  v.controls = v.playsInline = true; v.preload = 'auto'; v.poster = photoUrl(f.id, 1200);
+  v.setAttribute('controlslist', 'nodownload'); v.oncontextmenu = () => false;
+  v.onerror = ligera;
+  v.onloadedmetadata = () => { if (v.videoWidth) forma(v.videoWidth, v.videoHeight); else ligera(); };
+  v.src = 'https://www.googleapis.com/drive/v3/files/' + id + '?alt=media&key=' + encodeURIComponent(clave);
+  caja.appendChild(v);
+  const p = v.play(); if (p && p.catch) p.catch(() => {});
+  const lento = $('.al-lento', caja); let espera = 0; lento.onclick = ligera;
+  const reloj = setInterval(() => { if (!v) clearInterval(reloj); else if (!v.paused && v.readyState < 3 && ++espera === 5) lento.hidden = false; }, 1000);
 }
 async function saveOriginal(id) {
   toast('Descargando…');
@@ -555,4 +601,4 @@ export async function projector(view, id, k) {
   setInterval(refresh, 12000);
 }
 
-MN.mods.eventos = { upload, album, projector, links };
+MN.mods.eventos = { upload, album, projector, links, verVideo };

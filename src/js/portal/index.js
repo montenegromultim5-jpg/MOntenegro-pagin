@@ -323,9 +323,12 @@ async function renderGuests(root, c) {
     if (!files.length) { grid.innerHTML = '<p class="muted">Todavía no hay fotos de invitados.</p>'; return; }
     const pics = files.filter((f) => !/^video/.test(f.mime || ''));
     grid.innerHTML = files.map((f, i) => /^video/.test(f.mime || '')
-      ? '<a class="gq-item vid" href="https://drive.google.com/file/d/' + esc(f.id) + '/view" target="_blank" rel="noopener" style="background-image:url(&quot;https://drive.google.com/thumbnail?id=' + esc(f.id) + '&amp;sz=w600&quot;)"><span class="vx-play">' + ic('play') + '</span></a>'
+      ? '<button type="button" class="gq-item vid" data-v="' + i + '" style="background-image:url(&quot;https://lh3.googleusercontent.com/d/' + esc(f.id) + '=s600&quot;)" aria-label="Ver video' + (f.author ? ' de ' + esc(f.author) : '') + '"><span class="vx-play">' + ic('play') + '</span></button>'
       : '<button type="button" class="gq-item" data-p="' + pics.indexOf(f) + '" style="background-image:url(&quot;https://lh3.googleusercontent.com/d/' + esc(f.id) + '=s600&quot;)" aria-label="Ver foto' + (f.author ? ' de ' + esc(f.author) : '') + '"></button>').join('');
     $$('[data-p]', grid).forEach((b) => { b.onclick = () => lightbox(pics.map((f) => ({ src: 'https://lh3.googleusercontent.com/d/' + f.id + '=s2000', caption: f.author ? 'Foto de ' + f.author : '' })), +b.dataset.p, { label: 'Fotos de invitados' }); });
+    // Los videos se ven aqui mismo, con el reproductor del album
+    const vids = $$('[data-v]', grid); if (vids.length) MN.load('eventos').catch(() => {});
+    vids.forEach((b) => { b.onclick = () => MN.load('eventos').then((m) => m.verVideo(settings().driveApiKey, files[+b.dataset.v]), () => MN.util.toast('No se pudo abrir el video. Revisa tu conexión.')); });
   } catch (e) { grid.innerHTML = '<p class="muted">No pudimos cargar las fotos de invitados. Inténtalo más tarde.</p>'; }
 }
 

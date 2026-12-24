@@ -407,7 +407,8 @@ function subidasHtml(U, s) {
     '<div class="af-acts"><button type="button" class="btn btn-clear btn-sm" data-gscopy>' + ic('copy') + 'Copiar código</button>' +
     '<button type="button" class="btn btn-ghost btn-sm" data-gsdl>' + ic('download') + 'Descargar Code.gs</button></div>' +
     U.text('subidasUrl', 'URL de la aplicación web', s.subidasUrl, { ph: 'https://script.google.com/macros/s/…/exec' }) +
-    '<div class="af-acts"><button type="button" class="btn btn-ghost btn-sm" data-ping>' + ic('refresh') + 'Probar conexión</button></div><p class="af-hint ping-out" role="status"></p>';
+    '<div class="af-acts"><button type="button" class="btn btn-ghost btn-sm" data-ping>' + ic('refresh') + 'Probar conexión</button></div><p class="af-hint ping-out" role="status"></p>' +
+    U.check('avisoInvitados', 'Invitar a los invitados a pedir informes', s.avisoInvitados !== false, 'Una tarjeta pequeña con tu WhatsApp. Sale una sola vez por teléfono, al terminar de subir sus fotos o después de ver el álbum.');
 }
 function wireSubidas(A, form) {
   $('[data-gscopy]', form).onclick = async () => { toast((await copyText(CODE_GS)) ? 'Código copiado. Pégalo en tu proyecto de Apps Script.' : 'No se pudo copiar. Usa “Descargar Code.gs”.', 4500); };
