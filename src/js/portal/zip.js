@@ -1,6 +1,6 @@
 // Descarga de fotos en un ZIP (sin pasar por Google Drive), en partes si es muy grande.
+import { driveId, imgUrl } from '../core/media.js';
 const { toast, loadScript } = window.MN.util;
-const { driveId, imgUrl } = window.MN.media;
 
 const JSZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
 let running = null;

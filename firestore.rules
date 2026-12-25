@@ -30,8 +30,8 @@ service cloud.firestore {
       // Solo el administrador puede ver la lista de documentos (y el indice fvm_admin_index)
       allow list: if isAdmin();
 
-      // Los clientes solo pueden guardar sus favoritas, sus visitas y su seleccion de fotos para
-      // imprimir (printSel...), y solo en galerias que existen
+      // Los clientes solo pueden guardar sus favoritas, sus visitas, las fotos que piden eliminar
+      // (van dentro de visitStats) y su seleccion para imprimir (printSel...), y solo en galerias que existen
       allow create, update: if docId.matches('fvm_live_.+')
         && exists(/databases/$(database)/documents/web_data/$(docId.replace('^fvm_live_', 'fvm_client_')))
         && request.resource.data.keys().hasOnly(['favorites', 'favUpdatedAt', 'visitStats', 'printSel', 'printSelAt', 'printSentAt']);

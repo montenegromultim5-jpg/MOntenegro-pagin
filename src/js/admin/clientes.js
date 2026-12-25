@@ -1,15 +1,17 @@
 // Panel: galerias de clientes (mismo formato que la pagina anterior).
 import * as C from './contactos.js';
+import * as Q from './solicitudes.js';
+import { fotoId } from '../core/fotoid.js';
+import { packPhotos, unpackPhotos, iframeHtmlFor, embedSrc, imgUrl, folderId } from '../core/media.js';
 const MN = window.MN;
 const { $, $$, esc, toast, slugify, randomId, pageUrl, waShare, copyText, fmtShort, toInputDate, parseDate, plural } = MN.util;
-const { packPhotos, unpackPhotos, iframeHtmlFor, embedSrc, imgUrl, folderId } = MN.media;
 const { safeDocKey, cleanCode } = MN.data;
 const { openModal } = MN.ui;
 const ic = MN.ic;
 
 export const TIPOS = [['boda', 'Boda'], ['xv', 'XV años'], ['sesion', 'Sesión'], ['bautizo', 'Bautizo'], ['comunion', 'Primera comunión'], ['presentacion', 'Presentación'], ['graduacion', 'Graduación'], ['cumple', 'Cumpleaños'], ['evento', 'Otro evento']];
 // Campos que se leen para la lista (de las galerias y de su actividad en fvm_live_)
-const MASK = ['_code', 'name', 'event', 'eventType', 'eventDate', 'createdAt', 'expireAt', 'expireNotice', 'isHidden', 'isProvisional', 'galleryCover', 'hasPhotos', 'hasVideo', 'hasPhotobook', 'eventoId', 'printSelection', 'printSel', 'printSelAt', 'printSentAt', '_updatedAt'];
+const MASK = ['_code', 'name', 'event', 'eventType', 'eventDate', 'createdAt', 'expireAt', 'expireNotice', 'isHidden', 'isProvisional', 'galleryCover', 'hasPhotos', 'hasVideo', 'hasPhotobook', 'eventoId', 'printSelection', 'printSel', 'printSelAt', 'printSentAt', 'visitStats.quitar', '_updatedAt'];
 const DEF_DUR = [{ label: '1 mes', days: 30 }, { label: '3 meses', days: 90 }, { label: '6 meses', days: 180 }, { label: '1 año', days: 365 }];
 const DAY = 86400000;
 let filter = 'todas', term = '';
@@ -64,9 +66,10 @@ export async function clientes(A) {
 }
 
 function list(A) {
-  const docs = A.cache.clients || [];
+  const docs = A.cache.clients || [], liveOf = (d) => A.cache.live[d._id.replace(/^fvm_client_/, '')];
   A.main.innerHTML = '<div class="adm-head"><div><h2>Clientes</h2><p class="muted">' + plural(docs.length, 'galería', 'galerías') + '</p></div>' +
     '<button type="button" class="btn btn-jewel" data-new>' + ic('plus') + 'Nueva galería</button></div>' +
+    Q.aviso(docs.map((d) => [codeOf(d), d.name || codeOf(d), Q.cuantas(liveOf(d))]).filter((x) => x[2])) +
     '<div class="adm-tools"><input class="field" type="search" placeholder="Buscar por nombre o código" aria-label="Buscar" value="' + esc(term) + '">' +
     '<div class="adm-seg" role="tablist">' + [['todas', 'Todas'], ['activas', 'Activas'], ['vencer', 'Por vencer'], ['vencidas', 'Vencidas'], ['ocultas', 'Ocultas']]
       .map((f) => '<button type="button" role="tab" aria-selected="' + (filter === f[0]) + '" data-f="' + f[0] + '">' + f[1] + '</button>').join('') + '</div></div>' +
@@ -85,11 +88,12 @@ function list(A) {
     });
     grid.innerHTML = shown.length ? shown.map((d) => {
       const code = codeOf(d), st = stateOf(d), tel = C.telOf('clientes', code);
-      const live = A.cache.live[d._id.replace(/^fvm_client_/, '')];
+      const live = liveOf(d), pide = Q.cuantas(live);
       return '<article class="cl-card glass"><button type="button" class="cl-open" data-edit="' + esc(code) + '">' +
         '<span class="cl-cover"' + (d.galleryCover ? ' style="background-image:url(&quot;' + esc(imgUrl(d.galleryCover, 300)) + '&quot;)"' : '') + '>' + (d.galleryCover ? '' : ic('image')) + '</span>' +
         '<span class="cl-info"><b>' + esc(d.name || code) + '</b><span>' + esc([d.event, d.eventDate ? fmtShort(d.eventDate) : ''].filter(Boolean).join(' · ')) + '</span><code>' + esc(code) + '</code>' +
-        (d.printSelection && d.printSelection.enabled ? selLine(d, live) : '') + '</span>' +
+        (d.printSelection && d.printSelection.enabled ? selLine(d, live) : '') +
+        (pide ? '<span class="cl-sel pide">' + ic('trash') + 'Pide eliminar ' + plural(pide, 'foto', 'fotos') + '</span>' : '') + '</span>' +
         '<span class="pill ' + st[0] + '">' + esc(st[1]) + '</span></button>' +
         '<div class="cl-acts"><a class="icon-btn" href="' + esc(galleryLink(code)) + '" target="_blank" rel="noopener" aria-label="Ver galería">' + ic('eye') + '</a>' +
         (st[0] === 'warn' || st[0] === 'bad' ? '<a class="icon-btn" href="' + esc(C.waTo(tel, reminderText(d, code))) + '" target="_blank" rel="noopener" aria-label="Avisarle que vence" title="Avisarle que vence">' + ic('bell') + '</a>' : '') +
@@ -102,6 +106,7 @@ function list(A) {
   $$('[data-f]', A.main).forEach((b) => { b.onclick = () => { filter = b.dataset.f; $$('[data-f]', A.main).forEach((x) => x.setAttribute('aria-selected', x === b)); paint(); }; });
   $('[data-new]', A.main).onclick = () => edit(A, null);
   grid.onclick = (e) => { const b = e.target.closest('[data-edit]'); if (b) edit(A, b.dataset.edit); };
+  $$('.qt-aviso [data-edit]', A.main).forEach((b) => { b.onclick = () => edit(A, b.dataset.edit); });
 }
 
 // ---------- Editor ----------
@@ -141,6 +146,8 @@ async function edit(A, code) {
   let c = raw || { name: '', event: '', eventType: 'boda', eventDate: '', portalStyle: 'clasica', defaultLayout: 'auto', durationDays: 90, expireAt: Date.now() + 90 * DAY, hiddenSets: {} };
   const E = { photos: unpackPhotos(c.photosPacked || ''), hidden: Object.assign({}, c.hiddenSets || {}), cover: c.galleryCover || '', codeTouched: false };
   if (!E.photos.length && Array.isArray(c.photos)) E.photos = c.photos;
+  E.ids = E.photos.map(fotoId);   // como estan guardadas en la nube
+  E.quitadas = new Set(E.ids.filter((id, i) => E.photos[i].fuera));
   const v = c.video || {};
   const S = A.settings();
   const presets = (Array.isArray(S.durationPresets) && S.durationPresets.length ? S.durationPresets : DEF_DUR).filter((p) => p && p.days);
@@ -150,7 +157,7 @@ async function edit(A, code) {
   A.main.innerHTML = '<div class="adm-head"><div><button type="button" class="adm-back" data-back>' + ic('left') + 'Clientes</button><h2>' + (isNew ? 'Nueva galería' : esc(c.name || code)) + '</h2>' +
     (isNew ? '' : '<p class="muted"><code>' + esc(code) + '</code></p>') + '</div>' +
     (isNew ? '' : '<div class="adm-head-acts"><a class="btn btn-clear btn-sm" target="_blank" rel="noopener" href="' + esc(galleryLink(code)) + '">' + ic('eye') + 'Ver</a><button type="button" class="btn btn-clear btn-sm" data-share>' + ic('share') + 'Compartir</button></div>') + '</div>' +
-    '<form class="adm-form" novalidate>' +
+    '<form class="adm-form" novalidate><div class="cl-pide" hidden></div>' +
     U.card('Datos', U.row(U.text('name', 'Nombre del cliente', c.name, { req: true, ph: 'Ej. Ana y Luis' }) + U.text('event', 'Evento (texto que ve el cliente)', c.event, { ph: 'Ej. Boda' })) +
       C.telField(U, isNew ? '' : C.telOf('clientes', code), 'su galería y los avisos') +
       U.row(U.select('eventType', 'Tipo', c.eventType || 'evento', TIPOS, { half: true }) + U.text('eventDate', 'Fecha del evento', c.eventDate, { type: 'date', half: true })) +
@@ -161,7 +168,7 @@ async function edit(A, code) {
       '<div class="cl-sets"></div>' +
       '<div class="cl-cover-pick"><p class="lbl">Portada</p><div class="cl-cover-row"><span class="cl-cover big"></span><div><button type="button" class="btn btn-ghost btn-sm" data-pick-cover>' + ic('image') + 'Elegir de las fotos</button>' +
       '<button type="button" class="btn btn-ghost btn-sm" data-clear-cover>Automática</button></div></div></div>' +
-      U.select('defaultLayout', 'Vista inicial de la galería', c.defaultLayout === 'grid' ? 'grid' : 'auto', [['auto', 'Mosaico (respeta fotos verticales)'], ['grid', 'Cuadrícula pareja']]), { icon: 'image' }) +
+      U.select('defaultLayout', 'Vista inicial de la galería', c.defaultLayout === 'grid' ? 'grid' : 'auto', [['auto', 'Fotos completas, por renglones'], ['grid', 'Cuadrícula (todas cuadradas)']]), { icon: 'image' }) +
     U.card('Selección para imprimir', selCardHtml(U, c, live, E, isNew), { icon: 'print', cls: 'cl-selcard' }) +
     U.card('Fotolibro', U.area('pbText', 'Páginas del fotolibro', pbToText(pb), { rows: 4, ph: 'Una dirección por línea: portada, páginas abiertas y al final la contraportada', hint: 'O impórtalas de una carpeta de Drive (en orden por nombre).' }) +
       (JSON.stringify(pb).indexOf('data:image') !== -1 ? '<p class="af-hint">' + ic('lock') + ' Este fotolibro tiene im\u00e1genes guardadas en la nube; se conservan mientras no cambies la lista.</p>' : '') +
@@ -180,9 +187,9 @@ async function edit(A, code) {
       (isNew ? '' : '<div class="af-acts"><button type="button" class="btn btn-clear btn-sm" data-remind>' + ic('bell') + 'Recordárselo por WhatsApp</button></div>') +
       U.check('isHidden', 'Ocultar galería', c.isHidden, 'El cliente verá un aviso en lugar de sus fotos.') +
       U.select('eventoId', 'Fotos de invitados (QR)', c.eventoId || '', [['', 'Ninguno']].concat(eventos.map((e) => [e._id, (e.titulo || e._id) + (e.fecha ? ' (' + fmtShort(e.fecha) + ')' : '')])), { hint: 'Las fotos que suban sus invitados aparecerán en su galería.' }), { icon: 'settings' }) +
-    (isNew ? '' : U.card('Actividad', activityHtml(c, live, E), { icon: 'star', cls: 'cl-activity' })) +
-    '<div class="adm-save"><button type="submit" class="btn btn-jewel" data-save>' + ic('check') + 'Guardar galería</button>' +
-    (isNew ? '' : '<button type="button" class="btn btn-danger btn-sm" data-del>' + ic('trash') + 'Eliminar</button>') + '</div></form>';
+    (isNew ? '' : U.card('Actividad', '<div class="act-in">' + activityHtml(c, live, E) + '</div>', { icon: 'star', cls: 'cl-activity' })) +
+    '<div class="adm-save"><button type="submit" class="btn btn-jewel" data-save>' + ic('check') + '<span>Guardar<span class="sv-que"> galería</span></span></button>' +
+    (isNew ? '' : '<button type="button" class="btn btn-danger btn-sm" data-del>' + ic('trash') + 'Eliminar galería</button>') + '</div></form>';
 
   const form = $('.adm-form', A.main);
   U.wireRepeaters(form);
@@ -229,40 +236,53 @@ async function edit(A, code) {
   $$('[data-days]', form).forEach((b) => { b.onclick = () => { const d = +b.dataset.days; f('expire').value = d ? toInputDate(Date.now() + d * DAY) : ''; E.days = d || null; }; });
   // Fotos
   const paintSets = () => {
-    const sets = {};
-    E.photos.forEach((p) => { const s = p.set || 'General'; sets[s] = (sets[s] || 0) + 1; });
+    const sets = {}, vis = E.photos.filter(Q.enGaleria), nf = E.photos.length - vis.length;
+    vis.forEach((p) => { const s = p.set || 'General'; sets[s] = (sets[s] || 0) + 1; });
     const names = Object.keys(sets);
-    $('.cl-sets', form).innerHTML = E.photos.length ? '<p class="lbl">' + plural(E.photos.length, 'foto', 'fotos') + (names.length > 1 ? ' en ' + names.length + ' grupos' : '') + '</p>' +
-      (names.length > 1 ? '<ul class="set-list">' + names.map((s) => '<li><span>' + esc(s) + ' <small class="muted">(' + sets[s] + ')</small></span><label class="check"><input type="checkbox" data-set="' + esc(s) + '"' + (E.hidden[s] ? '' : ' checked') + '>Visible</label></li>').join('') + '</ul>' : '')
+    $('.cl-sets', form).innerHTML = E.photos.length ? '<p class="lbl">' + plural(vis.length, 'foto', 'fotos') + (names.length > 1 ? ' en ' + names.length + ' grupos' : '') + '</p>' +
+      (names.length > 1 ? '<ul class="set-list">' + names.map((s) => '<li><span>' + esc(s) + ' <small class="muted">(' + sets[s] + ')</small></span><label class="check"><input type="checkbox" data-set="' + esc(s) + '"' + (E.hidden[s] ? '' : ' checked') + '>Visible</label></li>').join('') + '</ul>' : '') +
+      (nf ? '<p class="af-hint">' + plural(nf, 'foto eliminada', 'fotos eliminadas') + ' de la galería. <button type="button" class="link-btn" data-fuera>Ver o regresar</button></p>' : '')
       : '<p class="af-hint">Todavía no hay fotos. Pega la carpeta de Drive y toca Importar.</p>';
     $$('[data-set]', form).forEach((x) => { x.onchange = () => { if (x.checked) delete E.hidden[x.dataset.set]; else E.hidden[x.dataset.set] = true; }; });
+    const fu = $('[data-fuera]', form); if (fu) fu.onclick = () => Q.eliminadas(A, E, code, repinta);
     const cv = $('.cl-cover.big', form);
-    const src = E.cover || (E.photos[0] && E.photos[0].src) || '';
+    const src = E.cover || (vis[0] && vis[0].src) || '';
     cv.style.backgroundImage = src ? 'url("' + imgUrl(src, 400).replace(/"/g, '%22') + '")' : '';
     cv.innerHTML = src ? '' : ic('image');
     $('[data-clear-cover]', form).hidden = !E.cover;
   };
   paintSets();
+  // Al eliminar o regresar fotos cambian los numeros de las demas tarjetas
+  const repinta = () => {
+    paintSets();
+    $('.sel-sum', form).innerHTML = selSummaryHtml(live, E); wireSel();
+    $('.act-in', form).innerHTML = activityHtml(c, live, E); wireAct();
+  };
+  if (!isNew) Q.tarjeta(A, $('.cl-pide', form), E, code, c.name, live, repinta);
   $('[data-import]', form).onclick = async (e) => {
     const btn = e.currentTarget;
     const fid = folderId(f('driveFolderUrl').value);
     const key = (S.driveApiKey || '').trim();
     if (!fid) { toast('Pega primero el enlace de la carpeta de Drive.'); f('driveFolderUrl').focus(); return; }
     if (!key) { toast('Falta la clave de Google Drive en Ajustes.', 4500); return; }
-    if (E.photos.length && !(await U.confirmBox('Reemplazar fotos', 'Se cambiarán las ' + E.photos.length + ' fotos actuales por las de la carpeta.', 'Reemplazar'))) return;
+    const hay = E.photos.filter(Q.enGaleria).length;
+    if (hay && !(await U.confirmBox('Reemplazar fotos', 'Se cambiarán las ' + hay + ' fotos actuales por las de la carpeta. Las favoritas de tu cliente se conservan.', 'Reemplazar'))) return;
     U.busy(btn, true, 'Leyendo carpeta…');
     try {
       const ph = await A.api.drivePhotos(fid, key);
+      ph.forEach((p) => { if (E.quitadas.has(fotoId(p))) p.fuera = true; });
       E.photos = ph;
-      toast(ph.length ? 'Se importaron ' + plural(ph.length, 'foto', 'fotos') + '.' : 'La carpeta no tiene fotos (o no está compartida).', 4000);
+      const nf = ph.filter((p) => p.fuera).length;
+      toast(ph.length ? 'Se importaron ' + plural(ph.length - nf, 'foto', 'fotos') + '.' + (nf ? (nf === 1 ? ' La que eliminaste sigue' : ' Las ' + nf + ' que eliminaste siguen') + ' fuera.' : '') : 'La carpeta no tiene fotos (o no está compartida).', 4000);
     } catch (er) { toast(er.code === 404 || er.code === 403 ? 'No se pudo abrir la carpeta. Revisa que esté compartida con cualquier persona con el enlace.' : U.errMsg(er), 5000); }
     U.busy(btn, false);
     paintSets();
   };
   $('[data-pick-cover]', form).onclick = () => {
-    if (!E.photos.length) { toast('Primero importa las fotos.'); return; }
-    const m = openModal({ title: 'Elige la portada', wide: true, html: '<div class="samples-grid cover-grid">' + E.photos.slice(0, 120).map((p, i) => '<button type="button" data-i="' + i + '" aria-label="Foto ' + (i + 1) + '"><img loading="lazy" alt="" src="' + esc(imgUrl(p.src, 300)) + '"></button>').join('') + '</div>' });
-    $$('[data-i]', m.body).forEach((b) => { b.onclick = () => { E.cover = E.photos[+b.dataset.i].src; paintSets(); m.close(); }; });
+    const vis = E.photos.filter(Q.enGaleria);
+    if (!vis.length) { toast('Primero importa las fotos.'); return; }
+    const m = openModal({ title: 'Elige la portada', wide: true, html: '<div class="samples-grid cover-grid">' + vis.slice(0, 120).map((p, i) => '<button type="button" data-i="' + i + '" aria-label="Foto ' + (i + 1) + '"><img loading="lazy" alt="" src="' + esc(imgUrl(p.src, 300)) + '"></button>').join('') + '</div>' });
+    $$('[data-i]', m.body).forEach((b) => { b.onclick = () => { E.cover = vis[+b.dataset.i].src; paintSets(); m.close(); }; });
   };
   $('[data-clear-cover]', form).onclick = () => { E.cover = ''; paintSets(); };
   // Fotolibro
@@ -300,8 +320,8 @@ async function edit(A, code) {
       list(A);
     } catch (er) { toast(U.errMsg(er), 5000); }
   };
-  const actFav = $('[data-favs]', A.main);
-  if (actFav) actFav.onclick = () => favsModal(E, live);
+  const wireAct = () => { const b = $('[data-favs]', form); if (b) b.onclick = () => favsModal(E, live); };
+  wireAct();
   // Guardar
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -314,6 +334,7 @@ async function edit(A, code) {
     if (!(await C.checkTel(U, f('tel'), isNew))) return;
     U.busy(btn, true);
     try {
+      await Q.enCurso();
       const key = safeDocKey(newCode);
       if (isNew && (await A.api.exists('web_data/fvm_client_' + key))) { U.busy(btn, false); toast('Ese código ya existe. Usa otro.'); f('code').focus(); return; }
       const extras = U.readRepeater(form, 'extras').filter((x) => x.url).map((x, i) => ({ title: x.title || 'Video ' + (i + 1), url: iframeHtmlFor(x.url) || x.url }));
@@ -326,14 +347,16 @@ async function edit(A, code) {
         (l.length ? { cover: l[0], spreads: back ? l.slice(1, -1) : l.slice(1), hasBackCover: back, back: back ? l[l.length - 1] : null } : empty);
       if (!Array.isArray(photobook.spreads) || !photobook.spreads.length) photobook.spreads = [null];
       const expireAt = d.expire ? parseDate(d.expire + 'T12:00').getTime() : null;
+      const ahora = E.photos.map(fotoId), otroOrden = !isNew && E.ids.some((id, i) => id !== ahora[i]);
+      const nube = otroOrden ? await A.api.get('web_data/fvm_live_' + key, ['favorites']) : null;
       const out = Object.assign({}, c, {
         name: d.name, event: d.event, eventType: d.eventType, eventDate: d.eventDate, isProvisional: d.isProvisional,
-        hasPhotos: E.photos.length > 0, hasPhotobook: pbHasData(photobook), hasVideo, isHidden: d.isHidden, hiddenSets: E.hidden,
+        hasPhotos: E.photos.some(Q.enGaleria), hasPhotobook: pbHasData(photobook), hasVideo, isHidden: d.isHidden, hiddenSets: E.hidden,
         video: hasVideo ? { trailerTitle: d.trTitle || 'Mini tráiler', trailerId: tr, title: d.fullTitle || 'Película completa', youtubeId: full, extraVideos: extras } : { trailerTitle: '', trailerId: '', title: '', youtubeId: '', extraVideos: [] },
         driveFolderUrl: d.driveFolderUrl, galleryCover: E.cover, defaultLayout: d.defaultLayout, photobook,
         durationDays: E.days || (expireAt ? Math.max(1, Math.round((expireAt - (c.createdAt || Date.now())) / DAY)) : c.durationDays || 90),
         videoDownloadUrl: d.videoDownloadUrl, portalStyle: d.portalStyle, cineDesc: d.cineDesc, eventoId: d.eventoId, expireNotice: d.expireNotice || 'auto',
-        createdAt: c.createdAt || Date.now(), favorites: Array.isArray(c.favorites) ? c.favorites : [], visitStats: c.visitStats || { devices: {} },
+        createdAt: c.createdAt || Date.now(), favorites: otroOrden ? Q.mueveFavoritas(c.favorites, E.ids, ahora) : Array.isArray(c.favorites) ? c.favorites : [], visitStats: c.visitStats || { devices: {} },
         photosPacked: packPhotos(E.photos), _code: newCode, _updatedAt: Date.now()
       });
       delete out.photos; delete out.hasExternalPB;
@@ -348,6 +371,12 @@ async function edit(A, code) {
         out.photobook = { cover: null, spreads: [null], hasBackCover: false, back: null };
       }
       await A.api.set('web_data/fvm_client_' + key, out);
+      if (nube && Array.isArray(nube.favorites)) {
+        const favorites = Q.mueveFavoritas(nube.favorites, E.ids, ahora);
+        await A.api.merge('web_data/fvm_live_' + key, { favorites });
+        if (live) live.favorites = favorites;
+      }
+      E.ids = ahora;
       if (raw && raw.hasExternalPB && !extDoc) await A.api.del('web_data/' + raw.hasExternalPB).catch(() => {});
       const idx = { clientDocs: {}, updatedAt: Date.now() }; idx.clientDocs[newCode] = 'fvm_client_' + key;
       await A.api.merge('web_data/fvm_admin_index', idx, ['clientDocs.' + newCode, 'updatedAt']);
@@ -365,7 +394,7 @@ async function edit(A, code) {
 }
 
 function activityHtml(c, live, E) {
-  const favs = (live && Array.isArray(live.favorites) ? live.favorites : (c.favorites || [])).filter((i) => E.photos[i]);
+  const favs = (live && Array.isArray(live.favorites) ? live.favorites : (c.favorites || [])).filter((i) => E.photos[i] && !E.photos[i].fuera);
   const devs = live && live.visitStats && live.visitStats.devices ? Object.values(live.visitStats.devices) : [];
   const visits = devs.filter((d) => !d.isOwner);
   return '<div class="act-row"><div class="act-n"><b>' + favs.length + '</b><span>favoritas</span></div><div class="act-n"><b>' + visits.reduce((a, d) => a + (d.count || 0), 0) + '</b><span>visitas</span></div><div class="act-n"><b>' + visits.length + '</b><span>dispositivos</span></div></div>' +
@@ -381,7 +410,7 @@ function photosModal(title, photos) {
   $('[data-copy]', m.body).onclick = async () => { toast((await copyText(names)) ? 'Nombres copiados.' : 'No se pudo copiar.'); };
 }
 function favsModal(E, live) {
-  const favs = ((live && live.favorites) || []).filter((i) => E.photos[i]).map((i) => E.photos[i]);
+  const favs = ((live && live.favorites) || []).map((i) => E.photos[i]).filter((p) => p && !p.fuera);
   photosModal('Favoritas (' + favs.length + ')', favs);
 }
 
@@ -390,7 +419,7 @@ function favsModal(E, live) {
 function selPhotos(E, live) {
   const ids = live && Array.isArray(live.printSel) ? live.printSel : [];
   const by = {};
-  E.photos.forEach((p) => { by[p.driveId || p.src] = p; });
+  E.photos.filter(Q.enGaleria).forEach((p) => { by[p.driveId || p.src] = p; });
   return ids.map((id) => by[id]).filter(Boolean);
 }
 function selSummaryHtml(live, E) {

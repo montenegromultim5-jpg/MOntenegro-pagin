@@ -101,19 +101,19 @@ export async function driveList(folder, key) {
 }
 const isImg = (f) => /^image\//.test(f.mimeType || '');
 const isDir = (f) => f.mimeType === 'application/vnd.google-apps.folder';
-function orient(f) {
-  const m = f.imageMediaMetadata; if (!m || !m.width) return '';
-  const rot = (m.rotation || 0) % 2;
-  const w = rot ? m.height : m.width, h = rot ? m.width : m.height;
-  return h > w ? 'vertical' : 'horizontal';
+// Orientacion y proporcion (ancho entre alto), ya con el giro de la camara
+function forma(f) {
+  const m = f.imageMediaMetadata; if (!m || !m.width || !m.height) return { orient: '' };
+  const r = (m.rotation || 0) % 2 ? m.height / m.width : m.width / m.height;
+  return { orient: r < 1 ? 'vertical' : 'horizontal', r };
 }
 // Fotos de una carpeta; cada subcarpeta se vuelve un grupo
 export async function drivePhotos(folder, key) {
   const top = await driveList(folder, key);
-  const photos = top.filter(isImg).map((f) => ({ src: '', driveId: f.id, name: f.name, set: 'General', orient: orient(f) }));
+  const photos = top.filter(isImg).map((f) => Object.assign({ src: '', driveId: f.id, name: f.name, set: 'General' }, forma(f)));
   for (const d of top.filter(isDir)) {
     const sub = await driveList(d.id, key);
-    sub.filter(isImg).forEach((f) => photos.push({ src: '', driveId: f.id, name: f.name, set: d.name || 'General', orient: orient(f) }));
+    sub.filter(isImg).forEach((f) => photos.push(Object.assign({ src: '', driveId: f.id, name: f.name, set: d.name || 'General' }, forma(f))));
   }
   photos.forEach((p) => { p.src = 'https://lh3.googleusercontent.com/d/' + p.driveId + '=s1600'; });
   return photos;

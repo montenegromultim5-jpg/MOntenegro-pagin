@@ -104,13 +104,16 @@
 .chip-btn.on { color: var(--acc-ink); background: var(--acc); }
 .gx-tools { margin-left: auto; flex: none; }
 .gx-wrap { padding-top: 12px; padding-bottom: 40px; }
-.gx-grid.is-auto { columns: 4 230px; column-gap: 10px; }
+.gx-hero, .gx-bar, .gx-wrap, .ps { --wrap: 1640px; }
+/* Renglones de lado a lado, con cada foto completa y en orden (core/renglones.js pone las medidas) */
+.gx-grid { --renglones: 1; }   /* asi sabe gallery.js que estos estilos ya estan */
+.gx-grid.is-auto { display: flex; flex-wrap: wrap; gap: 8px; width: 0; min-width: 100%; }
 .gx-grid.is-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
-.gx-item { position: relative; margin: 0 0 10px; break-inside: avoid; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, .05); content-visibility: auto; contain-intrinsic-size: 300px; }
-.is-grid .gx-item { margin: 0; border-radius: 8px; aspect-ratio: 1; }
+.gx-item { position: relative; flex: none; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .05); content-visibility: auto; contain-intrinsic-size: 300px; }
+.is-grid .gx-item { width: auto !important; height: auto !important; border-radius: 8px; aspect-ratio: 1; }
 .gx-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.gx-open img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; }
-.is-grid .gx-open img { height: 100%; aspect-ratio: auto; }
+.gx-open img { width: 100%; height: 100%; object-fit: cover; }
+.is-grid .gx-open img { object-position: 50% 28%; }   /* en las verticales, la cara queda arriba */
 .gx-heart { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(10, 10, 14, .38); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: .85; transition: opacity .2s, transform .3s var(--spring), background-color .2s; }
 .gx-heart .ic { width: 19px; height: 19px; }
 .gx-item:not(.fav) .gx-heart { opacity: 0; }
@@ -122,7 +125,35 @@
 @keyframes pop { 40% { transform: scale(1.35); } }
 .gx-empty { padding: 40px 0; text-align: center; }
 .gx-more { height: 10px; }
-@media (max-width: 600px) { .gx-grid.is-auto { columns: 2; column-gap: 6px; } .gx-item { margin-bottom: 6px; border-radius: 10px; } .gx-bar-in { flex-wrap: wrap; } .gx-sets { order: 3; flex-basis: 100%; } }
+@media (max-width: 600px) { .gx-grid.is-auto { gap: 5px; } .gx-item { border-radius: 8px; } .gx-bar-in { flex-wrap: wrap; } .gx-sets { order: 3; flex-basis: 100%; } }
+
+@media (max-width: 400px) { .gx-dock .ps-send .ic { display: none; } }
+@media (max-width: 345px) { .gx-tabs.tres .seg-btn { padding-inline: .68rem; } .gx-dock .ps-of { white-space: normal; line-height: 1.1; } }
+
+/* Fotos que el cliente pide eliminar */
+.gx-tip { margin: 0 0 12px; font-size: .88rem; }
+.gx-tip .ic { width: 16px; height: 16px; margin: 0 1px; vertical-align: -3px; color: var(--ink); }
+.seg-btn[hidden] { display: none; }
+.gx-item .gx-open img { transition: opacity .25s, filter .25s; }
+.gx-item.pide .gx-open img { opacity: .4; filter: grayscale(.7); }
+.en-pide .gx-item.pide .gx-open img { opacity: 1; filter: none; }   /* en su pestana se revisan: claras */
+.gx-pide { position: absolute; left: 6px; bottom: 6px; display: flex; align-items: center; gap: 5px; max-width: calc(100% - 12px); padding: .26rem .6rem .26rem .48rem; border-radius: var(--pill); font-size: .74rem; font-weight: 600; white-space: nowrap; color: #2b0f0a; background: var(--bad); pointer-events: none; }
+.gx-pide .ic { width: 14px; height: 14px; flex: none; }
+.gx-item { container-type: inline-size; }
+@container (max-width: 118px) { .gx-pide { gap: 0; padding: .42rem; font-size: 0; } }   /* en las fotos angostas, solo el icono */
+.lb-act.pide.on { color: #2b0f0a; background: var(--bad); }
+.lb.marcada .lb-cap { color: var(--bad); font-weight: 600; }
+.gx-dock[hidden] { display: none; }
+.gx-dock .ps-count { padding-bottom: 0; }
+.gx-dock .icon-btn { flex: none; }
+html.has-dock .cp-ft { padding-bottom: calc(110px + var(--safe-b)); }
+@media (max-width: 480px) {
+  /* Con tres pestanas, en el telefono quedan el icono y la cuenta */
+  .gx-tabs.tres .gx-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gx-dock .ps-dock-in { gap: 8px; padding-left: 16px; }
+  .gx-dock .ps-send { padding-inline: .9rem; font-size: .9rem; }
+  .gx-dock .ps-of { font-size: .84rem; }
+}
 .lb-act.fill.on .ic path { fill: currentColor; }
 
 /* Descargas */

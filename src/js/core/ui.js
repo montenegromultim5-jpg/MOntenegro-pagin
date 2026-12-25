@@ -62,7 +62,7 @@ export function lightbox(items, start, opts) {
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
   lb.setAttribute('aria-label', opts.label || 'Visor de fotos');
-  const acts = (opts.actions || []).map((a, k) => '<button type="button" class="lb-act icon-btn' + (a.cls ? ' ' + a.cls : '') + '" data-k="' + k + '" aria-label="' + esc(a.label) + '">' + ic(a.icon) + '</button>').join('');
+  const acts = (opts.actions || []).map((a, k) => '<button type="button" class="lb-act icon-btn' + (a.cls ? ' ' + a.cls : '') + '" data-k="' + k + '" title="' + esc(a.label) + '" aria-label="' + esc(a.label) + '">' + ic(a.icon) + '</button>').join('');
   lb.innerHTML = '<div class="lb-top"><span class="lb-count" aria-live="polite"></span><div class="lb-acts">' + acts +
     '<button type="button" class="lb-close icon-btn" aria-label="Cerrar">' + ic('x') + '</button></div></div>' +
     '<button type="button" class="lb-nav lb-prev icon-btn" aria-label="Anterior">' + ic('left') + '</button>' +
@@ -72,6 +72,16 @@ export function lightbox(items, start, opts) {
   const img = lb.querySelector('.lb-img'), count = lb.querySelector('.lb-count'), cap = lb.querySelector('.lb-cap'), stage = lb.querySelector('.lb-stage');
   let zoom = 1, panX = 0, panY = 0;
   function applyZoom() { img.style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')'; lb.classList.toggle('zoomed', zoom > 1); }
+  // Texto y botones de la foto a la vista
+  function estado() {
+    cap.textContent = items[i].caption || '';
+    lb.classList.toggle('marcada', !!items[i].marca);
+    (opts.actions || []).forEach((a, k) => {
+      const b = lb.querySelector('.lb-act[data-k="' + k + '"]');
+      if (a.active) { const on = !!a.active(i); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+      if (a.hidden) b.hidden = !!a.hidden(i);
+    });
+  }
   function show(n, dir) {
     i = (n + items.length) % items.length;
     const it = items[i];
@@ -84,12 +94,7 @@ export function lightbox(items, start, opts) {
     img.src = it.src;
     img.alt = it.alt || '';
     count.textContent = items.length > 1 ? (i + 1) + ' / ' + items.length : '';
-    cap.textContent = it.caption || '';
-    (opts.actions || []).forEach((a, k) => {
-      const b = lb.querySelector('.lb-act[data-k="' + k + '"]');
-      if (a.active) { const on = !!a.active(i); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-      if (a.hidden) b.hidden = !!a.hidden(i);
-    });
+    estado();
     [1, -1].forEach((d) => { const nx = items[(i + d + items.length) % items.length]; if (nx && nx.src) { const p = new Image(); p.decoding = 'async'; p.src = nx.src; } });
     if (opts.onIndex) opts.onIndex(i);
   }
@@ -111,7 +116,7 @@ export function lightbox(items, start, opts) {
   lb.querySelector('.lb-prev').onclick = () => show(i - 1, -1);
   lb.querySelector('.lb-next').onclick = () => show(i + 1, 1);
   if (items.length < 2) lb.classList.add('single');
-  lb.querySelectorAll('.lb-act').forEach((b) => { b.onclick = () => { const a = opts.actions[+b.dataset.k]; a.onClick(i, b); show(i); }; });
+  lb.querySelectorAll('.lb-act').forEach((b) => { b.onclick = () => { const a = opts.actions[+b.dataset.k]; a.onClick(i, b); estado(); }; });
   // Gestos: deslizar para cambiar, doble toque para acercar, arrastrar para mover
   let sx = 0, sy = 0, dx = 0, dy = 0, down = false, lastTap = 0, startPan = null;
   stage.addEventListener('pointerdown', (e) => { down = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; startPan = [panX, panY]; stage.setPointerCapture && stage.setPointerCapture(e.pointerId); });

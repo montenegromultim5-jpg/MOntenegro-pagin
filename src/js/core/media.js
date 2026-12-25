@@ -18,7 +18,7 @@ export function folderId(url) {
 export function imgUrl(src, size) {
   size = size || 1200;
   if (!src) return '';
-  if (typeof src === 'object') { const id = driveId(src); if (id) return 'https://lh3.googleusercontent.com/d/' + id + '=s' + size; src = src.src || ''; }
+  if (typeof src === 'object') { const id = driveId(src), g = ((src.rot || 0) % 360 + 360) % 360; if (id) return 'https://lh3.googleusercontent.com/d/' + id + '=s' + size + (g % 90 === 0 && g ? '-r' + g : ''); src = src.src || ''; }
   if (src.indexOf('data:') === 0 || src.indexOf('blob:') === 0) return src;
   if (/\/folders\//.test(src)) return '';   // el enlace de una carpeta no es una foto
   const id = (/googleusercontent\.com\/d\//.test(src) || /drive\.google\.com/.test(src)) ? driveId(src) : null;
@@ -38,7 +38,9 @@ export function imgSrcset(src, sizes) {
   return (sizes || [480, 800, 1200, 1800]).map((s) => imgUrl(src, s) + ' ' + s + 'w').join(', ');
 }
 
-// Fotos de cliente: una linea por foto, separada por tabuladores (mismo formato que la pagina anterior)
+// Fotos de cliente: una linea por foto, separada por tabuladores (mismo formato que la pagina anterior, mas dos datos al final:
+// 'x' si el fotografo la retiro y su proporcion si no es 3:2). Una foto retirada conserva su lugar porque las favoritas se
+// guardan por posicion: si la lista se recorriera, los corazones quedarian en otras fotos
 export function unpackPhotos(packed) {
   if (!packed || typeof packed !== 'string') return [];
   const out = [];
@@ -48,12 +50,15 @@ export function unpackPhotos(packed) {
     const raw = parts[0] || ''; if (!raw) return;
     const isDrive = raw.charAt(0) === '@';
     const id = isDrive ? raw.slice(1) : driveId(raw);
-    out.push({
+    const f = {
       src: isDrive ? 'https://lh3.googleusercontent.com/d/' + id + '=s1600' : raw,
       name: parts[1] || '', set: parts[2] || 'General', driveId: id || null,
       orient: parts[3] === 'v' ? 'vertical' : (parts[3] === 'h' ? 'horizontal' : ''),
       rot: parts[4] ? (parseInt(parts[4], 10) || 0) : 0
-    });
+    };
+    if (parts[5] === 'x') f.fuera = true;
+    if (parseFloat(parts[6]) > 0) f.r = parseFloat(parts[6]);
+    out.push(f);
   });
   return out;
 }
@@ -66,7 +71,8 @@ export function packPhotos(photos) {
     const st = p.set && p.set !== 'General' ? clean(p.set) : '';
     const or = p.orient === 'vertical' ? 'v' : (p.orient === 'horizontal' ? 'h' : '');
     const rt = p.rot && parseInt(p.rot, 10) ? String(parseInt(p.rot, 10)) : '';
-    return [idOrUrl, clean(p.name), st, or, rt].join('\t');
+    const usual = or === 'v' ? 2 / 3 : 3 / 2, r = p.r > 0 && Math.abs(p.r / usual - 1) > .01 ? p.r.toFixed(3) : '';
+    return [idOrUrl, clean(p.name), st, or, rt].concat(p.fuera || r ? [p.fuera ? 'x' : '', r] : []).join('\t');
   }).join('\n');
 }
 

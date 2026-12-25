@@ -67,6 +67,7 @@ html.adm-open { overflow: hidden; }
 .cl-info .cl-sel { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: .76rem; font-weight: 600; line-height: 1.3; color: var(--acc-2); white-space: normal; overflow: visible; }
 .cl-info .cl-sel .ic { width: 14px; height: 14px; flex: none; }
 .cl-info .cl-sel.new { color: var(--ok); }
+.cl-info .cl-sel.pide { color: var(--bad); }
 .cl-acts { display: flex; flex-direction: column; gap: 6px; }
 .cl-acts .icon-btn { width: 40px; height: 40px; }
 .cl-acts .icon-btn .ic { width: 18px; height: 18px; }
@@ -138,6 +139,24 @@ html.adm-open { overflow: hidden; }
 .act-n span { font-size: .78rem; color: var(--muted); }
 .act-dev { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .act-dev li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, .04); font-size: .9rem; }
+/* Fotos que el cliente pide eliminar */
+.qt-aviso { display: flex; gap: 12px; margin-bottom: 16px; padding: 14px 18px 16px; border-radius: var(--r-md); }
+.qt-aviso > .ic { flex: none; margin-top: 1px; color: var(--bad); }
+.qt-avisa { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.qt-avisa .btn span { min-width: 1.5em; padding: .1rem .4rem; border-radius: var(--pill); font-size: .78rem; text-align: center; color: #2b0f0a; background: var(--bad); }
+.qt-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.qt-list li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 18px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--line); }
+.qt-f { height: 116px; padding: 0; border: 0; border-radius: 11px; overflow: hidden; background: rgba(0, 0, 0, .28); cursor: zoom-in; }
+.qt-f img { width: 100%; height: 100%; object-fit: contain; transition: opacity .25s, filter .25s; }
+.qt-list li.fuera .qt-f img { opacity: .4; filter: grayscale(.7); }
+.qt-d { min-width: 0; }
+.qt-d b { display: block; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.qt-d small { display: block; font-size: .82rem; color: var(--muted); }
+.qt-b { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.qt-fin { justify-content: space-between; }
+.qt-fin p { display: flex; align-items: center; gap: 8px; margin: 0; }
+.qt-fin p .ic { width: 20px; height: 20px; color: var(--ok); }
+
 .fav-fig { margin: 0; }
 .fav-fig img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
 .fav-fig figcaption { margin-top: 4px; font-size: .72rem; color: var(--faint); word-break: break-all; }
@@ -331,6 +350,9 @@ html.adm-open { overflow: hidden; }
   .cl-open { grid-template-columns: 60px minmax(0, 1fr); column-gap: 12px; }
   .pf-adm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .adm-save .btn-jewel { flex: 1; }
+  .sv-que { display: none; }
+  .qt-list li { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; } .qt-f { height: 84px; }
+  .qt-b { gap: 6px; margin-top: 8px; } .qt-b .btn { padding-inline: .72rem; } .qt-b .ic { display: none; }
   .pk-row { padding-left: 8px; gap: 6px; }
   .pk-row .cl-acts { flex-direction: column; }
   .pk-ic { width: 40px; height: 40px; }

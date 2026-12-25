@@ -76,7 +76,10 @@ export async function getDoc(path, fields) {
 export async function patchDoc(path, data, maskPaths) {
   let url = BASE + '/' + path + '?key=' + FB.apiKey;
   (maskPaths || Object.keys(data)).forEach((p) => { url += '&updateMask.fieldPaths=' + encodeURIComponent(fieldPath(p)); });
-  const r = await req(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: encodeFields(data) }) }, 1);
+  const body = JSON.stringify({ fields: encodeFields(data) });
+  // Al cerrar la pagina, lo ultimo que se marco alcanza a llegar
+  const keepalive = document.visibilityState === 'hidden' && body.length < 15000;
+  const r = await req(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body, keepalive }, 1);
   return r.json ? decodeFields(r.json.fields || {}) : null;
 }
 

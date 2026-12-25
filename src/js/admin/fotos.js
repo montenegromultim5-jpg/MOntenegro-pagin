@@ -1,9 +1,9 @@
 // Fotos de una invitacion (y de las muestras): miniaturas con orden, foto de portada y una ventana para
 // elegirlas de una carpeta de Drive, de la galeria de un cliente, del portafolio o con enlaces.
 // No se copia ningun archivo: solo se guarda la direccion de cada foto.
+import { imgUrl, folderId, driveId, unpackPhotos } from '../core/media.js';
 const MN = window.MN;
 const { $, $$, esc, toast, plural, fmtShort } = MN.util;
-const { imgUrl, folderId, driveId, unpackPhotos } = MN.media;
 const { openModal } = MN.ui;
 const ic = MN.ic;
 
@@ -160,7 +160,7 @@ export function elegir(A, o) {
         const [c, live] = await Promise.all([A.api.get('web_data/' + galeria, ['photosPacked', 'favorites']), A.api.get('web_data/' + galeria.replace('fvm_client_', 'fvm_live_'), ['favorites']).catch(() => null)]);
         if (t !== turno) return;
         const fav = {}; ((live && live.favorites) || (c && c.favorites) || []).forEach((i) => { fav[i] = 1; });
-        muestra(unpackPhotos((c && c.photosPacked) || '').map((p, i) => ({ u: p.src, g: p.set, fav: !!fav[i] })).filter((f) => /^https:/.test(f.u)), 'Esa galería no tiene fotos.');
+        muestra(unpackPhotos((c && c.photosPacked) || '').map((p, i) => ({ u: p.src, g: p.set, fav: !!fav[i], fuera: p.fuera })).filter((f) => !f.fuera && /^https:/.test(f.u)), 'Esa galería no tiene fotos.');
       } catch (e) { if (t === turno) aviso(A.U.errMsg(e)); }
     };
     const pon = async () => {

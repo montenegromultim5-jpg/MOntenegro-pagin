@@ -1,10 +1,11 @@
 // Seleccion de fotos para imprimir: el cliente marca las que quiere impresas y nos manda la lista por WhatsApp.
 // Se guarda en su telefono al instante y en la nube (fvm_live_<codigo>) para que el panel la vea.
-import { visiblePhotos } from './gallery.js';
+import { visiblePhotos, enRenglones, forma, fotoHtml, ponFotos } from './gallery.js';
+import { ventanaEnvio, galeria } from './envio.js';
+import { imgUrl } from '../core/media.js';
 const MN = window.MN;
 const { $, $$, esc, toast, store, plural, onVisible, debounce, waLink, fmtShort } = MN.util;
-const { imgUrl } = MN.media;
-const { lightbox, openModal } = MN.ui;
+const { lightbox } = MN.ui;
 const { saveSelection, refreshSelection } = MN.data;
 const ic = MN.ic;
 
@@ -62,6 +63,7 @@ export function renderSelection(root, ctx) {
     (S.closed ? '' : '<div class="ps-dock"><div class="ps-dock-in glass-bar"><div class="ps-count" aria-live="polite"><b class="ps-n">0</b><span class="ps-of"></span><i class="ps-meter" aria-hidden="true"><i></i></i></div>' +
       '<button type="button" class="btn btn-jewel ps-send" data-send>' + ic('whatsapp') + '<span>Enviar selección</span></button></div></div>');
   document.documentElement.classList.toggle('has-dock', !S.closed);
+  S.acomoda = enRenglones($('.ps-grid', root));
   paintCount(); paintState();
   draw(root, true);
   $$('[data-tab]', root).forEach((b) => {
@@ -117,10 +119,7 @@ function current() {
 
 function itemHtml(p, k) {
   const on = S.ids.has(photoId(p));
-  const ratio = p.orient === 'vertical' ? '2 / 3' : (p.orient === 'horizontal' ? '3 / 2' : '4 / 3');
-  const rot = p.rot ? ' style="transform:rotate(' + (+p.rot) + 'deg)"' : '';
-  return '<div class="gx-item ps-item' + (on ? ' on' : '') + '" data-i="' + p.i + '" data-k="' + k + '" style="--ar:' + ratio + '">' +
-    '<button type="button" class="gx-open" aria-label="Ver foto ' + (k + 1) + '"><img loading="lazy" decoding="async" alt="" src="' + esc(imgUrl(p, 700)) + '"' + rot + '></button>' +
+  return '<div class="gx-item ps-item' + (on ? ' on' : '') + '" data-i="' + p.i + '" data-r="' + forma(p) + '">' + fotoHtml(k) +
     (S.closed ? '' : '<button type="button" class="ps-pick" aria-label="Elegir para imprimir" aria-pressed="' + on + '">' + ic('check') + '</button>') + '</div>';
 }
 
@@ -134,6 +133,7 @@ function draw(root, reset) {
   const next = list.slice(S.shown, S.shown + 60);
   grid.insertAdjacentHTML('beforeend', next.map((p, k) => itemHtml(p, S.shown + k)).join(''));
   S.shown += next.length;
+  S.acomoda(); ponFotos(grid, S.all);
   $$('.ps-item:not([data-w])', grid).forEach((it) => {
     it.dataset.w = '1';
     $('.gx-open', it).onclick = () => openViewer(+it.dataset.i);
@@ -178,7 +178,7 @@ function toggle(p) {
   const on = S.ids.has(id);
   const it = document.querySelector('.ps-item[data-i="' + p.i + '"]');
   if (it) {
-    if (S.onlyChosen && !on) it.remove();
+    if (S.onlyChosen && !on) { it.remove(); S.shown--; S.acomoda(); }
     else { it.classList.toggle('on', on); const b = $('.ps-pick', it); if (b) { b.setAttribute('aria-pressed', on); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }
   }
   if (S.onlyChosen) { const root = document.getElementById('cpScreen'); const e = root && $('.gx-empty', root); if (e && !S.ids.size) { e.hidden = false; e.textContent = 'Toca el círculo de las fotos que quieras imprimir y aquí las verás.'; } }
@@ -197,42 +197,21 @@ function openViewer(i) {
 
 // ---------- Enviar por WhatsApp ----------
 function chosen() { return S.all.filter((p) => S.ids.has(photoId(p))); }
-function message(list, note) {
-  const c = S.c;
-  let t = 'Hola, ya elegí mis fotos para imprimir.\n*Galería:* ' + (c.name || '') + (c.event ? ' (' + c.event + ')' : '') + '\n*Código:* ' + S.code +
-    '\n*Fotos elegidas:* ' + list.length + (S.max ? ' de ' + S.max : '');
-  if (note) t += '\n*Comentarios:* ' + note;
-  const names = list.map((p) => p.name || 'Foto ' + (p.i + 1));
-  let block = '', cut = 0;
-  for (let i = 0; i < names.length; i++) { if (block.length + names[i].length > 3200) { cut = names.length - i; break; } block += (block ? '\n' : '') + names[i]; }
-  return t + '\n\n' + block + (cut ? '\n… y ' + plural(cut, 'foto más', 'fotos más') + ' (la lista completa quedó guardada en la galería)' : '');
-}
 function openSend() {
   const list = chosen();
   if (!list.length) { toast('Primero elige al menos una foto.'); return; }
   const short = S.max && list.length < S.max;
-  const tt = document.getElementById('toast'); if (tt) tt.classList.remove('show');
-  const m = openModal({
-    title: 'Enviar tu selección', className: 'ps-modal',
-    html: '<p>' + (short ? 'Elegiste <b>' + list.length + ' de ' + S.max + '</b> fotos. Puedes enviarla así o seguir eligiendo.' : 'Elegiste <b>' + plural(list.length, 'foto', 'fotos') + '</b>.') + '</p>' +
-      '<div class="ps-mini">' + list.slice(0, 11).map((p) => '<img loading="lazy" alt="" src="' + esc(imgUrl(p, 200)) + '">').join('') + (list.length > 11 ? '<span>+' + (list.length - 11) + '</span>' : '') + '</div>' +
-      '<button type="button" class="link-btn" data-addnote>Agregar un comentario</button>' +
-      '<div class="ps-notebox" hidden><label class="lbl" for="psNote">Comentarios (opcional)</label><textarea class="field" id="psNote" rows="3" maxlength="500" placeholder="Ej. La foto del brindis en tamaño grande"></textarea></div>' +
-      '<p class="small muted">Se abrirá WhatsApp con la lista de fotos; solo toca enviar.</p>' +
-      '<div class="modal-actions"><button type="button" class="btn btn-ghost" data-no>Seguir eligiendo</button><a class="btn btn-jewel" data-yes target="_blank" rel="noopener" href="#">' + ic('whatsapp') + 'Enviar por WhatsApp</a></div>'
+  ventanaEnvio({
+    titulo: 'Enviar tu selección', lista: list, waNum: S.ctx.waNum, volver: 'Seguir eligiendo', ejemplo: 'Ej. La foto del brindis en tamaño grande',
+    texto: short ? 'Elegiste <b>' + list.length + ' de ' + S.max + '</b> fotos. Puedes enviarla así o seguir eligiendo.' : 'Elegiste <b>' + plural(list.length, 'foto', 'fotos') + '</b>.',
+    mensaje: 'Hola, ya elegí mis fotos para imprimir.' + galeria(S.c, S.code) + '\n*Fotos elegidas:* ' + list.length + (S.max ? ' de ' + S.max : ''),
+    gracias: '¡Gracias! Revisaremos tu selección y te confirmamos por WhatsApp.',
+    alEnviar: () => {
+      if (!S) return;
+      const now = Date.now();
+      S.at = now; S.sent = now;
+      saveLocal(false); upload(now);
+      paintState();
+    }
   });
-  const a = $('[data-yes]', m.body), note = $('#psNote', m.body);
-  const upd = () => { a.href = waLink(S.ctx.waNum, message(list, note.value.trim())); };
-  upd();
-  note.oninput = upd;
-  $('[data-addnote]', m.body).onclick = (e) => { e.currentTarget.hidden = true; $('.ps-notebox', m.body).hidden = false; note.focus(); };
-  $('[data-no]', m.body).onclick = () => m.close();
-  a.onclick = () => {
-    if (!S) return;
-    const now = Date.now();
-    S.at = now; S.sent = now;
-    saveLocal(false); upload(now);
-    paintState();
-    setTimeout(() => { m.close(); toast('¡Gracias! Revisaremos tu selección y te confirmamos por WhatsApp.', 5000); }, 400);
-  };
 }

@@ -85,7 +85,7 @@ export async function loadClient(rawCode, opts) {
     raw = await getDoc('web_data/fvm_client_' + safeDocKey(code));
   } catch (e) {
     const off = store.get(cacheKey, null);
-    if (off) return Object.assign(off, { offline: true });
+    if (off) { delete off.c.pide; return Object.assign(off, { offline: true }); }   // las marcas de este telefono son mas recientes
     throw e;
   }
   if (!raw) return null;
@@ -98,19 +98,16 @@ export async function loadClient(rawCode, opts) {
   if (pb && pb.photobook) { c.photobook = pb.photobook; delete c.hasExternalPB; }
   if (!opts || !opts.skipLive) {
     try {
-      const live = await getDoc('web_data/fvm_live_' + safeDocKey(real), ['favorites'].concat(c.printSelection && c.printSelection.enabled ? SEL_FIELDS : []));
+      const live = await getDoc('web_data/fvm_live_' + safeDocKey(real), ['favorites', 'visitStats.quitar', 'visitStats.avisoQuitar'].concat(c.printSelection && c.printSelection.enabled ? SEL_FIELDS : []));
       if (live && Array.isArray(live.favorites)) c.favorites = live.favorites;
       if (live && Array.isArray(live.printSel)) c.printSel = { ids: live.printSel, at: live.printSelAt || 0, sent: live.printSentAt || 0 };
+      const vs = (live && live.visitStats) || {};
+      c.pide = { fotos: vs.quitar || {}, aviso: vs.avisoQuitar || 0 };   // fotos que pidio eliminar
     } catch (e) {}
   }
   const out = { code: real, c };
   try { store.set(cacheKey, out); } catch (e) {}
   return out;
-}
-
-export async function refreshFavorites(code) {
-  const live = await getDoc('web_data/fvm_live_' + safeDocKey(code), ['favorites']);
-  return live && Array.isArray(live.favorites) ? live.favorites : null;
 }
 
 export function saveFavorites(code, favs) {

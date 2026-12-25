@@ -1,15 +1,16 @@
-// Fotos completas en renglones parejos: album de invitados (tambien en el area del cliente) y fotos recibidas del panel.
+// Fotos completas en renglones parejos y en orden: galeria del cliente, album de invitados y fotos recibidas del panel.
 // Cada celda trae data-r (ancho entre alto). Los renglones van de lado a lado, con un alto parecido al ideal, y ninguna
-// foto se recorta. Devuelve la funcion que acomoda: se llama al agregar o quitar celdas
+// foto se recorta. Devuelve la funcion que acomoda: se llama al agregar o quitar celdas.
+// escala: cuanto mas grandes que lo normal, o una funcion que da el alto ideal segun el ancho y el numero de renglon
 export function renglones(caja, escala) {
   let W = 0, turno = 0;
   const acomoda = () => {
     W = caja.clientWidth; if (!W) return;
     // En telefono el alto ideal deja tres fotos verticales o dos horizontales por renglon
-    const g = parseFloat(getComputedStyle(caja).columnGap) || 0, ideal = (W < 600 ? W * .515 : 130 + W * .12) * (escala || 1);
-    let fila = [], suma = 0;
+    const g = parseFloat(getComputedStyle(caja).columnGap) || 0, alIdeal = typeof escala === 'function' ? escala : () => (W < 600 ? W * .515 : 130 + W * .12) * (escala || 1);
+    let fila = [], suma = 0, n = 0, ideal = alIdeal(W, 0);
     const alto = (n, s) => (W - 1 - g * (n - 1)) / s;
-    const cierra = (h) => { fila.forEach((c) => { c.style.width = (c.dataset.r * h).toFixed(2) + 'px'; c.style.height = Math.round(h) + 'px'; }); fila = []; suma = 0; };
+    const cierra = (h) => { fila.forEach((c) => { c.style.width = (c.dataset.r * h).toFixed(2) + 'px'; c.style.height = Math.round(h) + 'px'; }); fila = []; suma = 0; ideal = alIdeal(W, ++n); };
     Array.from(caja.children).forEach((c) => {
       const r = +c.dataset.r; if (!r) return;
       // Se cierra el renglon si sin esta foto queda mas cerca del alto ideal que con ella
