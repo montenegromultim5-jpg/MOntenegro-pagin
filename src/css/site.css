@@ -63,10 +63,11 @@
 /* Videos */
 .vid-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; }
 .vid-card { overflow: hidden; padding: 0; }
-.vid-card iframe, .vid-poster { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.vid-card iframe, .vid-poster { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
 .vid-poster { position: relative; padding: 0; cursor: pointer; background: #000; overflow: hidden; }
-.vid-poster img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform .8s var(--ease), opacity .3s; }
-.vid-poster:hover img { transform: scale(1.03); opacity: 1; }
+.vid-poster img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: transform .8s var(--ease), opacity .3s; }
+.vid-poster img.in { opacity: .92; }
+.vid-poster:hover img.in { transform: scale(1.03); opacity: 1; }
 .play-ring { position: absolute; inset: 0; margin: auto; width: 74px; height: 74px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 0 0 1px rgba(255, 255, 255, .25); }
 .play-ring .ic { width: 30px; height: 30px; margin-left: 4px; }
 .vid-cap { margin: 0; padding: 14px 18px 16px; font-weight: 600; }

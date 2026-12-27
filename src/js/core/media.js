@@ -102,6 +102,14 @@ export function videoThumb(raw, big) {
   if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w' + (big ? 1920 : 800);
   return '';
 }
+// Portada que el fotografo eligio para un video del portafolio, o '' si no eligio ninguna. No cuentan la foto generica
+// que el panel anterior le ponia a todos (una camara, de Unsplash) ni la que sale sola del video: esa se pide de nuevo
+export function videoCover(p) {
+  const s = String((p && p.src) || '').trim(), v = String((p && p.videoUrl) || '').trim();
+  if (!s || !v || /photo-1516035069371-29a1b244cc32|youtu|ytimg|vimeo\.com/.test(s)) return '';
+  const id = driveId(s);
+  return id && id === driveId(v) ? '' : s;
+}
 export function withAutoplay(src) {
   if (!src) return src;
   if (/youtube\.com\/embed\//.test(src) || /player\.vimeo\.com/.test(src)) return src + (src.indexOf('?') === -1 ? '?' : '&') + 'autoplay=1';

@@ -1,6 +1,7 @@
 // Panel: paquetes, portafolio con testimonios, y ajustes de la pagina.
 import CODE_GS from '../../apps-script/Code.gs';
 import { gestor } from './fotos.js';
+import { videoCover } from '../core/media.js';
 
 const MN = window.MN;
 const { $, $$, esc, toast, randomId, pageUrl, baseUrl, copyText, waShare, digits, store, plural, compressImage, blobToDataUrl, debounce } = MN.util;
@@ -192,7 +193,7 @@ export async function portafolio(A) {
     let nPhoto = 0;
     grid.innerHTML = items.length ? items.map((p, i) => {
       const vid = p.type === 'video', first = !vid && nPhoto++ < 12;
-      const th = vid ? (p.src && !/youtu|drive\.google/.test(p.src) ? imgUrl(p.src, 300) : videoThumb(p.videoUrl || p.src)) : imgUrl(p.src, 300);
+      const th = vid ? (imgUrl(videoCover(p), 300) || videoThumb(p.videoUrl || p.src)) : imgUrl(p.src, 300);
       return '<figure class="pf-tile' + (vid ? ' vid' : '') + (first ? ' first' : '') + '">' + (th ? '<img loading="lazy" alt="" src="' + esc(th) + '">' : '<span class="pf-ph">' + ic(vid ? 'film' : 'image') + '</span>') +
         (vid ? '<span class="pf-play" aria-hidden="true">' + ic('play') + '</span>' : '') + '<figcaption>' + esc(p.label || 'Sin etiqueta') + '</figcaption>' +
         '<div class="pf-ctl"><button type="button" class="icon-btn" data-a="-1" data-i="' + i + '" aria-label="Mover antes"' + (i ? '' : ' disabled') + '>' + ic('left') + '</button>' +
@@ -257,9 +258,9 @@ export async function portafolio(A) {
 function editItem(p, done) {
   const vid = p.type === 'video';
   const m = openModal({ title: vid ? 'Editar video' : 'Editar foto', html: '<form novalidate>' +
-    '<label class="lbl" for="pfeL">Etiqueta</label><input class="field" id="pfeL" list="pfLabels" value="' + esc(p.label || '') + '">' +
+    '<label class="lbl" for="pfeL">' + (vid ? 'Título' : 'Etiqueta') + '</label><input class="field" id="pfeL" list="pfLabels" value="' + esc(p.label || '') + '">' +
     (vid ? '<label class="lbl" for="pfeV">Enlace del video</label><input class="field" id="pfeV" value="' + esc(p.videoUrl || '') + '">' +
-      '<label class="lbl" for="pfeS">Imagen de portada (opcional)</label><input class="field" id="pfeS" value="' + esc(p.src || '') + '">'
+      '<label class="lbl" for="pfeS">Imagen de portada (opcional)</label><input class="field" id="pfeS" placeholder="Enlace de una foto" value="' + esc(videoCover(p)) + '"><p class="af-hint">Si lo dejas vacío se usa una imagen del mismo video.</p>'
       : '<label class="lbl" for="pfeS">Enlace de la foto</label><input class="field" id="pfeS" value="' + esc(String(p.src || '').indexOf('data:') === 0 ? '' : p.src || '') + '"' + (String(p.src || '').indexOf('data:') === 0 ? ' placeholder="Foto subida (déjalo vacío para conservarla)"' : '') + '>') +
     '<div class="modal-actions"><button type="submit" class="btn btn-jewel">' + ic('check') + 'Listo</button></div></form>' });
   $('form', m.body).onsubmit = (e) => {

@@ -1,7 +1,7 @@
 // Pagina publica: se dibuja con los datos de Firebase (y con la copia local mientras llegan).
 import { $, $$, esc, waLink, onVisible, params, store, toast, plural } from '../core/util.js';
 import { ic } from '../core/icons.js';
-import { imgUrl, imgSrcset, embedSrc, videoThumb, withAutoplay, folderId } from '../core/media.js';
+import { imgUrl, imgSrcset, embedSrc, videoThumb, videoCover, withAutoplay, folderId } from '../core/media.js';
 import { openModal, lightbox } from '../core/ui.js';
 import { getDoc } from '../core/fsrest.js';
 import { installButtonHtml, wireInstallButtons } from '../core/pwa.js';
@@ -146,22 +146,45 @@ function renderPortfolio(list) {
     more.innerHTML = '<button type="button" class="btn btn-clear">Ver más fotos <span class="muted">(' + rest + ')</span></button>';
     more.firstChild.onclick = () => { portShown += 12; renderPortfolio(S.portfolio); };
   }
+  renderVideos(vids);
+}
+
+// ---------- Videos ----------
+// Cada tarjeta ensena una imagen del propio video (o la portada que eligio el fotografo) y se reproduce ahi mismo al tocarla
+function videoFrame(v, autoplay) {
+  const f = document.createElement('iframe');
+  f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = v.label || 'Video';
+  if (!autoplay) f.loading = 'lazy';
+  f.src = autoplay ? withAutoplay(v.src) : v.src;
+  return f;
+}
+let vidSig = '';
+function renderVideos(vids) {
   const vs = $('#videos'), vg = $('#videoGrid');
-  if (vs && vg) {
-    const items = vids.map((v) => ({ src: embedSrc(v.videoUrl || v.src), thumb: v.src && !/youtu|drive\.google/.test(v.src) ? imgUrl(v.src, 900) : videoThumb(v.videoUrl || v.src), label: v.label || '' })).filter((v) => v.src);
-    vs.hidden = !items.length;
-    vg.innerHTML = items.map((v, i) => '<div class="vid-card glass"><button type="button" class="vid-poster" data-i="' + i + '" aria-label="Reproducir video' + (v.label ? ': ' + esc(v.label) : '') + '">' +
-      (v.thumb ? '<img loading="lazy" alt="" src="' + esc(v.thumb) + '">' : '') + '<span class="play-ring">' + ic('play') + '</span></button>' +
-      (v.label ? '<p class="vid-cap">' + esc(v.label) + '</p>' : '') + '</div>').join('');
-    $$('.vid-poster', vg).forEach((b) => {
-      b.onclick = () => {
-        const v = items[+b.dataset.i];
-        const f = document.createElement('iframe');
-        f.src = withAutoplay(v.src); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = v.label || 'Video';
-        b.replaceWith(f);
-      };
-    });
-  }
+  if (!vs || !vg) return;
+  const items = vids.map((v) => {
+    const raw = v.videoUrl || v.src, own = videoCover(v);
+    return { src: embedSrc(raw), covers: [own && imgUrl(own, 1280), videoThumb(raw, true), videoThumb(raw)].filter(Boolean), label: (v.label || '').trim() };
+  }).filter((v) => v.src);
+  // Al filtrar las fotos o llegar datos nuevos no se vuelve a dibujar lo mismo: cortaria el video que se esta viendo
+  const sig = JSON.stringify(items);
+  if (sig === vidSig) return;
+  vidSig = sig;
+  vs.hidden = !items.length;
+  vg.innerHTML = items.map((v, i) => '<div class="vid-card glass"><button type="button" class="vid-poster" data-i="' + i + '" aria-label="Reproducir video' + (v.label ? ': ' + esc(v.label) : '') + '">' +
+    (v.covers.length ? '<img loading="lazy" decoding="async" alt="" src="' + esc(v.covers[0]) + '">' : '') + '<span class="play-ring">' + ic('play') + '</span></button>' +
+    (v.label ? '<p class="vid-cap">' + esc(v.label) + '</p>' : '') + '</div>').join('');
+  $$('.vid-poster', vg).forEach((b) => {
+    const v = items[+b.dataset.i], im = $('img', b);
+    // Vimeo y otros no dan una imagen: se pone de una vez su reproductor, que ya trae la portada
+    if (!im) { b.replaceWith(videoFrame(v)); return; }
+    let n = 0;
+    const next = () => { if (++n < v.covers.length) im.src = v.covers[n]; else im.hidden = true; };
+    im.onerror = next;
+    // YouTube contesta con un cuadrito gris de 120 px cuando no tiene la portada en ese tamano
+    im.onload = () => { if (im.naturalWidth <= 120) next(); else im.classList.add('in'); };
+    b.onclick = () => b.replaceWith(videoFrame(v, true));
+  });
 }
 
 // ---------- Paquetes ----------
