@@ -199,6 +199,17 @@ def relieve_mat(m, b, escala=40.0, fuerza=.3, dist=.02, det=8.0, coord='Object',
     nt.links.new(bu.outputs[0], b.inputs['Normal']); return bu
 
 
+def tejido_mat(m, b, periodo=.05, fuerza=.5, dist=.012, coord='Object', irregular=1.2):
+    """Relieve de tela tejida (trama y urdimbre) con hilos de grueso disparejo."""
+    nt = m.node_tree; tc = nt.nodes.new('ShaderNodeTexCoord'); prev = None; su = nt.nodes.new('ShaderNodeMath'); su.operation = 'MAXIMUM'
+    for i, eje in enumerate('XY'):
+        w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = eje; w.inputs['Scale'].default_value = 2 * math.pi / (20 * periodo); w.inputs['Distortion'].default_value = irregular; w.inputs['Detail'].default_value = 2; w.inputs['Detail Scale'].default_value = .6
+        nt.links.new(tc.outputs[coord], w.inputs['Vector']); nt.links.new(w.outputs['Fac' if 'Fac' in w.outputs else 1], su.inputs[i])
+    bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = fuerza; bu.inputs['Distance'].default_value = dist; nt.links.new(su.outputs[0], bu.inputs['Height'])
+    if b.inputs['Normal'].links: nt.links.new(b.inputs['Normal'].links[0].from_socket, bu.inputs['Normal'])
+    nt.links.new(bu.outputs[0], b.inputs['Normal']); return su
+
+
 def metal(nombre, c, rug=.22, **kw):
     return mat(nombre, Base_Color=col(c), Metallic=1.0, Roughness=rug, **kw)[0]
 

@@ -72,3 +72,35 @@ def mono(m, colas=True, abre=13, largo=1.0, caida=None):
     for i, a in enumerate(t):
         r = 1 + .10 * np.cos(v * 8.5 + 1.2 * np.sin(a)); P[i, :, 0] = .27 * np.cos(a) * r; P[i, :, 1] = v * .30 * (1 + .1 * np.cos(2 * a)); P[i, :, 2] = .20 + .30 * np.sin(a) * r * (1 - .25 * v ** 2)
     o = rejilla(P, m, cierra_u=True); subdiv(o, 1); obs.append(o); return junta(obs)
+
+
+# --- Papel recortado: figuras planas de shapely con grosor y orilla redondeada
+def papel(g, z, m, gr=.05, bis=.012):
+    """Figura plana (shapely) como papel o cartulina a la altura z."""
+    if g.is_empty: return None
+    c = bpy.data.curves.new('p', 'CURVE'); c.dimensions = '2D'; c.fill_mode = 'BOTH'; c.extrude = gr / 2; c.bevel_depth = bis; c.bevel_resolution = 1
+    for p in (g.geoms if hasattr(g, 'geoms') else [g]):
+        if p.geom_type != 'Polygon' or p.area < 1e-4: continue
+        for r in [p.exterior, *p.interiors]:
+            q = list(r.coords)[:-1]; s = c.splines.new('POLY'); s.points.add(len(q) - 1); s.points.foreach_set('co', [v for x in q for v in (x[0], x[1], 0, 1)]); s.use_cyclic_u = True
+    o = bpy.data.objects.new('p', c); o.location.z = z; bpy.context.collection.objects.link(o); c.materials.append(m); return o
+
+
+def roleo(x, y, ang, largo, vueltas=.9, lado=1, n=70, cierra=1.9):
+    """Curva que se va enrollando (voluta). Devuelve puntos (n, 2)."""
+    s = np.linspace(0, 1, n); a = ang + lado * 2 * math.pi * vueltas * s ** cierra; d = largo / (n - 1)
+    return np.stack([x + np.concatenate([[0], np.cumsum(np.cos(a[:-1]) * d)]), y + np.concatenate([[0], np.cumsum(np.sin(a[:-1]) * d)])], 1)
+
+
+def guia(x, y, ang, largo, vueltas=.9, lado=1, nivel=2, pos=(.20, .46), prop=.52, abre=1.0):
+    """Rama de filigrana: [(puntos, nivel)] con volutas hijas que salen hacia afuera."""
+    p = roleo(x, y, ang, largo, vueltas, lado); o = [(p, nivel)]
+    if nivel:
+        for k, t in enumerate(pos):
+            i = int(t * len(p)); d = p[min(i + 1, len(p) - 1)] - p[i]; a = math.atan2(d[1], d[0]); o += guia(p[i, 0], p[i, 1], a - lado * .62 * abre, largo * prop * (1 - .22 * k), vueltas * 1.04, -lado, nivel - 1, pos[:1] if nivel > 1 else (), prop, abre)
+    return o
+
+
+def adelgaza(n, r0=1.0, r1=.35, bola=True):
+    """Grosor de una voluta: nace fina, engorda y termina en una bolita."""
+    u = np.linspace(0, 1, n); r = np.interp(u, [0, .12, .45, .93, 1], [r0 * .35, r0, r0 * .9, r1, r1]); return r
