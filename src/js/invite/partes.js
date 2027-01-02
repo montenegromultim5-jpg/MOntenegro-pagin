@@ -1,4 +1,5 @@
 // Piezas que comparten los disenos nuevos: datos, textos e ilustraciones de linea.
+import { MED } from './medidas.js';
 const MN = window.MN;
 const { esc, fmtTime, parseDate } = MN.util;
 
@@ -115,13 +116,8 @@ export function fotoPortada(url, cls) {
 }
 export const h1 = (I, max) => '<h1 class="ph-n rv" data-fit>' + nombresHtml(I.nombres, max) + '</h1>';
 export const kicker = (I) => (I.titulo ? '<p class="ph-k rv">' + esc(I.titulo) + '</p>' : '');
-// Medidas de las ilustraciones: el navegador les aparta su lugar y la pagina no brinca mientras cargan
-const MED = {
-  'album-flor': [520, 620], 'botanica-ramita': [900, 240], 'botanica-ramo-a': [900, 785], 'botanica-ramo-b': [900, 736], 'deco-abanico': [420, 104], 'deco-borla': [90, 250], 'fiesta-pinata': [520, 520],
-  'nubes-a': [760, 420], 'nubes-b': [760, 420], 'nubes-globo': [468, 684], 'nubes-luna': [420, 460], 'nubes-estrella': [150, 150], 'talavera-paloma': [520, 436], 'vitral-roseton': [560, 560], 'vitral-luz': [520, 700],
-  'tenango-aves': [1000, 560], 'tenango-venados': [1000, 580], 'tenango-aro': [820, 865], 'tenango-flor': [150, 150], 'mar-concha': [300, 181], 'mar-estrella': [280, 275], 'mar-caracol': [280, 389]
-};
+// Medidas de las ilustraciones (medidas.js): el navegador les aparta su lugar y la pagina no brinca mientras cargan
 export const arte = (f, cls, extra) => {
-  const m = MED[f] || MED[f.replace(/-[a-z]+$/, '')] || MED[f.replace(/\d?(-[a-z]+)?$/, '')];
+  const m = MED[f] || MED[f.replace(/-[a-z0-9]+$/, '')];
   return '<img class="' + cls + '" alt="" decoding="async" src="arte/' + f + '.webp"' + (m ? ' width="' + m[0] + '" height="' + m[1] + '"' : '') + (extra || '') + '>';
 };

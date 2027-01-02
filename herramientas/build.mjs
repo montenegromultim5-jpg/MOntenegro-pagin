@@ -26,6 +26,24 @@ const ROBOTS = prueba ? '<meta name="robots" content="noindex">\n' : '';
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, 'icons'), { recursive: true });
 
+// Medidas reales de los dibujos de los disenos (src/arte): el navegador les aparta su lugar antes de que carguen
+function medidaWebp(b) {
+  const t = b.toString('latin1', 12, 16);
+  if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (t === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+}
+{
+  const g = {};
+  for (const f of readdirSync(join(SRC, 'arte')).filter((x) => /\.webp$/.test(x) && !/^(mini|tela)-/.test(x)).sort()) { const n = f.slice(0, -5), b = n.replace(/-[a-z0-9]+$/, ''); (g[b] = g[b] || {})[n] = medidaWebp(readFileSync(join(SRC, 'arte', f))).join(); }
+  const M = {};
+  // Si todos los colores miden lo mismo basta con el nombre sin color; si no, va cada archivo
+  for (const [b, l] of Object.entries(g)) { const v = [...new Set(Object.values(l))]; if (v.length === 1 && !(b in M)) M[Object.keys(l).length > 1 ? b : Object.keys(l)[0]] = v[0]; else for (const [n, x] of Object.entries(l)) M[n] = x; }
+  const txt = '// Lo escribe herramientas/build.mjs con las medidas reales de src/arte. No se edita a mano.\nexport const MED = {\n' + Object.entries(M).map(([k, v]) => "  '" + k + "': [" + v.replace(',', ', ') + ']').join(',\n') + '\n};\n';
+  const p = join(SRC, 'js/invite/medidas.js'); let antes = ''; try { antes = readFileSync(p, 'utf8'); } catch (e) { /* primera vez */ }
+  if (antes !== txt) writeFileSync(p, txt);
+}
+
 const common = { bundle: true, minify: !dev, sourcemap: false, charset: 'ascii', target: ['es2019', 'safari13'], legalComments: 'none', logLevel: 'warning' };
 
 const jsEntries = {

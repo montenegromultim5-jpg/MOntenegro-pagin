@@ -68,6 +68,12 @@ def area(loc, mira=(0, 0, 0), tam=2.0, energia=100, color='#ffffff', tamy=None):
     return o
 
 
+def sol(hacia, energia=3.0, color='#ffffff', angulo=.03):
+    """Luz de sol pareja; hacia = direccion en la que viaja la luz."""
+    l = bpy.data.lights.new('sol', 'SUN'); l.energy = energia; l.color = col(color)[:3]; l.angle = angulo
+    o = bpy.data.objects.new('sol', l); bpy.context.collection.objects.link(o); o.rotation_euler = Vector(hacia).to_track_quat('-Z', 'Y').to_euler(); return o
+
+
 def camara(loc=(0, 0, 10), mira=(0, 0, 0), orto=None, lente=50, arriba='Y'):
     c = bpy.data.cameras.new('cam'); o = bpy.data.objects.new('cam', c); bpy.context.collection.objects.link(o)
     o.location = loc; o.rotation_euler = (Vector(mira) - Vector(loc)).to_track_quat('-Z', arriba).to_euler()
@@ -215,5 +221,5 @@ def webp(png, out, w=None, h=None, q=82, qa=85, recorta=False, margen=2):
     im.save(out, quality=q, alpha_quality=qa, method=6, exact=False); print(os.path.basename(out), im.size, os.path.getsize(out) // 1024, 'KB', flush=True); return im
 
 
-ARTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../src/arte')
+ARTE = os.environ.get('R3D_ARTE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../src/arte')
 TMP = os.environ.get('R3D_TMP', '/tmp')
