@@ -49,6 +49,7 @@ html.inv-demo .d-tenango .con-foto .ph-in { padding-top: 60px; } .d-tenango .con
   .d-tenango .ph { padding: 0 0 118px; } .ph .tn-tira { display: block; position: absolute; left: 0; right: 0; bottom: 14px; } .ph .tn-ven { display: none; } .tn-aves { width: min(82vh, 74vw); }
   .d-tenango .sin-foto .ph-n { display: flex; align-items: center; justify-content: center; gap: .2em; font-size: clamp(4rem, 13.5vh, 9rem); } .d-tenango .sin-foto .ph-n .nm, .d-tenango .sin-foto .ph-n .nm-y { margin: 0; } .d-tenango .sin-foto .f3 { margin-top: 2px; } .tn-marco { width: 58vh; margin: 0; } .d-tenango .con-foto .ph-n { font-size: clamp(3.4rem, 15vh, 8.6rem); } .ph-baja { bottom: 2px !important; }
 }
+@media (min-width: 1500px) and (min-height: 780px) { .d-tenango .con-foto .ph-in { max-width: 1560px; } .d-tenango .sin-foto .f3 { margin-top: 14px; } }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .d-tenango .ph { padding-bottom: 8px; } .ph .tn-tira { display: none; } .tn-aves { width: 92vh; margin: 46px 0 -10px !important; } .d-tenango .sin-foto .ph-n { font-size: 15vh; } .d-tenango .f3-d { font-size: 2rem; } .d-tenango .ph-k { margin: 0; font-size: 1rem; } .tn-marco { width: 64vh; } }
 @media (max-height: 640px) and (max-aspect-ratio: 1/1) { .tn-aves { width: min(100vw, 62vh); } .d-tenango .sin-foto .tn-ven { width: min(86vw, 54vh); } .d-tenango .ph-n { font-size: 14.5vw; } }
 

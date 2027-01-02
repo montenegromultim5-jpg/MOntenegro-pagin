@@ -60,9 +60,10 @@
 .d-playa .ph .pl-c3 { position: absolute; right: -14px; bottom: 7%; z-index: 2; width: 86px; height: auto; transform: rotate(-30deg); } .d-playa .ph .pl-c4 { position: absolute; left: -22px; bottom: 9%; z-index: 2; width: 92px; height: auto; transform: rotate(33deg); }
 @media (max-width: 639px) { .d-playa .ph .pl-c3 { display: none; } }
 @media (min-width: 640px) and (min-aspect-ratio: 1/1) {
-  .d-playa .sin-foto .ph-n { display: flex; align-items: center; justify-content: center; gap: .16em; font-size: clamp(5rem, 13vw, 11rem); } .d-playa .sin-foto .ph-n .nm, .d-playa .sin-foto .ph-n .nm-y { margin: 0; } .d-playa .sin-foto .pl-con { width: 96px; margin-bottom: 8px; } .d-playa .ph .ph-k { font-size: 1rem; }
+  .d-playa .sin-foto .ph-n { display: flex; align-items: center; justify-content: center; gap: .3em; font-size: clamp(5rem, 12.4vw, 11rem); } .d-playa .sin-foto .ph-n .nm, .d-playa .sin-foto .ph-n .nm-y { margin: 0; } .d-playa .sin-foto .pl-con { width: 96px; margin-bottom: 8px; } .d-playa .ph .ph-k { font-size: 1rem; }
   .d-playa .con-foto .ph-in, html.inv-demo .d-playa .con-foto .ph-in { padding-top: clamp(120px, 24vh, 240px); } .pl-foto { width: min(30vw, 44vh); margin: 0; } .d-playa .ph .pl-c4 { left: 4%; width: 120px; } .d-playa .ph .pl-c3 { right: 5%; width: 110px; }
 }
+@media (min-width: 1500px) and (min-height: 780px) { .d-playa .con-foto .ph-in { max-width: 1560px; } }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .pl-orilla { height: 96px; } .d-playa .ph-in, html.inv-demo .d-playa .ph-in, .d-playa .con-foto .ph-in, html.inv-demo .d-playa .con-foto .ph-in { padding-top: 104px; padding-bottom: 14px; } .d-playa .ph-n { font-size: 15vh; } .pl-foto { width: 34vh; } .d-playa .sin-foto .pl-con, .d-playa .ph .pl-c3, .d-playa .ph .pl-c4 { display: none; } .d-playa .f3-d { font-size: 2.4rem; } .d-playa .ph-k { margin: 0; }
 }

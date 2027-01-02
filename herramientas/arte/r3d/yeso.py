@@ -25,7 +25,7 @@ if q == 'sombra':         # sombra de ramas de olivo que cae sobre la pared
             for l in (-1, 1): hoja_(x, y, a + l * rng.uniform(.5, .85), rng.uniform(150, 210) * (1 - .35 * s), rng.uniform(17, 25), v)
             if i in (n // 3, 2 * n // 3): rama_(x, y, a + rng.choice([-1, 1]) * .62, L * .42, v, n // 2) if L > 500 else None
     for x, y, a, L, v, n in ((1500, -60, 2.42, 1330, 235, 15), (1500, 640, 2.78, 900, 190, 11), (760, -140, 1.9, 640, 200, 8)): rama_(x, y, a, L, v, n)
-    im = im.filter(ImageFilter.GaussianBlur(8.5)).resize((560, 720), Image.LANCZOS); o = Image.new('RGBA', im.size, (34, 30, 40, 0)); o.putalpha(im.point(lambda v: round(v * .5))); o.save(AR + '/yeso-sombra.webp', quality=40, alpha_quality=52, method=6); print('yeso-sombra', os.path.getsize(AR + '/yeso-sombra.webp') // 1024, 'KB'); sys.exit()
+    im = im.filter(ImageFilter.GaussianBlur(8.5)).resize((420, 540), Image.LANCZOS); o = Image.new('RGBA', im.size, (34, 30, 40, 0)); o.putalpha(im.point(lambda v: round(v * .5))); o.save(AR + '/yeso-sombra.webp', quality=40, alpha_quality=100, method=6); print('yeso-sombra', os.path.getsize(AR + '/yeso-sombra.webp') // 1024, 'KB'); sys.exit()
 
 from formas import *
 sc = limpia(); rng = np.random.default_rng(3)

@@ -56,11 +56,11 @@ if q == 'coral':       # arrecife de la esquina izquierda, 10 x 13
     P = np.stack([np.cos(u) * np.sin(v), np.cos(v), np.sin(u) * np.sin(v)], 2)
     for i in range(260):
         for j in range(130): w = Vector(P[i, j] * 2.3); k = mn.noise(w * 1.5 + Vector((3, 1, 2))); P[i, j] *= 1.05 * (1 + .075 * math.cos(22 * k + 5 * mn.noise(w * .7)))
-    o = rejilla(P, m4, 'cerebro', True); o.location = (4.3, -.55, .9)
+    o = rejilla(P, m4, 'cerebro', True); o.location = (3.95, -.55, .9)
     ten, punta = piel(b_, '#ffffff', 40, .1, .16, .4), piel('#ffffff', c, 40, .1, .3, .35)                                                                    # anemona
     pun = []
     for k in range(150):
-        z, an = rng.random() * .9 + .1, rng.random() * 6.28; n_ = np.array([math.sqrt(1 - z * z) * math.cos(an), z, math.sqrt(1 - z * z) * math.sin(an)]); p0 = np.array([5.9, -1.2, 1.2]) + n_ * np.array([.5, .28, .5]); l = rng.uniform(.7, 1.15); cur = rng.normal(size=3) * .22; pts = [p0 + n_ * l * t + cur * t * t + np.array([.2 * math.sin(t * 3 + an), 0, 0]) * t for t in np.linspace(0, 1, 7)]; lote.append([(*p_, e) for p_, e in zip(pts, np.linspace(.064, .046, 7))]); gg = (pts[-1] - pts[-2]) / np.linalg.norm(pts[-1] - pts[-2]); pun.append([(*(pts[-1] + gg * d_), e) for d_, e in ((-.03, .04), (.02, .074), (.07, .088), (.12, .074), (.155, .04), (.165, .005))])
+        z, an = rng.random() * .9 + .1, rng.random() * 6.28; n_ = np.array([math.sqrt(1 - z * z) * math.cos(an), z, math.sqrt(1 - z * z) * math.sin(an)]); p0 = np.array([5.3, -1.2, 1.2]) + n_ * np.array([.5, .28, .5]); l = rng.uniform(.7, 1.15); cur = rng.normal(size=3) * .22; pts = [p0 + n_ * l * t + cur * t * t + np.array([.2 * math.sin(t * 3 + an), 0, 0]) * t for t in np.linspace(0, 1, 7)]; lote.append([(*p_, e) for p_, e in zip(pts, np.linspace(.064, .046, 7))]); gg = (pts[-1] - pts[-2]) / np.linalg.norm(pts[-1] - pts[-2]); pun.append([(*(pts[-1] + gg * d_), e) for d_, e in ((-.03, .04), (.02, .074), (.07, .088), (.12, .074), (.155, .04), (.165, .005))])
     junta_ramas(ten); hilos(pun, 1.0, punta, 4)
     pa, pb = mat('pasto', Base_Color=col(PASTO), Roughness=.5, Emission_Color=col(PASTO), Emission_Strength=.06)                                              # pasto marino
     for k in range(26):

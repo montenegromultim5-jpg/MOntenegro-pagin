@@ -185,4 +185,4 @@ if __name__ == '__main__':
             for c, pts in T: g.setdefault((c, RN.randrange(3)), []).append(pts)
             for (c, k), l in g.items():
                 q = np.clip(np.array(col(PAL[n][c])[:3]) * (.86, 1.0, 1.16)[k], 0, 1); m, _ = mat('hilo', Base_Color=(*q, 1), Roughness=.52, Sheen_Weight=.35, Sheen_Roughness=.4, Specular_IOR_Level=.35); hilos(l, .047, m, 1)
-        sombra(); camara((0, (.15 if p == 'aro' else 0) - .01, 20), (0, .15 if p == 'aro' else 0, 0), orto=max(w, h)); png = os.path.join(TMP, 'tn-%s-%s.png' % (p, n)); rinde(png, px, round(px * h / w), 40); webp(png, os.path.join(ARTE, 'tenango-%s%s.webp' % (p, '-' + n if n else '')), q=80, qa=70)
+        sombra(); camara((0, (.15 if p == 'aro' else 0) - .01, 20), (0, .15 if p == 'aro' else 0, 0), orto=max(w, h)); png = os.path.join(TMP, 'tn-%s-%s.png' % (p, n)); rinde(png, px, round(px * h / w), 40); webp(png, os.path.join(ARTE, 'tenango-%s%s.webp' % (p, '-' + n if n else '')), q=80, qa=70 if p != 'aro' else 100, fin=.07 if p == 'aro' else 0)

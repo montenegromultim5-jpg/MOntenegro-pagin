@@ -14,7 +14,7 @@ export default {
   titulos: { Itinerario: 'Lista de canciones' },
   pre: () => ['vinilo-madera', 'vinilo-disco', 'vinilo-brazo'],
   apertura({ I, G }) {
-    return '<p class="vn-nom" data-fit>' + nombresHtml(I.nombres, 16) + '</p><span class="vn-mesa">' + disco(etiqueta(I)) + arte('vinilo-brazo', 'vn-brazo') + '</span>' + (G ? '<p class="vn-nota"><small>Una canción para</small>' + esc(G.nombre) + '</p>' : '') +
+    return '<p class="vn-nom" data-fit data-lin="2">' + nombresHtml(I.nombres, 16) + '</p><span class="vn-mesa">' + disco(etiqueta(I)) + arte('vinilo-brazo', 'vn-brazo') + '</span>' + (G ? '<p class="vn-nota"><small>Una canción para</small>' + esc(G.nombre) + '</p>' : '') +
       '<button type="button" class="env-box vn-play" aria-label="Abrir la invitación"><span></span></button><p class="env-hint">Ponle play</p>';
   },
   portada({ I, portada }) {

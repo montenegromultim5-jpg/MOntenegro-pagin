@@ -106,6 +106,15 @@ if q == 'aguja':      # aguja de bambu acostada
     m, b = mat('bambu', Base_Color=col('#d9ab6c'), Roughness=.38, Coat_Weight=.4, Coat_Roughness=.2); ruido_mat(m, b, escala=3, c1='#b98443', c2='#ecc98d', estira=(.12, 5, 5)); L = 10; o = torno([(0, -L), (.10, -L + .35), (.17, -L + .9), (.19, -L + 1.6), (.19, 0), (.19, L - .5)], m, 48, 12); o.rotation_euler = (0, math.pi / 2, 0); e = esfera((L - .25, 0, 0), .46, mat('tope', Base_Color=col('#c9803f'), Roughness=.3, Coat_Weight=.5)[0], 48)
     luces(.9); camara((0, 0, 30), (0, 0, 0), orto=21); rinde(TMP + '/te-aguja.png', 1400 * esc, 80 * esc, 64); webp(TMP + '/te-aguja.png', ARTE + '/tejido-aguja.webp', round(1000 * (1 if esc == 1 else esc)), None, 80, 88, recorta=True)
 
+def tinte():
+    """Del aro rosa saca los de las otras versiones: solo cambia el tono de las bolitas de color, lo crema queda igual."""
+    import colorsys
+    from PIL import Image
+    im = Image.open(ARTE + '/tejido-marco-rosa.webp').convert('RGBA'); a = np.asarray(im).astype(float) / 255; R, G, B = a[..., 0], a[..., 1], a[..., 2]; mx, mn = a[..., :3].max(-1), a[..., :3].min(-1); sa = (mx - mn) / np.maximum(mx, 1e-3); k = np.clip((R - G) / np.maximum(R, 1e-3) / .20 - .55, 0, 1) * (sa > .1)
+    for n, c, g in (('menta', (.56, .78, .66), 1.02), ('azul', (.60, .74, .90), 1.0)):
+        L = (.35 * R + .5 * G + .15 * B) / .68 * g; o = a.copy(); o[..., :3] = a[..., :3] * (1 - k[..., None]) + np.clip(L[..., None] * np.array(c), 0, 1) * k[..., None]; Image.fromarray((o.clip(0, 1) * 255).round().astype('uint8'), 'RGBA').save(ARTE + '/tejido-marco-' + n + '.webp', quality=78, alpha_quality=86, method=6)
+
+if q == 'tinte': tinte(); sys.exit()
 if q == 'marco':      # aro de ganchillo con bolitas; el centro queda vacio para la foto
     cr = lana('crema', '#fbf1e2'); ro = lana('rosa', '#eda7a5'); ti = []; R0, r0 = 1.62, .17; nt = 104
     for k in range(nt):
@@ -117,4 +126,4 @@ if q == 'marco':      # aro de ganchillo con bolitas; el centro queda vacio para
             for l in (-1, 1): ti.append([pt(t - .6 * dt, f), pt(t, f + l * .13, .02), pt(t + .6 * dt, f + l * .27)])
     hilos(ti, .026, cr, 2); bpy.ops.mesh.primitive_torus_add(major_radius=R0, minor_radius=r0 * .95, major_segments=128, minor_segments=24); bpy.context.object.data.materials.append(cr); n = 24
     for k in range(n): t = 2 * math.pi * (k + .5) / n; ganchillo(.205, .205, ro if k % 2 else cr, en((1.97 * math.cos(t), 1.97 * math.sin(t), -.04), (60, 0, 0)), w=.098, h=.088)
-    luces(.95); camara((0, 0, 30), (0, 0, 0), orto=4.5); rinde(TMP + '/te-marco.png', 900 * esc, 900 * esc, 80); webp(TMP + '/te-marco.png', ARTE + '/tejido-marco.webp', round(640 * (1 if esc == 1 else esc)), None, 76, 86)
+    luces(.95); camara((0, 0, 30), (0, 0, 0), orto=4.5); rinde(TMP + '/te-marco.png', 900 * esc, 900 * esc, 80); webp(TMP + '/te-marco.png', ARTE + '/tejido-marco-rosa.webp', round(640 * (1 if esc == 1 else esc)), None, 76, 86); tinte()

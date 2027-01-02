@@ -20,7 +20,7 @@ def rama(d, r, x, y, a, L, esc, n=17):
 
 
 def guarda(a, ruta, q=45):
-    o = np.zeros(a.shape + (4,), np.uint8); o[..., 3] = (np.clip(a, 0, 1) * 255).astype(np.uint8); Image.fromarray(o).save(ruta, quality=40, alpha_quality=q, method=6); print(os.path.basename(ruta), a.shape[::-1], os.path.getsize(ruta) // 1024, 'KB')
+    o = np.zeros(a.shape + (4,), np.uint8); o[..., 3] = (np.clip(a, 0, 1) * 255).astype(np.uint8); im = Image.fromarray(o).resize((a.shape[1] * 2 // 5, a.shape[0] * 2 // 5), Image.LANCZOS); im.save(ruta, quality=40, alpha_quality=100, method=6); print(os.path.basename(ruta), a.shape[::-1], os.path.getsize(ruta) // 1024, 'KB')
 
 
 def ramas(ruta, semilla, W, H, capas, esc=1.0):

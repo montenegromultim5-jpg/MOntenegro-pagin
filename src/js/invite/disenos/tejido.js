@@ -45,9 +45,9 @@ export default {
       '<p class="tj-para"><small>' + (G ? 'Tejido con cariño para' : esc(I.titulo || 'Estás invitado')) + '</small>' + (G ? paraQuien(I, G, 3) : '<b data-fit>' + nombresHtml(I.nombres, 9) + '</b>') + '</p>' +
       '<button type="button" class="env-box tj-bola" aria-label="Abrir la invitación">' + arte('tejido-bola-' + de(color), '') + '</button><p class="env-hint">Toca la bola de estambre</p>';
   },
-  portada({ I, portada: foto }) {
+  portada({ I, portada: foto, color }) {
     const f = fechaPartes(I);
-    return '<canvas class="tj-tela" aria-hidden="true"></canvas><div class="ph-in">' + (foto ? '<div class="tj-marco rv"><span>' + fotoPortada(foto) + '</span>' + arte('tejido-marco', '') + '</div>' : '') + '<div class="ph-tx">' + kicker(I) + h1(I, 9) +
+    return '<canvas class="tj-tela" aria-hidden="true"></canvas><div class="ph-in">' + (foto ? '<div class="tj-marco rv"><span>' + fotoPortada(foto) + '</span>' + arte('tejido-marco-' + de(color), '') + '</div>' : '') + '<div class="ph-tx">' + kicker(I) + h1(I, 9) +
       (f ? '<p class="tj-et rv"><span>' + cap(f.semana) + ' ' + f.dia + ' de ' + f.mes + '</span>' + (f.hora ? '<b>' + esc(f.hora) + '</b>' : '') + '</p>' : '') + '</div></div><span class="tj-an co" aria-hidden="true">' + arte('tejido-conejo', '') + '</span><span class="tj-an os" aria-hidden="true">' + arte('tejido-oso', '') + '</span>';
   },
   listo(view, { I }) { teje(view, I); },

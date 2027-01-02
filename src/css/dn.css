@@ -35,6 +35,13 @@ html.inv-demo .ph-in { padding-top: calc(66px + var(--safe-t)); }
 }
 .ph-tx { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; min-width: 0; }
 
+/* Pantallas grandes: la fecha y el titulo crecen junto con los nombres */
+@media (min-width: 1600px) and (min-height: 820px) {
+  .dn .ph .f3 { zoom: 1.34; }
+  html.inv-mode .dn:is(.d-botanica, .d-talavera, .d-vitral, .d-nubes, .d-deco, .d-album) .con-foto .ph-in { max-width: 1560px; }
+  .dn:is(.d-tenango, .d-hacienda, .d-playa, .d-boho, .d-vinilo, .d-bosque, .d-castillo, .d-mar, .d-monos, .d-charra, .d-estrellas, .d-botanica, .d-talavera, .d-vitral, .d-nubes, .d-gala) .ph .ph-k { zoom: 1.34; }
+}
+
 /* Telefono acostado: todo cabe en la altura de la pantalla */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .ph-in, html.inv-demo .ph-in { padding-top: calc(16px + var(--safe-t)); padding-bottom: calc(16px + var(--safe-b)); }

@@ -99,7 +99,9 @@ export function ajusta(view) {
     // La caja puede crecer con el nombre: manda el espacio del contenedor
     const av = Math.min(el.clientWidth, pa.clientWidth - lados(getComputedStyle(pa))) - lados(cs);
     let w = 0, fs = parseFloat(cs.fontSize);
-    MN.util.$$('.nm', el).forEach((n) => { w = Math.max(w, n.offsetWidth); });
+    const L = MN.util.$$('.nm', el); L.forEach((n) => { w = Math.max(w, n.offsetWidth); });
+    // Nombres en un solo renglon (computadora): cuenta el renglon completo
+    if (cs.display === 'flex' && L.length > 1) { const u = L[L.length - 1]; w = u.offsetLeft + u.offsetWidth - L[0].offsetLeft; }
     if (av > 0 && w > av) { fs *= av / w; el.style.fontSize = fs.toFixed(2) + 'px'; }
     // Nombres muy largos: letra mas chica para no pasar de los renglones que caben
     for (let i = 0; max && i < 6 && el.clientHeight > parseFloat(getComputedStyle(el).lineHeight) * (max + 0.5); i++) { fs *= 0.92; el.style.fontSize = fs.toFixed(2) + 'px'; }
@@ -108,13 +110,14 @@ export function ajusta(view) {
 // Texto grande de la apertura: el nombre del invitado o el de los festejados, sin partir palabras
 export function paraQuien(I, G, max) {
   const t = String((G ? G.nombre : I.nombres) || '').trim();
-  return '<b' + (G ? ' class="n-gst"' : '') + ' data-fit data-lin="' + (max || 3) + '">' + t.split(/\s+/).map((x) => '<span class="nm">' + esc(x) + '</span>').join(' ') + '</b>';
+  return '<b' + (G ? ' class="n-gst"' : '') + ' data-fit data-lin="' + (max || 3) + '" data-r="' + Math.min(3, t.split(/\s+/).length) + '">' + t.split(/\s+/).map((x) => '<span class="nm">' + esc(x) + '</span>').join(' ') + '</b>';
 }
 // Foto de portada dentro del marco de cada diseno
 export function fotoPortada(url, cls) {
   return '<img class="ph-foto' + (cls ? ' ' + cls : '') + '" alt="" decoding="async" src="' + esc(MN.media.imgUrl(url, 1400)) + '">';
 }
-export const h1 = (I, max) => '<h1 class="ph-n rv" data-fit>' + nombresHtml(I.nombres, max) + '</h1>';
+// data-r: cuantos renglones de nombre lleva (para dar otro tamano cuando son dos o mas)
+export const h1 = (I, max) => { const n = nombresHtml(I.nombres, max); return '<h1 class="ph-n rv" data-fit data-r="' + Math.min(3, n.split('class="nm"').length - 1) + '">' + n + '</h1>'; };
 export const kicker = (I) => (I.titulo ? '<p class="ph-k rv">' + esc(I.titulo) + '</p>' : '');
 // Medidas de las ilustraciones (medidas.js): el navegador les aparta su lugar y la pagina no brinca mientras cargan
 export const arte = (f, cls, extra) => {

@@ -49,3 +49,4 @@
 @media (min-width: 760px) { .d-lino .isec { padding-inline: 5vw; } .ln-dos { grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; } .d-lino .cd div:first-child b { font-size: 15rem; } .d-lino .fam { grid-template-columns: 1fr 1fr; } .ln-it li { grid-template-columns: 9em 1fr; } .d-lino .dn-pie { padding-inline: 5vw; } .d-lino .isec-in { max-width: 1040px; } }
 html[data-inv="lino"] .demo-bar, html[data-inv="lino"] .mdock { background: var(--card); }
 @media (prefers-reduced-motion: reduce) { .ln-luz i { animation: none; } .env-lino .env-box { transition: opacity .3s; } }
+@media (min-width: 1600px) and (min-height: 820px) { .d-lino .ph .ph-k, .d-lino .ph .ln-f { zoom: 1.3; } }

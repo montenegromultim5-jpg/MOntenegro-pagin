@@ -27,7 +27,7 @@ export default {
   },
   portada({ I, portada }) {
     return olas('pl-orilla') + '<div class="ph-in">' + (portada ? '<div class="pl-foto rv"><span>' + fotoPortada(portada) + '</span>' + arte('mar-estrella', 'pl-e') + '</div>' : arte('mar-concha-rosa', 'pl-con rv')) +
-      '<div class="ph-tx">' + kicker(I) + h1(I, 11) + fechaTres(I) + '</div></div>' + (portada ? '' : arte('mar-caracol', 'pl-c3')) + arte('mar-concha-crema', 'pl-c4');
+      '<div class="ph-tx">' + kicker(I) + h1(I, 11).replace(/(class="nm-y">)(&amp;|&|y)</gi, '$1+<') + fechaTres(I) + '</div></div>' + (portada ? '' : arte('mar-caracol', 'pl-c3')) + arte('mar-concha-crema', 'pl-c4');
   },
   listo: escribe, medir: escribe,
   piezas: {
