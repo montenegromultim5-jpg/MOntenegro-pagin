@@ -2,6 +2,7 @@
 // y la fecha siempre queda unos meses adelante para que la cuenta regresiva funcione.
 // ?inv=muestras abre la pagina con todas; ?inv=<id> una muestra; &p=<color> y &i=familia la cambian.
 import { disenoDe, colorDe } from './catalogo.js';
+import { NUEVAS } from './muestras-nuevas.js';
 const MN = window.MN;
 export const GALERIA_ID = 'muestras';
 
@@ -10,8 +11,8 @@ const LUGAR = 'Capulhuac de Mirafuentes, Edo. Méx.';
 const PARROQUIA = { nombre: 'Parroquia de San Bartolomé Apóstol', direccion: 'Centro, ' + LUGAR, mapa: '' };
 
 // Cada muestra: tipo (para la lista), diseno (ver catalogo.js), musica, dias/dia/hora de la fecha,
-// fotos (que fotos del portafolio le quedan), invitado de ejemplo y los datos de la invitacion.
-export const MUESTRAS = [
+// fotos (que fotos del portafolio le quedan), invitado de ejemplo y los datos de la invitacion. Las demas estan en muestras-nuevas.js.
+const PRIMERAS = [
   {
     id: 'muestra', tipo: 'Boda', wa: 'boda', diseno: 'botanica', port: /boda/i, musica: 'cancion.mp3',
     dias: 110, dia: 6, hora: '17:00', invitado: { nombre: 'Familia Hernández López', pases: 4, mesa: '7' },
@@ -123,6 +124,8 @@ export const MUESTRAS = [
   }
 ];
 
+export const MUESTRAS = PRIMERAS.concat(NUEVAS.filter((m) => disenoDe(m.diseno)));
+
 const pad = (n) => ('0' + n).slice(-2);
 const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 
@@ -145,8 +148,9 @@ async function fotosDe(m) {
     if (!web) web = S || await Promise.race([MN.fs.getDoc('web_data/fvm_data', ['portfolio', 'settings.muestraFotos', 'settings.muestraPortafolio', 'settings.waNumber']), new Promise((ok) => setTimeout(() => ok(null), 3500))]);
   } catch (e) { web = null; }
   const st = (web && web.settings) || {}, eleg = (st.muestraFotos || {})[m.id], port = st.muestraPortafolio === false ? [] : (web && web.portfolio) || [];
-  const reales = Array.isArray(eleg) && eleg.length ? eleg.slice(0, 12) : port.filter((x) => x && x.src && x.type !== 'video' && m.port.test(x.label || '')).map((x) => x.src).slice(0, 8);
-  const dib = [1, 2, 3, 4, 5].map((n) => 'arte/foto-' + m.diseno + '-' + n + '.webp');
+  const suyas = port.filter((x) => x && x.src && x.type !== 'video' && m.port.test(x.label || '')).map((x) => x.src), k = suyas.length ? (m.ini || 0) % suyas.length : 0;
+  const reales = Array.isArray(eleg) && eleg.length ? eleg.slice(0, 12) : suyas.slice(k).concat(suyas.slice(0, k)).slice(0, 8);
+  const dib = [1, 2, 3, 4, 5].map((n) => 'arte/foto-' + (m.dib || m.diseno) + '-' + n + '.webp');
   return reales.length >= 4 ? reales : reales.concat(dib.slice(0, 5 - reales.length));
 }
 

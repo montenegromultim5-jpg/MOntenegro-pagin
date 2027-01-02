@@ -179,7 +179,11 @@ html.adm-open { overflow: hidden; }
 .pal-pick .tpl { height: 78px; }
 /* Diseno de la invitacion: portadas en miniatura */
 .dis-pick { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px 12px; margin-top: 12px; }
-.dis-pick label { position: relative; cursor: pointer; }
+.dis-pick label { position: relative; cursor: pointer; } .dis-pick label[hidden] { display: none; }
+.dis-ev { display: flex; gap: 8px; margin-top: 12px; padding: 2px; overflow-x: auto; scrollbar-width: none; } .dis-ev::-webkit-scrollbar { display: none; }
+.dis-ev button { flex: none; min-height: 40px; padding: 0 15px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .08); color: var(--muted); font: 600 .86rem/1 var(--fb); cursor: pointer; transition: background-color .2s, color .2s; }
+.dis-ev button[aria-pressed="true"] { background: var(--ink); color: #14161c; } .dis-ev button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.env-m { list-style: none; margin: 14px 0 0; padding: 0; } .env-m li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); } .env-m li > span { flex: 1; min-width: 0; } .env-m b { display: block; font-weight: 600; } .env-m small { color: var(--muted); }
 .dis-pick input, .col-pick input { position: absolute; opacity: 0; pointer-events: none; }
 .dis { display: block; }
 .dis img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.7; object-fit: cover; object-position: 50% 30%; border-radius: 14px; background: rgba(255, 255, 255, .06); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); transition: box-shadow .2s, transform .35s var(--spring); }

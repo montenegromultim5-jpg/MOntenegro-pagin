@@ -46,6 +46,13 @@ const cssEntries = { 'app.css': 'css/app.css', 'invite.css': 'css/invite.css', '
 for (const [out, src] of Object.entries(cssEntries)) {
   await esbuild.build({ ...common, entryPoints: [join(SRC, src)], outfile: join(OUT, out), external: ['icons/*', 'fonts/*', 'arte/*'] });
 }
+// Estilos de cada diseno de invitacion: dis/<diseno>.css. Solo se descarga el que se va a ver.
+const disenos = readdirSync(join(SRC, 'css/disenos')).filter((f) => /\.css$/.test(f)).sort();
+mkdirSync(join(OUT, 'dis'), { recursive: true });
+for (const f of disenos) {
+  await esbuild.build({ ...common, entryPoints: [join(SRC, 'css/disenos', f)], outfile: join(OUT, 'dis', f), external: ['icons/*', 'fonts/*', 'arte/*'] });
+  writeFileSync(join(OUT, 'dis', f), readFileSync(join(OUT, 'dis', f), 'utf8').replace(/url\((["']?)(arte|fonts|icons)\//g, 'url($1../$2/'));
+}
 
 // Iconos y manifiesto
 for (const f of readdirSync(join(SRC, 'icons'))) copyFileSync(join(SRC, 'icons', f), join(OUT, 'icons', f));
@@ -63,7 +70,7 @@ const htmlAscii = (t) => t.replace(/(<script type="application\/ld\+json">)([\s\
   .replace(/[^\x00-\x7f]/g, (c) => '&#x' + c.codePointAt(0).toString(16) + ';');
 
 // Version: huella de todos los archivos generados
-const files = ['app.js', 'portal.js', 'invite.js', 'eventos.js', 'video.js', 'admin.js', 'qr.js', 'app.css', 'invite.css', 'eventos.css', 'admin.css', 'manifest.webmanifest'];
+const files = ['app.js', 'portal.js', 'invite.js', 'eventos.js', 'video.js', 'admin.js', 'qr.js', 'app.css', 'invite.css', 'eventos.css', 'admin.css', 'manifest.webmanifest', ...disenos.map((f) => 'dis/' + f)];
 const h = createHash('sha1');
 for (const f of files) h.update(readFileSync(join(OUT, f)));
 h.update(readFileSync(join(SRC, 'index.html')));

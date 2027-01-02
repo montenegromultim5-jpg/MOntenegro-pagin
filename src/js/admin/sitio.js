@@ -2,7 +2,7 @@
 import CODE_GS from '../../apps-script/Code.gs';
 import { gestor } from './fotos.js';
 import { videoCover } from '../core/media.js';
-
+import { DISENOS, EVENTOS, eventoPropio } from '../invite/catalogo.js';
 const MN = window.MN;
 const { $, $$, esc, toast, randomId, pageUrl, baseUrl, copyText, waShare, digits, store, plural, compressImage, blobToDataUrl, debounce } = MN.util;
 const { imgUrl, folderId, embedSrc, videoThumb, driveId } = MN.media;
@@ -10,9 +10,7 @@ const { safeDocKey, deviceId, deviceLabel } = MN.data;
 const { openModal } = MN.ui;
 const ic = MN.ic;
 
-const DEMO_OPTS = [['', 'Todas las muestras incluidas (boda, XV años, bautizo y más)'], ['muestra', 'Muestra de boda'], ['muestra-xv', 'Muestra de XV años'], ['muestra-bautizo', 'Muestra de bautizo'],
-  ['muestra-comunion', 'Muestra de Primera Comunión'], ['muestra-babyshower', 'Muestra de baby shower'], ['muestra-cumple', 'Muestra de cumpleaños'], ['muestra-graduacion', 'Muestra de graduación'],
-  ['muestra-aniversario', 'Muestra de aniversario'], ['ninguna', 'No mostrar el botón']];
+const DEMO_OPTS = [['', 'Todas las muestras incluidas (boda, XV años, bautizo y más)']].concat(EVENTOS.reduce((l, e) => l.concat(DISENOS.filter((d) => eventoPropio(d) === e[0]).map((d) => [d.m, e[1] + ': ' + d.nombre])), []), [['ninguna', 'No mostrar el botón']]);
 const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
 const head = (title, sub, acts) => '<div class="adm-head"><div><h2>' + title + '</h2>' + (sub ? '<p class="muted">' + sub + '</p>' : '') + '</div>' + (acts ? '<div class="adm-head-acts">' + acts + '</div>' : '') + '</div>';
 function saveFile(blob, name) {

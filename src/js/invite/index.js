@@ -1,7 +1,7 @@
 // Invitacion digital interactiva: apertura, musica, cuenta regresiva, lugares, itinerario, vestimenta,
 // carrusel de fotos, regalos, fotos de invitados (QR) y confirmacion de asistencia.
-// Cada diseno nuevo tiene su modulo en disenos/ y sus estilos en css/disenos/. Los clasicos estan en clasica.js.
-// ?inv=muestras abre la pagina con las invitaciones de muestra incluidas.
+// Cada diseno nuevo tiene su modulo en disenos/ y sus estilos en css/disenos/ (dis/<diseno>.css, se baja solo el que se usa).
+// Los clasicos estan en clasica.js. ?inv=muestras abre la pagina con las invitaciones de muestra (&t=boda: solo de ese evento).
 import { E } from './estado.js';
 import { disenoDe, colorDe, MAX_FOTOS } from './catalogo.js';
 import { MODULOS } from './disenos/index.js';
@@ -15,7 +15,7 @@ import { musicDock, startMusic, wireMusic, musicState, suena } from './musica.js
 import { muestra, muestraDe, GALERIA_ID } from './muestra.js';
 import { galeria, demoBar, demoPie, wireDemo } from './galeria.js';
 const MN = window.MN;
-const { $, $$, esc, toast, copyText, shareLink, pageUrl, reducedMotion, debounce } = MN.util;
+const { $, $$, esc, toast, copyText, shareLink, pageUrl, reducedMotion, debounce, loadCss } = MN.util;
 const { imgUrl } = MN.media;
 const { lightbox } = MN.ui;
 const { getDoc } = MN.fs;
@@ -40,17 +40,31 @@ export async function open(view, id, gid) {
   // Muestras incluidas: no se buscan en la nube (solo las fotos que el estudio quiera ensenar en ellas)
   E.DEMO = muestraDe(E.ID); E.demoDone = null;
   document.documentElement.classList.toggle('inv-demo', !!E.DEMO);
-  if (E.ID === GALERIA_ID) { galeria(view, theme); return; }
-  if (E.DEMO) { const m = await muestra(E.ID, E.GID, param('p')); E.I = m.inv; E.G = m.guest; render(view); return; }
-  try {
-    const [inv, guest] = await Promise.all([getDoc('invitaciones/' + E.ID), E.GID ? getDoc('invitados/' + E.GID).catch(() => null) : Promise.resolve(null)]);
-    if (!inv || inv.publicada === false && !param('vista')) { view.innerHTML = msg('Invitación no disponible', 'Revisa el enlace que te enviaron o pregunta a los anfitriones.'); return; }
-    E.I = inv; E.G = guest && guest.inv === E.ID ? guest : null;
-  } catch (e) { view.innerHTML = msg('Sin conexión', 'No pudimos abrir la invitación. Revisa tu internet e inténtalo de nuevo.'); return; }
+  if (E.ID === GALERIA_ID) { galeria(view, theme, param('t')); return; }
+  if (E.DEMO) {
+    const [m] = await Promise.all([muestra(E.ID, E.GID, param('p')), estilos(E.DEMO.diseno).catch(() => 0)]);
+    E.I = m.inv; E.G = m.guest;
+  } else {
+    try {
+      const [inv, guest] = await Promise.all([getDoc('invitaciones/' + E.ID), E.GID ? getDoc('invitados/' + E.GID).catch(() => null) : Promise.resolve(null)]);
+      if (!inv || inv.publicada === false && !param('vista')) { view.innerHTML = msg('Invitación no disponible', 'Revisa el enlace que te enviaron o pregunta a los anfitriones.'); return; }
+      E.I = inv; E.G = guest && guest.inv === E.ID ? guest : null;
+    } catch (e) { view.innerHTML = SIN_RED; return; }
+  }
+  // Los estilos del diseno y sus dibujos principales llegan antes de ensenarla (sin esperar de mas si la senal es mala)
+  const cat = disenoDe(E.I.plantilla);
+  if (cat) {
+    try { await estilos(cat.id); } catch (e) { view.innerHTML = SIN_RED; return; }
+    const M = MODULOS[cat.id];
+    if (M.pre) await Promise.race([Promise.all(M.pre(colorDe(cat, E.I.color)[0], E.I).map(lista)), new Promise((ok) => setTimeout(ok, 4500))]);
+  }
   render(view);
 }
+const estilos = (id) => loadCss('dis/' + id + '.css?v=' + MN.V);
+const lista = (f) => new Promise((ok) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(ok, ok) : ok()); i.onerror = ok; i.src = 'arte/' + f + '.webp'; });
 function param(k) { return new URLSearchParams(location.search).get(k); }
 function msg(t, p) { return '<div class="inv-msg"><h1>' + esc(t) + '</h1><p>' + esc(p) + '</p></div>'; }
+const SIN_RED = msg('Sin conexión', 'No pudimos abrir la invitación. Revisa tu internet e inténtalo de nuevo.');
 function theme(p, color, papel) {
   const h = document.documentElement;
   h.setAttribute('data-inv', p);
