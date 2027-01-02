@@ -20,4 +20,6 @@ import mar from './mar.js';
 import monos from './monos.js';
 import charra from './charra.js';
 import estrellas from './estrellas.js';
-export const MODULOS = { botanica, gala, talavera, vitral, nubes, fiesta, deco, album, playa, tenango, hacienda, viaje, periodico, lino, boho, vinilo, bosque, castillo, mar, monos, charra, estrellas };
+import neon from './neon.js';
+import revista from './revista.js';
+export const MODULOS = { botanica, gala, talavera, vitral, nubes, fiesta, deco, album, playa, tenango, hacienda, viaje, periodico, lino, boho, vinilo, bosque, castillo, mar, monos, charra, estrellas, neon, revista };

@@ -72,7 +72,7 @@ if q == 'hebilla':     # hebilla de plata con roleos de oro; el centro queda lis
     for p_, n_ in l: k = len(p_); tubo(np.c_[p_, np.full(k, .30)], .075 * (.7 + .25 * n_), oro, radios=adelgaza(k, 1, .5)); esfera((p_[-1, 0], p_[-1, 1], .32), .105 + .03 * n_, oro, 20)
     for sx in (-1, 1):
         for sy in (-1, 1): r0 = rosa(pl, 3, 22, 1, .52); pone(r0, (sx * 3.72, sy * 2.42, .22))
-    luces(1.05); sombra(-.25); camara((0, 0, 20), (0, 0, 0), orto=9.9); rinde('%s/ch-hebilla.png' % TMP, 1000 * esc, 730 * esc, 90); webp('%s/ch-hebilla.png' % TMP, '%s/charra-hebilla.webp' % ARTE, 720 if esc == 1 else None, None, 82, 88)
+    luces(1.05); sombra(-.25); camara((0, 0, 20), (0, 0, 0), orto=9.9); rinde('%s/ch-hebilla.png' % TMP, 1000 * esc, 730 * esc, 90); webp('%s/ch-hebilla.png' % TMP, '%s/charra-hebilla.webp' % ARTE, 720 if esc == 1 else None, None, 82, 88, fin=.05)
 
 if q in ('cinto', 'greca'):
     L = []; hm = hilo_mat('pita' if q == 'cinto' else var)
@@ -92,7 +92,7 @@ if q in ('cinto', 'greca'):
         m, b = mat('cuero', Base_Color=col('#1d1513' if var == 'negro' else '#5b2f19'), Roughness=.5, Coat_Weight=.25, Coat_Roughness=.35); relieve_mat(m, b, 7, .35, .03, 8); relieve_mat(m, b, 26, .4, .015, 3, 'Object', 'VORONOI'); papel(box(-8, -2.15, 20, 2.15), -.22, m, .22, .09); sombra(-.45)
     else: sombra(-.012)
     sol((.5, -.7, -1.0), 2.3, '#fff6e8', .08); estudio(.35, fondo='#aeb4bf', f_fondo=.5); H = 4.7 if q == 'cinto' else 3.9; camara((6, 0, 20), (6, 0, 0), orto=12)
-    rinde('%s/ch-%s-%s.png' % (TMP, q, var), 1200 * esc, round(100 * H) * esc, 56); im = webp('%s/ch-%s-%s.png' % (TMP, q, var), '%s/charra-%s-%s.webp' % (ARTE, q, var), 640, round(640 * H / 12), 76, 80)
+    rinde('%s/ch-%s-%s.png' % (TMP, q, var), 1200 * esc, round(100 * H) * esc, 56); q == 'cinto' and empareja('%s/ch-%s-%s.png' % (TMP, q, var)); im = webp('%s/ch-%s-%s.png' % (TMP, q, var), '%s/charra-%s-%s.webp' % (ARTE, q, var), 640, round(640 * H / 12), 76, 80)
     if q == 'greca':
         from PIL import Image
         v = im.transpose(Image.ROTATE_90); f = '%s/charra-%sv-%s.webp' % (ARTE, q, var); v.save(f, quality=76, alpha_quality=80, method=6); print(os.path.basename(f), v.size, os.path.getsize(f) // 1024, 'KB')
@@ -127,7 +127,7 @@ if q == 'sombrero':    # sombrero de charro con galon bordado
     for zz, r in ((.12, 1.50), (.52, 1.47)): tubo([(r * math.cos(a), r * math.sin(a), zz + .02) for a in np.linspace(0, 2 * math.pi, 120, endpoint=False)], .06, me, True)
     for a in np.linspace(0, 2 * math.pi, 22, endpoint=False): esfera((1.50 * math.cos(a), 1.50 * math.sin(a), .33), .10, me, 20)
     r_ = R[-7] ; tubo([(4.33 * math.cos(a) * 1.06, 4.33 * math.sin(a), float(perfil(np.array([4.33]), a)[0]) + .30) for a in np.linspace(0, 2 * math.pi, 200, endpoint=False)], .07, me, True)
-    sombra(-.02); mundo('#c9ced8', .5, '#ffffff'); area((-6, -5, 9), (0, 0, 1), 4, 900, '#fff3e0'); area((7, -3, 6), (0, 0, 1), 3, 420, '#dfe8ff'); area((0, 9, 5), (0, 0, 1), 5, 520); camara((0, -22, 9.2), (0, 0, .95), lente=72, arriba='Z'); rinde('%s/ch-sombrero-%s.png' % (TMP, var), 1000 * esc, 560 * esc, 72); webp('%s/ch-sombrero-%s.png' % (TMP, var), '%s/charra-sombrero-%s.webp' % (ARTE, var), 780 if esc == 1 else None, None, 80, 86, True)
+    sombra(-.02); mundo('#c9ced8', .5, '#ffffff'); area((-6, -5, 9), (0, 0, 1), 4, 900, '#fff3e0'); area((7, -3, 6), (0, 0, 1), 3, 420, '#dfe8ff'); area((0, 9, 5), (0, 0, 1), 5, 520); camara((0, -22, 9.2), (0, 0, .95), lente=72, arriba='Z'); rinde('%s/ch-sombrero-%s.png' % (TMP, var), 1000 * esc, 560 * esc, 72); webp('%s/ch-sombrero-%s.png' % (TMP, var), '%s/charra-sombrero-%s.webp' % (ARTE, var), 780 if esc == 1 else None, None, 80, 86, fin=.14)
 
 if q == 'herradura':
     me = mt(PLATA if var == 'plata' else ORO); t = np.linspace(-2.45, 2.45, 120); c = np.stack([1.25 * np.sin(t) * (1 - .10 * (np.abs(t) / 2.45) ** 3), -1.45 * np.cos(t), np.zeros(120)], 1); T = np.gradient(c, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0], np.zeros(120)], 1); s = [(-.30, 0), (-.30, .12), (-.22, .17), (-.05, .17), (-.02, .10), (.08, .10), (.11, .17), (.24, .17), (.30, .12), (.30, 0)]; rejilla(np.stack([c + N * a + np.array([0, 0, b_]) for a, b_ in s], 1), me, 'h')
@@ -139,5 +139,5 @@ if q == 'rosas':       # ramo de tres rosas con hojas
     for h in c: m, b = mat('petalo', Base_Color=col(h), Roughness=.6, Sheen_Weight=.5, Subsurface_Weight=.08); ms.append(m)
     hm, b = mat('hoja', Base_Color=col('#25502c'), Roughness=.5); ruido_mat(hm, b, 'Base Color', 2.4, '#183a20', '#3c7040', 5)
     for x, y, z, r, s, rt in ((0, .15, .5, 1.75, 2, (-.25, 0, 0)), (-1.75, -.2, .1, 1.45, 5, (-.2, -.45, .6)), (1.75, -.15, .1, 1.48, 9, (-.2, .45, 1.2))): o = rosa(ms, s, 36, 1, r); pone(o, (x, y, z), rt)
-    for x, y, a, l in ((-2.1, .2, 2.75, 1.9), (-2.1, -.4, 3.5, 1.8), (-.9, -.5, 4.25, 1.6), (.9, -.5, 5.15, 1.6), (2.1, -.4, 5.95, 1.8), (2.1, .2, .40, 1.9), (-1.0, .5, 2.1, 1.7), (1.0, .5, 1.05, 1.7), (-.3, .6, 1.75, 1.5), (-1.6, .4, 2.4, 1.6), (1.6, .4, .75, 1.6)): h = hoja(hm, l, .52, .18); pone(h, (x, y, -.35), (0, -.15, a))
-    mundo('#aab2c0', .5, '#ffffff'); area((-5, 5, 8), (0, 0, 0), 3, 620, '#fff1de'); area((6, -4, 5), (0, 0, 0), 4, 220, '#d9e4ff'); camara((0, -1.5, 20), (0, -.05, 0), orto=8.4); rinde('%s/ch-rosas-%s.png' % (TMP, var), 900 * esc, 460 * esc, 64); webp('%s/ch-rosas-%s.png' % (TMP, var), '%s/charra-rosas-%s.webp' % (ARTE, var), 620 if esc == 1 else None, None, 80, 86, True)
+    for x, y, a, l in ((-2.1, .2, 2.75, 1.9), (-2.1, -.4, 3.5, 1.8), (-.80, .42, 4.20, 1.75), (.80, .42, 5.22, 1.75), (2.1, -.4, 5.95, 1.8), (2.1, .2, .40, 1.9), (-1.0, .5, 2.1, 1.7), (1.0, .5, 1.05, 1.7), (-.3, .6, 1.75, 1.5), (-1.6, .4, 2.4, 1.6), (1.6, .4, .75, 1.6)): h = hoja(hm, l, .52, .18); pone(h, (x, y, -.35), (0, -.15, a))
+    mundo('#aab2c0', .5, '#ffffff'); area((-5, 5, 8), (0, 0, 0), 3, 620, '#fff1de'); area((6, -4, 5), (0, 0, 0), 4, 220, '#d9e4ff'); camara((0, -1.5, 20), (0, -.05, 0), orto=8.4); rinde('%s/ch-rosas-%s.png' % (TMP, var), 900 * esc, 460 * esc, 64); webp('%s/ch-rosas-%s.png' % (TMP, var), '%s/charra-rosas-%s.webp' % (ARTE, var), 620 if esc == 1 else None, None, 80, 86, True, fin=.14)

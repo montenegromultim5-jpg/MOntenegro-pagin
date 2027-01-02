@@ -37,6 +37,10 @@ export const DISENOS = [
     colores: [['negro', 'Negro y plata', '#1c1618', '#e6e9f0', '#a62a2a'], ['vino', 'Vino y oro', '#490f1e', '#f6d38a', '#6a1729'], ['blanco', 'Blanco y oro', '#f1e6d2', '#7d4f0c', '#c79a4c'], ['rosa', 'Rosa y plata', '#8f1f4c', '#f2f3f7', '#bb3468']] },
   { id: 'estrellas', nombre: 'Noche de estrellas', ev: 'xv boda cumple aniversario', m: 'muestra-estrellas', nota: 'Astrolabio, luna y el cielo real de la noche de la fiesta', carrusel: '3d',
     colores: [['medianoche', 'Medianoche y oro', '#0a1130', '#f0cf8c', '#3c4f9c'], ['violeta', 'Violeta y plata', '#180a30', '#f0c6ff', '#7a3c9e'], ['aurora', 'Aurora', '#041820', '#a5f7d6', '#0f6a68'], ['marfil', 'Marfil y azul', '#f5eddb', '#1c2650', '#c9a86a']] },
+  { id: 'neon', nombre: 'Neón', ev: 'xv cumple gradua', m: 'muestra-neon', nota: 'Letrero de tubos que se prende con una palanca sobre pared de ladrillo', carrusel: 'cinta',
+    colores: [['rosa', 'Rosa y cian', '#1a1122', '#ff268c', '#1adaff'], ['morado', 'Morado y lima', '#171024', '#ac46ff', '#a4ff28'], ['rojo', 'Rojo y ámbar', '#20100e', '#ff3024', '#ffaa18']] },
+  { id: 'revista', nombre: 'Revista', ev: 'xv cumple gradua', m: 'muestra-revista', nota: 'Una cámara dispara el flash y sale tu portada de revista', carrusel: 'cuadricula',
+    colores: [['rojo', 'Rojo y blanco', '#fbfaf7', '#b80c22', '#141312'], ['negro', 'Negro y dorado', '#101012', '#e9c77c', '#3a3a42'], ['rosa', 'Rosa', '#fff5f8', '#f58fb5', '#b3165a']] },
   // ---------- Bautizo y comunion ----------
   { id: 'talavera', nombre: 'Talavera', ev: 'bautizo boda', m: 'muestra-bautizo', nota: 'Azulejos pintados a mano que se voltean', carrusel: '3d',
     colores: [['cobalto', 'Azul cobalto', '#f8f5ec', '#23449a', '#e0a32e'], ['verde', 'Verde olivo', '#f8f5e9', '#3f6a45', '#d8942c'], ['rosa', 'Rosa y gris', '#fbf5f1', '#a34f5f', '#8a9aa8']] },

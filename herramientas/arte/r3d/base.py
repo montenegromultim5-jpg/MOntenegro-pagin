@@ -220,10 +220,26 @@ def estudio(fuerza=1.0, color='#ffffff', fondo='#8b8f98', f_fondo=.35):
     area((-5, 5, 7), tam=3.2, energia=520 * fuerza, color=color); area((6, 2, 5), tam=1.6, energia=170 * fuerza, tamy=5); area((0, -7, 6), tam=5, energia=130 * fuerza, tamy=1.6)
 
 
-def webp(png, out, w=None, h=None, q=82, qa=85, recorta=False, margen=2):
+def orilla(im, f=.12, tope=235):
+    """Desvanece la sombra antes de la orilla (si no, se nota un rectangulo). Lo solido no se toca."""
+    a = np.asarray(im.convert('RGBA')).copy(); h, w = a.shape[:2]; m = max(2, f * min(w, h)); x = np.minimum(np.arange(w), np.arange(w)[::-1]) / m; y = np.minimum(np.arange(h), np.arange(h)[::-1]) / m
+    r = np.clip(x, 0, 1)[None] * np.clip(y, 0, 1)[:, None]; r = r * r * (3 - 2 * r); al = a[..., 3].astype(float); a[..., 3] = np.where(al < tope, al * r, al).round().astype('uint8')
+    from PIL import Image
+    return Image.fromarray(a, 'RGBA')
+
+
+def empareja(png, oscuro=105):
+    """Iguala la luz de las orillas izquierda y derecha de una tira que se repite, para que no se vea la union (se fija solo en el fondo, no en el bordado)."""
+    from PIL import Image
+    im = Image.open(png).convert('RGBA'); A = np.asarray(im).astype(float); w = A.shape[1]; k = max(3, round(w * .012)); iz, de = A[:, :k, :3].mean(1), A[:, -k:, :3].mean(1); ok = (iz.mean(1) < oscuro) & (de.mean(1) < oscuro) & (A[:, 0, 3] > 250)
+    d = np.median((iz - de)[ok], axis=0); A[..., :3] = np.clip(A[..., :3] + d * np.linspace(-.5, .5, w)[None, :, None], 0, 255); print('union', d.round(1)); Image.fromarray(A.round().astype('uint8'), 'RGBA').save(png)
+
+
+def webp(png, out, w=None, h=None, q=82, qa=85, recorta=False, margen=2, fin=0):
     """PNG del render -> webp para la pagina. recorta: quita lo transparente de las orillas."""
     from PIL import Image
     im = Image.open(png).convert('RGBA')
+    if fin: im = orilla(im, fin)
     if recorta:
         b = im.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox(); b = (max(0, b[0] - margen), max(0, b[1] - margen), min(im.width, b[2] + margen), min(im.height, b[3] + margen)); im = im.crop(b)
     if w or h:
