@@ -67,6 +67,8 @@ F = {
     'tilt-neon': ('TiltNeon[XROT,YROT].ttf', dict(XROT=0, YROT=0), None, TODO),
     'rozha-one': ('RozhaOne-Regular.ttf', None, None, TODO),
     'bagel-fat-one': ('BagelFatOne-Regular.ttf', None, None, TODO),
+    'mn-cuna': ('Quicksand[wght].ttf', dict(wght=(500, 700)), 'MN Cuna', TODO),
+    'fredoka': ('Fredoka[wdth,wght].ttf', dict(wdth=100, wght=(400, 600)), None, TODO),
     'mn-estambre': ('LilyScriptOne-Regular.ttf', None, 'MN Estambre', TODO),
     'cormorant-upright': ('CormorantUpright-Medium.ttf', None, None, TODO),
     'mn-marmol': ('Forum-Regular.ttf', None, 'MN Marmol', TODO),

@@ -46,12 +46,18 @@ export const DISENOS = [
     colores: [['cobalto', 'Azul cobalto', '#f8f5ec', '#23449a', '#e0a32e'], ['verde', 'Verde olivo', '#f8f5e9', '#3f6a45', '#d8942c'], ['rosa', 'Rosa y gris', '#fbf5f1', '#a34f5f', '#8a9aa8']] },
   { id: 'vitral', nombre: 'Vitral', ev: 'bautizo boda', m: 'muestra-comunion', nota: 'Un vitral que se ilumina y se abre', carrusel: '3d',
     colores: [['luz', 'Clásico', '#f8f3e8', '#7b2f3f', '#2f5d9a'], ['azul', 'Azul y oro', '#f5f5f0', '#2d5488', '#c9982f'], ['rosa', 'Rosa y oro', '#fbf3ef', '#a34a66', '#c9982f']] },
+  { id: 'yeso', nombre: 'Paloma de yeso', ev: 'bautizo bebe', m: 'muestra-yeso', nota: 'Relieves blancos y una pila con agua que se mueve al tocarla', carrusel: '3d',
+    colores: [['azul', 'Azul y yeso', '#50759a', '#f7f4ee', '#27425d'], ['blanco', 'Todo blanco', '#efebe3', '#fcfaf6', '#7c5f35'], ['salvia', 'Salvia', '#607a64', '#f7f4ee', '#2c4532'], ['rosa', 'Rosa viejo', '#a0656b', '#f7f4ee', '#58292f']] },
   // ---------- Baby shower ----------
   { id: 'nubes', nombre: 'Nubes', ev: 'bebe bautizo cumple', m: 'muestra-babyshower', nota: 'Papel recortado, globo y banderines con el nombre', carrusel: 'tendedero',
     colores: [['rosa', 'Rosa', '#ffe9e4', '#c0566b', '#f2b84b'], ['cielo', 'Cielo', '#e2f0fa', '#3d74a3', '#f2b84b'], ['menta', 'Menta', '#e4f4ec', '#3d8068', '#f0a860'], ['lavanda', 'Lavanda', '#eee8f8', '#7a5bab', '#f2b84b']] },
+  { id: 'tejido', nombre: 'Tejido a mano', ev: 'bebe bautizo', m: 'muestra-tejido', nota: 'La invitación se teje sola con el nombre del bebé', carrusel: 'tendedero',
+    colores: [['rosa', 'Rosa y crema', '#fdf6ef', '#ae4450', '#eda9a6'], ['menta', 'Menta', '#f4faf5', '#256d5b', '#98ccb7'], ['azul', 'Azul cielo', '#f4f8fc', '#2b6096', '#9bbedd']] },
   // ---------- Cumpleanos ----------
   { id: 'fiesta', nombre: 'Papel picado', ev: 'cumple boda', m: 'muestra-cumple', nota: 'Cartel de feria con papel picado que se mueve', carrusel: 'baraja',
     colores: [['mexicano', 'Mexicano', '#fdf0d8', '#d81e6b', '#0f8f8c'], ['noche', 'Noche de feria', '#1c1440', '#ff4f8b', '#ffc53a'], ['atardecer', 'Atardecer', '#fff0dc', '#c8431f', '#1d5f7a']] },
+  { id: 'espacio', nombre: 'Misión espacial', ev: 'cumple', m: 'muestra-espacio', nota: 'Cuenta regresiva, un cohete que despega y la foto dentro del casco', carrusel: 'baraja',
+    colores: [['azul', 'Noche azul', '#171c5c', '#ffc22e', '#ff6a12'], ['morado', 'Galaxia morada', '#33115f', '#7ff0d6', '#ff3f93'], ['dia', 'Cielo de día', '#d9efff', '#c8282b', '#2b8fe0']] },
   // ---------- Graduacion ----------
   { id: 'deco', nombre: 'Art déco', ev: 'gradua boda xv aniversario', m: 'muestra-graduacion', nota: 'Puertas doradas de los años veinte', carrusel: 'cinta',
     colores: [['noche', 'Medianoche y oro', '#0b1426', '#dcb667', '#1a2c50'], ['esmeralda', 'Esmeralda y oro', '#06231f', '#dfbd72', '#0f4a40'], ['marfil', 'Marfil y negro', '#f6f0e2', '#8a6a25', '#1d1b18'], ['vino', 'Vino y oro', '#2a0a12', '#dfb36c', '#5d1626']] },
