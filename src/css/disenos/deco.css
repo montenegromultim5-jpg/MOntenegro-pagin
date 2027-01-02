@@ -52,6 +52,7 @@
 .d-deco .ph-in { padding-inline: 26px; }
 .dc-marco { position: relative; width: min(58vw, 33vh); width: min(58vw, 33svh); aspect-ratio: 720 / 880; margin-bottom: 14px; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .45)); }
 .dc-mar { position: absolute; inset: 0; width: 100%; height: 100%; }
+.d-deco .f3 { position: relative; }   /* por delante de la sombra del letrero */
 .dc-foto { position: absolute; inset: 5.909% 7.222%; clip-path: polygon(0 5.68%, 3.57% 5.68%, 3.57% 2.84%, 7.14% 2.84%, 7.14% 0, 92.86% 0, 92.86% 2.84%, 96.43% 2.84%, 96.43% 5.68%, 100% 5.68%, 100% 94.32%, 96.43% 94.32%, 96.43% 97.16%, 92.86% 97.16%, 92.86% 100%, 7.14% 100%, 7.14% 97.16%, 3.57% 97.16%, 3.57% 94.32%, 0 94.32%); background: var(--paper2); }
 .dc-bir { position: relative; display: block; width: min(72vw, 38vh); aspect-ratio: 560 / 460; }
 .dc-b { position: absolute; inset: 0; width: 100%; height: 100%; }

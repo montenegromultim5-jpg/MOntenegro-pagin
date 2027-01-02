@@ -34,7 +34,14 @@ export default {
   },
   portada({ I, portada, color }) {
     const f = fechaPartes(I);
-    return '<div class="re-fondo">' + (portada ? fotoPortada(portada) : '<span class="re-sat"></span>' + arte('revista-tiara-' + (TIARA[color] || 'plata'), 're-tia')) + '</div><div class="ph-in"><p class="re-ceja"><span>Edición única</span><span>' + (f ? cap(f.mes) + ' ' + f.anio : 'Edición especial') + '</span></p>' + h1(I, 9) + '<div class="re-bajo">' + kicker(I) + titulares(I) + barras(I) + '</div></div>';
+    return '<div class="re-fondo">' + (portada ? '<span class="re-eco" aria-hidden="true">' + fotoPortada(portada) + '</span>' + fotoPortada(portada, 're-pose') : '<span class="re-sat"></span>' + arte('revista-tiara-' + (TIARA[color] || 'plata'), 're-tia')) + '</div><div class="ph-in"><p class="re-ceja"><span>Edición única</span><span>' + (f ? cap(f.mes) + ' ' + f.anio : 'Edición especial') + '</span></p>' + h1(I, 9) + '<div class="re-bajo">' + kicker(I) + titulares(I) + barras(I) + '</div></div>';
+  },
+  // La foto empieza mas abajo cuanto mas ocupa el nombre, para no taparle la cabeza (casi siempre cerca del 12 % de la foto).
+  // El hueco de arriba lo llena .re-eco: la orilla de la misma foto, estirada y desenfocada.
+  medir(view) {
+    const ph = $('.ph.con-foto', view), n = ph && $('.ph-n', ph); if (!n) return;
+    const H = ph.clientHeight, p = n.offsetParent, b = n.offsetTop + n.offsetHeight + (p && p !== ph ? p.offsetTop : 0);
+    ph.style.setProperty('--alto', H + 'px'); ph.style.setProperty('--baja', Math.round(Math.max(0, Math.min(H * 0.3, (b - H * 0.12) / 0.88))) + 'px');
   },
   listo(view) {
     const cv = $('.re-papa', view); if (!cv || reducedMotion()) return;
