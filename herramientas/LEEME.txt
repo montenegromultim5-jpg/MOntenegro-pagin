@@ -17,3 +17,15 @@ Antes de copiar, se arma todo en herramientas/salida/ (no se sube a GitHub).
 
 Todos los archivos generados son ASCII puro (los acentos van como entidades HTML o
 escapes \u), para que no se danen al subirlos desde la pagina de GitHub.
+
+Disenos de las invitaciones
+
+  src/js/invite/catalogo.js          lista de disenos: nombre, tipos de evento, colores y su muestra
+  src/js/invite/disenos/<id>.js      como se abre y como se arma la portada de cada diseno
+  src/css/disenos/<id>.css           su estilo (se carga solo cuando se usa ese diseno)
+  src/arte/<id>-*.webp               sus dibujos; se hacen con los programas de herramientas/arte
+                                     (los de r3d/ usan Blender para Python: pip install bpy)
+  node miniaturas.mjs <id>           saca de nuevo la miniatura del diseno; luego hay que compilar
+
+Para agregar uno: una linea en catalogo.js, su archivo .js dado de alta en disenos/index.js,
+su .css y una invitacion de muestra en src/js/invite/muestras-nuevas.js.
