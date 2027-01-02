@@ -1,0 +1,80 @@
+/* Bordado: manta de algodon, puntadas, parches y bastidor de madera. */
+@font-face { font-family: 'Caprasimo'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/caprasimo.woff2) format('woff2'); }
+@font-face { font-family: 'MN Hilo'; font-style: normal; font-weight: 400 500; font-display: swap; src: url(fonts/alegreya-sans.woff2) format('woff2'); }
+@font-face { font-family: 'MN Hilo'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/alegreya-sans-b.woff2) format('woff2'); }
+[data-inv="tenango"] {
+  --paper: #efe5cf; --paper2: #e6dabf; --card: #f8f1e1; --ink: #2d2430; --muted: rgba(45, 36, 48, .9); --acc: #b01c3c; --acc-soft: #d77a8a; --solid: #b01c3c; --solid-ink: #fff; --line: rgba(45, 36, 48, .3);
+  --tela: url(arte/tela-manta.webp); --tira: url(arte/tenango-tira-color.webp); --f1: url(arte/tenango-flor1-color.webp); --f2: url(arte/tenango-flor2-color.webp); --f3: url(arte/tenango-flor3-color.webp); --c1: #c2203f; --c2: #cf5f1d; --c3: #2f7a45; --c4: #1f5fa8; --hil: #c2203f; --fb: 'MN Hilo', 'Manrope', sans-serif;
+}
+[data-inv="tenango"][data-color="noche"] { --paper: #211c29; --paper2: #2c2536; --card: #2f283a; --ink: #f8efdc; --muted: rgba(248, 239, 220, .9); --acc: #f4b941; --acc-soft: #b98a35; --solid: #d22a4e; --line: rgba(248, 239, 220, .32); --tela: url(arte/tela-manta-noche.webp); --hil: #f4b941; }
+[data-inv="tenango"][data-color="azul"] { --ink: #14284f; --muted: rgba(20, 40, 79, .92); --acc: #1d4d8f; --acc-soft: #7fa8d8; --solid: #1d4d8f; --line: rgba(20, 40, 79, .3); --tira: url(arte/tenango-tira-azul.webp); --f1: url(arte/tenango-flor1-azul.webp); --f2: url(arte/tenango-flor2-azul.webp); --f3: url(arte/tenango-flor3-azul.webp); --c1: #163a78; --c2: #2f5fa6; --c3: #1d4d8f; --c4: #12305f; --hil: #1d4d8f; }
+[data-inv="tenango"][data-color="rojo"] { --ink: #4a0f1c; --muted: rgba(74, 15, 28, .92); --acc: #a3122c; --solid: #a3122c; --line: rgba(74, 15, 28, .3); --tira: url(arte/tenango-tira-rojo.webp); --f1: url(arte/tenango-flor1-rojo.webp); --f2: url(arte/tenango-flor2-rojo.webp); --f3: url(arte/tenango-flor3-rojo.webp); --c1: #a3122c; --c2: #b9203c; --c3: #8c0f26; --c4: #7a0d20; --hil: #a3122c; }
+.d-tenango { --t: 'Caprasimo', var(--fd); font-size: 1.12rem; background: var(--tela) 0 0 / 240px, var(--paper); }
+.d-tenango .tit { font-size: clamp(2rem, 8.4vw, 3rem); line-height: 1.06; letter-spacing: -.01em; }
+
+/* Apertura: el bastidor */
+.env-tenango { background: var(--tela) 0 0 / 240px, var(--paper); transition: opacity .7s ease, visibility 0s .7s; }
+.env-tenango::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, transparent 24vmin, rgba(60, 40, 20, .3) 52vmin, rgba(60, 40, 20, .1) 90vmin); }
+.tn-bas { position: absolute; left: 50%; top: 46%; width: min(92vw, 62vh); aspect-ratio: 820 / 865; transform: translate(-50%, -51.5%); transition: transform 1.25s cubic-bezier(.6, 0, .85, .5); }
+.env-tenango.opening .tn-bas { transform: translate(-50%, -51.5%) scale(5.4); }
+.tn-bas .tn-aro, .tn-marco .tn-aro { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: linear-gradient(90deg, #000 95.4%, transparent 99.6%), linear-gradient(180deg, #000 94.4%, transparent 99.6%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #000 95.4%, transparent 99.6%) intersect, linear-gradient(180deg, #000 94.4%, transparent 99.6%); }
+.env-tenango .tn-bas .env-box { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; } .env-tenango.tecl .env-box:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
+.tn-tx { position: absolute; left: 9%; right: 9%; top: 11.5%; aspect-ratio: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: 5% 11% 13%; border-radius: 50%; text-align: center; background: radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .5), rgba(255, 255, 255, .06) 62%), var(--tela) 0 0 / 240px, var(--paper); box-shadow: inset 0 6px 22px rgba(50, 30, 12, .38); transition: opacity .45s ease .3s; }
+[data-color="noche"] .tn-tx { background: radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .1), transparent 62%), var(--tela) 0 0 / 240px, var(--paper); }
+.env-tenango.opening .tn-tx { opacity: 0; }
+.tn-tx em { font: 800 clamp(.92rem, 2.1vh, 1.15rem)/1.2 var(--fb); letter-spacing: .08em; color: var(--ink); }
+.tn-tx b { position: relative; width: 100%; font: 400 min(15vw, 9.6vh)/.98 'Caprasimo', var(--fd); color: var(--acc); } .tn-tx b .nm { display: block; width: max-content; margin-inline: auto; } .tn-tx b .nm-y { display: block; width: max-content; margin-inline: auto; font-size: .58em; } .tn-tx b.n-gst { font-size: min(11.6vw, 7.4vh); } .tn-tx b.n-gst .nm { display: inline-block; }
+.tn-tx b.con-rlv, .d-tenango .ph-n.con-rlv { color: transparent; }
+.tn-hil { position: absolute; left: -7%; top: -4%; width: 114%; aspect-ratio: 1; height: auto; filter: drop-shadow(0 2px 1px rgba(40, 20, 5, .5)); } .tn-hil circle { stroke: var(--hil); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 11 8.1; } .tn-hil { animation: tn-gira 90s linear infinite; }
+@keyframes tn-gira { to { transform: rotate(360deg); } }
+.tn-fl { position: relative; display: flex; align-items: center; justify-content: center; margin-top: 3%; } .tn-fl img { width: 15%; min-width: 30px; height: auto; margin: 0 -1%; } .tn-fl .f1 { order: 2; width: 21%; }
+.env-tenango .env-hint { bottom: calc(5vh + var(--safe-b)); font: 800 1rem/1.3 var(--fb); letter-spacing: .1em; color: var(--ink); }
+@media (min-aspect-ratio: 1/1) { .tn-bas { width: 74vh; } .env-tenango .env-hint { bottom: 14px; } .tn-tx b { font-size: 11vh; } .tn-tx b.n-gst { font-size: 8.4vh; } }
+
+/* Portada */
+.d-tenango .ph { grid-template-columns: minmax(0, 1fr); align-content: center; background: none; } .d-tenango .ph-in, html.inv-demo .d-tenango .ph-in { padding-block: 0; }
+.tn-aves, .tn-ven { display: block; justify-self: start; position: relative; left: 50%; width: min(122vw, 78vh); max-width: none; height: auto; transform: translateX(-50%); z-index: 2; }
+html.inv-demo .d-tenango .sin-foto .tn-aves { margin-top: 54px; } .d-tenango .ph { grid-template-rows: auto auto auto; padding: calc(10px + var(--safe-t)) 0 calc(44px + var(--safe-b)); }
+.tn-aves { margin-bottom: -6px; } .tn-ven { margin-top: 2px; }
+.inv.abierta .tn-aves { animation: tn-borda 1.9s cubic-bezier(.3, .3, .3, 1) both; } .inv.abierta .ph .tn-ven { animation: tn-borda2 1.9s cubic-bezier(.3, .3, .3, 1) .5s both; }
+@keyframes tn-borda { from { clip-path: inset(0 50%); } to { clip-path: inset(0 -1%); } } @keyframes tn-borda2 { from { clip-path: inset(0 50%); } to { clip-path: inset(0 -1%); } }
+.d-tenango .ph-k { margin-bottom: 2px; font-size: 1.2rem; font-weight: 800; letter-spacing: .06em; text-transform: none; color: var(--ink); }
+.d-tenango .ph-n { position: relative; font-size: clamp(3.3rem, 17.5vw, 7.4rem); line-height: .96; letter-spacing: 0; } .d-tenango .ph-n .nm-y { font-size: .56em; line-height: .96; }
+.d-tenango .f3 { margin-top: 12px; font-family: var(--fb); font-weight: 700; font-size: 1.12rem; } .d-tenango .f3-m, .d-tenango .f3-a { letter-spacing: .08em; text-transform: none; font-size: 1em; margin-block: 0; } .d-tenango .f3-d { font: 400 3.1rem/1 var(--t); } .d-tenango .f3-s, .d-tenango .f3-h { border: 0; padding: 7px 2px; background: repeating-linear-gradient(90deg, var(--hil) 0 9px, transparent 9px 15px) 0 0 / 100% 2.5px no-repeat, repeating-linear-gradient(90deg, var(--hil) 0 9px, transparent 9px 15px) 0 100% / 100% 2.5px no-repeat; }
+.tn-tira { display: block; position: relative; height: 92px; margin: 0; background: var(--tira) 50% 50% / auto 92px repeat-x; } .ph .tn-tira { display: none; }
+.tn-marco { position: relative; width: min(74vw, 38vh); aspect-ratio: 820 / 865; margin-bottom: 6px; } .tn-marco > span:not(.tn-fl) { position: absolute; left: 9%; right: 9%; top: 11.5%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.tn-fl.esq { position: absolute; left: -6%; bottom: -3%; width: 62%; margin: 0; } .tn-fl.esq img { width: 30%; } .tn-fl.esq .f1 { width: 40%; } .tn-fl.esq .f3 { order: 3; }
+html.inv-demo .d-tenango .con-foto .ph-in { padding-top: 60px; } .d-tenango .con-foto .ph-n { font-size: clamp(2.9rem, 15vw, 7rem); } .d-tenango .con-foto .tn-ven { width: min(108vw, 60vh); }
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
+  .d-tenango .ph { padding: 0 0 118px; } .ph .tn-tira { display: block; position: absolute; left: 0; right: 0; bottom: 14px; } .ph .tn-ven { display: none; } .tn-aves { width: min(82vh, 74vw); }
+  .d-tenango .sin-foto .ph-n { display: flex; align-items: center; justify-content: center; gap: .2em; font-size: clamp(4rem, 13.5vh, 9rem); } .d-tenango .sin-foto .ph-n .nm, .d-tenango .sin-foto .ph-n .nm-y { margin: 0; } .d-tenango .sin-foto .f3 { margin-top: 2px; } .tn-marco { width: 58vh; margin: 0; } .d-tenango .con-foto .ph-n { font-size: clamp(3.4rem, 15vh, 8.6rem); } .ph-baja { bottom: 2px !important; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .d-tenango .ph { padding-bottom: 8px; } .ph .tn-tira { display: none; } .tn-aves { width: 92vh; margin: 46px 0 -10px !important; } .d-tenango .sin-foto .ph-n { font-size: 15vh; } .d-tenango .f3-d { font-size: 2rem; } .d-tenango .ph-k { margin: 0; font-size: 1rem; } .tn-marco { width: 64vh; } }
+@media (max-height: 640px) and (max-aspect-ratio: 1/1) { .tn-aves { width: min(100vw, 62vh); } .d-tenango .sin-foto .tn-ven { width: min(86vw, 54vh); } .d-tenango .ph-n { font-size: 14.5vw; } }
+
+/* Secciones */
+.d-tenango .isec { padding-block: 4px; } .d-tenango .isec .tn-tira { margin: 20px 0 14px; }
+.d-tenango .frase { font: 400 clamp(1.5rem, 5.9vw, 2.05rem)/1.28 var(--t); }
+.d-tenango .pase { position: relative; padding: 30px 26px 28px; border-radius: 20px; background: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)), var(--card); box-shadow: 0 1px 1px rgba(50, 30, 12, .5), 3px 12px 18px -8px rgba(50, 30, 12, .6); }
+.d-tenango .pase::before { content: ''; position: absolute; inset: 9px; border: 2.5px dashed var(--hil); border-radius: 13px; filter: drop-shadow(0 1px 0 rgba(40, 20, 5, .4)); }
+.d-tenango .pase-d b, .d-tenango .lugar-h { font: 800 1.3rem/1.2 var(--fb); } .d-tenango .pase-k { font-size: 1.1rem; }
+.d-tenango .fam h3 { font: 800 1.08rem/1.3 var(--fb); letter-spacing: .03em; text-transform: none; } .d-tenango .fam p { font: 500 1.48rem/1.2 var(--fb); }
+.d-tenango .cal-g { font: 500 1.14rem/1 var(--fb); } .d-tenango .cal-g u { font: 800 .92rem/1 var(--fb); } .d-tenango .cal-g b { color: #fff; } .d-tenango .cal-g b::before { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--c1); box-shadow: 0 0 0 0 #000, inset 0 0 0 3.5px var(--c1), 1px 4px 6px rgba(50, 30, 12, .6); } .d-tenango .cal-g b::after { content: ''; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 2px dashed rgba(255, 255, 255, .85); border-radius: 50%; }
+.d-tenango .cd-k { font: 800 1.1rem/1.3 var(--fb); letter-spacing: .04em; text-transform: none; }
+.d-tenango .cd div { position: relative; border-radius: 14px; background: var(--c1); box-shadow: 1px 6px 10px -2px rgba(50, 30, 12, .6); } .d-tenango .cd div:nth-child(2) { background: var(--c2); } .d-tenango .cd div:nth-child(3) { background: var(--c3); } .d-tenango .cd div:nth-child(4) { background: var(--c4); } .d-tenango .cd div::before { content: ''; position: absolute; inset: 5px; border: 2px dashed rgba(255, 255, 255, .72); border-radius: 10px; }
+.d-tenango .cd b { font-family: var(--t); font-size: clamp(1.8rem, 7.6vw, 2.5rem); color: #fff; } .d-tenango .cd span { font: 700 .86rem/1 var(--fb); letter-spacing: .02em; text-transform: none; color: #fff; }
+.d-tenango .il { width: 112px; height: 112px; stroke-width: 2.7; stroke-dasharray: 5.4 2.5; filter: drop-shadow(0 1.5px 0 rgba(40, 20, 5, .42)); } .d-tenango .lugar:nth-child(even) .lugar-il { color: var(--c4); } .d-tenango[data-plantilla] .s-regalos .sec-il { color: var(--c3); } .d-tenango .s-album .sec-il { color: var(--c2); }
+[data-color="noche"] .d-tenango .lugar:nth-child(even) .lugar-il { color: #6fb2ee; } [data-color="noche"] .d-tenango[data-plantilla] .s-regalos .sec-il { color: #7fcf8f; } [data-color="noche"] .d-tenango .s-album .sec-il { color: #f58a30; }
+.d-tenango .lugar-t { font: 800 1.08rem/1.3 var(--fb); letter-spacing: .03em; text-transform: none; } .d-tenango .lugar h3 { font: 400 1.75rem/1.1 var(--t); } .d-tenango .lugar-d { font-size: 1.08rem; }
+.d-tenango .prog { max-width: 520px; } .d-tenango .prog::before { content: ''; position: absolute; left: 50%; top: 20px; bottom: 20px; width: 3px; margin-left: -1.5px; background: repeating-linear-gradient(180deg, var(--hil) 0 11px, transparent 11px 18px); filter: drop-shadow(0 1px 0 rgba(40, 20, 5, .4)); }
+.d-tenango .prog li { grid-template-columns: 1fr 70px 1fr; min-height: 86px; } .d-tenango .prog i { z-index: 1; width: 62px; height: 62px; border-radius: 0; background: var(--f1) 50% / contain no-repeat; } .d-tenango .prog li:nth-child(3n+2) i { background-image: var(--f2); } .d-tenango .prog li:nth-child(3n) i { background-image: var(--f3); }
+.d-tenango .prog b { font: 400 1.34rem/1.15 var(--t); } .d-tenango .prog span { font-size: 1.16rem; line-height: 1.2; }
+.d-tenango .tonos span { width: 44px; height: 58px; border-radius: 7px; border: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .34), transparent 28% 62%, rgba(0, 0, 0, .36)), repeating-linear-gradient(97deg, rgba(0, 0, 0, .2) 0 1px, rgba(255, 255, 255, .12) 1px 2px, transparent 2px 4px), var(--t); box-shadow: 0 -7px 0 -1px #c8975c, 0 7px 0 -1px #a8743c, 2px 15px 10px -3px rgba(50, 30, 12, .55); margin: 8px 2px; }
+.d-tenango .grande { font: 400 1.75rem/1.15 var(--t); } .d-tenango .tag { font: 400 1.6rem/1.2 var(--t); }
+.d-tenango .ibtn { border: 0; border-radius: 14px; background: var(--solid); color: #fff; font: 800 1rem/1.2 var(--fb); letter-spacing: .02em; text-transform: none; outline: 2px dashed rgba(255, 255, 255, .66); outline-offset: -6px; box-shadow: 1px 6px 10px -3px rgba(50, 30, 12, .6); min-height: 50px; padding-inline: 1.35rem; } .d-tenango .ibtn.ghost { background: var(--card); color: var(--ink); outline-color: var(--hil); } .d-tenango .bank .ibtn { min-height: 44px; padding-inline: 1rem; font-size: .9rem; }
+.d-tenango .bank, .d-tenango .ifield, .d-tenango .rs-yn span { border-radius: 14px; } .d-tenango .ifield, .d-tenango .ilbl, .d-tenango .rs-yn span { font-size: 1.05rem; } .d-tenango .ilbl { font-weight: 800; }
+.d-tenango .s-fotos { --cz-r: 8px; }
+/* Pie */
+.d-tenango .dn-pie { padding-top: 30px; } .tn-ven.pie { width: min(118vw, 720px); margin: 0 0 6px; } .d-tenango .pie-n { font-size: clamp(2.2rem, 9.6vw, 3.4rem); } .d-tenango .pie-f { font: 800 1.2rem/1 var(--fb); letter-spacing: .1em; }
+html[data-inv="tenango"] .demo-bar, html[data-inv="tenango"] .mdock { background: var(--card); }
+@media (prefers-reduced-motion: reduce) { .tn-hil, .inv.abierta .tn-aves, .inv.abierta .ph .tn-ven { animation: none; } .tn-bas { transition: none; } }

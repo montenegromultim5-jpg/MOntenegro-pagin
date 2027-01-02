@@ -93,7 +93,7 @@ function render(view, skipEnv) {
   wire(view, fotos);
   if (D) {
     ajusta(view); atento();
-    const F = document.fonts; if (F && F.load) Promise.all((D.fuentes || []).map((f) => F.load('1em "' + f + '"').catch(() => 0))).then(() => ajusta(view));
+    const F = document.fonts; if (F && F.load) Promise.all((D.fuentes || []).map((f) => F.load('1em "' + f + '"').catch(() => 0))).then(() => { ajusta(view); if (D.medir && vista && vista.X.D === D && view.isConnected) D.medir(view, vista.X); });
     if (D.listo) D.listo(view, vista.X);
   }
   if (suena()) musicState(true);

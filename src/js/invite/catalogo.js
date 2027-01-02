@@ -6,6 +6,10 @@ export const DISENOS = [
   // ---------- Boda ----------
   { id: 'botanica', nombre: 'Botánica', ev: 'boda bautizo aniversario', m: 'muestra', nota: 'Flores en acuarela y sobre con sello de lacre', carrusel: '3d',
     colores: [['salvia', 'Salvia y rosa', '#fbf8f2', '#5d7263', '#c98a80'], ['terracota', 'Terracota', '#fcf6ec', '#9a5232', '#c98a2f'], ['azul', 'Azul empolvado', '#f8f9fa', '#4a6688', '#9fb8d2'], ['vino', 'Vino', '#fcf6f3', '#7a2838', '#48685f']] },
+  { id: 'tenango', nombre: 'Bordado', ev: 'boda cumple aniversario', m: 'muestra-tenango', nota: 'Animales y flores bordados a mano sobre manta', carrusel: 'tendedero',
+    colores: [['color', 'De colores', '#efe6d2', '#c2203f', '#1f5fa8'], ['noche', 'Sobre negro', '#211c29', '#e8a92c', '#c2203f'], ['azul', 'Azul añil', '#f1eee4', '#1d4d8f', '#5c8fca'], ['rojo', 'Rojo carmín', '#f3e9d6', '#a3122c', '#dd6a78']] },
+  { id: 'playa', nombre: 'Arena y mar', ev: 'boda aniversario', m: 'muestra-playa', nota: 'Nombres escritos en la arena y olas que se mueven', carrusel: 'baraja',
+    colores: [['turquesa', 'Turquesa', '#ecd6ae', '#1f9aa6', '#e08f7c'], ['atardecer', 'Atardecer', '#f3cdb0', '#a8577a', '#d99a8f'], ['noche', 'Noche de luna', '#26324f', '#8fc4de', '#5f769f']] },
   // ---------- XV ----------
   { id: 'gala', nombre: 'Gala', ev: 'xv gradua', m: 'muestra-xv', nota: 'Satén, letras doradas y mariposas que vuelan', carrusel: '3d',
     colores: [['vino', 'Vino', '#3a0f1c', '#e9b99a', '#7a2338'], ['noche', 'Medianoche', '#101a33', '#e3c78f', '#2a3f73'], ['rosa', 'Rosa', '#f7e4e2', '#a4596a', '#d99aa2'], ['esmeralda', 'Esmeralda', '#07302b', '#e6cb8e', '#12594e']] },

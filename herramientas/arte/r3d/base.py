@@ -194,7 +194,7 @@ def relieve_mat(m, b, escala=40.0, fuerza=.3, dist=.02, det=8.0, coord='Object',
 
 
 def metal(nombre, c, rug=.22, **kw):
-    return mat(nombre, Base_Color=col(c), Metallic=1.0, Roughness=rug, **kw)
+    return mat(nombre, Base_Color=col(c), Metallic=1.0, Roughness=rug, **kw)[0]
 
 
 def estudio(fuerza=1.0, color='#ffffff', fondo='#8b8f98', f_fondo=.35):

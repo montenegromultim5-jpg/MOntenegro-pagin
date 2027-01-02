@@ -6,4 +6,6 @@ import nubes from './nubes.js';
 import fiesta from './fiesta.js';
 import deco from './deco.js';
 import album from './album.js';
-export const MODULOS = { botanica, gala, talavera, vitral, nubes, fiesta, deco, album };
+import playa from './playa.js';
+import tenango from './tenango.js';
+export const MODULOS = { botanica, gala, talavera, vitral, nubes, fiesta, deco, album, playa, tenango };
